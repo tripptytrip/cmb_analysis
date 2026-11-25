@@ -7,4 +7,7 @@ seeds nobody has seen. This table is the record.
 |---|---|---|
 | 1 – 9,999 | building, tests, timing and first looks | open for any unregistered use; never for a registered run |
 
-Registered ranges are added below as each preregistration claims them.
+| 10,001 – 20,000 | stage 0: the empty skies the real sky is compared with (`docs/prereg/stage0.md` §6) | claimed 2026-11-25 |
+| 20,001 – 20,300 | stage 0: stand-in skies for predictions P2, P3 and P4 | claimed 2026-11-25 |
+
+Registered ranges are added above as each preregistration claims them.
