@@ -1,0 +1,37 @@
+# cmb_analysis
+
+Finding out which methods can see a round imprint in the microwave background.
+
+Some theories of the early universe say ours could have collided with another. A collision would leave a faint round
+mark on the microwave background: a disk, anywhere on the sky, of any size. This project builds simulated skies where
+the truth is known, runs many detection methods on them at many sizes to learn what works, freezes the best
+combination, and only then runs it once on the real sky, the Planck satellite's 2018 maps.
+
+- `docs/plan.md`: the plan and its stages
+- `docs/decisions.md`: the decisions log (D1, D2, ...)
+- `docs/prereg/`: a preregistration before every build and run
+- `docs/determinism.md`: what is claimed about reproducibility, and the rules
+- `docs/seeds.md`: which seeds have been used for what, so registered runs always get fresh ones
+- `cmb_analysis/`: the package; `cmb_analysis/inputs/` holds the measured statistics of the real sky that the
+  simulated skies are built from
+- `experiments/`: one script per stage; results land in `docs/data/`
+- `scripts/`: fetching the Planck files, reducing them, and building the explorer page
+- `explorer/`: the source of the page for looking at the data
+
+**Status:** the plan is agreed (D1, 2026-11-25). Stage 0 is next.
+
+## Setting up
+
+```
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e ".[dev]"
+.venv/bin/python -m pytest -q
+```
+
+The Planck files (15 GB) are not in the repository. `scripts/download_planck.sh RAW_DIR` fetches them and writes a
+list with sizes and checksums. Here they sit on a second disk, linked as `data/`.
+
+## The real sky is kept at arm's length
+
+No method is tuned on the real sky (docs/plan.md, rule 1). The repository holds the real sky's mask and its measured
+statistics, never its map. The map is read only by the explorer, by the measurement of those statistics, by stage 0's
+likeness check, and at the last stage.

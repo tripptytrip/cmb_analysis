@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+node_modules/
+# The Planck files and everything reduced from them live on another disk (data is a link to it).
+/data
+# The explorer page is built from explorer/src and the data; the built pages are not kept here.
+/explorer/*.html

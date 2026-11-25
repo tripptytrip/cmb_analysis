@@ -1,0 +1,75 @@
+<title>Planck Data Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+{{FONTS}}
+<style>
+{{CSS}}
+</style>
+
+<div class="page">
+  <header class="top">
+    <div class="top-text">
+      <h1>Planck Data Explorer</h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <dl class="top-facts" id="top-facts"></dl>
+  </header>
+
+  <div class="picker">
+    <label for="file-select">File</label>
+    <select id="file-select"></select>
+  </div>
+
+  <div class="shell">
+    <nav class="rail" id="rail" aria-label="Files on disk"></nav>
+
+    <main class="detail">
+      <section class="filehead" id="filehead"></section>
+
+      <section class="bench">
+        <div class="bench-main">
+        <div class="stage">
+          <div class="toolbar" id="toolbar"></div>
+          <div class="sky" id="sky" hidden>
+            <canvas class="sky-map" id="sky-map"></canvas>
+            <canvas class="sky-over" id="sky-over" tabindex="0" role="img" aria-label="Sky map. Drag to turn it or to look around, arrow keys also work, plus and minus zoom."></canvas>
+            <div class="sky-zoom">
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" id="zoom-reset" aria-label="Reset the view" class="wide">Reset</button>
+              <button type="button" id="zoom-full" class="wide" hidden>Full screen</button>
+            </div>
+          </div>
+          <div class="readout" id="readout" hidden></div>
+          <div class="scale" id="scale" hidden>
+            <div class="scale-bar-wrap">
+              <div class="scale-bar" id="scale-bar"></div>
+              <div class="scale-ticks" id="scale-ticks"></div>
+            </div>
+            <div class="scale-ctl">
+              <label for="contrast">Colour range</label>
+              <input type="range" id="contrast" min="-20" max="20" step="1" value="0">
+              <button type="button" id="contrast-reset" class="ghost">Reset</button>
+            </div>
+          </div>
+          <div class="plot" id="plot" hidden></div>
+          <p class="stage-note" id="stage-note"></p>
+        </div>
+        <div class="colinfo" id="colinfo"></div>
+        </div>
+        <aside class="inspect" id="inspect"></aside>
+      </section>
+
+      <section class="extras" id="extras"></section>
+    </main>
+  </div>
+
+  <section class="concepts" id="concepts"></section>
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<div class="tip" id="tip" hidden></div>
+<div class="fatal" id="fatal" hidden></div>
+
+{{DATA}}
+{{BLOBS}}
+{{JS}}
