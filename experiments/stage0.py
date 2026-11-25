@@ -1,0 +1,206 @@
+"""Stage 0: are our empty skies like the real one? (docs/prereg/stage0.md)
+
+    python -W error::RuntimeWarning -m experiments.stage0 inputs RAW_DIR     measure the real sky's statistics
+    python -W error::RuntimeWarning -m experiments.stage0 time               cost of one sky, on seeds 1 to 20
+    python -W error::RuntimeWarning -m experiments.stage0 rehearse           the whole run in small, on a stand-in sky
+    python -W error::RuntimeWarning -m experiments.stage0 run                the registered run
+
+`inputs` reads the Planck files and writes `cmb_analysis/inputs/` (kept in the repository) and the real sky's
+working maps (kept on the local disk only, under `data/derived/working/`). `run` compares the real sky with 10,000
+empty skies and judges the stage; it must be made from a clean tree. `rehearse` proves the plumbing without reading
+the real sky: a simulated sky (seed 999) stands in for it, on seeds below 10,000, and the results go to the local disk.
+"""
+import cmb_analysis  # noqa: F401  (first: it pins the thread counts)
+
+import json
+import shutil
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import healpy as hp
+
+from cmb_analysis import inputs, likeness, manifest, skies, working
+
+ROOT = Path(__file__).resolve().parent.parent
+LOCAL = ROOT / "data" / "derived" / "working"
+OUT = ROOT / "docs" / "data" / "stage0"
+
+SMICA = "COM_CMB_IQU-smica_2048_R3.00_full.fits"
+HALVES = ("COM_CMB_IQU-smica_2048_R3.00_hm1.fits", "COM_CMB_IQU-smica_2048_R3.00_hm2.fits")
+MASK = "COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits"
+MISSING = "COM_Mask_CMB-HM-Misspix-Mask-Int_2048_R3.00.fits"
+
+SIM_SEEDS = (10_001, 20_000)
+SIM_SEEDS_FULL = SIM_SEEDS[1] - SIM_SEEDS[0] + 1
+STAND_INS = {"P2": (20_001, 20_100, {}), "P3": (20_101, 20_200, {"strength_factor": 1.05}),
+             "P4": (20_201, 20_300, {"pixel_factor": False})}
+NOISE_SKIES = 200
+NOISE_LIMITS = (0.85, 1.15)
+
+
+def say(*a):
+    print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+# ---------------------------------------------------------------- inputs
+
+def column(path, name, hdu=1):
+    """One column of a Planck map file, as a RING-ordered float64 array."""
+    from astropy.io import fits
+    with fits.open(path, memmap=False) as h:
+        data = h[hdu].data[name].astype(np.float64).ravel()
+    return hp.reorder(data, n2r=True)
+
+
+def smooth_noise(cl):
+    """Average the noise's strength over bands of width max(4, a fifth of the multipole)."""
+    lmax = len(cl) - 1
+    weight = 2.0 * np.arange(lmax + 1) + 1.0
+    out = np.zeros(lmax + 1)
+    for ell in range(2, lmax + 1):
+        half = max(2, int(round(ell / 10.0)))
+        lo, hi = max(2, ell - half), min(lmax, ell + half)
+        out[ell] = np.sum(weight[lo:hi + 1] * cl[lo:hi + 1]) / np.sum(weight[lo:hi + 1])
+    return out
+
+
+def cmd_inputs(raw):
+    from astropy.io import fits
+    raw = Path(raw)
+    started = time.time()
+    LOCAL.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    nside, _ = working.PAIRS["base"]
+    lmax = working.lmax_of(nside)
+
+    say("the model's strengths and the map's blur")
+    shutil.copyfile(raw / inputs.THEORY, inputs.HERE / inputs.THEORY)
+    with fits.open(raw / SMICA, memmap=True) as h:
+        beam = h[2].data
+        table = np.column_stack([np.arange(len(beam)), beam["INT_BEAM"].astype(float), beam["POL_BEAM"].astype(float)])
+    np.savetxt(inputs.HERE / "blur_smica.txt", table, fmt=["%d", "%.9e", "%.9e"],
+               header="multipole INT_BEAM POL_BEAM  (the second table of " + SMICA + ")")
+    factor = working.full_to_base_factor(table[:, 1])
+
+    say("the full mask, and the share of unmasked sky behind each base pixel")
+    keep_full = column(raw / MASK, "TMASK") > 0.5
+    share = working.to_share(working.rebuild(working.waves(keep_full.astype(np.float64), lmax), lmax, factor, nside))
+    keep_base = share >= int(np.ceil(working.KEEP_SHARE * working.SHARE_STEPS))
+
+    say("the real sky's base map (kept on the local disk only)")
+    temp = column(raw / SMICA, "I_STOKES") * 1e6
+    real = working.rebuild(working.waves(working.masked(temp, keep_full), lmax), lmax, factor, nside)
+    np.save(LOCAL / "real_base.npy", working.masked(real, keep_base))
+    del temp, real
+
+    say("the noise: half of the difference of the two half-mission maps")
+    keep_hm = keep_full & (column(raw / MISSING, "TMASK") > 0.5)
+    half = (column(raw / HALVES[0], "I_STOKES") - column(raw / HALVES[1], "I_STOKES")) * 0.5e6
+    alm = working.waves(working.masked(half, keep_hm), lmax)
+    noise = smooth_noise(hp.alm2cl(alm) / keep_hm.mean())
+    np.savetxt(inputs.HERE / "noise_tt.txt", np.column_stack([np.arange(lmax + 1), noise]), fmt=["%d", "%.9e"],
+               header="multipole N_l in uK^2  (instrument noise in the full cleaned map, from the half-mission half-difference)")
+    share_hm = working.to_share(working.rebuild(working.waves(keep_hm.astype(np.float64), lmax), lmax, factor, nside))
+    keep_base_hm = share_hm >= int(np.ceil(working.KEEP_SHARE * working.SHARE_STEPS))
+    np.save(LOCAL / "real_halfdiff_base.npy", working.masked(working.rebuild(alm, lmax, factor, nside), keep_base_hm))
+
+    say("the coarser working masks")
+    np.savez_compressed(inputs.HERE / "masks.npz", base=share, base_hm=share_hm, **working.coarse_shares(keep_base))
+
+    kept = {"full mask": float(keep_full.mean()), "full mask with missing pixels": float(keep_hm.mean())}
+    inputs.masks.cache_clear()
+    kept.update({name: float(m["keep"].mean()) for name, m in inputs.masks().items()})
+    manifest.write(OUT / "inputs_manifest.json", settings={"pairs": working.PAIRS, "keep_share": working.KEEP_SHARE},
+                   seeds=None, started=started, extra={"sky_kept": kept, "raw_files": [SMICA, *HALVES, MASK, MISSING, inputs.THEORY]})
+    for name, value in kept.items():
+        say(f"  kept by {name}: {100 * value:.2f}%")
+    say("done")
+
+
+# ---------------------------------------------------------------- timing
+
+def cmd_time():
+    t = time.time()
+    for seed in range(1, 21):
+        likeness.statistics(skies.empty_sky(seed))
+    each = (time.time() - t) / 20
+    total = SIM_SEEDS[1] - SIM_SEEDS[0] + 1 + 300
+    say(f"{each * 1000:.0f} ms a sky on one core; the registered run's {total:,} skies would take about {each * total / 60:.0f} minutes")
+
+
+# ---------------------------------------------------------------- the registered run
+
+def cmd_run(rehearsal=False):
+    global OUT, SIM_SEEDS, STAND_INS, NOISE_SKIES
+    started = time.time()
+    state = manifest.tree_state()
+    if state["dirty"] and not rehearsal:
+        sys.exit("the tree is not clean: commit first (docs/determinism.md, rule 5)")
+    if rehearsal:
+        OUT, SIM_SEEDS, NOISE_SKIES = LOCAL / "rehearsal", (1_001, 1_040), 5
+        STAND_INS = {"P2": (2_001, 2_004, {}), "P3": (2_005, 2_008, {"strength_factor": 1.05}), "P4": (2_009, 2_012, {"pixel_factor": False})}
+    OUT.mkdir(parents=True, exist_ok=True)
+    masks = inputs.masks()
+
+    real_map = skies.empty_sky(999) if rehearsal else np.load(LOCAL / "real_base.npy")
+    real_half = skies.empty_sky(999, sky=False, mask="base_hm") if rehearsal else np.load(LOCAL / "real_halfdiff_base.npy")
+    real = likeness.statistics(real_map)
+    first, last = SIM_SEEDS
+    n = last - first + 1
+    partial = LOCAL / f"stage0_partial_{'rehearsal' if rehearsal else state['commit'][:10]}.npy"
+    sims = np.load(partial) if partial.exists() else np.full((n, len(likeness.NAMES)), np.nan)
+    for i in range(n):
+        if np.isfinite(sims[i, 0]):
+            continue
+        sims[i] = likeness.statistics(skies.empty_sky(first + i))
+        if (i + 1) % 500 == 0:
+            np.save(partial, sims)
+            say(f"{i + 1:,} of {n:,} empty skies")
+    verdict = likeness.judge(real, sims)
+
+    predictions = {}
+    for key, (a, b, how) in STAND_INS.items():
+        passed = [bool(likeness.judge(likeness.statistics(skies.empty_sky(s, **how)), sims)["passes"]) for s in range(a, b + 1)]
+        predictions[key] = {"seeds": [a, b], "how": how, "pass": int(sum(passed)), "fail": int(len(passed) - sum(passed))}
+        say(f"{key}: {predictions[key]['pass']} pass, {predictions[key]['fail']} fail")
+    predictions["P2"]["held"] = predictions["P2"]["pass"] >= 96
+    predictions["P3"]["held"] = predictions["P3"]["fail"] >= 95
+    predictions["P4"]["held"] = predictions["P4"]["fail"] >= 95
+
+    hm = masks["base_hm"]["keep"]
+    real_noise = float(real_half[hm].std())
+    sim_noise = float(np.mean([skies.empty_sky(first + i, sky=False, mask="base_hm")[hm].std() for i in range(NOISE_SKIES)]))
+    ratio = real_noise / sim_noise
+    noise_ok = NOISE_LIMITS[0] <= ratio <= NOISE_LIMITS[1]
+
+    passes = bool(verdict["passes"] and noise_ok)
+    result = {"passes": passes, "P1_held": passes, "statistics": verdict,
+              "noise": {"real_uK": real_noise, "sim_uK": sim_noise, "ratio": ratio, "limits": NOISE_LIMITS, "ok": bool(noise_ok)},
+              "predictions": predictions, "sky_kept": {name: float(m["keep"].mean()) for name, m in masks.items()}}
+    (OUT / "result.json").write_text(json.dumps(result, indent=1) + "\n")
+    np.savez_compressed(OUT / "sims.npz", statistics=sims, names=np.array(likeness.NAMES), seeds=np.arange(first, last + 1))
+    manifest.write(OUT / "manifest.json", settings={"pairs": working.PAIRS, "bands": likeness.BANDS, "outside": likeness.OUTSIDE},
+                   seeds={"empty skies": list(SIM_SEEDS), "stand-ins": {k: v[:2] for k, v in STAND_INS.items()}}, started=started)
+    if partial.exists():
+        partial.unlink()
+    if rehearsal:
+        say(f"rehearsal finished: every file written. Its verdicts mean nothing, since the pass rule is set for {SIM_SEEDS_FULL:,} skies and this used {n}.")
+    else:
+        say("the real sky", "PASSES" if passes else "DOES NOT PASS",
+            f"({verdict['outside']} outside, {verdict['beyond_all']} beyond all, noise ratio {ratio:.3f})")
+
+
+if __name__ == "__main__":
+    command = sys.argv[1] if len(sys.argv) > 1 else ""
+    if command == "inputs":
+        cmd_inputs(sys.argv[2])
+    elif command == "time":
+        cmd_time()
+    elif command == "rehearse":
+        cmd_run(rehearsal=True)
+    elif command == "run":
+        cmd_run()
+    else:
+        sys.exit(__doc__)

@@ -1,0 +1,56 @@
+{
+ "commit": "fe0d94dafcedea778579069c853a4789d36ae2fc",
+ "dirty": false,
+ "settings": {
+  "pairs": {
+   "base": [
+    256,
+    40.0
+   ],
+   "w128": [
+    128,
+    80.0
+   ],
+   "w64": [
+    64,
+    160.0
+   ],
+   "w32": [
+    32,
+    320.0
+   ],
+   "w16": [
+    16,
+    640.0
+   ]
+  },
+  "keep_share": 0.9
+ },
+ "seeds": null,
+ "command": "/home/michael/Documents/dev/cmb-collisions/experiments/stage0.py inputs data/raw",
+ "python": "3.12.3",
+ "numpy": "2.5.5",
+ "healpy": "1.20.1",
+ "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "wall_seconds": 82.4,
+ "written": "2026-11-25T21:44:03Z",
+ "sky_kept": {
+  "full mask": 0.7794118722279867,
+  "full mask with missing pixels": 0.7474934856096903,
+  "base": 0.7473958333333334,
+  "base_hm": 0.6902084350585938,
+  "w128": 0.6872609456380209,
+  "w64": 0.660400390625,
+  "w32": 0.628173828125,
+  "w16": 0.5930989583333334
+ },
+ "raw_files": [
+  "COM_CMB_IQU-smica_2048_R3.00_full.fits",
+  "COM_CMB_IQU-smica_2048_R3.00_hm1.fits",
+  "COM_CMB_IQU-smica_2048_R3.00_hm2.fits",
+  "COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits",
+  "COM_Mask_CMB-HM-Misspix-Mask-Int_2048_R3.00.fits",
+  "COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt"
+ ]
+}
