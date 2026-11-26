@@ -1,0 +1,323 @@
+{
+ "passes": true,
+ "P1_held": true,
+ "statistics": {
+  "rows": [
+   {
+    "name": "band 2-4",
+    "real": 130.36608371460972,
+    "sim_mean": 334.4895860372322,
+    "sim_sd": 127.33395208720559,
+    "below": 163,
+    "above": 9837,
+    "verdict": "inside"
+   },
+   {
+    "name": "band 5-9",
+    "real": 66.00837230174375,
+    "sim_mean": 71.8472403924036,
+    "sim_sd": 13.886511806570518,
+    "below": 3621,
+    "above": 6379,
+    "verdict": "inside"
+   },
+   {
+    "name": "band 10-19",
+    "real": 17.230624213613893,
+    "sim_mean": 18.12370487174526,
+    "sim_sd": 1.7602410163505984,
+    "below": 3148,
+    "above": 6852,
+    "verdict": "inside"
+   },
+   {
+    "name": "band 20-39",
+    "real": 5.1312798826668375,
+    "sim_mean": 5.437646662543219,
+    "sim_sd": 0.2601539732757564,
+    "below": 1172,
+    "above": 8828,
+    "verdict": "inside"
+   },
+   {
+    "name": "band 40-79",
+    "real": 1.9412317609051495,
+    "sim_mean": 1.9646718637371328,
+    "sim_sd": 0.048492328945818904,
+    "below": 3152,
+    "above": 6848,
+    "verdict": "inside"
+   },
+   {
+    "name": "band 80-149",
+    "real": 0.7998189876253733,
+    "sim_mean": 0.7961737098980164,
+    "sim_sd": 0.010994914434413623,
+    "below": 6309,
+    "above": 3691,
+    "verdict": "inside"
+   },
+   {
+    "name": "band 150-249",
+    "real": 0.23984925087241182,
+    "sim_mean": 0.23996996933200662,
+    "sim_sd": 0.0022522067987184266,
+    "below": 4800,
+    "above": 5200,
+    "verdict": "inside"
+   },
+   {
+    "name": "band 250-399",
+    "real": 0.02014251200297832,
+    "sim_mean": 0.020459946993709673,
+    "sim_sd": 0.00025994716718134885,
+    "below": 1019,
+    "above": 8981,
+    "verdict": "inside"
+   },
+   {
+    "name": "spread base",
+    "real": 75.28313182476641,
+    "sim_mean": 79.06498883609949,
+    "sim_sd": 2.22467778292705,
+    "below": 222,
+    "above": 9778,
+    "verdict": "inside"
+   },
+   {
+    "name": "skewness base",
+    "real": -0.009222185025082225,
+    "sim_mean": -2.460162679026392e-05,
+    "sim_sd": 0.03699595989151556,
+    "below": 3925,
+    "above": 6075,
+    "verdict": "inside"
+   },
+   {
+    "name": "kurtosis base",
+    "real": -0.006516759483942813,
+    "sim_mean": -0.006436212977872199,
+    "sim_sd": 0.04213346883187668,
+    "below": 5220,
+    "above": 4780,
+    "verdict": "inside"
+   },
+   {
+    "name": "edge base",
+    "real": 0.9892649582481637,
+    "sim_mean": 0.9636390767136496,
+    "sim_sd": 0.014881261280236887,
+    "below": 9530,
+    "above": 470,
+    "verdict": "inside"
+   },
+   {
+    "name": "spread w128",
+    "real": 58.09752801800292,
+    "sim_mean": 63.03362810293796,
+    "sim_sd": 2.763783400753486,
+    "below": 172,
+    "above": 9828,
+    "verdict": "inside"
+   },
+   {
+    "name": "skewness w128",
+    "real": -0.01553878426334149,
+    "sim_mean": 8.453925497056742e-05,
+    "sim_sd": 0.06895097264099458,
+    "below": 4047,
+    "above": 5953,
+    "verdict": "inside"
+   },
+   {
+    "name": "kurtosis w128",
+    "real": 0.03285985583287143,
+    "sim_mean": -0.01568846879812125,
+    "sim_sd": 0.08868864968063221,
+    "below": 7344,
+    "above": 2656,
+    "verdict": "inside"
+   },
+   {
+    "name": "edge w128",
+    "real": 0.9496201835820204,
+    "sim_mean": 0.958115010995575,
+    "sim_sd": 0.019266775269803103,
+    "below": 3302,
+    "above": 6698,
+    "verdict": "inside"
+   },
+   {
+    "name": "spread w64",
+    "real": 45.606061905695434,
+    "sim_mean": 51.88727383528866,
+    "sim_sd": 3.298495768649267,
+    "below": 127,
+    "above": 9873,
+    "verdict": "inside"
+   },
+   {
+    "name": "skewness w64",
+    "real": -0.049343660862115384,
+    "sim_mean": 0.0003699347123427589,
+    "sim_sd": 0.11477119656240227,
+    "below": 3277,
+    "above": 6723,
+    "verdict": "inside"
+   },
+   {
+    "name": "kurtosis w64",
+    "real": 0.06020659881737389,
+    "sim_mean": -0.03639841294317349,
+    "sim_sd": 0.16346468967763494,
+    "below": 7530,
+    "above": 2470,
+    "verdict": "inside"
+   },
+   {
+    "name": "edge w64",
+    "real": 0.9530754955442033,
+    "sim_mean": 0.9686521299614744,
+    "sim_sd": 0.03186246485464422,
+    "below": 3139,
+    "above": 6861,
+    "verdict": "inside"
+   },
+   {
+    "name": "spread w32",
+    "real": 35.880565931619174,
+    "sim_mean": 43.68609779469653,
+    "sim_sd": 3.8222153242470127,
+    "below": 74,
+    "above": 9926,
+    "verdict": "inside"
+   },
+   {
+    "name": "skewness w32",
+    "real": -0.11218845715527118,
+    "sim_mean": 0.0009968418164432841,
+    "sim_sd": 0.17248483656043287,
+    "below": 2492,
+    "above": 7508,
+    "verdict": "inside"
+   },
+   {
+    "name": "kurtosis w32",
+    "real": 0.04256496380677177,
+    "sim_mean": -0.07171775867657748,
+    "sim_sd": 0.26073665364762755,
+    "below": 7130,
+    "above": 2870,
+    "verdict": "inside"
+   },
+   {
+    "name": "edge w32",
+    "real": 0.9962758850884608,
+    "sim_mean": 0.9824118160355471,
+    "sim_sd": 0.06309950271048806,
+    "below": 5964,
+    "above": 4036,
+    "verdict": "inside"
+   },
+   {
+    "name": "spread w16",
+    "real": 26.476531214216728,
+    "sim_mean": 35.9752660670229,
+    "sim_sd": 4.321859123393843,
+    "below": 33,
+    "above": 9967,
+    "verdict": "inside"
+   },
+   {
+    "name": "skewness w16",
+    "real": -0.12027858497338818,
+    "sim_mean": 0.0017826515471949514,
+    "sim_sd": 0.2447792159310819,
+    "below": 3051,
+    "above": 6949,
+    "verdict": "inside"
+   },
+   {
+    "name": "kurtosis w16",
+    "real": -0.1917176411004191,
+    "sim_mean": -0.13447117628762045,
+    "sim_sd": 0.3706794032899622,
+    "below": 4957,
+    "above": 5043,
+    "verdict": "inside"
+   },
+   {
+    "name": "edge w16",
+    "real": 0.9502207438168147,
+    "sim_mean": 1.0380822159748688,
+    "sim_sd": 0.15958254063948596,
+    "below": 3150,
+    "above": 6850,
+    "verdict": "inside"
+   }
+  ],
+  "outside": 0,
+  "beyond_all": 0,
+  "passes": true
+ },
+ "noise": {
+  "real_uK": 1.0338902654381639,
+  "sim_uK": 1.0349526283725092,
+  "ratio": 0.9989735154003947,
+  "limits": [
+   0.85,
+   1.15
+  ],
+  "ok": true
+ },
+ "predictions": {
+  "P2": {
+   "seeds": [
+    40001,
+    41000
+   ],
+   "how": {},
+   "pass": 976,
+   "fail": 24,
+   "must": "pass",
+   "at_least": 960,
+   "held": true
+  },
+  "P3": {
+   "seeds": [
+    41001,
+    42000
+   ],
+   "how": {
+    "strength_factor": 1.05
+   },
+   "pass": 13,
+   "fail": 987,
+   "must": "fail",
+   "at_least": 950,
+   "held": true
+  },
+  "P4": {
+   "seeds": [
+    42001,
+    43000
+   ],
+   "how": {
+    "pixel_factor": false
+   },
+   "pass": 0,
+   "fail": 1000,
+   "must": "fail",
+   "at_least": 950,
+   "held": true
+  }
+ },
+ "sky_kept": {
+  "base": 0.7473958333333334,
+  "base_hm": 0.6902084350585938,
+  "w128": 0.6872609456380209,
+  "w64": 0.660400390625,
+  "w32": 0.628173828125,
+  "w16": 0.5930989583333334
+ }
+}
