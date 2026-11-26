@@ -10,11 +10,13 @@ version = "0.1.0"
 description = "Finding out which methods can see a round imprint in the microwave background"
 readme = "README.md"
 requires-python = ">=3.12"
-# healpy does the transforms between a map and its waves; astropy reads the Planck files.
+# healpy does the transforms between a map and its waves; astropy reads the Planck files; scipy gives the spherical
+# harmonics at a point (cmb_analysis/points.py).
 dependencies = [
   "numpy>=2",
   "healpy>=1.17",
   "astropy>=6",
+  "scipy>=1.15",
 ]
 
 [project.optional-dependencies]

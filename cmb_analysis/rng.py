@@ -11,6 +11,8 @@ import numpy as np
 STREAMS = {
     "sky": "the background's waves in an empty sky",
     "noise": "the instrument noise in an empty sky",
+    "places": "where planted patterns are centred",
+    "checks": "which pairs of sky and pattern are checked by planting for real",
 }
 
 
