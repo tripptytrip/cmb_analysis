@@ -8,23 +8,37 @@ on:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    # The whole job takes about a minute. The limits are here because a run once hung for three hours: after the
+    # last explorer test had printed PASS, its Node process never exited. That was the runner's own Node, which the
+    # job did not pin. Node is now pinned to the version the explorer tests are run with locally, and every Node
+    # command has its own limit.
+    timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Which processor
+        run: |
+          grep -m1 "model name" /proc/cpuinfo
+          grep -m1 -o -w -E "avx512f|avx2" /proc/cpuinfo | sort -u | tr "\n" " "
       - name: Install
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev]"
       - name: Run tests
         run: python -m pytest -q
-      - name: Explorer page: sky-pixel code against healpy
+      - name: "Explorer page: sky-pixel code against healpy"
         run: |
+          node --version
           python explorer/test/make_healpix_cases.py /tmp/healpix_cases.json
-          node explorer/test/healpix.test.js /tmp/healpix_cases.json
+          timeout -v 120 node explorer/test/healpix.test.js /tmp/healpix_cases.json
           python explorer/test/make_interp_cases.py /tmp/interp_cases.json
-          node explorer/test/interp.test.js /tmp/interp_cases.json
-          node explorer/test/area.test.js
+          timeout -v 120 node explorer/test/interp.test.js /tmp/interp_cases.json
+          timeout -v 120 node explorer/test/area.test.js

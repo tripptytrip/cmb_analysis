@@ -1,0 +1,106 @@
+{
+ "commit": "63f6ea3a4c211c248209d5a80df479b2aee9762f",
+ "dirty": false,
+ "settings": {
+  "pairs": {
+   "base": [
+    256,
+    40.0
+   ],
+   "w128": [
+    128,
+    80.0
+   ],
+   "w64": [
+    64,
+    160.0
+   ],
+   "w32": [
+    32,
+    320.0
+   ],
+   "w16": [
+    16,
+    640.0
+   ]
+  },
+  "bands": [
+   [
+    2,
+    4
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    10,
+    19
+   ],
+   [
+    20,
+    39
+   ],
+   [
+    40,
+    79
+   ],
+   [
+    80,
+    149
+   ],
+   [
+    150,
+    249
+   ],
+   [
+    250,
+    399
+   ]
+  ],
+  "outside": 14,
+  "bars": {
+   "P2": [
+    "pass",
+    0.96
+   ],
+   "P3": [
+    "fail",
+    0.95
+   ],
+   "P4": [
+    "fail",
+    0.95
+   ]
+  },
+  "run": "run2"
+ },
+ "seeds": {
+  "empty skies": [
+   30001,
+   40000
+  ],
+  "stand-ins": {
+   "P2": [
+    40001,
+    41000
+   ],
+   "P3": [
+    41001,
+    42000
+   ],
+   "P4": [
+    42001,
+    43000
+   ]
+  }
+ },
+ "command": "/home/michael/Documents/dev/cmb-collisions/experiments/stage0.py run",
+ "python": "3.12.3",
+ "numpy": "2.5.5",
+ "healpy": "1.20.1",
+ "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "wall_seconds": 4535.3,
+ "written": "2026-11-26T10:05:12Z"
+}
