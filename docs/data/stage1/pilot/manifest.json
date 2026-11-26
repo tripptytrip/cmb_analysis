@@ -1,5 +1,5 @@
 {
- "commit": "6d8af6a5988a881f8b0287e6166fc988558b35c5",
+ "commit": "ec3deae00ad753f1d9c43ca621ac82f481d98368",
  "dirty": false,
  "settings": {
   "setting": {
@@ -54,7 +54,7 @@
  "healpy": "1.20.1",
  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
  "machine": "x86_64",
- "wall_seconds": 1595.3,
- "written": "2026-11-26T16:34:08Z",
+ "wall_seconds": 278.5,
+ "written": "2026-11-26T19:05:47Z",
  "registered": false
 }

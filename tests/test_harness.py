@@ -56,6 +56,19 @@ def test_strength_to_find():
     assert np.isinf(need[3])
 
 
+def test_which_cell_finds_a_pattern_first():
+    # three patterns with 4, 2 and 1 cells; scores and gains by hand
+    planted = harness.Planted.from_arrays(size=np.array([0, 0, 0, 0, 1, 1, 2]), pix=np.array([0, 1, 2, 3, 0, 1, 5]),
+                                          gain=np.array([1.0, 2.0, 2.0, 1.0, 0.0, -1.0, 0.5]), away=np.zeros(7), count=[4, 2, 1])
+    z = np.zeros((3, 8))
+    z[0, :4] = [1.0, 2.0, 2.0, -1.0]
+    z[2, 5] = -3.0
+    need, first = planted.strengths(z, 4.0, np.array([1.0, 1.0, -1.0]))
+    assert need[0] == 1.0 and first[0] == 1          # cells need 3, 1, 1 and 5: the first of the two that need 1
+    assert np.isinf(need[1])                         # no cell with a positive gain: never found
+    assert need[2] == 2.0 and first[2] == 6          # a negative pattern is found by a negative score
+
+
 def test_cells_that_count_follow_the_plan():
     size, pix = harness.match_cells(32, PLACE, 10)
     assert sorted(set(size.tolist())) == [shapes.RADII.index(r) for r in (7, 10, 15)]

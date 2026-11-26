@@ -12,8 +12,10 @@ combination, and only then runs it once on the real sky, the Planck satellite's 
 - `docs/prereg/`: a preregistration before every build and run
 - `docs/determinism.md`: what is claimed about reproducibility, and the rules
 - `docs/seeds.md`: which seeds have been used for what, so registered runs always get fresh ones
-- `cmb_analysis/`: the package; `cmb_analysis/inputs/` holds the measured statistics of the real sky that the
-  simulated skies are built from
+- `cmb_analysis/`: the package. `inputs/` holds the measured statistics of the real sky that the simulated skies are
+  built from; `skies.py` makes an empty sky from a seed; `shapes.py` the round patterns that are looked for;
+  `floor.py` the best any method could do for one; `harness.py` plants patterns and measures how strong one must be
+  for a method to find it
 - `experiments/`: one script per stage; results land in `docs/data/`
 - `scripts/`: fetching the Planck files, reducing them, and building the explorer page
 - `explorer/`: the source of the page for looking at the data
@@ -22,7 +24,8 @@ combination, and only then runs it once on the real sky, the Planck satellite's 
 the real sky on 28 statistics, as far as the check can see, which is about 5% in strength. The first run missed one
 of the check's own tests by one sky; the miss was diagnosed, the preregistration amended and the run repeated once
 on fresh seeds, and both runs are on record. The owner accepted it and gave the go for stage 1 (the harness, the
-baseline and the ceiling), which is in hand on branch `stage1`.
+baseline and the ceiling). Stage 1 is preregistered, built and piloted on branch `stage1` (D4); its registered run
+is next.
 
 ## Setting up
 

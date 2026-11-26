@@ -307,3 +307,102 @@ stage 1 is built.
 
 **The owner's answer, 2026-11-26:** "0 stands, happy with your handling. merge. go for stage 1". So stage 0 stands
 as passed, `stage0` is merged into `main`, and stage 1 begins on its own branch with its preregistration.
+
+## D4 — Stage 1 preregistered, built and piloted: the harness, the ceiling and the baseline
+
+**Date:** 2026-11-26  
+**Why:** the owner's go for stage 1 (D3). The plan's question for it: does the harness measure what the floor
+predicts? The harness is the machinery every later stage rests on: it plants a pattern in a simulated sky, runs a
+method, and says how strong the pattern must be for the method to find it. Stage 1 runs it on the one case whose
+answer can be worked out beforehand, the best possible detector told exactly what to look for and where.
+
+This entry is written before the registered run. It records what was built, what a first look on building seeds
+found, where the preregistration departs from the plan, and what two pilots showed. None of it is a registered
+result. The run is D5.
+
+### What was built
+
+- `cmb_analysis/shapes.py`: the six shapes and their Legendre transforms. The blurred disks are the flat disk seen
+  through a Gaussian blur; with that definition the code gives back the plan's table of floors.
+- `cmb_analysis/floor.py`: the floor for any kind of pattern at any setting.
+- `cmb_analysis/points.py`: reads a round filter's output exactly at any point of the sky from a map's waves, so
+  the oracle is not tied to pixel centres.
+- `cmb_analysis/harness.py`: planting, the oracle, the disk average searched over every place and size, and the
+  exact strength at which each pattern in each sky is first found.
+- `experiments/stage1.py`: one code path at three sizes (a two-minute smoke test, the pilot, the run).
+- 65 tests, 40 of them new.
+
+**The short cut the plan asked for, taken one step further.** Every method here is linear: its score for a sky
+with a pattern in it is its score for the empty sky plus the strength times its score for the pattern alone. So
+there is no list of strengths to try. For every pair of an empty sky and a pattern the harness works out the exact
+strength at which that pattern would first be found, and the half-found strength is the median of those. The
+plan's strengths (2 to 12 floors) are kept for reporting only.
+
+### What the first look found (building seeds; it claims nothing)
+
+1. **On a whole sky the harness and the floor agree.** For all 66 kinds the oracle's spread was within 4% of the
+   floor's one-sigma strength (the scatter of a small look), and its answer to a planted pattern of strength 1 was
+   1.000.
+2. **A map cut at its mask's edge holds its own waves cleanly only up to about its Nside.** This was not foreseen
+   and it changed the design. My first setting read a coarse map (Nside 128, cut at its own mask's edge) up to
+   multipole 256. With the mask, that map held 13 times its whole-sky strength there: the sharp cut spills
+   large-scale strength into the fine waves, where the smoothing has left almost nothing of the sky to compete with
+   it. The masked base map (Nside 256), read to the same multipole, holds 1.08 times; it passes 1.10 at about
+   multipole 270, 1.25 at 305, and reaches 20 times at 512. A map weakened by the mask's share but never cut holds
+   under 1.25 times all the way to 512, so it is the cut that leaks and not the mask as such.
+   - **For this stage:** the methods read the masked base map up to multipole 256 and score on the Nside 128 grid.
+   - **For stage 4,** which needs finer detail: reading any masked map much above its own Nside needs the cut
+     softened or a finer map. Stage 0's rule (filters at or below twice Nside) was about whole skies. With the mask
+     the working limit is about once Nside.
+3. **The mask costs the oracle little where a pattern is mostly in view,** and a filter built from the masked
+   map's own measured strength did no better than the plain one. The plain one is used.
+
+### Where the preregistration departs from the plan
+
+Said in the preregistration's §14, and repeated here because they are the owner's to overrule.
+
+1. **The ceiling with the mask is not a strict bound.** On a whole sky the oracle is the best possible test and
+   nothing can beat it. With the mask it is a good filter on a sky with holes, not the best possible use of that
+   sky. What nothing can beat, mask or no mask, is the floor.
+2. **"With the mask" is judged on clear patterns** (95% or more of the disk kept), at radii that have at least 20
+   clear places: up to 30° or 45°. At 60° and 90° almost no pattern can be clear, and what the mask costs there is
+   reported, not judged.
+3. **The floor is the floor at this stage's setting** (multipoles up to 256). It keeps all of the full-resolution
+   information for four of the six shapes, half for the disk blurred by 0.25°, and 6% for the sharp disk.
+4. **The setting** is the masked base map read to multipole 256, not one of stage 0's coarser working maps.
+5. **A candidate is a cell** (a pixel and a radius over the threshold), not yet a merged peak.
+
+### The pilots
+
+Two, on building seeds, at a quarter of the run's size. Their numbers are in the preregistration under "After the
+pilots". The first took 27 minutes with the machine to itself. Both passed every
+rule, and every number they share agrees to better than a part in ten trillion.
+
+**A fault in one of my own predictions, found and mended before the run.** P4 (a) asked that the oracle's share of
+false alarms lie within a band around 1 in 20, and I had set the band from the scatter of the evaluation skies
+alone. The scores are divided by a spread that another set of skies measured, and that set's luck moves every
+score together. It is the mistake D3 records against me in stage 0, caught this time by going through each
+prediction for it before the run. The band now holds both (the preregistration's amendment 1), and the second
+pilot ran the mended code.
+
+### What the pilot shows about the two methods (nothing is claimed)
+
+- **The oracle with the mask.** Over clear patterns its half-found strength is 0.99 to 1.04 of the whole-sky
+  answer at radii up to 45°. Over all patterns that are not hidden (70% or more of the disk kept) it is 1.00 to 1.07 up to 20°, and
+  rises to 1.1 to 1.2 at 30° to 90°, less for the smooth shapes (1.02 to 1.10).
+- **The baseline's threshold** is 4.68: the plain disk average, searched over every place and eleven radii, needs
+  a score that high before 1 empty sky in 20 gives a candidate. The oracle, which makes one test, needs 1.96. So
+  searching alone costs a factor of 2.4.
+- **The baseline's half-found strength** is 5 to 24 floors, against the oracle's 2. As a multiple of the oracle's:
+  2.5 to 3.3 for ramps and bumps of 30° and more, which is barely over the cost of searching, so for large smooth
+  patterns a plain disk average is already close to the best a search can do. For the sharp-edged disks it is 5 to
+  10, so there a better method has a factor of 2 to 4 to win.
+- **The found rule's size condition bites on smooth shapes.** A ramp or a bump has most of its weight near its
+  centre, and the disk that responds best to it is smaller than its radius. Where the list of radii has a smaller
+  one within the factor of 1.5, the baseline is found at that one. At 2° and 5° it has none, and the baseline's
+  half-found strength there is a third or more worse than at the radii either side. This is a property of the
+  scoring rule, not of the method, and stage 2 should decide what "the right size" means for a pattern with no
+  edge before it compares methods on them.
+
+**Impact:** `docs/prereg/stage1.md` with its "After the pilots", `docs/data/stage1/pilot/`, the new modules and
+tests, `docs/seeds.md` (50,001 to 56,002 claimed).

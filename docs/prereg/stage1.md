@@ -265,3 +265,77 @@ every pair (26 million numbers a method) stays on the local disk.
 3. **The floor is the floor at this setting** (multipoles up to 256), not the full-resolution floor (§3).
 4. **The setting** is the masked base map read up to multipole 256, not a coarser working map (§4).
 5. **A candidate is a cell**, not yet a merged peak (§6).
+
+## After the pilots (2026-11-26, before the run; none of this claims anything)
+
+Two pilots were made on building seeds at a quarter of the run's size: 500 skies a set, 100 places (30 of them also
+on the whole sky), 30 checks a method. The first (code at 6d8af6a) took 27 minutes. Going through its results I
+found a fault in one of my own predictions, set out below, and mended it. The second pilot (code at ec3deae) is the
+same seeds through the mended code. Every number the two share agrees to better than
+a part in ten trillion; the mended bookkeeping adds set A's sums in a different order, and that is all the
+difference there is.
+
+The second pilot was stopped once and started again. Three jobs from different sessions were sharing the machine and
+two of them were stalling each other, so mine waited for the one that was there first. On starting again it took its
+sets A and B from its own earlier start, and the pattern responses from the first pilot's saved file: that part of
+the code, and everything it reads, is the same in both (checked: the baseline's spread maps and set B's scores are
+identical to the last bit).
+
+**What the predictions rest on, as the second pilot measured it.**
+
+| | what | the pilot, on 500 skies and 100 places |
+|---|---|---|
+| P1 | oracle on the whole sky: half-found strength over 1.96 floors, all 66 kinds | 0.975 to 1.030 |
+| P2 | the same with the mask, clear patterns, the 48 kinds with 20 or more clear places (radii up to 30°) | 0.987 to 1.039 |
+| P3 | checks by planting for real | 90 of 90 not found just under, 90 of 90 found just over |
+| P4 (a) | the oracle's share of false alarms | whole sky 0.0507, where the mended band is 0.0479 to 0.0521; with the mask 0.0498, band 0.0483 to 0.0517 |
+| P4 (b) | the baseline's false alarms: skies of set C that reach the threshold | 15 of 500 (25 expected; the band for 500 skies is 8 to 42) |
+| P5 | the lowest half-found strength anywhere; kinds where the baseline beats the oracle | 1.91 floors; none |
+
+**Clear places.** Of the 100 places, by radius from 2° to 90°: 63, 61, 52, 52, 50, 38, 34, 27, 11, 4 and 0. With
+200 places the run should have about 22 at 45° and about 8 at 60°. So whether the six kinds at 45° are judged under
+P2 hangs on the draw of places, and is likely but not sure; P2 will judge 48 kinds or 54. The first look had no clear
+place at 60°. The pilot had 4, and over them the oracle's half-found strength was 1.02 to 1.12 of 1.96 floors.
+
+**Time.** 27 minutes for a pilot with the machine to itself; about 75 for the run, and more when other work shares
+the machine (the governor makes room for it).
+
+### Amendment 1: prediction P4 (a)
+
+**As registered,** the oracle's share of false alarms on set C had to lie within 2.58 standard errors of 0.05, the
+standard error taken from the spread between set C's skies.
+
+**The fault.** That leaves out the luck of set A. The oracle's scores are divided by a spread that set A measured.
+If set A's measure comes out a little high, every sky of set C scores a little low together, and the spread between
+set C's skies cannot show it. It is the mistake D3 records against me in stage 0, the luck of the table left out of
+a "give or take", caught this time before the run and not after.
+
+**Mended so.**
+- The spread is also worked out from each of ten blocks of set A apart (in seed order). For each block: the
+  average, over places and kinds, of the logarithm of the spread it measures. The scatter of those ten numbers over
+  the square root of ten says how well the whole of set A knows the spread. Times 0.2291 it becomes the effect on
+  the share of false alarms. *0.2291 is 2 × 1.96 × the Gaussian density at 1.96: how fast the share of scores
+  beyond 1.96 changes with the spread they are divided by.*
+- That is combined with set C's standard error, as the root of the sum of the squares.
+- **P4 (a) holds if the share lies within 3.25 of that combined figure from 0.05**, whole sky and masked judged
+  apart. *Rule for 3.25: the 99% point of Student's t with nine degrees of freedom, since the larger part of the
+  figure rests on ten blocks.*
+
+**How much it mattered.** In the second pilot set A's share of the combined figure is nearly as large as set C's
+(0.00037 against 0.00051 on the whole sky, 0.00029 against 0.00042 with the mask). As registered, the band was
+about a fifth too narrow, and a sound harness would have missed this check about 7 times in 100 where 2 were meant.
+
+**The other predictions were gone through for the same fault.** P1's and P2's 10% has room for set A: its measure
+of any one spread is good to 1.6% (§9). P4 (b)'s band already holds the threshold's luck, and set A's cancels there
+because sets B and C are divided by the same spreads. P3 has no luck in it. P5 compares numbers far apart.
+
+### Correction to §4
+
+The rule for 256 is loosely worded. In the first look the cut's leakage passes 10% at about multipole 270 (a
+running average over nine multipoles), not just above 256. The setting stays at 256: the base grid's own Nside, and
+the nearest round number under 270.
+
+### A caution on every "give or take" in the results
+
+It is the spread between ten blocks of set C's skies. So it shows the luck of set C only. The luck of set A (up to
+1.6% on any one kind's spread) and of the draw of places is not in it.
