@@ -18,7 +18,11 @@ combination, and only then runs it once on the real sky, the Planck satellite's 
 - `scripts/`: fetching the Planck files, reducing them, and building the explorer page
 - `explorer/`: the source of the page for looking at the data
 
-**Status:** the plan is agreed (D1, 2026-11-25). Stage 0 is next.
+**Status (2026-11-26):** the plan is agreed (D1). Stage 0 has passed (D2, D3): simulated empty skies agree with
+the real sky on 28 statistics, as far as the check can see, which is about 5% in strength. The first run missed one
+of the check's own tests by one sky; the miss was diagnosed, the preregistration amended and the run repeated once
+on fresh seeds, and both runs are on record. Stage 1 (the harness, the baseline and the ceiling) waits for the
+owner's go.
 
 ## Setting up
 

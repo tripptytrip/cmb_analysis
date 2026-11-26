@@ -168,3 +168,116 @@ Written into `docs/prereg/stage0.md` with this entry, before the repeat is built
 `docs/prereg/stage0.md`, `docs/seeds.md` (10,001 to 20,300 spent; 30,001 to 43,000 claimed). Also mended at de94fe5:
 the tests on GitHub, which had never started (a punctuation error of mine in the workflow file), and the run's
 manifest, which now names the code the run began with and not the tree as the run left it.
+
+## D3 — Stage 0 passes on the repeat: the empty skies are like the real one, as far as the check can see
+
+**Date:** 2026-11-26  
+**Why:** amendment 1 (D2) laid down one repeat of stage 0's run, with the check's own tests on 1,000 stand-ins each.
+It was registered at d47cbdc, built at 63f6ea3 and pushed to GitHub before the run began. The run was made once,
+from a clean tree at 63f6ea3: 10,000 new empty skies (seeds 30,001 to 40,000) and 3,000 stand-ins (40,001 to
+43,000), on one core. It took 76 minutes by the clock, 54 of them computing; the governor held it back while other
+work had the machine. The results are in `docs/data/stage0/run2/`.
+
+### The four predictions, as they came out
+
+| | prediction | came out | |
+|---|---|---|---|
+| P1 | the real sky passes | none of the 28 statistics outside, none beyond all; noise ratio 0.999 | held |
+| P2 | of 1,000 stand-ins drawn from the model, at least 960 pass | 976 pass | held |
+| P3 | of 1,000 stand-ins made 5% too strong, at least 950 fail | 987 fail | held |
+| P4 | of 1,000 stand-ins built without the base grid's pixel factor, at least 950 fail | 1,000 fail | held |
+
+**Stage 0 passes**, by amendment 1's rule: all four hold in run 2.
+
+### What that says, and what it does not
+
+- Our empty skies agree with the real sky on all 28 statistics, within three-sigma limits, against two separate
+  tables of 10,000 empty skies. The noise agrees to a part in a thousand.
+- The check that says so has itself been tested. It passes a sky drawn from the model 98 or 99 times in 100, it
+  catches a sky 5% too strong 97 to 99 times in 100, and it caught every sky built without the pixel factor. It
+  mostly misses an excess of 3% (D2). So the agreement is good to about 5% in squared strength, and not finer.
+- P1 in run 2 is not a second test of the real sky (amendment 1). The real sky's 28 numbers are those of D2's
+  table. Against the new table the counts moved a little and no verdict changed.
+- **The real sky's large-scale spread is low, as known in advance (§9).** Among all 20,000 empty skies of the two
+  runs, 79 have a lower spread than the real sky on the coarsest map (w16), 163 on w32 and 248 on w64: about 1 in
+  250, 1 in 120 and 1 in 80. The rule's limit is 14 in 10,000, so this is inside, and it is nearer the limit than
+  anything else. It matters later: thresholds for the largest patterns will be set on skies that vary more at large
+  scales than ours does, so they come out cautious. The model's strengths are kept (§10's first choice), and the
+  question comes back at the freeze (stage 6).
+- What the empty skies leave out is unchanged (§4): leftover emission from the Galaxy and from point sources, and
+  the unevenness of the noise. The one sign of it here is the base map's edge statistic, 1.7 spreads high in both
+  runs.
+
+### My expectation was off, and why
+
+Amendment 1 said what I expected: about 984 passes in P2, give or take 4, and about 974 fails in P3, give or take 5.
+They came out at 976 and 987, each two or more of my "give or take" away, and both on the side of a stricter rule.
+Both predictions held with room to spare. It is the expectation that was wrong, and this is why (not a registered
+run: `experiments/stage0.py tables`, at 6903bbe, results in `docs/data/stage0/tables_compared.json`; every sky in
+it is spent and no new sky is made).
+
+The rule's limits are not fixed numbers. They are the extremes of whatever table the rule is given: for each
+statistic the 14th lowest and 14th highest of 10,000, and the lowest and highest of all. Those move from one table
+to the next, and the rule's rates move with them.
+
+| | against run 1's table | against run 2's table |
+|---|---|---|
+| run 1's 10,000 skies that fail | 160 | 195 |
+| run 2's 10,000 skies that fail | 103 | 155 |
+| run 1's skies, made 5% too strong, that fail | 9,731 | 9,890 |
+| run 2's skies, made 5% too strong, that fail | 9,742 | 9,887 |
+| run 2's P2 stand-ins that fail (of 1,000) | 20 | 24 |
+| run 2's P3 stand-ins that fail (of 1,000) | 965 | 987 |
+
+(A table's own skies are each judged against the others. "Made 5% too strong" is by scaling, as in D2.)
+
+Run 2's table is the stricter yardstick. Its highest value of the band 150–249, for one, sits 3.4 spreads above the
+average where run 1's sits 4.0. So the rule fails a model sky between 1.0% and 2.0% of the time, and catches a 5%
+excess between 97.3% and 98.9% of the time, depending on the table. My "give or take" counted the luck of the
+stand-ins and left out the luck of the table.
+
+**For later stages:** a limit that rests on a table's 14 most extreme skies is itself uncertain: the share of skies
+beyond it is known to about a quarter (one over the square root of 14). The searches' thresholds will rest on far
+more skies (1 empty sky in 20 is 500 of 10,000, known to about 4%), but every threshold gets its uncertainty
+stated, and a rate measured against one table is quoted with the table's share of the luck.
+
+### What stage 0 hands on
+
+- `cmb_analysis/inputs/`: the model's strengths, the map's blur, the measured noise strengths and the working
+  masks. `cmb_analysis/skies.py` makes an empty sky from a seed in a quarter of a second, and
+  `cmb_analysis/working.py` brings any sky to the five working maps.
+- **A limit of the grids, found while building** (16ba0ad, `tests/test_working.py`). A grid holds multipoles above
+  twice its Nside only roughly. Splitting a map into waves all the way up to three times Nside is good to about a
+  part in a thousand when the map's own content stops at twice Nside, and was 14% off in one trial where it did
+  not. Later stages keep their filters at or below twice Nside.
+- **Planck's own simulated skies.** The plan asked stage 0 to check that a useful number fits on the disk before
+  decision 3 is acted on. The ESA archive serves 1,000 simulated backgrounds and 300 simulated noise maps that went
+  through SMICA (`dx12_v3_smica_cmb_mc_00000` to `00999`, `dx12_v3_smica_noise_mc_00000` to `00299`). Each is a
+  604 MB file holding temperature and polarisation at full resolution: 785 GB in all. The data disk has 127 GB
+  free. As delivered, about 100 pairs would fill it. Reduced as it arrives to what the search reads (temperature
+  only, background and noise added into one map, the fetched files deleted), a sky is 201 MB at full resolution and
+  13 MB at Nside 512: 300 skies take 60 GB at full resolution, or 4 GB at Nside 512. So they fit if they are reduced
+  as they arrive, and not otherwise. One file came down in under 40 seconds.
+
+### Also found
+
+- **The tests on GitHub.** They had never started (D2). Once the workflow was mended every test passed there, and
+  then the job hung: after the last explorer test had printed PASS, its Node process never exited. I cancelled it
+  after three hours. That is about 180 minutes of the account's monthly allowance for private repositories, spent on
+  nothing. The job now has a ten-minute limit, Node pinned to the version the tests are run with here (22), and a
+  two-minute limit on every Node command. I did not find why the runner's Node hung; the same script exits cleanly
+  here.
+
+### For the owner
+
+Stage 0 ends here, for his go or stop. Three things are his.
+
+1. **Whether stage 0 stands as passed.** The first run missed one prediction. I mended it by the route the
+   preregistration lays down (diagnose, a dated amendment, one repeat on fresh seeds) and did not wait for him
+   first, since the repeat cost an hour of one core and nothing else. Both runs are on record as they came out.
+2. **Merging `stage0` into `main`.**
+3. **Stage 1:** the harness, the baseline and the ceiling at low resolution. It begins with its own
+   preregistration.
+
+**Impact:** `docs/data/stage0/run2/`, `docs/data/stage0/tables_compared.json`, the README's status. Nothing of
+stage 1 is built.

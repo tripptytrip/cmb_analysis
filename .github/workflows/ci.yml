@@ -8,9 +8,10 @@ on:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    # The whole job takes about a minute. The limits are here because a run once hung for three hours: the runner's
-    # own Node (24) never exited after the last explorer test had printed PASS. Node is pinned to the version the
-    # explorer tests are run with locally, and every Node command has its own limit.
+    # The whole job takes about a minute. The limits are here because a run once hung for three hours: after the
+    # last explorer test had printed PASS, its Node process never exited. That was the runner's own Node, which the
+    # job did not pin. Node is now pinned to the version the explorer tests are run with locally, and every Node
+    # command has its own limit.
     timeout-minutes: 10
     steps:
       - name: Checkout

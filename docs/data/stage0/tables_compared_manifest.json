@@ -1,0 +1,40 @@
+{
+ "commit": "6903bbe1e9285a63effefa6929ff838e2b4f09b3",
+ "dirty": false,
+ "settings": {
+  "outside": 14,
+  "registered": false
+ },
+ "seeds": {
+  "run1's table (spent)": [
+   10001,
+   20000
+  ],
+  "run2's table (spent)": [
+   30001,
+   40000
+  ],
+  "run2's stand-ins (spent)": {
+   "P2": [
+    40001,
+    41000
+   ],
+   "P3": [
+    41001,
+    42000
+   ],
+   "P4": [
+    42001,
+    43000
+   ]
+  }
+ },
+ "command": "/home/michael/Documents/dev/cmb-collisions/experiments/stage0.py tables",
+ "python": "3.12.3",
+ "numpy": "2.5.5",
+ "healpy": "1.20.1",
+ "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "wall_seconds": 119.9,
+ "written": "2026-11-26T12:08:59Z"
+}

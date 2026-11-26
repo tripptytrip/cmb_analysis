@@ -1,0 +1,543 @@
+{
+ "skies in each table": {
+  "run1": 10000,
+  "run2": 10000
+ },
+ "model skies that fail": {
+  "run1's skies against run1's table": 160,
+  "run1's skies against run2's table": 195,
+  "run2's skies against run1's table": 103,
+  "run2's skies against run2's table": 155
+ },
+ "skies made 5% too strong by scaling that fail": {
+  "run1's skies against run1's table": 9731,
+  "run1's skies against run2's table": 9890,
+  "run2's skies against run1's table": 9742,
+  "run2's skies against run2's table": 9887
+ },
+ "run 2's stand-ins that fail": {
+  "P2": {
+   "of": 1000,
+   "against run2's table (as run)": 24,
+   "against run1's table": 20
+  },
+  "P3": {
+   "of": 1000,
+   "against run2's table (as run)": 987,
+   "against run1's table": 965
+  },
+  "P4": {
+   "of": 1000,
+   "against run2's table (as run)": 1000,
+   "against run1's table": 1000
+  }
+ },
+ "limits, in spreads from the average": {
+  "band 2-4": {
+   "run1": {
+    "lowest": -2.07,
+    "low limit": -1.888,
+    "high limit": 4.828,
+    "highest": 6.415
+   },
+   "run2": {
+    "lowest": -2.058,
+    "low limit": -1.897,
+    "high limit": 4.198,
+    "highest": 6.761
+   }
+  },
+  "band 5-9": {
+   "run1": {
+    "lowest": -2.699,
+    "low limit": -2.436,
+    "high limit": 3.639,
+    "highest": 4.535
+   },
+   "run2": {
+    "lowest": -2.861,
+    "low limit": -2.401,
+    "high limit": 3.47,
+    "highest": 5.46
+   }
+  },
+  "band 10-19": {
+   "run1": {
+    "lowest": -3.539,
+    "low limit": -2.672,
+    "high limit": 3.296,
+    "highest": 4.204
+   },
+   "run2": {
+    "lowest": -3.433,
+    "low limit": -2.751,
+    "high limit": 3.294,
+    "highest": 4.412
+   }
+  },
+  "band 20-39": {
+   "run1": {
+    "lowest": -3.467,
+    "low limit": -2.837,
+    "high limit": 3.221,
+    "highest": 4.13
+   },
+   "run2": {
+    "lowest": -3.36,
+    "low limit": -2.809,
+    "high limit": 3.24,
+    "highest": 3.966
+   }
+  },
+  "band 40-79": {
+   "run1": {
+    "lowest": -3.88,
+    "low limit": -3.018,
+    "high limit": 3.135,
+    "highest": 4.244
+   },
+   "run2": {
+    "lowest": -3.87,
+    "low limit": -2.865,
+    "high limit": 3.182,
+    "highest": 3.859
+   }
+  },
+  "band 80-149": {
+   "run1": {
+    "lowest": -3.821,
+    "low limit": -2.85,
+    "high limit": 2.976,
+    "highest": 3.855
+   },
+   "run2": {
+    "lowest": -3.772,
+    "low limit": -2.83,
+    "high limit": 2.989,
+    "highest": 4.019
+   }
+  },
+  "band 150-249": {
+   "run1": {
+    "lowest": -4.158,
+    "low limit": -2.874,
+    "high limit": 3.081,
+    "highest": 3.971
+   },
+   "run2": {
+    "lowest": -3.722,
+    "low limit": -3.01,
+    "high limit": 2.946,
+    "highest": 3.389
+   }
+  },
+  "band 250-399": {
+   "run1": {
+    "lowest": -3.081,
+    "low limit": -2.721,
+    "high limit": 3.739,
+    "highest": 5.354
+   },
+   "run2": {
+    "lowest": -3.345,
+    "low limit": -2.527,
+    "high limit": 3.593,
+    "highest": 4.797
+   }
+  },
+  "spread base": {
+   "run1": {
+    "lowest": -2.673,
+    "low limit": -2.311,
+    "high limit": 4.262,
+    "highest": 5.776
+   },
+   "run2": {
+    "lowest": -2.437,
+    "low limit": -2.227,
+    "high limit": 3.785,
+    "highest": 6.229
+   }
+  },
+  "skewness base": {
+   "run1": {
+    "lowest": -4.799,
+    "low limit": -3.48,
+    "high limit": 3.773,
+    "highest": 5.241
+   },
+   "run2": {
+    "lowest": -4.697,
+    "low limit": -3.499,
+    "high limit": 3.388,
+    "highest": 5.854
+   }
+  },
+  "kurtosis base": {
+   "run1": {
+    "lowest": -4.438,
+    "low limit": -2.793,
+    "high limit": 3.803,
+    "highest": 7.198
+   },
+   "run2": {
+    "lowest": -3.47,
+    "low limit": -2.679,
+    "high limit": 3.687,
+    "highest": 8.577
+   }
+  },
+  "edge base": {
+   "run1": {
+    "lowest": -3.792,
+    "low limit": -3.121,
+    "high limit": 3.421,
+    "highest": 4.747
+   },
+   "run2": {
+    "lowest": -3.847,
+    "low limit": -2.928,
+    "high limit": 3.143,
+    "highest": 4.323
+   }
+  },
+  "spread w128": {
+   "run1": {
+    "lowest": -2.741,
+    "low limit": -2.363,
+    "high limit": 4.186,
+    "highest": 5.484
+   },
+   "run2": {
+    "lowest": -2.508,
+    "low limit": -2.253,
+    "high limit": 3.702,
+    "highest": 6.141
+   }
+  },
+  "skewness w128": {
+   "run1": {
+    "lowest": -4.955,
+    "low limit": -3.378,
+    "high limit": 3.651,
+    "highest": 4.673
+   },
+   "run2": {
+    "lowest": -4.5,
+    "low limit": -3.305,
+    "high limit": 3.263,
+    "highest": 5.588
+   }
+  },
+  "kurtosis w128": {
+   "run1": {
+    "lowest": -4.086,
+    "low limit": -2.596,
+    "high limit": 3.894,
+    "highest": 7.924
+   },
+   "run2": {
+    "lowest": -3.594,
+    "low limit": -2.543,
+    "high limit": 4.176,
+    "highest": 8.525
+   }
+  },
+  "edge w128": {
+   "run1": {
+    "lowest": -3.724,
+    "low limit": -2.924,
+    "high limit": 3.131,
+    "highest": 4.087
+   },
+   "run2": {
+    "lowest": -4.084,
+    "low limit": -2.883,
+    "high limit": 3.143,
+    "highest": 3.496
+   }
+  },
+  "spread w64": {
+   "run1": {
+    "lowest": -2.679,
+    "low limit": -2.398,
+    "high limit": 4.124,
+    "highest": 5.125
+   },
+   "run2": {
+    "lowest": -2.523,
+    "low limit": -2.288,
+    "high limit": 3.679,
+    "highest": 5.954
+   }
+  },
+  "skewness w64": {
+   "run1": {
+    "lowest": -4.904,
+    "low limit": -3.275,
+    "high limit": 3.494,
+    "highest": 4.275
+   },
+   "run2": {
+    "lowest": -4.31,
+    "low limit": -3.178,
+    "high limit": 3.323,
+    "highest": 5.378
+   }
+  },
+  "kurtosis w64": {
+   "run1": {
+    "lowest": -3.417,
+    "low limit": -2.384,
+    "high limit": 4.121,
+    "highest": 8.441
+   },
+   "run2": {
+    "lowest": -2.934,
+    "low limit": -2.408,
+    "high limit": 4.198,
+    "highest": 8.826
+   }
+  },
+  "edge w64": {
+   "run1": {
+    "lowest": -3.909,
+    "low limit": -3.007,
+    "high limit": 3.312,
+    "highest": 3.918
+   },
+   "run2": {
+    "lowest": -4.202,
+    "low limit": -2.946,
+    "high limit": 3.011,
+    "highest": 3.757
+   }
+  },
+  "spread w32": {
+   "run1": {
+    "lowest": -2.772,
+    "low limit": -2.432,
+    "high limit": 4.086,
+    "highest": 4.792
+   },
+   "run2": {
+    "lowest": -2.572,
+    "low limit": -2.328,
+    "high limit": 3.636,
+    "highest": 5.754
+   }
+  },
+  "skewness w32": {
+   "run1": {
+    "lowest": -4.809,
+    "low limit": -3.352,
+    "high limit": 3.324,
+    "highest": 4.104
+   },
+   "run2": {
+    "lowest": -4.059,
+    "low limit": -3.148,
+    "high limit": 3.249,
+    "highest": 5.528
+   }
+  },
+  "kurtosis w32": {
+   "run1": {
+    "lowest": -2.918,
+    "low limit": -2.202,
+    "high limit": 4.342,
+    "highest": 8.538
+   },
+   "run2": {
+    "lowest": -2.755,
+    "low limit": -2.247,
+    "high limit": 4.282,
+    "highest": 9.519
+   }
+  },
+  "edge w32": {
+   "run1": {
+    "lowest": -4.153,
+    "low limit": -2.826,
+    "high limit": 3.275,
+    "highest": 4.256
+   },
+   "run2": {
+    "lowest": -3.679,
+    "low limit": -2.901,
+    "high limit": 3.149,
+    "highest": 4.43
+   }
+  },
+  "spread w16": {
+   "run1": {
+    "lowest": -2.76,
+    "low limit": -2.403,
+    "high limit": 4.054,
+    "highest": 4.919
+   },
+   "run2": {
+    "lowest": -2.564,
+    "low limit": -2.319,
+    "high limit": 3.595,
+    "highest": 5.431
+   }
+  },
+  "skewness w16": {
+   "run1": {
+    "lowest": -4.39,
+    "low limit": -3.279,
+    "high limit": 3.127,
+    "highest": 4.037
+   },
+   "run2": {
+    "lowest": -4.425,
+    "low limit": -3.122,
+    "high limit": 3.213,
+    "highest": 5.409
+   }
+  },
+  "kurtosis w16": {
+   "run1": {
+    "lowest": -2.533,
+    "low limit": -2.036,
+    "high limit": 5.072,
+    "highest": 8.74
+   },
+   "run2": {
+    "lowest": -2.492,
+    "low limit": -2.056,
+    "high limit": 4.804,
+    "highest": 9.701
+   }
+  },
+  "edge w16": {
+   "run1": {
+    "lowest": -3.344,
+    "low limit": -2.38,
+    "high limit": 3.667,
+    "highest": 4.95
+   },
+   "run2": {
+    "lowest": -2.728,
+    "low limit": -2.319,
+    "high limit": 3.593,
+    "highest": 4.739
+   }
+  }
+ },
+ "the real sky among both tables": {
+  "band 2-4": {
+   "below": 318,
+   "above": 19682
+  },
+  "band 5-9": {
+   "below": 7196,
+   "above": 12804
+  },
+  "band 10-19": {
+   "below": 6302,
+   "above": 13698
+  },
+  "band 20-39": {
+   "below": 2370,
+   "above": 17630
+  },
+  "band 40-79": {
+   "below": 6340,
+   "above": 13660
+  },
+  "band 80-149": {
+   "below": 12646,
+   "above": 7354
+  },
+  "band 150-249": {
+   "below": 9642,
+   "above": 10358
+  },
+  "band 250-399": {
+   "below": 2051,
+   "above": 17949
+  },
+  "spread base": {
+   "below": 443,
+   "above": 19557
+  },
+  "skewness base": {
+   "below": 7898,
+   "above": 12102
+  },
+  "kurtosis base": {
+   "below": 10461,
+   "above": 9539
+  },
+  "edge base": {
+   "below": 19070,
+   "above": 930
+  },
+  "spread w128": {
+   "below": 346,
+   "above": 19654
+  },
+  "skewness w128": {
+   "below": 8128,
+   "above": 11872
+  },
+  "kurtosis w128": {
+   "below": 14752,
+   "above": 5248
+  },
+  "edge w128": {
+   "below": 6656,
+   "above": 13344
+  },
+  "spread w64": {
+   "below": 248,
+   "above": 19752
+  },
+  "skewness w64": {
+   "below": 6555,
+   "above": 13445
+  },
+  "kurtosis w64": {
+   "below": 15115,
+   "above": 4885
+  },
+  "edge w64": {
+   "below": 6287,
+   "above": 13713
+  },
+  "spread w32": {
+   "below": 163,
+   "above": 19837
+  },
+  "skewness w32": {
+   "below": 5013,
+   "above": 14987
+  },
+  "kurtosis w32": {
+   "below": 14332,
+   "above": 5668
+  },
+  "edge w32": {
+   "below": 11833,
+   "above": 8167
+  },
+  "spread w16": {
+   "below": 79,
+   "above": 19921
+  },
+  "skewness w16": {
+   "below": 6129,
+   "above": 13871
+  },
+  "kurtosis w16": {
+   "below": 9971,
+   "above": 10029
+  },
+  "edge w16": {
+   "below": 6155,
+   "above": 13845
+  }
+ }
+}
