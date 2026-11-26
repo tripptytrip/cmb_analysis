@@ -263,6 +263,12 @@ stated, and a rate measured against one table is quoted with the table's share o
   13 MB at Nside 512: 300 skies take 60 GB at full resolution, or 4 GB at Nside 512. So they fit if they are reduced
   as they arrive, and not otherwise. One file came down in under 40 seconds.
 
+  **Note, 2026-11-26, afternoon: there is more room than I found.** The owner pointed out an 8 TB external drive
+  on this machine (`/media/michael/expansion`; 5.6 TB free today). I had looked only at the disk the project's data
+  is on. Planck's simulated skies as delivered, all 785 GB, take a seventh of that free space, so decision 3's
+  condition is met without reducing anything on arrival. Nothing has been fetched. Which skies and how many is for
+  stage 4's preregistration to say.
+
 ### Also found
 
 - **The tests on GitHub.** They had never started (D2). Once the workflow was mended every test passed there, and
