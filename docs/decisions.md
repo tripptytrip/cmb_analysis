@@ -304,3 +304,6 @@ Stage 0 ends here, for his go or stop. Three things are his.
 
 **Impact:** `docs/data/stage0/run2/`, `docs/data/stage0/tables_compared.json`, the README's status. Nothing of
 stage 1 is built.
+
+**The owner's answer, 2026-11-26:** "0 stands, happy with your handling. merge. go for stage 1". So stage 0 stands
+as passed, `stage0` is merged into `main`, and stage 1 begins on its own branch with its preregistration.
