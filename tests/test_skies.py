@@ -49,13 +49,40 @@ def test_strength_factor_scales_the_background():
     assert np.allclose(four, 2.0 * one, rtol=1e-12, atol=1e-9)
 
 
-# Rule 3 of docs/determinism.md: same platform, same bits. Checked only where the hash was recorded.
-PINNED = {"machine": "x86_64", "numpy": "2.5.5", "healpy": "1.20.1",
-          "sha256": "e293eaad04379e4c"}
+# docs/determinism.md: the same platform gives the same bits, and "platform" includes the kind of processor. The
+# transforms choose their instructions by what the processor offers, and two GitHub runners with the same library
+# versions have given different last digits (2026-11-26). So the recorded hash is checked only where the machine, the
+# library versions and the processor's widest instructions all match the machine it was recorded on. Everywhere, the
+# sky must agree with the recorded values to rounding.
+PINNED = {"machine": "x86_64", "numpy": "2.5.5", "healpy": "1.20.1", "widest": "avx512f",
+          "sha256": "e293eaad04379e4c",
+          "first": [-85.73191226235986, -31.25675113906614, -52.35937571730016],
+          "last": [-163.1305442315881, -179.0602202154246, -220.87067676520905],
+          "spread": 77.06335980779522, "sum_of_sizes": 36117116.82207657}
+
+
+def widest_instructions():
+    """The widest vector instructions this processor offers, as Linux reports them, or "unknown"."""
+    try:
+        with open("/proc/cpuinfo") as f:
+            flags = next(line for line in f if line.startswith("flags")).split()
+    except (OSError, StopIteration):
+        return "unknown"
+    return next((name for name in ("avx512f", "avx2", "avx", "sse4_2") if name in flags), "other")
+
+
+def test_seed_1_agrees_with_the_recorded_values_on_any_machine():
+    m = skies.empty_sky(1)
+    keep = inputs.masks()["base"]["keep"]
+    assert np.allclose(m[:3], PINNED["first"], rtol=1e-7, atol=0)
+    assert np.allclose(m[-3:], PINNED["last"], rtol=1e-7, atol=0)
+    assert abs(m[keep].std() / PINNED["spread"] - 1) < 1e-7
+    assert abs(np.abs(m).sum() / PINNED["sum_of_sizes"] - 1) < 1e-7
 
 
 def test_seed_1_gives_the_recorded_bits():
-    here = (platform.machine(), np.__version__, hp.__version__)
-    if here != (PINNED["machine"], PINNED["numpy"], PINNED["healpy"]):
-        pytest.skip(f"hash recorded on {PINNED['machine']} with numpy {PINNED['numpy']} and healpy {PINNED['healpy']}; this is {here}")
+    here = (platform.machine(), np.__version__, hp.__version__, widest_instructions())
+    recorded = (PINNED["machine"], PINNED["numpy"], PINNED["healpy"], PINNED["widest"])
+    if here != recorded:
+        pytest.skip(f"hash recorded on {recorded}; this is {here}")
     assert hashlib.sha256(skies.empty_sky(1).tobytes()).hexdigest().startswith(PINNED["sha256"])

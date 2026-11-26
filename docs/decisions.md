@@ -268,6 +268,15 @@ stated, and a rate measured against one table is quoted with the table's share o
   two-minute limit on every Node command. I did not find why the runner's Node hung; the same script exits cleanly
   here.
 
+**Note, 2026-11-26, later the same day.** With the limits in place the job on GitHub ran in a minute, and one test
+failed: the one that checks seed 1's sky against its recorded bits. On that machine the sky differed in its last
+digits (the ten digits printed agreed), though the library versions were the same and the earlier job, on another of
+GitHub's machines, had matched. That is the limit `docs/determinism.md` already states (nothing is claimed across
+kinds of processor), now seen. The test was at fault for treating any machine with the same libraries as the same
+platform. It now checks the bits only where the processor's widest instructions match too, and checks agreement to a
+part in ten million everywhere. Stage 0's results are not touched by this: every run was made whole on one machine.
+It will matter in stage 4 if a run is spread over pods.
+
 ### For the owner
 
 Stage 0 ends here, for his go or stop. Three things are his.
