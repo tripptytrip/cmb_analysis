@@ -21,7 +21,7 @@ jobs:
           python -m pip install -e ".[dev]"
       - name: Run tests
         run: python -m pytest -q
-      - name: Explorer page: sky-pixel code against healpy
+      - name: "Explorer page: sky-pixel code against healpy"
         run: |
           python explorer/test/make_healpix_cases.py /tmp/healpix_cases.json
           node explorer/test/healpix.test.js /tmp/healpix_cases.json

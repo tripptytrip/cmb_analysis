@@ -4,6 +4,7 @@
     python -W error::RuntimeWarning -m experiments.stage0 time               cost of one sky, on seeds 1 to 20
     python -W error::RuntimeWarning -m experiments.stage0 rehearse           the whole run in small, on a stand-in sky
     python -W error::RuntimeWarning -m experiments.stage0 run                the registered run
+    python -W error::RuntimeWarning -m experiments.stage0 diagnose           unregistered: how sharp is the check itself?
 
 `inputs` reads the Planck files and writes `cmb_analysis/inputs/` (kept in the repository) and the real sky's
 working maps (kept on the local disk only, under `data/derived/working/`). `run` compares the real sky with 10,000
@@ -182,7 +183,8 @@ def cmd_run(rehearsal=False):
     (OUT / "result.json").write_text(json.dumps(result, indent=1) + "\n")
     np.savez_compressed(OUT / "sims.npz", statistics=sims, names=np.array(likeness.NAMES), seeds=np.arange(first, last + 1))
     manifest.write(OUT / "manifest.json", settings={"pairs": working.PAIRS, "bands": likeness.BANDS, "outside": likeness.OUTSIDE},
-                   seeds={"empty skies": list(SIM_SEEDS), "stand-ins": {k: v[:2] for k, v in STAND_INS.items()}}, started=started)
+                   seeds={"empty skies": list(SIM_SEEDS), "stand-ins": {k: v[:2] for k, v in STAND_INS.items()}}, started=started,
+                   state=state)
     if partial.exists():
         partial.unlink()
     if rehearsal:
@@ -190,6 +192,94 @@ def cmd_run(rehearsal=False):
     else:
         say("the real sky", "PASSES" if passes else "DOES NOT PASS",
             f"({verdict['outside']} outside, {verdict['beyond_all']} beyond all, noise ratio {ratio:.3f})")
+
+
+# ---------------------------------------------------------------- the diagnosis after run 1 (unregistered)
+
+def tail(count, of, rate):
+    """The chance that at most `count` of `of` come up, when each does with chance `rate`."""
+    from math import comb
+    return float(sum(comb(of, k) * rate ** k * (1.0 - rate) ** (of - k) for k in range(count + 1)))
+
+
+def cmd_diagnose():
+    """How often does the pass rule fail a sky drawn from the model, and a sky made too strong?
+
+    Run 1's prediction P3 missed by one sky (94 of 100 too-strong skies failed, 95 were predicted). This measures the
+    rule's two rates with far more skies than the 100 the prediction used. It is not a registered run and claims
+    nothing: it reads run 1's table of spent skies and makes new skies on building seeds only (1 to 2,000).
+    """
+    started = time.time()
+    state = manifest.tree_state()
+    run1 = OUT / "run1"
+    table = np.load(run1 / "sims.npz")["statistics"]
+    first = json.loads((run1 / "result.json").read_text())
+    real = np.array([row["real"] for row in first["statistics"]["rows"]])
+    n = len(table)
+    bands = np.array([name.startswith("band") for name in likeness.NAMES])
+    spreads = np.array([name.startswith("spread") for name in likeness.NAMES])
+
+    # One more statistic, tried here only: all eight bands together. Each band's strength over the table's average,
+    # weighted by how sharply the table knows that band, then averaged.
+    mean, sd = table[:, bands].mean(axis=0), table[:, bands].std(axis=0)
+    weight = (mean / sd) ** 2
+    together = lambda rows: (rows[:, bands] / mean) @ weight / weight.sum()
+    together_table = together(table)
+
+    def verdicts(rows):
+        """For each sky: does it fail the rule of §7 as registered, and with `together` as a 29th statistic?"""
+        plain, more = 0, 0
+        extra = together(rows)
+        for row, value in zip(rows, extra):
+            v = likeness.judge(row, table)
+            below, above = int(np.sum(together_table < value)), int(np.sum(together_table > value))
+            beyond = v["beyond_all"] + (min(below, above) == 0)
+            outside = v["outside"] + (0 < min(below, above) < likeness.OUTSIDE)
+            plain += not v["passes"]
+            more += not (beyond == 0 and outside <= 1)
+        return {"skies": len(rows), "fail": int(plain), "fail_with_29th": int(more)}
+
+    say("the rule on the table's own skies, each judged against the others")
+    out = {"table": {"seeds": list(SIM_SEEDS), "model skies": verdicts(table)}}
+    for excess in (0.02, 0.03, 0.05):
+        scaled = table.copy()
+        scaled[:, bands] *= 1.0 + excess                 # a sky stronger in squared strength by this much:
+        scaled[:, spreads] *= np.sqrt(1.0 + excess)      # its bands scale by it, its spreads by its root
+        out["table"][f"made {round(100 * excess)}% too strong by scaling"] = verdicts(scaled)
+        say(f"  {round(100 * excess)}% too strong:", out["table"][f"made {round(100 * excess)}% too strong by scaling"])
+
+    say("directly, on building seeds: 1,000 model skies and 1,000 made 5% too strong")
+    model = np.array([likeness.statistics(skies.empty_sky(seed)) for seed in range(1, 1_001)])
+    strong = np.array([likeness.statistics(skies.empty_sky(seed, strength_factor=1.05)) for seed in range(1_001, 2_001)])
+    out["direct"] = {"model skies": {"seeds": [1, 1_000], **verdicts(model)},
+                     "5% too strong": {"seeds": [1_001, 2_000], **verdicts(strong)}}
+    say("  model skies:", out["direct"]["model skies"])
+    say("  5% too strong:", out["direct"]["5% too strong"])
+
+    # What those rates say about predictions made on 100 skies, and on 1,000. The rates pool both measurements.
+    pool = lambda a, b: (a["fail"] + b["fail"]) / (a["skies"] + b["skies"])
+    wolf = pool(out["table"]["model skies"], out["direct"]["model skies"])
+    teeth = pool(out["table"]["made 5% too strong by scaling"], out["direct"]["5% too strong"])
+    out["rates"] = {"a model sky fails": wolf, "a sky 5% too strong fails": teeth}
+    out["chances"] = {
+        "P2 misses on 100 (95 or fewer pass)": tail(95, 100, 1.0 - wolf),
+        "P3 misses on 100 (94 or fewer fail)": tail(94, 100, teeth),
+        "P2 misses on 1,000 (959 or fewer pass)": tail(959, 1000, 1.0 - wolf),
+        "P3 misses on 1,000 (949 or fewer fail)": tail(949, 1000, teeth),
+    }
+    value = float(together(real[None, :])[0])
+    out["all bands together"] = {
+        "weights": [float(w) for w in weight / weight.sum()], "table_mean": float(together_table.mean()),
+        "table_sd": float(together_table.std()), "real": value,
+        "real_below": int(np.sum(together_table < value)), "real_above": int(np.sum(together_table > value))}
+    for key in ("rates", "chances", "all bands together"):
+        say(key, json.dumps(out[key]))
+
+    (OUT / "diagnosis1.json").write_text(json.dumps(out, indent=1) + "\n")
+    manifest.write(OUT / "diagnosis1_manifest.json", settings={"outside": likeness.OUTSIDE, "registered": False},
+                   seeds={"table (spent)": list(SIM_SEEDS), "model skies": [1, 1_000], "5% too strong": [1_001, 2_000]},
+                   started=started, state=state)
+    say("done")
 
 
 if __name__ == "__main__":
@@ -202,5 +292,7 @@ if __name__ == "__main__":
         cmd_run(rehearsal=True)
     elif command == "run":
         cmd_run()
+    elif command == "diagnose":
+        cmd_diagnose()
     else:
         sys.exit(__doc__)

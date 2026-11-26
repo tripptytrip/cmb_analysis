@@ -26,13 +26,17 @@ def tree_state():
     return {"commit": _git("rev-parse", "HEAD"), "dirty": None if status is None else bool(status)}
 
 
-def write(path, *, settings, seeds, started, extra=None):
-    """Write the manifest for a run that began at time `started` (from time.time())."""
+def write(path, *, settings, seeds, started, state=None, extra=None):
+    """Write the manifest for a run that began at time `started` (from time.time()).
+
+    `state` is the tree's state as the run found it when it began (from `tree_state()`). A run that takes long should
+    pass it, so that the manifest names the code that ran and not whatever the tree holds when the run ends.
+    """
     import healpy
     import numpy
 
     record = {
-        **tree_state(),
+        **(state if state is not None else tree_state()),
         "settings": settings,
         "seeds": seeds,
         "command": " ".join(sys.argv),
