@@ -178,6 +178,10 @@ from a clean tree at 63f6ea3: 10,000 new empty skies (seeds 30,001 to 40,000) an
 43,000), on one core. It took 76 minutes by the clock, 54 of them computing; the governor held it back while other
 work had the machine. The results are in `docs/data/stage0/run2/`.
 
+**Correction, 2026-11-26, later the same day.** The paragraph above has the order wrong. The run was started at
+08:49:17 and the push reached GitHub at 08:50:30: a minute after the run began, not before it. What holds is that
+the amendment and the build were on GitHub more than an hour before the run gave its first result (09:56).
+
 ### The four predictions, as they came out
 
 | | prediction | came out | |
@@ -276,6 +280,10 @@ kinds of processor), now seen. The test was at fault for treating any machine wi
 platform. It now checks the bits only where the processor's widest instructions match too, and checks agreement to a
 part in ten million everywhere. Stage 0's results are not touched by this: every run was made whole on one machine.
 It will matter in stage 4 if a run is spread over pods.
+
+**Note, 2026-11-26, later still.** The job after that passed, bits and all, on an Intel processor that offers
+AVX-512, as this project's AMD one does. So the machine that differed most likely lacked AVX-512; its processor was
+not recorded. The job now prints the processor it runs on.
 
 ### For the owner
 
