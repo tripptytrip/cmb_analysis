@@ -42,6 +42,10 @@ CHECK_AT = (0.995, 1.005)        # planting for real just under and just over th
 PLAN_STRENGTHS = (2, 3, 4, 5, 6, 8, 12)
 BLOCKS = 10
 Z99 = 2.5758293035489004         # a Gaussian stays within this many standard deviations 99 times in 100
+T99_9 = 3.2498355415921258       # the same for Student's t with nine degrees of freedom (ten blocks)
+# How fast the share of scores beyond 1.96 falls as the measured spread grows: 2 * 1.96 * the Gaussian density at 1.96,
+# per unit of the logarithm of the spread.
+RATE_PER_LOG_SPREAD = 0.2291
 
 
 def say(*a):
@@ -138,18 +142,23 @@ def evaluate(tag):
 
     # ---- A: the spread of each method's output on empty skies
     def phase_a():
-        sq_w, sq_m = np.zeros((PW, kinds)), np.zeros((P, kinds))
+        count = len(seeds("A"))
+        block = np.arange(count) * BLOCKS // count           # the oracle's sums are kept block by block, in seed order
+        sq_w, sq_m = np.zeros((BLOCKS, PW, kinds)), np.zeros((BLOCKS, P, kinds))
         sq_d = np.zeros((len(shapes.RADII), hp.nside2npix(S.grid)))
         for n, seed in enumerate(seeds("A")):
             whole, masked = harness.both_maps(seed)
-            sq_w += oracle.scores(harness.map_waves(whole, S), rows=slice(0, PW)) ** 2
+            sq_w[block[n]] += oracle.scores(harness.map_waves(whole, S), rows=slice(0, PW)) ** 2
             am = harness.map_waves(masked, S)
-            sq_m += oracle.scores(am) ** 2
+            sq_m[block[n]] += oracle.scores(am) ** 2
             sq_d += search.maps(am) ** 2
             if (n + 1) % 250 == 0:
-                say(f"A: {n + 1:,} of {len(seeds('A')):,} skies")
-        count = len(seeds("A"))
-        return {"sig_w": np.sqrt(sq_w / count), "sig_m": np.sqrt(sq_m / count), "sig_d": np.sqrt(sq_d / count)}
+                say(f"A: {n + 1:,} of {count:,} skies")
+        in_block = np.bincount(block, minlength=BLOCKS)[:, None, None]
+        # for each block, the average over places and kinds of the logarithm of the spread that block alone measures
+        logs = {"log_w": 0.5 * np.log(sq_w / in_block).mean(axis=(1, 2)), "log_m": 0.5 * np.log(sq_m / in_block).mean(axis=(1, 2))}
+        return {"sig_w": np.sqrt(sq_w.sum(axis=0) / count), "sig_m": np.sqrt(sq_m.sum(axis=0) / count),
+                "sig_d": np.sqrt(sq_d / count), **logs}
 
     a = saved("A", phase_a)
     sig_w, sig_m = a["sig_w"], a["sig_m"]
@@ -263,14 +272,20 @@ def evaluate(tag):
         table.append(row)
 
     # ---- false alarms
-    def rate(passes):
-        return {"mean": float(passes.mean()), "standard_error": float(passes.std(ddof=1) / np.sqrt(passes.size)),
-                "ok": bool(abs(passes.mean() - harness.FALSE_ALARMS) <= Z99 * passes.std(ddof=1) / np.sqrt(passes.size))}
+    def rate(passes, block_logs):
+        """The oracle's false alarms on set C against 1 in 20. Two things move the measured share: which skies set C
+        holds, and how well set A measured the spread the scores are divided by. Both are allowed for."""
+        from_c = float(passes.std(ddof=1) / np.sqrt(passes.size))
+        from_a = float(RATE_PER_LOG_SPREAD * block_logs.std(ddof=1) / np.sqrt(block_logs.size))
+        both = float(np.hypot(from_c, from_a))
+        return {"mean": float(passes.mean()), "from_set_C": from_c, "from_set_A": from_a, "both": both,
+                "band": [harness.FALSE_ALARMS - T99_9 * both, harness.FALSE_ALARMS + T99_9 * both],
+                "ok": bool(abs(passes.mean() - harness.FALSE_ALARMS) <= T99_9 * both)}
 
     alarms_d = int(np.sum(c["top_d"] >= threshold))
     scatter = np.sqrt(harness.FALSE_ALARMS * (1 - harness.FALSE_ALARMS) * (n_c + n_c ** 2 / len(tops_b)))
     band = [int(np.ceil(harness.FALSE_ALARMS * n_c - Z99 * scatter)), int(np.floor(harness.FALSE_ALARMS * n_c + Z99 * scatter))]
-    false_alarms = {"oracle_whole": rate(c["pass_w"]), "oracle_masked": rate(c["pass_m"]),
+    false_alarms = {"oracle_whole": rate(c["pass_w"], a["log_w"]), "oracle_masked": rate(c["pass_m"], a["log_m"]),
                     "baseline": {"skies_reaching_threshold": alarms_d, "of": n_c, "band": band, "ok": band[0] <= alarms_d <= band[1]}}
 
     # ---- checks by planting for real
