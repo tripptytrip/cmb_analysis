@@ -40,3 +40,131 @@ with your recommendations for the others."
    numerical warnings as errors, one change at a time.
 
 **Impact:** `docs/plan.md`, this log, the repository's scaffolding, `docs/determinism.md`, `docs/seeds.md`.
+
+## D2 — Stage 0, first run: the real sky passes the check, and the check misses one of its own three tests by one sky
+
+**Date:** 2026-11-26 (the run was made on 2026-11-25, from 22:29 to 23:13)  
+**Why:** stage 0 asks whether our simulated empty skies are like the real one (`docs/prereg/stage0.md`). It was
+preregistered (fe0d94d), built (16ba0ad) and run once, from a clean tree at that commit: 10,000 empty skies (seeds
+10,001 to 20,000) and 300 stand-in skies (20,001 to 20,300), on one core, in 44 minutes. The results are in
+`docs/data/stage0/run1/`.
+
+### The four predictions, as they came out
+
+| | prediction | came out | |
+|---|---|---|---|
+| P1 | the real sky passes | none of the 28 statistics outside, none beyond all; noise ratio 0.999 (limits 0.85 to 1.15) | held |
+| P2 | of 100 stand-in skies drawn from the model, at least 96 pass | 97 pass | held |
+| P3 | of 100 stand-ins made 5% too strong, at least 95 fail | 94 fail | **not held** |
+| P4 | of 100 stand-ins built without the base grid's pixel factor, at least 95 fail | 100 fail | held |
+
+The preregistration says what a miss on P3 means (§10): "If P2, P3 or P4 fails, the check itself is at fault and
+P1's result is not relied on until it is mended." **So stage 0 has not passed.** The real sky's result is set down
+below as it came out, and is not relied on yet.
+
+### The real sky against the 10,000 empty skies
+
+Band strengths are in µK², spreads in µK; the rest are plain numbers. A value is "outside" if fewer than 14 of the
+10,000 lie below it, or fewer than 14 above. None is.
+
+| statistic | real sky | empty skies, average | their spread | real sky, in spreads from the average | empty skies below the real value |
+|---|---|---|---|---|---|
+| band 2–4 | 130.4 | 334.0 | 130.2 | −1.56 | 155 |
+| band 5–9 | 66.01 | 71.74 | 13.59 | −0.42 | 3,575 |
+| band 10–19 | 17.23 | 18.13 | 1.753 | −0.51 | 3,154 |
+| band 20–39 | 5.131 | 5.437 | 0.2622 | −1.16 | 1,198 |
+| band 40–79 | 1.941 | 1.964 | 0.04847 | −0.48 | 3,188 |
+| band 80–149 | 0.7998 | 0.7961 | 0.01074 | +0.34 | 6,337 |
+| band 150–249 | 0.2398 | 0.2400 | 0.00228 | −0.06 | 4,842 |
+| band 250–399 | 0.02014 | 0.02045 | 0.00026 | −1.20 | 1,032 |
+| spread base | 75.28 | 79.05 | 2.261 | −1.67 | 221 |
+| skewness base | −0.00922 | 0.00001 | 0.03688 | −0.25 | 3,973 |
+| kurtosis base | −0.00652 | −0.00674 | 0.04175 | +0.01 | 5,241 |
+| edge base | 0.9893 | 0.9633 | 0.01501 | +1.73 | 9,540 |
+| spread w128 | 58.10 | 63.02 | 2.811 | −1.75 | 174 |
+| skewness w128 | −0.01554 | −0.00005 | 0.06896 | −0.22 | 4,081 |
+| kurtosis w128 | 0.03286 | −0.01605 | 0.08823 | +0.55 | 7,408 |
+| edge w128 | 0.9496 | 0.9579 | 0.01925 | −0.43 | 3,354 |
+| spread w64 | 45.61 | 51.87 | 3.359 | −1.86 | 121 |
+| skewness w64 | −0.04934 | −0.00025 | 0.1150 | −0.43 | 3,278 |
+| kurtosis w64 | 0.06021 | −0.03696 | 0.1628 | +0.60 | 7,585 |
+| edge w64 | 0.9531 | 0.9689 | 0.03193 | −0.49 | 3,148 |
+| spread w32 | 35.88 | 43.66 | 3.895 | −2.00 | 89 |
+| skewness w32 | −0.1122 | −0.00058 | 0.1729 | −0.65 | 2,521 |
+| kurtosis w32 | 0.04256 | −0.07290 | 0.2577 | +0.45 | 7,202 |
+| edge w32 | 0.9963 | 0.9836 | 0.06289 | +0.20 | 5,869 |
+| spread w16 | 26.48 | 35.94 | 4.419 | −2.14 | 46 |
+| skewness w16 | −0.1203 | −0.00084 | 0.2444 | −0.49 | 3,078 |
+| kurtosis w16 | −0.1917 | −0.1366 | 0.3659 | −0.15 | 5,014 |
+| edge w16 | 0.9502 | 1.042 | 0.1582 | −0.58 | 3,005 |
+
+- **Known in advance (§9), and it came out so:** the real sky has less large-scale strength than the model's
+  average. Its spread is 1.7 of the empty skies' spreads low on the base map and 2.1 low on the coarsest (46 of the
+  10,000 empty skies are lower still), and the band 2–4 is 1.6 low. All inside the limits.
+- Skewness and kurtosis are within 0.7 spreads of the average on every working map.
+- The edge statistic of the base map is 1.7 high (0.989 against 0.963; 460 of the 10,000 are higher): next to the
+  mask, the real sky is a little stronger against the rest of the sky than our empty skies are. Leftover emission
+  from the Galaxy would push it that way, and the empty skies leave that out (§4). Inside the limits; worth
+  remembering when a method flags something beside the mask.
+- **Noise:** real 1.034 µK, simulated 1.035 µK, ratio 0.999.
+- **Sky kept:** base 74.7%, w128 68.7%, w64 66.0%, w32 62.8%, w16 59.3%; the base under the half-mission mask 69.0%.
+
+### Why P3 missed: the diagnosis
+
+Not a registered run, and it claims nothing: `experiments/stage0.py diagnose`, at de94fe5, results in
+`docs/data/stage0/diagnosis1.json`. It reads run 1's table of spent skies and makes 2,000 new skies on building
+seeds (1 to 2,000). Its question: how often does the pass rule really fail a sky drawn from the model, and a sky
+made 5% too strong? Run 1 measured each on 100 skies.
+
+| | run 1's 10,000 skies | 1,000 new skies | run 1's 100 stand-ins |
+|---|---|---|---|
+| a sky drawn from the model fails | 160 (1.6%) | 15 (1.5%) | 3 |
+| a sky 5% too strong fails | 9,731 (97.3%) | 979 (97.9%) | 94 |
+
+(First column: each of the table's skies is judged against the others. For the second row its band strengths are
+first multiplied by 1.05 and its spreads by the square root of that, which is what 5% more squared strength at
+every multipole does to them.)
+
+- **The check is as sharp as the prediction took it to be.** It catches a 5% excess 97 times in 100. P3 asked for 95.
+- **The test of it was too small.** At that rate, 100 stand-ins give 94 or fewer one time in twenty (4.9%), and that
+  is what happened. The same test would also have passed a much blunter check: one catching only 93% clears "95 of
+  100" 29 times in 100. So 100 stand-ins could not tell a sound check from a blunt one, in either direction. P2 had
+  the same weakness and came through it: a true pass rate of 98.4% misses "96 of 100" one time in 45.
+- **The error is mine, in the preregistration.** §8's bars (96, 95 and 95 of 100) were set by judgment before
+  anything was built. No rule was stated for them, against D1's "every number set by a stated rule", and no step
+  was laid down to measure the rates they rest on, on building seeds, between the build and the run. The rehearsal
+  tested the plumbing only. For later stages: a prediction that is a count gets its number of skies from a stated
+  rule about what it must tell apart, and the rate it rests on is measured on building seeds before the run.
+- **How faint an excess the rule sees,** from the same table: 3% is caught 35 times in 100, 2% is caught 8 times in
+  100. The rule as registered notices an overall excess of 5% and mostly misses one of 3%.
+
+**One more thing was looked at, and is recorded because it was looked at.** A 29th statistic: all eight bands
+together (each band's strength over the empty skies' average, weighted by how sharply the table knows that band).
+With it the rule would catch a 5% excess 99.6% of the time and a 3% excess 52%, and would fail a model sky 1.7% of
+the time in place of 1.6%. The real sky's value on it is 0.9948: half a percent under the model's average, where
+the empty skies scatter by 0.8%. 2,651 of the 10,000 lie below it. It is **not** added to the check, for the
+reasons below.
+
+### The mend: amendment 1
+
+Written into `docs/prereg/stage0.md` with this entry, before the repeat is built or run.
+
+- **One change.** P2, P3 and P4 are each tested on 1,000 stand-ins in place of 100, against the same bars as shares:
+  at least 96% pass, at least 95% fail, at least 95% fail. *Rule for 1,000: enough that a check two points under its
+  bar clears it less than one time in 100. 500 are too few (4 times in 100); 1,000 do (6 times in 1,000).* A check
+  at the rates measured above misses its bar on 1,000 about one time in 100,000.
+- **Nothing else changes:** not the working maps, the empty sky, the 28 statistics or the pass rule.
+- **The whole run is repeated on fresh seeds:** a new table of 10,000 empty skies (30,001 to 40,000) and 3,000
+  stand-ins (40,001 to 43,000). About 55 minutes on one core.
+- **P1 in the repeat is not a second test of the real sky.** The real sky's 28 values are the same numbers as in
+  run 1. The repeat shows only whether run 1's verdict hung on its particular 10,000 skies.
+- **Why the 29th statistic is left out.** One change at a time. The diagnosis says the check is as sharp as it was
+  designed to be. And the real sky's value on that statistic has been seen, so adding it now would be choosing a
+  test knowing its answer. It stays on record as the first thing to try if the repeat shows the check's reach is
+  really under its bar.
+- **If a prediction misses again, nothing further is run** and the stage stops for the owner.
+
+**Impact:** `docs/data/stage0/run1/` (run 1 as it came out), `docs/data/stage0/diagnosis1.json`, amendment 1 in
+`docs/prereg/stage0.md`, `docs/seeds.md` (10,001 to 20,300 spent; 30,001 to 43,000 claimed). Also mended at de94fe5:
+the tests on GitHub, which had never started (a punctuation error of mine in the workflow file), and the run's
+manifest, which now names the code the run began with and not the tree as the run left it.

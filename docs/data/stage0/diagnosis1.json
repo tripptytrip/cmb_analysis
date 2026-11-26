@@ -1,0 +1,75 @@
+{
+ "table": {
+  "seeds": [
+   10001,
+   20000
+  ],
+  "model skies": {
+   "skies": 10000,
+   "fail": 160,
+   "fail_with_29th": 169
+  },
+  "made 2% too strong by scaling": {
+   "skies": 10000,
+   "fail": 836,
+   "fail_with_29th": 1459
+  },
+  "made 3% too strong by scaling": {
+   "skies": 10000,
+   "fail": 3538,
+   "fail_with_29th": 5210
+  },
+  "made 5% too strong by scaling": {
+   "skies": 10000,
+   "fail": 9731,
+   "fail_with_29th": 9957
+  }
+ },
+ "direct": {
+  "model skies": {
+   "seeds": [
+    1,
+    1000
+   ],
+   "skies": 1000,
+   "fail": 15,
+   "fail_with_29th": 15
+  },
+  "5% too strong": {
+   "seeds": [
+    1001,
+    2000
+   ],
+   "skies": 1000,
+   "fail": 979,
+   "fail_with_29th": 995
+  }
+ },
+ "rates": {
+  "a model sky fails": 0.015909090909090907,
+  "a sky 5% too strong fails": 0.9736363636363636
+ },
+ "chances": {
+  "P2 misses on 100 (95 or fewer pass)": 0.02214021857151899,
+  "P3 misses on 100 (94 or fewer fail)": 0.04936115753830599,
+  "P2 misses on 1,000 (959 or fewer pass)": 7.933570808072817e-08,
+  "P3 misses on 1,000 (949 or fewer fail)": 9.87323699025501e-06
+ },
+ "all bands together": {
+  "weights": [
+   0.00026380975987368334,
+   0.001116247449994698,
+   0.004285979522039057,
+   0.017231419762818886,
+   0.06585098370296677,
+   0.22032332605609747,
+   0.4428533633358474,
+   0.24807487041036208
+  ],
+  "table_mean": 1.0,
+  "table_sd": 0.008122537826732225,
+  "real": 0.9947706079638581,
+  "real_below": 2651,
+  "real_above": 7349
+ }
+}

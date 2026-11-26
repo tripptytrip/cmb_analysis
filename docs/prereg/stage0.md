@@ -154,3 +154,54 @@ If P2, P3 or P4 fails, the check itself is at fault and P1's result is not relie
 of the 300 stand-ins, and a manifest. `cmb_analysis/inputs/`: the model's strengths, the map's blur, the measured
 noise strengths and the working masks, which every later stage builds its skies from. The real sky's working maps
 stay on the local disk and are not put in the repository.
+
+## Amendment 1 (2026-11-26): the check's own tests on 1,000 stand-ins each
+
+**Written:** 2026-11-26, after run 1 and its diagnosis (`docs/decisions.md` D2), before the repeat is built or run.
+Sections 1 to 11 stand as they were written and are not edited. Where this amendment differs from them, it governs
+the repeat.
+
+**What run 1 showed.** P1, P2 and P4 held. P3 did not: 94 of 100 stand-ins made 5% too strong failed, where at least
+95 were predicted. By §10 the check is then at fault, and P1 is not relied on until it is mended.
+
+**What the diagnosis found** (not registered: run 1's table, and new skies on building seeds 1 to 2,000). The pass
+rule fails a sky drawn from the model 1.6% of the time, and a sky made 5% too strong 97.4% of the time (9,731 of
+10,000 and 979 of 1,000). So the rule is as sharp as P3 took it to be, and the fault is in §8: 100 stand-ins are too
+few for bars this near the true rates. A sound check misses "95 of 100" one time in twenty, and a check catching
+only 93% would clear it 29 times in 100. §8's bars were also set by judgment, with no rule stated.
+
+**The change, and the only one.** P2, P3 and P4 are each tested on 1,000 stand-ins in place of 100. The bars are the
+same shares as in §8. *Rule for 1,000: enough that a check two points under its bar clears it less than one time in
+100. 500 are too few (4 times in 100); 1,000 do (6 times in 1,000 for P3, 3 in 1,000 for P2).*
+
+The working maps (§2), the empty sky (§3), the 28 statistics and the noise ratio (§5) and the pass rule (§7) are not
+changed. A 29th statistic that the diagnosis tried is not added (D2 says why).
+
+**The repeat (run 2).** The whole run again, on seeds nobody has looked at:
+
+- 10,000 empty skies, seeds 30,001 to 40,000;
+- 3,000 stand-ins: seeds 40,001 to 41,000 for P2, 41,001 to 42,000 for P3, 42,001 to 43,000 for P4;
+- 200 noise-only skies: the first 200 seeds of the 10,000, noise stream only;
+- one core, on this machine, under the governor, from a clean tree, with numerical warnings as errors. 13,000 skies
+  at a quarter of a second each: about 55 minutes.
+
+**Predictions for run 2.**
+
+- **P1.** The real sky passes (§7, with the noise rule). This is not a second test of the real sky: its 28 values
+  are the same numbers as in run 1, and only the table they are placed in is new. It shows whether run 1's verdict
+  hung on its particular 10,000 skies.
+- **P2.** Of the 1,000 stand-ins drawn from the model, at least 960 pass.
+- **P3.** Of the 1,000 stand-ins made 5% too strong, at least 950 fail.
+- **P4.** Of the 1,000 stand-ins built without the base grid's pixel factor, at least 950 fail.
+
+What the diagnosis leads me to expect: about 984 pass in P2 (give or take 4), about 974 fail in P3 (give or take 5),
+and all 1,000 fail in P4.
+
+**Stage 0 passes if all four hold in run 2.**
+
+**If one does not, nothing further is run.** If it is P1, §10 applies as written. If P2, P3 or P4 misses on 1,000
+stand-ins, the check's rate really is on the wrong side of its bar, and the stage stops for the owner to choose
+between a sharper check and a larger excess as the least the check is asked to see.
+
+**What is kept,** beyond §11: each stand-in's 28 statistics and its verdict, so that a miss can be read without
+making the skies again. Run 2's results go to `docs/data/stage0/run2/`; run 1's are in `docs/data/stage0/run1/`.
