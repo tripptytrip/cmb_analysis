@@ -5,6 +5,7 @@
     python -W error::RuntimeWarning -m experiments.stage0 rehearse           the whole run in small, on a stand-in sky
     python -W error::RuntimeWarning -m experiments.stage0 run                the registered run
     python -W error::RuntimeWarning -m experiments.stage0 diagnose           unregistered: how sharp is the check itself?
+    python -W error::RuntimeWarning -m experiments.stage0 tables             unregistered: do the rule's rates hang on the table?
 
 `inputs` reads the Planck files and writes `cmb_analysis/inputs/` (kept in the repository) and the real sky's
 working maps (kept on the local disk only, under `data/derived/working/`). `run` compares the real sky with 10,000
@@ -296,6 +297,66 @@ def cmd_diagnose():
     say("done")
 
 
+# ---------------------------------------------------------------- the two tables compared (unregistered)
+
+def cmd_tables():
+    """How much do the pass rule's rates depend on which 10,000 empty skies it is given as its yardstick?
+
+    The rule's limits are the extremes of the table (the 14th lowest and highest value of each statistic, and the
+    lowest and highest of all), and those differ from table to table. This judges each run's skies against the other
+    run's table, and run 2's stand-ins against run 1's table. Not a registered run: every sky here is spent, and no
+    new sky is made.
+    """
+    started = time.time()
+    state = manifest.tree_state()
+    table = {k: np.load(OUT / k / "sims.npz")["statistics"] for k in ("run1", "run2")}
+    stand = np.load(OUT / "run2" / "standins.npz")
+    bands = np.array([name.startswith("band") for name in likeness.NAMES])
+    spreads = np.array([name.startswith("spread") for name in likeness.NAMES])
+    fails = lambda rows, yard: int(sum(not likeness.judge(row, yard)["passes"] for row in rows))
+
+    def strong(rows):
+        scaled = rows.copy()
+        scaled[:, bands] *= 1.05
+        scaled[:, spreads] *= np.sqrt(1.05)
+        return scaled
+
+    out = {"skies in each table": {k: len(v) for k, v in table.items()}, "model skies that fail": {}, "skies made 5% too strong by scaling that fail": {}}
+    for skies_of in ("run1", "run2"):
+        for yard in ("run1", "run2"):
+            key = f"{skies_of}'s skies against {yard}'s table"
+            out["model skies that fail"][key] = fails(table[skies_of], table[yard])
+            out["skies made 5% too strong by scaling that fail"][key] = fails(strong(table[skies_of]), table[yard])
+            say(key, out["model skies that fail"][key], out["skies made 5% too strong by scaling that fail"][key])
+    out["run 2's stand-ins that fail"] = {
+        key: {"of": int(len(stand[f"{key}_statistics"])), "against run2's table (as run)": fails(stand[f"{key}_statistics"], table["run2"]),
+              "against run1's table": fails(stand[f"{key}_statistics"], table["run1"])} for key in STAND_INS}
+    say(json.dumps(out["run 2's stand-ins that fail"]))
+
+    # Where the limits sit in each table, in spreads from the average of both tables together.
+    both = np.concatenate(list(table.values()))
+    mean, sd = both.mean(axis=0), both.std(axis=0)
+    limits = {}
+    for k, name in enumerate(likeness.NAMES):
+        limits[name] = {}
+        for run, t in table.items():
+            col = np.sort(t[:, k])
+            at = lambda v: round(float((v - mean[k]) / sd[k]), 3)
+            limits[name][run] = {"lowest": at(col[0]), "low limit": at(col[likeness.OUTSIDE - 1]),
+                                 "high limit": at(col[-likeness.OUTSIDE]), "highest": at(col[-1])}
+    out["limits, in spreads from the average"] = limits
+
+    # The real sky among all 20,000 empty skies.
+    real = [row["real"] for row in json.loads((OUT / "run2" / "result.json").read_text())["statistics"]["rows"]]
+    out["the real sky among both tables"] = {name: {"below": int(np.sum(both[:, k] < real[k])), "above": int(np.sum(both[:, k] > real[k]))}
+                                             for k, name in enumerate(likeness.NAMES)}
+    (OUT / "tables_compared.json").write_text(json.dumps(out, indent=1) + "\n")
+    manifest.write(OUT / "tables_compared_manifest.json", settings={"outside": likeness.OUTSIDE, "registered": False},
+                   seeds={"run1's table (spent)": list(RUN1_SEEDS), "run2's table (spent)": list(SIM_SEEDS),
+                          "run2's stand-ins (spent)": {k: v[:2] for k, v in STAND_INS.items()}}, started=started, state=state)
+    say("done")
+
+
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
     if command == "inputs":
@@ -308,5 +369,7 @@ if __name__ == "__main__":
         cmd_run()
     elif command == "diagnose":
         cmd_diagnose()
+    elif command == "tables":
+        cmd_tables()
     else:
         sys.exit(__doc__)
