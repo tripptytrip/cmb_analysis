@@ -10,6 +10,9 @@
 working maps (kept on the local disk only, under `data/derived/working/`). `run` compares the real sky with 10,000
 empty skies and judges the stage; it must be made from a clean tree. `rehearse` proves the plumbing without reading
 the real sky: a simulated sky (seed 999) stands in for it, on seeds below 10,000, and the results go to the local disk.
+
+The settings below are those of run 2 (the preregistration's amendment 1). Run 1 was made by this script as it stood
+at commit 16ba0ad, and its results are in `docs/data/stage0/run1/`.
 """
 import cmb_analysis  # noqa: F401  (first: it pins the thread counts)
 
@@ -33,10 +36,13 @@ HALVES = ("COM_CMB_IQU-smica_2048_R3.00_hm1.fits", "COM_CMB_IQU-smica_2048_R3.00
 MASK = "COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits"
 MISSING = "COM_Mask_CMB-HM-Misspix-Mask-Int_2048_R3.00.fits"
 
-SIM_SEEDS = (10_001, 20_000)
+RUN = "run2"
+SIM_SEEDS = (30_001, 40_000)
 SIM_SEEDS_FULL = SIM_SEEDS[1] - SIM_SEEDS[0] + 1
-STAND_INS = {"P2": (20_001, 20_100, {}), "P3": (20_101, 20_200, {"strength_factor": 1.05}),
-             "P4": (20_201, 20_300, {"pixel_factor": False})}
+STAND_INS = {"P2": (40_001, 41_000, {}), "P3": (41_001, 42_000, {"strength_factor": 1.05}),
+             "P4": (42_001, 43_000, {"pixel_factor": False})}
+BARS = {"P2": ("pass", 0.96), "P3": ("fail", 0.95), "P4": ("fail", 0.95)}   # the least share that must pass, or fail
+RUN1_SEEDS = (10_001, 20_000)
 NOISE_SKIES = 200
 NOISE_LIMITS = (0.85, 1.15)
 
@@ -127,22 +133,25 @@ def cmd_time():
     for seed in range(1, 21):
         likeness.statistics(skies.empty_sky(seed))
     each = (time.time() - t) / 20
-    total = SIM_SEEDS[1] - SIM_SEEDS[0] + 1 + 300
+    total = SIM_SEEDS_FULL + sum(b - a + 1 for a, b, _ in STAND_INS.values())
     say(f"{each * 1000:.0f} ms a sky on one core; the registered run's {total:,} skies would take about {each * total / 60:.0f} minutes")
 
 
 # ---------------------------------------------------------------- the registered run
 
 def cmd_run(rehearsal=False):
-    global OUT, SIM_SEEDS, STAND_INS, NOISE_SKIES
+    global SIM_SEEDS, STAND_INS, NOISE_SKIES
     started = time.time()
     state = manifest.tree_state()
     if state["dirty"] and not rehearsal:
         sys.exit("the tree is not clean: commit first (docs/determinism.md, rule 5)")
+    out = LOCAL / "rehearsal" if rehearsal else OUT / RUN
+    if not rehearsal and (out / "result.json").exists():
+        sys.exit(f"{RUN} has been made already: its results are in {out}. A registered run is made once.")
     if rehearsal:
-        OUT, SIM_SEEDS, NOISE_SKIES = LOCAL / "rehearsal", (1_001, 1_040), 5
+        SIM_SEEDS, NOISE_SKIES = (1_001, 1_040), 5
         STAND_INS = {"P2": (2_001, 2_004, {}), "P3": (2_005, 2_008, {"strength_factor": 1.05}), "P4": (2_009, 2_012, {"pixel_factor": False})}
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     masks = inputs.masks()
 
     real_map = skies.empty_sky(999) if rehearsal else np.load(LOCAL / "real_base.npy")
@@ -161,14 +170,17 @@ def cmd_run(rehearsal=False):
             say(f"{i + 1:,} of {n:,} empty skies")
     verdict = likeness.judge(real, sims)
 
-    predictions = {}
+    predictions, kept = {}, {}
     for key, (a, b, how) in STAND_INS.items():
-        passed = [bool(likeness.judge(likeness.statistics(skies.empty_sky(s, **how)), sims)["passes"]) for s in range(a, b + 1)]
-        predictions[key] = {"seeds": [a, b], "how": how, "pass": int(sum(passed)), "fail": int(len(passed) - sum(passed))}
-        say(f"{key}: {predictions[key]['pass']} pass, {predictions[key]['fail']} fail")
-    predictions["P2"]["held"] = predictions["P2"]["pass"] >= 96
-    predictions["P3"]["held"] = predictions["P3"]["fail"] >= 95
-    predictions["P4"]["held"] = predictions["P4"]["fail"] >= 95
+        values = np.array([likeness.statistics(skies.empty_sky(s, **how)) for s in range(a, b + 1)])
+        passed = np.array([likeness.judge(v, sims)["passes"] for v in values])
+        kept[f"{key}_statistics"], kept[f"{key}_passes"], kept[f"{key}_seeds"] = values, passed, np.arange(a, b + 1)
+        which, share = BARS[key]
+        count = {"pass": int(passed.sum()), "fail": int(passed.size - passed.sum())}
+        least = int(np.ceil(share * passed.size - 1e-9))
+        predictions[key] = {"seeds": [a, b], "how": how, **count, "must": which, "at_least": least,
+                            "held": count[which] >= least}
+        say(f"{key}: {count['pass']} pass, {count['fail']} fail (at least {least} must {which})")
 
     hm = masks["base_hm"]["keep"]
     real_noise = float(real_half[hm].std())
@@ -180,9 +192,11 @@ def cmd_run(rehearsal=False):
     result = {"passes": passes, "P1_held": passes, "statistics": verdict,
               "noise": {"real_uK": real_noise, "sim_uK": sim_noise, "ratio": ratio, "limits": NOISE_LIMITS, "ok": bool(noise_ok)},
               "predictions": predictions, "sky_kept": {name: float(m["keep"].mean()) for name, m in masks.items()}}
-    (OUT / "result.json").write_text(json.dumps(result, indent=1) + "\n")
-    np.savez_compressed(OUT / "sims.npz", statistics=sims, names=np.array(likeness.NAMES), seeds=np.arange(first, last + 1))
-    manifest.write(OUT / "manifest.json", settings={"pairs": working.PAIRS, "bands": likeness.BANDS, "outside": likeness.OUTSIDE},
+    (out / "result.json").write_text(json.dumps(result, indent=1) + "\n")
+    np.savez_compressed(out / "sims.npz", statistics=sims, names=np.array(likeness.NAMES), seeds=np.arange(first, last + 1))
+    np.savez_compressed(out / "standins.npz", names=np.array(likeness.NAMES), **kept)
+    manifest.write(out / "manifest.json", settings={"pairs": working.PAIRS, "bands": likeness.BANDS, "outside": likeness.OUTSIDE,
+                                                     "bars": BARS, "run": "rehearsal" if rehearsal else RUN},
                    seeds={"empty skies": list(SIM_SEEDS), "stand-ins": {k: v[:2] for k, v in STAND_INS.items()}}, started=started,
                    state=state)
     if partial.exists():
@@ -240,7 +254,7 @@ def cmd_diagnose():
         return {"skies": len(rows), "fail": int(plain), "fail_with_29th": int(more)}
 
     say("the rule on the table's own skies, each judged against the others")
-    out = {"table": {"seeds": list(SIM_SEEDS), "model skies": verdicts(table)}}
+    out = {"table": {"seeds": list(RUN1_SEEDS), "model skies": verdicts(table)}}
     for excess in (0.02, 0.03, 0.05):
         scaled = table.copy()
         scaled[:, bands] *= 1.0 + excess                 # a sky stronger in squared strength by this much:
@@ -277,7 +291,7 @@ def cmd_diagnose():
 
     (OUT / "diagnosis1.json").write_text(json.dumps(out, indent=1) + "\n")
     manifest.write(OUT / "diagnosis1_manifest.json", settings={"outside": likeness.OUTSIDE, "registered": False},
-                   seeds={"table (spent)": list(SIM_SEEDS), "model skies": [1, 1_000], "5% too strong": [1_001, 2_000]},
+                   seeds={"table (spent)": list(RUN1_SEEDS), "model skies": [1, 1_000], "5% too strong": [1_001, 2_000]},
                    started=started, state=state)
     say("done")
 
