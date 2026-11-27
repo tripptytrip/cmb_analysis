@@ -57,9 +57,20 @@ fail() {
 try "${RP[@]}" wait-ssh "$POD" --timeout 900 || fail "no SSH"
 try "${RP[@]}" ssh "$POD" -- mkdir -p /root/cmb || fail "no folder for the scripts"
 try "${RP[@]}" push "$POD" cloud/speed_gate.py /root/cmb/speed_gate.py || fail "pushing the speed gate"
-speed=$("${RP[@]}" ssh "$POD" -- python3 /root/cmb/speed_gate.py 2> /dev/null | tail -1)
+try "${RP[@]}" push "$POD" cloud/host_look.sh /root/cmb/host_look.sh || fail "pushing the host's description"
+gate() { "${RP[@]}" ssh "$POD" -- python3 /root/cmb/speed_gate.py 2> /dev/null | tail -1; }
+fast() { awk -v t="${1:-99}" -v most="$SLOWEST" 'BEGIN { exit !(t + 0 > 0 && t + 0 <= most) }'; }
+speed=$(gate)
 say "the host's speed gate: ${speed:-none} s (this box about 0.24; at most $SLOWEST)"
-awk -v t="${speed:-99}" -v most="$SLOWEST" 'BEGIN { exit !(t + 0 > 0 && t + 0 <= most) }' || fail "a slow host (${speed:-no answer} s)"
+if ! fast "$speed"; then
+    # A slow reading right after boot can be the pod still starting up. Say what the host looks like, and ask once more.
+    "${RP[@]}" ssh "$POD" -- bash /root/cmb/host_look.sh 2>&1 | cut -c1-200
+    sleep 45
+    speed=$(gate)
+    say "the speed gate again, 45 s on: ${speed:-none} s"
+    "${RP[@]}" ssh "$POD" -- bash /root/cmb/host_look.sh 2>&1 | cut -c1-200
+    fast "$speed" || fail "a slow host (${speed:-no answer} s)"
+fi
 stage() {
     staged=$(bash cloud/stage_pod.sh "$POD" 2>&1)
     local status=$?
