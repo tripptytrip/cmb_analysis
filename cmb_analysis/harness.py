@@ -180,17 +180,41 @@ def strength_to_find(threshold, sign, score, gain):
     return np.where(gain > 0, need, np.inf)
 
 
+def pattern_size(shape, radius_deg):
+    """The size of a pattern, in degrees: the radius at which it has fallen to half its central value. For the disk
+    and its blurred versions that is the disk's radius."""
+    if shape == "ramp":
+        return float(np.degrees(np.arccos(0.5 * (1.0 + np.cos(np.radians(radius_deg))))))
+    if shape == "bump":
+        return float(radius_deg * shapes.BUMP_WIDTH * np.sqrt(2.0 * np.log(2.0)))
+    return float(radius_deg)
+
+
+def agree(scores):
+    """Where several methods' standard scores at the same cells all have the same sign, the least of their sizes
+    with that sign; elsewhere zero. `scores` is a list of arrays of one shape. This is the score of the rule that
+    asks all of them to reach a threshold together."""
+    stack = np.stack(scores)
+    low, high = stack.min(axis=0), stack.max(axis=0)
+    return np.where(low > 0, low, np.where(high < 0, high, 0.0))
+
+
 # ---------------------------------------------------------------- searching: a score at every place and size
 
 class Search:
     """A method that gives a score at every pixel of the grid for every radius of the list, by multiplying each
-    multipole of the map by one number per radius. The baseline, the plain disk average, is `Search.disks`."""
+    multipole of the map by one number per radius. The baseline, the plain disk average, is `Search.disks`.
 
-    def __init__(self, setting, kernels):
+    `sizes` says, for each of its filters, the size of pattern that filter is tuned to, in degrees. Left out, it is
+    the list of radii."""
+
+    def __init__(self, setting, kernels, sizes=None, name=""):
         self.setting = setting
         self.nside = setting.grid
         self.top = setting.top
         self.kernels = list(kernels)                       # one per radius of shapes.RADII
+        self.sizes = tuple(shapes.RADII) if sizes is None else tuple(float(x) for x in sizes)
+        self.name = name
 
     @classmethod
     def disks(cls, setting):
@@ -212,16 +236,19 @@ def searched_cells(setting, whole=False):
     return disks.maps(keep_waves(setting)) >= CLEAR_SHARE
 
 
-def match_cells(nside, centre, radius_deg):
-    """The cells where a candidate would count as finding a pattern of this radius centred here: pixels within half
-    a radius of the centre (never more than 5 degrees), at radii within a factor of 1.5. Returns, for each cell, the
-    index into the list of radii and the pixel."""
-    reach = np.radians(min(MATCH_SHARE_OF_RADIUS * radius_deg, MATCH_MOST_DEG))
+def match_cells(nside, centre, size_deg, sizes=shapes.RADII):
+    """The cells where a candidate would count as finding a pattern of this size centred here: pixels within half
+    the size of the centre (never more than 5 degrees), at filters whose own size is within a factor of 1.5 of it.
+    Where no filter is within the factor, the nearest one counts. `sizes` are the sizes the method's filters are
+    tuned to. Returns, for each cell, the index of the filter and the pixel."""
+    reach = np.radians(min(MATCH_SHARE_OF_RADIUS * size_deg, MATCH_MOST_DEG))
     pix = hp.query_disc(nside, centre, reach, inclusive=False)
     if pix.size == 0:
         pix = np.array([hp.vec2pix(nside, *centre)])
-    sizes = [i for i, r in enumerate(shapes.RADII) if radius_deg / SIZE_FACTOR - 1e-9 <= r <= radius_deg * SIZE_FACTOR + 1e-9]
-    return np.repeat(sizes, pix.size), np.tile(pix, len(sizes))
+    which = [i for i, r in enumerate(sizes) if size_deg / SIZE_FACTOR - 1e-9 <= r <= size_deg * SIZE_FACTOR + 1e-9]
+    if not which:
+        which = [int(np.argmin(np.abs(np.log(np.asarray(sizes) / size_deg))))]
+    return np.repeat(which, pix.size), np.tile(pix, len(which))
 
 
 class Planted:
@@ -238,9 +265,9 @@ class Planted:
         self.size, self.pix, self.gain, self.away, self.count = [size], [pix], [gain], [away], list(count)
         return self.close()
 
-    def add(self, search, alm, centre, radius_deg, sigma, searched):
-        """Add one pattern (its waves, as a pattern of strength +1) to the set."""
-        size, pix = match_cells(search.nside, centre, radius_deg)
+    def add(self, search, alm, centre, size_deg, sigma, searched):
+        """Add one pattern of this size (its waves, as a pattern of strength +1) to the set."""
+        size, pix = match_cells(search.nside, centre, size_deg, search.sizes)
         gain = np.empty(size.size)
         for s in np.unique(size):
             here = size == s
@@ -259,11 +286,20 @@ class Planted:
         self.owner = np.repeat(np.arange(self.count.size), self.count)
         return self
 
+    def cell_needs(self, z, threshold, signs):
+        """For one empty sky's standard scores `z` (11, pixels): at every cell of every pattern, the strength at
+        which that cell alone would find its pattern."""
+        return strength_to_find(threshold, signs[self.owner], z[self.size, self.pix], self.gain)
+
+    def least(self, need):
+        """The least of the cells' strengths, pattern by pattern."""
+        return np.minimum.reduceat(need, self.starts)
+
     def strengths(self, z, threshold, signs):
         """For one empty sky's standard scores `z` (11, pixels): the strength at which each pattern is first found,
         and the cell where that happens (an index into this set's cells)."""
-        need = strength_to_find(threshold, signs[self.owner], z[self.size, self.pix], self.gain)
-        least = np.minimum.reduceat(need, self.starts)
+        need = self.cell_needs(z, threshold, signs)
+        least = self.least(need)
         first = np.full(self.count.size, -1)
         hit = np.flatnonzero(need == least[self.owner])
         first[self.owner[hit][::-1]] = hit[::-1]            # the first cell of each pattern that attains the least
