@@ -606,3 +606,214 @@ told what I would do about the two things stage 2 has to settle (take a pattern'
 has fallen to half its central value; call a pattern clear by the share of the oracle's own weights that fall on
 kept sky) and gave the go without objecting. That is not the same as his choosing them: they go into stage 2 as my
 choices, his to overrule.
+
+## D6 — Stage 2, the first look at the methods: one bank of matched filters does nearly everything, and agreement between methods does not find more
+
+**Date:** 2026-11-27  
+**Why:** the owner's go for stage 2 (D5). The plan's words for it: a first look at methods M0 to M5 on six shapes and
+eleven sizes at low resolution, on a few hundred skies; nothing is claimed; it chooses what stage 3 registers.
+
+**None of this is a registered result.** Everything here is on building seeds (below 10,000), and the design was
+changed once in the light of what the first look showed. What it found is written down so that stage 3 can test it
+on seeds nobody has looked at.
+
+### What was done
+
+- **The look's plan was written before any code** (`docs/prereg/stage2-look.md`, ee61788), and what changed after
+  look 1 is written into it.
+- **Built** (`cmb_analysis/methods.py`, and more in `harness.py`): the ring contrast, the Mexican hat, the needlet,
+  the matched filter for each of the six shapes, the edge finder; rules that ask two or three methods to agree at
+  the same cell; rules that take whichever of several methods finds a pattern. 79 tests.
+- **Two looks, both on pods,** because other sessions' jobs held this machine. The owner confirmed the cost before
+  the first launch, and before the second allowed pods of the same kind for stage 2 up to $1 in all. Look 1 cost
+  $0.09 (two slow hosts given back within a minute, then 32 minutes of a good one). Look 2 cost about $0.15 (58
+  minutes). Stage 2's pods so far: $0.24. `cloud/` holds the scripts; both good pods gave the same bits as this
+  machine for the test sky.
+- **Look 2's sizes:** 400 skies for the spreads, 1,000 for the thresholds, 300 for planting, 60 places, all 66
+  kinds at each. Results: `docs/data/stage2/look2/`. Look 1's are in `look1/`.
+
+### Two scoring choices, mine, his to overrule
+
+1. **A pattern's size is the radius at which it has fallen to half its central value** (R for the disks, 0.71 R for
+   a small ramp, 0.59 R for the bump), and each filter reports the size it is tuned to in the same currency.
+2. **How clear a pattern is, is the oracle's answer to it with the mask.** Stage 1's saved numbers show the mask's
+   cost to the oracle is 1 over the square root of that answer, within a few percent, from 0.1 to 1. Classes as
+   before: not hidden means an answer of 0.70 or more.
+
+### A fault of mine in look 1
+
+I changed how a pattern is called hidden and left the old rule for which cells are searched. They do not fit: 21 to
+36% of the not-hidden patterns at 45° and 60° lay where no method looked. Look 1's numbers at those radii are not
+used. In look 2 a method searches a cell if a pattern of the kind its filter is tuned to, centred there, would not
+be hidden from it. Everything below is look 2.
+
+### What the look found
+
+**1. Searching costs a factor of 2.5 to 2.9, at every size.** The mark is the matched filter for the right shape,
+searched over every place and radius under one threshold. Its half-found strength, in floors, over patterns not
+hidden:
+
+| shape | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| disk | 5.7 | 5.6 | 5.7 | 5.7 | 5.8 | 5.9 | 5.8 | 5.9 | 6.3 | 6.3 | 6.1 |
+| edge025 | 5.7 | 5.6 | 5.7 | 5.7 | 5.7 | 5.9 | 5.8 | 5.8 | 6.3 | 6.2 | 6.1 |
+| edge1 | 5.4 | 5.4 | 5.5 | 5.4 | 5.6 | 5.7 | 5.6 | 5.7 | 6.0 | 6.0 | 5.9 |
+| edge3 | 5.0 | 5.0 | 5.0 | 5.0 | 5.2 | 5.3 | 5.2 | 5.2 | 5.5 | 5.5 | 5.4 |
+| ramp | 5.3 | 5.1 | 5.1 | 5.1 | 5.1 | 5.3 | 5.2 | 5.2 | 5.3 | 5.4 | 5.4 |
+| bump | 5.1 | 4.9 | 4.9 | 4.9 | 4.9 | 5.0 | 5.0 | 5.0 | 5.0 | 5.2 | 5.4 |
+
+The oracle, told the place, the shape and the size, needs 2.0 to 2.2. The mark needs 2.46 to 2.86 times that: 2.8 for the
+sharp disks, 2.5 for the smooth shapes, the same from 2° to 90°.
+
+**2. Not knowing the shape costs little.** All six matched filters together under one threshold ("M4 for any
+shape") need 5.3 to 6.3 floors: 0 to 10% more than the filter for the right shape. Two filters (the 1° edge and the
+ramp) stay within 20%. The two simplest methods taken together (the Mexican hat and the edge finder) stay within
+16% for the sharp disk, the 1° edge and the bump, and are 8 to 35% off for the ramp and the disk blurred by 3°.
+
+**3. Each simple method is nearly the matched filter for one family of shapes, and poor for the other.** Half-found
+strength over the mark's, as the geometric mean over the eleven radii (1.00 is the mark; "never" means that at
+some radius more than half of the patterns are never found):
+
+| method or rule | disk | edge025 | edge1 | edge3 | ramp | bump |
+|---|---|---|---|---|---|---|
+| M0 disk average | 2.83 | 2.80 | 2.50 | 2.05 | 1.41 | 1.19 |
+| M1 ring contrast | 1.80 | 1.78 | 1.62 | 1.45 | 1.11 | 1.12 |
+| M2 Mexican hat | 2.68 | 2.64 | 2.34 | 1.93 | 1.08 | 1.01 |
+| M3 needlet | never | never | never | never | 1.13 | 1.13 |
+| M5 edge finder | 1.05 | 1.05 | 1.04 | 1.32 | 1.99 | 1.92 |
+| M4 for the disk | 1.00 | 1.00 | 1.04 | 1.22 | 1.82 | 1.75 |
+| M4 for the 1° edge | 1.03 | 1.02 | 1.00 | 1.11 | 1.65 | 1.59 |
+| M4 for the 3° edge | 1.19 | 1.18 | 1.06 | 1.00 | 1.42 | 1.34 |
+| M4 for the ramp | 3.13 | 3.09 | 2.74 | 2.32 | 1.00 | 1.06 |
+| M4 for the bump | never | never | never | never | 1.11 | 1.00 |
+| **M4 for any shape** (all six, one threshold) | 1.01 | 1.01 | 1.02 | 1.08 | 1.07 | 1.09 |
+| M4 for the 1° edge or the ramp | 1.04 | 1.03 | 1.01 | 1.10 | 1.05 | 1.12 |
+| Mexican hat or edge finder | 1.05 | 1.05 | 1.04 | 1.25 | 1.19 | 1.11 |
+| agreement: ring contrast and edge finder | 1.73 | 1.71 | 1.57 | 1.48 | 1.72 | 1.66 |
+| agreement: Mexican hat and edge finder | 2.57 | 2.53 | 2.25 | 1.94 | 1.59 | 1.53 |
+| agreement: disk average and Mexican hat | 3.05 | 3.01 | 2.68 | 2.19 | 1.28 | 1.08 |
+| agreement: three bands of M4 for the 1° edge | 1.21 | 1.19 | 1.14 | 2.24 | 4.31 | 4.95 |
+| agreement: three bands of M4 for the bump | never | never | never | never | never | 1.19 |
+
+- **The edge finder** is within 3 to 6% of the mark for the sharp disk and the 1° edge at every radius. It is the
+  matched filter for a disk in all but name.
+- **The Mexican hat** is within 5% of the mark for the bump at every radius, and within 15% for the ramp.
+- **The ring contrast** matches the mark for disks of 2° and 3° and falls away above (3 to 4 times at 45° and 60°).
+- **The plain disk average** is 1.4 to 8 times the mark on disks. On bumps of 30° and more it is level with the
+  mark (0.93 to 1.01).
+- **The needlet** is a slightly worse Mexican hat, and blind at 90°. I would drop it.
+- **The disk and the disk blurred by 0.25° are one shape at this resolution.** Their filters give the same numbers
+  to two figures. They part only in finer detail, which is stage 4's.
+
+**4. Agreement between methods does not find more.** Each rule asks its members to reach a common threshold at the
+same cell with the same sign, and that threshold is set so that 1 empty sky in 20 has any such cell.
+
+- **Across levels of detail** (the matched filter split into three bands of equal information, all three to agree):
+  11 to 18% worse than the plain matched filter for the 1° edge, 5 to 21% worse for the bump up to 60°.
+- **A blob method with an edge method:** level with the mark for disks of 2° and 3°, where the two read the same
+  thing anyway, and worse everywhere else, up to several times.
+- **The best agreement rule against the mark, kind by kind,** is ahead by more than 3% in two places only: the 1°
+  edge at 2° (6%), and bumps of 30° and more (9 to 14%, the disk average with the Mexican hat). The second is the
+  threshold at work and not the agreement: see point 6.
+
+This is what theory says and I should have said so in the plan. For a pattern of known shape in a Gaussian sky,
+the matched filter's score holds everything the map has to say about whether the pattern is there. A chance
+fluctuation that scores as high looks, band by band, just like a real pattern. The plan's line that the band check
+"separates a pattern from a fluctuation" is wrong for the sky's own fluctuations. Agreement can still earn its
+place against what these simulated skies leave out (leftover Galaxy, point sources, a wrong shape), and that
+cannot be shown on them.
+
+**5. Methods of one family agree by themselves, so their agreeing verifies nothing.** How alike two methods' scores
+are at the same cell on empty skies (1 the same, 0 unrelated), by radius (90° was not measured: the needlet
+searches nothing there, and only cells that all seven methods search were counted):
+
+| pair | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° |
+|---|---|---|---|---|---|---|---|---|---|---|
+| edge finder and M4 for the 1° edge | 0.99 | 0.97 | 0.96 | 0.96 | 0.96 | 0.96 | 0.96 | 0.96 | 0.96 | 0.96 |
+| Mexican hat and M4 for the bump | 0.98 | 0.97 | 0.94 | 0.92 | 0.90 | 0.88 | 0.88 | 0.88 | 0.88 | 0.87 |
+| Mexican hat and needlet | 0.94 | 0.93 | 0.91 | 0.90 | 0.89 | 0.88 | 0.88 | 0.90 | 0.96 | 0.95 |
+| ring contrast and Mexican hat | 0.90 | 0.88 | 0.88 | 0.89 | 0.90 | 0.91 | 0.92 | 0.94 | 0.92 | 0.90 |
+| disk average and Mexican hat | 0.55 | 0.57 | 0.61 | 0.66 | 0.72 | 0.80 | 0.85 | 0.90 | 0.90 | 0.84 |
+| Mexican hat and edge finder (a blob method and an edge method) | 0.90 | 0.74 | 0.54 | 0.45 | 0.37 | 0.31 | 0.28 | 0.23 | 0.17 | 0.12 |
+| disk average and edge finder | 0.51 | 0.44 | 0.36 | 0.33 | 0.30 | 0.28 | 0.27 | 0.26 | 0.22 | 0.19 |
+
+The edge finder and the matched filter for an edge are one method. So are the Mexican hat, the needlet, the ring
+contrast and the matched filter for a bump. A blob method and an edge method read the same fluctuations at 2°
+(0.90) and little-related ones from 20° up (under 0.3). There their agreeing would mean something, but a pattern
+has to be several times stronger than the best single method needs before both see it (point 4).
+
+**6. How the false-alarm allowance is spread over sizes matters for large smooth patterns, and is the owner's
+choice.** The plan gives a method one threshold over every place and size. Look 2 also scored every method with a
+threshold for each radius (that radius's own 1-in-20 level, all raised by one factor so that 1 empty sky in 20
+still reaches any of them).
+
+- For the edge filters it changes nothing: their threshold comes out the same at every radius (5.4 to 5.7),
+  because an edge filter has as many separate places to look at 60° as at 2°.
+- For the smooth-shape filters the level falls with size (the bump's from 5.7 at 2° to 3.5 at 90°), and one
+  threshold makes a large pattern clear a bar set by the small ones. Shared out by radius, the matched filter for
+  a bump needs 17% less strength at 30°, 27% less at 60° and 32% less at 90°, and 10% more at 2°.
+- With one threshold the plain disk average beat the matched filter for a bump at 45° and 60° (by 6 to 7%). It did
+  not read the sky better; its one threshold was lower (4.68 against 5.15). Shared out by radius, the matched
+  filter is ahead again. So the mark is the best single test at one cell and not a bound on a search: the look's
+  plan said otherwise and is corrected.
+
+**7. What the bank of matched filters can find, in µK.** "M4 for any shape" with its thresholds shared out by
+radius, half-found strength over patterns not hidden:
+
+| shape | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| disk | 182 | 144 | 110 | 93 | 78 | 66 | 56 | 46 | 43 | 38 | 34 |
+| edge025 | 185 | 146 | 111 | 94 | 79 | 67 | 56 | 47 | 43 | 39 | 35 |
+| edge1 | 217 | 167 | 126 | 106 | 90 | 75 | 64 | 53 | 49 | 44 | 39 |
+| edge3 | 380 | 240 | 164 | 136 | 116 | 96 | 82 | 68 | 63 | 58 | 52 |
+| ramp | 293 | 236 | 194 | 176 | 165 | 158 | 153 | 149 | 154 | 169 | 237 |
+| bump | 356 | 291 | 241 | 221 | 206 | 196 | 191 | 189 | 194 | 211 | 314 |
+
+That is 2.6 to 3.1 times the oracle for the edged shapes and 1.8 to 3.0 times for the smooth ones. These are for the
+low setting (multipoles up to 256), where the sharp disk keeps 6% of its information; stage 4 is where a sharp
+edge would show its advantage.
+
+### Corrections to what was said before
+
+- **The plan, "What agreement between methods can and cannot tell us":** agreement across levels of detail does not
+  separate a pattern from a chance fluctuation of the sky. It is a check against what the simulated skies leave
+  out, and belongs with the checks on a real-sky candidate, not among the detection methods.
+- **The look's plan, §1:** the matched filter for the right shape, searched, is not the best a search can do
+  (point 6).
+- **D5, "what the baseline's numbers suggest":** both points stand. The disk average is within a few percent of the
+  mark for large bumps, and a factor of 1.7 to 4.3 behind it on sharp disks (8 at 60°).
+
+### What the look hands to stage 3: a proposal
+
+Stage 3 is the registered run on fresh seeds. I propose it registers these, with the bars set by rule from look 2
+and a pilot:
+
+1. **One method goes forward: the bank of matched filters, any shape.** Predicted: within 10% of the filter for
+   the right shape for every kind.
+2. **Searching costs 2.4 to 3.0 times the oracle** for the right-shape filter at every kind.
+3. **The edge finder is within 8% of the mark** for the disk and the 1° edge at every radius; **the Mexican hat
+   within 6%** for the bump. They stay in as independent builds that check the bank, as the plan meant M5 to.
+4. **Agreement does not find more:** the three-band rule is worse than the plain matched filter for its own shape
+   at every radius, and no agreement rule beats the best single method by more than a stated margin anywhere,
+   with every rule's thresholds spread over sizes the same way.
+5. **Dropped:** the needlet; the 0.25° edge as a separate filter at this setting.
+6. Sizes as stage 1's (2,000 skies a set, 200 places), about three hours of one core. On a pod that is about
+   $0.50, and a quarter-size pilot first about $0.15.
+
+### For the owner
+
+Stage 2 ends here, for his go or stop. Five things are his.
+
+1. **How the false-alarm allowance is spread over sizes.** One threshold for all radii (the plan's wording), or
+   shared out by radius. Shared out, the bank needs about 5% more strength for edged shapes and up to 35% less for
+   large smooth ones. He is after patterns the size of the sky, so I recommend sharing it out. It has to be
+   settled before stage 3 registers anything, because every comparison rests on it.
+2. **Whether agreement stays a detection method.** I recommend not: one bank of filters to detect, the checks
+   across independent data (four cleaned maps, half missions, frequencies, WMAP) to verify, and the comparison of
+   edge and blob filters only to say what shape a found pattern has.
+3. **The two scoring choices above.**
+4. **Stage 3 as proposed,** and whether its runs go to a pod (about $0.65 with the pilot) or wait their turn here.
+5. **Merging `stage2` into `main`.**
+
+**Impact:** `docs/prereg/stage2-look.md`, `docs/data/stage2/look1/` and `look2/`, `cmb_analysis/methods.py`, the
+searching and agreement code in `harness.py`, `cloud/`, `experiments/stage2.py`. Nothing of stage 3 is built.

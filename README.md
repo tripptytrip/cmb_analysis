@@ -26,7 +26,8 @@ of the check's own tests by one sky; the miss was diagnosed, the preregistration
 on fresh seeds, and both runs are on record. The owner accepted it and gave the go for stage 1 (the harness, the
 baseline and the ceiling). Stage 1 has passed too (D4, D5): on the one case that can be worked out beforehand, the
 harness measures what the floor predicts, to within 0.6% on a whole sky and 4% with the mask. The owner accepted
-it and gave the go for stage 2, the first look at the methods, which is in hand on branch `stage2`.
+it. Stage 2, the first look at the methods, is done on branch `stage2` (D6): it claims nothing, and proposes what
+stage 3 registers. It waits for the owner's go.
 
 ## Setting up
 
