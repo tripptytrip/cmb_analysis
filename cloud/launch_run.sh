@@ -17,7 +17,7 @@ MAX_RATE=$3
 shift 3
 [ "${1:-}" = "--" ] && shift
 COMMAND=("$@")
-NAME=${NAME:?the run's name}
+NAME=${NAME:?the name of the run}                                       # no apostrophe in these: it would open a quote
 OUTDIR=${OUTDIR:?the results folder, relative to the repository}
 MUST=${MUST:-}
 EXTRA=${EXTRA:-}
