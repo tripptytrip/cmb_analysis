@@ -1,0 +1,60 @@
+{
+ "commit": "ec3deae00ad753f1d9c43ca621ac82f481d98368",
+ "dirty": false,
+ "settings": {
+  "setting": {
+   "source": "base",
+   "top": 256,
+   "grid": 128
+  },
+  "sizes": {
+   "A": [
+    1,
+    500
+   ],
+   "B": [
+    1001,
+    1500
+   ],
+   "C": [
+    2001,
+    2500
+   ],
+   "places_seed": 11,
+   "places": 100,
+   "whole_places": 30,
+   "checks_seed": 12,
+   "checks": 30
+  },
+  "within": [
+   0.9,
+   1.1
+  ],
+  "least_clear_places": 20
+ },
+ "seeds": {
+  "A": [
+   1,
+   500
+  ],
+  "B": [
+   1001,
+   1500
+  ],
+  "C": [
+   2001,
+   2500
+  ],
+  "places": 11,
+  "checks": 12
+ },
+ "command": "/home/michael/Documents/dev/cmb-collisions/experiments/stage1.py pilot",
+ "python": "3.12.3",
+ "numpy": "2.5.5",
+ "healpy": "1.20.1",
+ "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "wall_seconds": 278.5,
+ "written": "2026-11-26T19:05:47Z",
+ "registered": false
+}

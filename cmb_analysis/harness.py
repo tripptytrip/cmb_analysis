@@ -1,0 +1,270 @@
+"""The harness: plants round patterns in empty skies and measures how strong one must be for a method to find it
+(docs/plan.md, "Scoring"; docs/prereg/stage1.md).
+
+Everything a method here does to a map is linear: its score for an empty sky with a pattern added is its score for
+the empty sky plus the strength times its score for the pattern alone. So each empty sky and each pattern is put
+through a method once, and for every pair the harness works out the exact strength at which that pattern in that
+sky would first be found. The strength at which half of the pairs are found is the median of those.
+
+Two methods live here: the oracle (the matched filter told the true shape, size and place, which is the ceiling)
+and the disk average searched over every place and size (the baseline).
+"""
+from functools import lru_cache
+from typing import NamedTuple
+
+import numpy as np
+import healpy as hp
+
+from . import floor, inputs, points, rng, shapes, skies, working
+
+TWO_SIDED_1_IN_20 = 1.959963984540054      # a Gaussian score beyond this, either way, 1 time in 20
+FALSE_ALARMS = 0.05                        # 1 empty sky in 20 gives any candidate at all
+MATCH_SHARE_OF_RADIUS = 0.5                # a candidate matches within half a radius of the true centre,
+MATCH_MOST_DEG = 5.0                       # never more than 5 degrees away,
+SIZE_FACTOR = 1.5                          # with a size within a factor of 1.5
+CLEAR_SHARE = 0.7                          # a disk is searched, and a pattern counted with the rest, if this much is kept
+TABLE_STEP_DEG = 0.005                     # the step of the table a pattern is drawn from
+
+PAIRS = [(shape, radius) for shape in shapes.SHAPES for radius in shapes.RADII]      # the 66 kinds of pattern
+
+
+class Setting(NamedTuple):
+    """Which waves the methods read, and where they give their scores."""
+    source: str        # the working map whose waves are read
+    top: int           # the highest multipole read
+    grid: int          # the Nside of the grid on which a searching method gives its scores
+
+
+# Low resolution: the masked base map's waves up to its own Nside (above that the cut at the mask's edge leaks into
+# the waves), scored on the coarsest grid that samples them.
+LOW = Setting(source="base", top=256, grid=128)
+
+
+# ---------------------------------------------------------------- places
+
+def places(seed, count):
+    """`count` places spread evenly at random over the sphere, as unit vectors, and a sign for each (+1, -1, +1...)."""
+    gen = rng.stream(seed, "places")
+    z = gen.uniform(-1.0, 1.0, count)
+    phi = gen.uniform(0.0, 2.0 * np.pi, count)
+    s = np.sqrt(1.0 - z * z)
+    return np.column_stack([s * np.cos(phi), s * np.sin(phi), z]), np.where(np.arange(count) % 2 == 0, 1.0, -1.0)
+
+
+@lru_cache(maxsize=None)
+def pixel_vectors(nside):
+    return np.ascontiguousarray(np.array(hp.pix2vec(nside, np.arange(hp.nside2npix(nside)))).T)
+
+
+# ---------------------------------------------------------------- waves of skies and of patterns
+
+def cut(alm, lmax_in, lmax_out):
+    return alm if lmax_in == lmax_out else hp.resize_alm(alm, lmax_in, lmax_in, lmax_out, lmax_out)
+
+
+def map_waves(m, setting):
+    """A map's waves, up to the highest multipole the methods read."""
+    lmax = working.lmax_of(working.PAIRS[setting.source][0])
+    return cut(working.waves(m, lmax), lmax, setting.top)
+
+
+def sky_map(seed, name, whole):
+    """The working map `name` of this seed's empty sky: whole, or masked the way a real sky is."""
+    if whole:
+        return skies.whole_sky(seed, name)
+    base = skies.empty_sky(seed)
+    return base if name == "base" else working.to_coarse(base, name, inputs.masks()[name]["keep"])
+
+
+def mask_like_a_sky(whole_base_map):
+    """What the base mask does to a whole base map: weakened by the mask's share, cut, and the average of what is
+    kept taken away. The same steps as `skies.empty_sky`."""
+    m = inputs.masks()["base"]
+    return working.masked(whole_base_map * m["share"], m["keep"])
+
+
+def both_maps(seed):
+    """This seed's empty sky on the base grid, whole and masked, from one draw."""
+    whole = skies.whole_sky(seed, "base")
+    return whole, mask_like_a_sky(whole)
+
+
+@lru_cache(maxsize=None)
+def shown_table(shape, radius_deg, name):
+    """A pattern of strength 1 as the working map `name` would show it on a whole sky, as a function of the angle
+    from its centre: the angles (radians) and the values."""
+    theta = np.radians(np.arange(0.0, 180.0 + TABLE_STEP_DEG / 2, TABLE_STEP_DEG))
+    return theta, shapes.synthesis(floor.template(shape, radius_deg, name), theta)
+
+
+def draw(shape, radius_deg, centre, name):
+    """The map of a pattern of strength 1 centred at the unit vector `centre`, as the working map `name` would show
+    it on a whole sky."""
+    theta, values = shown_table(shape, radius_deg, name)
+    cosine = np.clip(pixel_vectors(working.PAIRS[name][0]) @ np.asarray(centre, dtype=np.float64), -1.0, 1.0)
+    return np.interp(np.arccos(cosine), theta, values)
+
+
+def pattern_map(shape, radius_deg, centre, name, whole):
+    """The working map `name` of a pattern of strength 1 alone: whole, or masked the way a real sky is (drawn on
+    the base, weakened by the mask's share, masked, brought down)."""
+    if whole:
+        return draw(shape, radius_deg, centre, name)
+    base = mask_like_a_sky(draw(shape, radius_deg, centre, "base"))
+    return base if name == "base" else working.to_coarse(base, name, inputs.masks()[name]["keep"])
+
+
+# ---------------------------------------------------------------- filters
+
+def matched_filter(shape, radius_deg, setting, total=None):
+    """The matched filter for this pattern, as one number per multipole (0 to the top), scaled so that on a whole
+    sky a pattern of strength 1 at the place read gives 1. `total` is what the map holds at each multipole; left
+    out, it is the whole-sky strength."""
+    name, top = setting.source, setting.top
+    t = floor.template(shape, radius_deg, name)[: top + 1]
+    total = floor.whole_sky_strength(name) if total is None else np.asarray(total)
+    k = np.zeros(top + 1)
+    k[2:] = t[2:] / total[2: top + 1]
+    ell = np.arange(top + 1)
+    return k / np.sum((2 * ell + 1) / (4 * np.pi) * t * k)
+
+
+def disk_filter(radius_deg, setting):
+    """The plain average over a disk of this radius, as one number per multipole (0 to the top)."""
+    return shapes.disk_transform(radius_deg, setting.top) / (2 * np.pi * (1.0 - np.cos(np.radians(radius_deg))))
+
+
+@lru_cache(maxsize=None)
+def keep_waves(setting):
+    """The waves of the mask itself (1 where kept, 0 where masked)."""
+    return map_waves(inputs.masks()[setting.source]["keep"].astype(np.float64), setting)
+
+
+# ---------------------------------------------------------------- the oracle: the ceiling
+
+class Oracle:
+    """The matched filter told the true shape, size and place, read exactly at that place."""
+
+    def __init__(self, setting, vectors, total=None):
+        self.setting = setting
+        self.rings = points.Rings(setting.top, vectors)
+        self.filters = np.array([matched_filter(shape, radius, setting, total) for shape, radius in PAIRS])  # (66, top+1)
+        self.disks = np.array([disk_filter(radius, setting) for radius in shapes.RADII])                      # (11, top+1)
+
+    def scores(self, alm, rows=None):
+        """Every filter's output at every place (or the chosen rows of places): an array (places, 66)."""
+        return self.rings.spectra(alm, rows) @ self.filters.T
+
+    def response(self, alm, place, kind):
+        """One filter's output at one place."""
+        return float(self.rings.spectra(alm, rows=[place])[0] @ self.filters[kind])
+
+    def clear(self, whole=False):
+        """For every place and radius, the share of the disk there that the working mask keeps: (places, 11)."""
+        if whole:
+            return np.ones((self.rings.re.shape[0], len(shapes.RADII)))
+        return self.rings.spectra(keep_waves(self.setting)) @ self.disks.T
+
+
+def strength_to_find(threshold, sign, score, gain):
+    """The strength at which a pattern is first found, where a pattern of strength A moves the score to
+    score + A * sign * gain, and found means sign * score reaching the threshold. Infinite if the gain is not
+    positive; zero or less if the empty sky already passes there.
+
+    One simplification: where the gain is not positive and the empty sky already passes by chance, the pattern
+    would count as found until it grew strong enough to undo that. Such a cell is treated as never finding it. At
+    the thresholds used this touches about one pair in a hundred thousand."""
+    gain = np.asarray(gain, dtype=np.float64)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        need = (threshold - sign * score) / gain
+    return np.where(gain > 0, need, np.inf)
+
+
+# ---------------------------------------------------------------- searching: a score at every place and size
+
+class Search:
+    """A method that gives a score at every pixel of the grid for every radius of the list, by multiplying each
+    multipole of the map by one number per radius. The baseline, the plain disk average, is `Search.disks`."""
+
+    def __init__(self, setting, kernels):
+        self.setting = setting
+        self.nside = setting.grid
+        self.top = setting.top
+        self.kernels = list(kernels)                       # one per radius of shapes.RADII
+
+    @classmethod
+    def disks(cls, setting):
+        return cls(setting, [disk_filter(radius, setting) for radius in shapes.RADII])
+
+    def one(self, alm, size):
+        return hp.alm2map(hp.almxfl(alm, self.kernels[size]), self.nside, lmax=self.top)
+
+    def maps(self, alm):
+        """The method's output for a map with these waves, at every radius: an array (11, pixels)."""
+        return np.array([self.one(alm, size) for size in range(len(self.kernels))])
+
+
+def searched_cells(setting, whole=False):
+    """Which pixels are searched at each radius: those whose disk is at least CLEAR_SHARE kept. (11, pixels)."""
+    disks = Search.disks(setting)
+    if whole:
+        return np.ones((len(disks.kernels), hp.nside2npix(disks.nside)), dtype=bool)
+    return disks.maps(keep_waves(setting)) >= CLEAR_SHARE
+
+
+def match_cells(nside, centre, radius_deg):
+    """The cells where a candidate would count as finding a pattern of this radius centred here: pixels within half
+    a radius of the centre (never more than 5 degrees), at radii within a factor of 1.5. Returns, for each cell, the
+    index into the list of radii and the pixel."""
+    reach = np.radians(min(MATCH_SHARE_OF_RADIUS * radius_deg, MATCH_MOST_DEG))
+    pix = hp.query_disc(nside, centre, reach, inclusive=False)
+    if pix.size == 0:
+        pix = np.array([hp.vec2pix(nside, *centre)])
+    sizes = [i for i, r in enumerate(shapes.RADII) if radius_deg / SIZE_FACTOR - 1e-9 <= r <= radius_deg * SIZE_FACTOR + 1e-9]
+    return np.repeat(sizes, pix.size), np.tile(pix, len(sizes))
+
+
+class Planted:
+    """Everything a search needs to know about a set of planted patterns: for each, the cells where a candidate
+    would count, and how much a pattern of strength 1 moves the standard score there."""
+
+    def __init__(self):
+        self.size, self.pix, self.gain, self.away, self.count = [], [], [], [], []
+
+    @classmethod
+    def from_arrays(cls, size, pix, gain, away, count):
+        """A closed set rebuilt from the arrays of one that was saved."""
+        self = cls()
+        self.size, self.pix, self.gain, self.away, self.count = [size], [pix], [gain], [away], list(count)
+        return self.close()
+
+    def add(self, search, alm, centre, radius_deg, sigma, searched):
+        """Add one pattern (its waves, as a pattern of strength +1) to the set."""
+        size, pix = match_cells(search.nside, centre, radius_deg)
+        gain = np.empty(size.size)
+        for s in np.unique(size):
+            here = size == s
+            gain[here] = search.one(alm, s)[pix[here]] / sigma[s, pix[here]]
+        ok = searched[size, pix]
+        away = np.degrees(np.arccos(np.clip(pixel_vectors(search.nside)[pix] @ np.asarray(centre), -1.0, 1.0)))
+        if not ok.any():                                    # nowhere to be found: one cell that can never pass
+            size, pix, gain, away, ok = size[:1], pix[:1], np.zeros(1), away[:1], np.ones(1, dtype=bool)
+        self.size.append(size[ok]); self.pix.append(pix[ok]); self.gain.append(gain[ok]); self.away.append(away[ok])
+        self.count.append(int(ok.sum()))
+
+    def close(self):
+        self.size, self.pix, self.gain, self.away = (np.concatenate(x) for x in (self.size, self.pix, self.gain, self.away))
+        self.count = np.array(self.count)
+        self.starts = np.concatenate([[0], np.cumsum(self.count)[:-1]])
+        self.owner = np.repeat(np.arange(self.count.size), self.count)
+        return self
+
+    def strengths(self, z, threshold, signs):
+        """For one empty sky's standard scores `z` (11, pixels): the strength at which each pattern is first found,
+        and the cell where that happens (an index into this set's cells)."""
+        need = strength_to_find(threshold, signs[self.owner], z[self.size, self.pix], self.gain)
+        least = np.minimum.reduceat(need, self.starts)
+        first = np.full(self.count.size, -1)
+        hit = np.flatnonzero(need == least[self.owner])
+        first[self.owner[hit][::-1]] = hit[::-1]            # the first cell of each pattern that attains the least
+        return least, first

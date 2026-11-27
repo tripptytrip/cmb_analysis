@@ -30,6 +30,8 @@ def test_first_values_are_pinned():
     # If these change, every recorded result changes with them.
     assert rng.stream(1, "sky").standard_normal(3).tolist() == pytest.approx(PINNED["sky"], abs=0, rel=0)
     assert rng.stream(1, "noise").standard_normal(3).tolist() == pytest.approx(PINNED["noise"], abs=0, rel=0)
+    assert rng.stream(1, "places").standard_normal(3).tolist() == pytest.approx(PINNED["places"], abs=0, rel=0)
+    assert rng.stream(1, "checks").standard_normal(3).tolist() == pytest.approx(PINNED["checks"], abs=0, rel=0)
 
 
 def test_unknown_stream_is_refused():
@@ -40,4 +42,6 @@ def test_unknown_stream_is_refused():
 PINNED = {
     "sky": [0.3113473652762874, -0.10550283467144678, -0.6243472614474366],
     "noise": [-0.08238277655515036, 2.4051824549848133, -0.5176601843040799],
+    "places": [0.457553251656304, 0.021384601753519878, 0.472058032566956],
+    "checks": [-0.49735495989883344, 0.18087227241858617, -0.4848436734976867],
 }

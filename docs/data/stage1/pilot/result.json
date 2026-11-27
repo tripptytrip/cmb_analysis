@@ -1,0 +1,5844 @@
+{
+ "registered": false,
+ "passes": true,
+ "predictions": {
+  "P1": {
+   "held": true,
+   "kinds": 66,
+   "outside": [],
+   "least": 0.9753876618319699,
+   "most": 1.0304801195961182
+  },
+  "P2": {
+   "held": true,
+   "kinds_judged": 48,
+   "outside": [],
+   "least": 0.9867255616018482,
+   "most": 1.0393052153318185,
+   "radii_judged": [
+    2,
+    3,
+    5,
+    7,
+    10,
+    15,
+    20,
+    30
+   ]
+  },
+  "P3": {
+   "held": true,
+   "oracle_whole": {
+    "pairs": 30,
+    "not_found_just_under": 30,
+    "found_just_over": 30
+   },
+   "oracle_masked": {
+    "pairs": 30,
+    "not_found_just_under": 30,
+    "found_just_over": 30
+   },
+   "baseline": {
+    "pairs": 30,
+    "not_found_just_under": 30,
+    "found_just_over": 30
+   }
+  },
+  "P4": {
+   "held": true,
+   "oracle_whole": {
+    "mean": 0.05067070707070707,
+    "from_set_C": 0.0005141030056352461,
+    "from_set_A": 0.0003727894503811001,
+    "both": 0.0006350384828643352,
+    "band": [
+     0.04793622936810874,
+     0.052063770631891264
+    ],
+    "ok": true
+   },
+   "oracle_masked": {
+    "mean": 0.04980363636363636,
+    "from_set_C": 0.0004192832532784207,
+    "from_set_A": 0.00028982106830572344,
+    "both": 0.0005097005965403681,
+    "band": [
+     0.04834355688579241,
+     0.0516564431142076
+    ],
+    "ok": true
+   },
+   "baseline": {
+    "skies_reaching_threshold": 15,
+    "of": 500,
+    "band": [
+     8,
+     42
+    ],
+    "ok": true
+   }
+  },
+  "P5": {
+   "held": true,
+   "baseline_under_oracle": [],
+   "lowest_floors": 1.9117246881553944
+  }
+ },
+ "setting": {
+  "source": "base",
+  "top": 256,
+  "grid": 128
+ },
+ "skies": {
+  "A": [
+   1,
+   500
+  ],
+  "B": [
+   1001,
+   1500
+  ],
+  "C": [
+   2001,
+   2500
+  ]
+ },
+ "places": 100,
+ "whole_places": 30,
+ "threshold": 4.681365717220499,
+ "threshold_by_single_radius": [
+  4.632653841468411,
+  4.477316677518187,
+  4.137869907031237,
+  3.995087618940271,
+  3.8464626986844874,
+  3.6979985529497204,
+  3.5733863397382395,
+  3.5324956622431287,
+  3.2782487495411043,
+  3.252013553223673,
+  3.7086375985796405
+ ],
+ "pixels_searched": [
+  0.733734130859375,
+  0.7341257731119791,
+  0.7289530436197916,
+  0.7187143961588541,
+  0.7016550699869791,
+  0.6717987060546875,
+  0.6397755940755209,
+  0.5795237223307291,
+  0.5374196370442709,
+  0.6263834635416666,
+  1.0
+ ],
+ "baseline_spread_uK": [
+  53.04851595327311,
+  48.219568812136636,
+  42.617024812191715,
+  39.05430937796092,
+  35.11625097014508,
+  30.146828450547698,
+  26.220173569398177,
+  19.703399610508903,
+  12.18752343004498,
+  6.93861132334904,
+  2.368090879873808
+ ],
+ "clear_places_by_radius": {
+  "2": 63,
+  "3": 61,
+  "5": 52,
+  "7": 52,
+  "10": 50,
+  "15": 38,
+  "20": 34,
+  "30": 27,
+  "45": 11,
+  "60": 4,
+  "90": 0
+ },
+ "seconds": {
+  "C": 243.0,
+  "checks": 28.4,
+  "whole": 278.4
+ },
+ "table": [
+  {
+   "shape": "disk",
+   "radius": 2,
+   "floor_uK": 29.872611933115202,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9332976209815886,
+    "give_or_take": 0.015639288506469014,
+    "over_1.96": 0.9863944624652258
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 63,
+     "floors": 1.9625185772347515,
+     "give_or_take": 0.006546802516851677,
+     "over_1.96": 1.001303387569796
+    },
+    "mostly clear": {
+     "places": 6,
+     "floors": 2.0429973237592733,
+     "give_or_take": 0.022192823316458984,
+     "over_1.96": 1.0423647270430354
+    },
+    "partly hidden": {
+     "places": 5,
+     "floors": 2.19247653408228,
+     "give_or_take": 0.03304916649983921,
+     "over_1.96": 1.1186310316803039
+    },
+    "hidden": {
+     "places": 26,
+     "floors": 6883.398772359364,
+     "give_or_take": 64.55963768285376,
+     "over_1.96": 3512.00268303639
+    },
+    "not hidden": {
+     "places": 74,
+     "floors": 1.9827655924530498,
+     "give_or_take": 0.004633772813336816,
+     "over_1.96": 1.0116336871967302
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 63,
+     "floors": 9.674239854890232,
+     "give_or_take": 0.01768895275907787
+    },
+    "mostly clear": {
+     "places": 6,
+     "floors": 9.852002240148394,
+     "give_or_take": 0.04953233118408473
+    },
+    "partly hidden": {
+     "places": 5,
+     "floors": 9.741385348163602,
+     "give_or_take": 0.054423958545379104
+    },
+    "hidden": {
+     "places": 26,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 74,
+     "floors": 9.691651477440512,
+     "give_or_take": 0.009990468869074488
+    },
+    "found_at_floors": {
+     "2": 0.00021621621621621621,
+     "3": 0.0008648648648648649,
+     "4": 0.003918918918918919,
+     "5": 0.013972972972972973,
+     "6": 0.04162162162162162,
+     "8": 0.21616216216216216,
+     "12": 0.8623783783783784
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.09903097937403751,
+     "radius_smaller": 0.0,
+     "radius_right": 0.9999729729729729,
+     "radius_larger": 2.7027027027027027e-05
+    }
+   }
+  },
+  {
+   "shape": "disk",
+   "radius": 3,
+   "floor_uK": 23.919076443063755,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9478028200237922,
+    "give_or_take": 0.013772534728069106,
+    "over_1.96": 0.9937952102119286
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 61,
+     "floors": 1.9865880976920278,
+     "give_or_take": 0.00832443186986829,
+     "over_1.96": 1.0135839808088216
+    },
+    "mostly clear": {
+     "places": 9,
+     "floors": 2.13994689650508,
+     "give_or_take": 0.022802445606098922,
+     "over_1.96": 1.0918297037010416
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 2.2149736167172427,
+     "give_or_take": 0.03207110989240462,
+     "over_1.96": 1.1301093459822078
+    },
+    "hidden": {
+     "places": 24,
+     "floors": 966.035481597679,
+     "give_or_take": 39.18653060794362,
+     "over_1.96": 492.8843025778247
+    },
+    "not hidden": {
+     "places": 76,
+     "floors": 2.019407076935346,
+     "give_or_take": 0.008638195657492935,
+     "over_1.96": 1.0303286656612933
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 61,
+     "floors": 9.902289386679925,
+     "give_or_take": 0.018403694044943967
+    },
+    "mostly clear": {
+     "places": 9,
+     "floors": 10.037378978322268,
+     "give_or_take": 0.04354870683089193
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 10.325629792128362,
+     "give_or_take": 0.05333927331527097
+    },
+    "hidden": {
+     "places": 24,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 76,
+     "floors": 9.94574783510351,
+     "give_or_take": 0.014724426866298188
+    },
+    "found_at_floors": {
+     "2": 0.0003421052631578947,
+     "3": 0.001394736842105263,
+     "4": 0.005,
+     "5": 0.016394736842105264,
+     "6": 0.043394736842105264,
+     "8": 0.20194736842105263,
+     "12": 0.8152368421052631
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.28141409515653226,
+     "radius_smaller": 0.8835526315789474,
+     "radius_right": 0.11644736842105263,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "disk",
+   "radius": 5,
+   "floor_uK": 18.08042299866626,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9262860452155972,
+    "give_or_take": 0.007994126929926924,
+    "over_1.96": 0.9828170621551702
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 52,
+     "floors": 1.9741077946862677,
+     "give_or_take": 0.0078092678971728585,
+     "over_1.96": 1.0072163622687857
+    },
+    "mostly clear": {
+     "places": 13,
+     "floors": 2.0472593992613386,
+     "give_or_take": 0.00890201974151644,
+     "over_1.96": 1.0445392953186179
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 2.2860160916024714,
+     "give_or_take": 0.021240823064121932,
+     "over_1.96": 1.1663561726818834
+    },
+    "hidden": {
+     "places": 25,
+     "floors": 6.383272043537473,
+     "give_or_take": 0.038865311412749695,
+     "over_1.96": 3.2568312958237544
+    },
+    "not hidden": {
+     "places": 75,
+     "floors": 2.0182892392566525,
+     "give_or_take": 0.00787026473672043,
+     "over_1.96": 1.0297583298349666
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 52,
+     "floors": 12.109123099928743,
+     "give_or_take": 0.023264395148720626
+    },
+    "mostly clear": {
+     "places": 13,
+     "floors": 12.438079582579308,
+     "give_or_take": 0.037834059930603375
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 12.290927148270114,
+     "give_or_take": 0.05296431657918351
+    },
+    "hidden": {
+     "places": 25,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 75,
+     "floors": 12.192778046446543,
+     "give_or_take": 0.018828225102045182
+    },
+    "found_at_floors": {
+     "2": 8e-05,
+     "3": 0.00032,
+     "4": 0.0012533333333333333,
+     "5": 0.0036533333333333335,
+     "6": 0.010186666666666667,
+     "8": 0.05597333333333333,
+     "12": 0.47245333333333334
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.043109433270744,
+     "radius_smaller": 0.0,
+     "radius_right": 0.9998666666666667,
+     "radius_larger": 0.00013333333333333334
+    }
+   }
+  },
+  {
+   "shape": "disk",
+   "radius": 7,
+   "floor_uK": 15.211193080248128,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9516868091754822,
+    "give_or_take": 0.006501239781969709,
+    "over_1.96": 0.9957768737436702
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 52,
+     "floors": 1.9717765678723043,
+     "give_or_take": 0.008350469605316234,
+     "over_1.96": 1.006026938977158
+    },
+    "mostly clear": {
+     "places": 12,
+     "floors": 2.088824243857026,
+     "give_or_take": 0.018702973569392066,
+     "over_1.96": 1.0657462383663197
+    },
+    "partly hidden": {
+     "places": 8,
+     "floors": 2.2281982182952285,
+     "give_or_take": 0.021563982977450147,
+     "over_1.96": 1.1368567156697633
+    },
+    "hidden": {
+     "places": 28,
+     "floors": 4.250002771155866,
+     "give_or_take": 0.015571825700212925,
+     "over_1.96": 2.1684086058107934
+    },
+    "not hidden": {
+     "places": 72,
+     "floors": 2.015977980307947,
+     "give_or_take": 0.006845297130399953,
+     "over_1.96": 1.0285790944168998
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 52,
+     "floors": 12.695872208688245,
+     "give_or_take": 0.024594833348378534
+    },
+    "mostly clear": {
+     "places": 12,
+     "floors": 13.114833324329156,
+     "give_or_take": 0.03575350073157167
+    },
+    "partly hidden": {
+     "places": 8,
+     "floors": 12.94331423668881,
+     "give_or_take": 0.07594090820448907
+    },
+    "hidden": {
+     "places": 28,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 72,
+     "floors": 12.792444878824861,
+     "give_or_take": 0.022529060990101574
+    },
+    "found_at_floors": {
+     "2": 0.00019444444444444443,
+     "3": 0.0005555555555555556,
+     "4": 0.0018055555555555555,
+     "5": 0.0045,
+     "6": 0.011027777777777777,
+     "8": 0.050972222222222224,
+     "12": 0.39405555555555555
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.25870242626399353,
+     "radius_smaller": 0.6848888888888889,
+     "radius_right": 0.3151111111111111,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "disk",
+   "radius": 10,
+   "floor_uK": 12.781793022507118,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9655084128497584,
+    "give_or_take": 0.009526312222878811,
+    "over_1.96": 1.0028288419345652
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 50,
+     "floors": 1.9995546037573972,
+     "give_or_take": 0.007431870609805988,
+     "over_1.96": 1.0201996666926683
+    },
+    "mostly clear": {
+     "places": 11,
+     "floors": 2.1706910425784605,
+     "give_or_take": 0.014900635728264217,
+     "over_1.96": 1.1075157807493374
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 2.3897830165398752,
+     "give_or_take": 0.016467874485137677,
+     "over_1.96": 1.2192994541686373
+    },
+    "hidden": {
+     "places": 29,
+     "floors": 3.4900546576316556,
+     "give_or_take": 0.02896546945721862,
+     "over_1.96": 1.7806728517262367
+    },
+    "not hidden": {
+     "places": 71,
+     "floors": 2.0743627910784737,
+     "give_or_take": 0.00624578179074908,
+     "over_1.96": 1.0583678105520218
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 50,
+     "floors": 13.821075876135431,
+     "give_or_take": 0.022187165717888667
+    },
+    "mostly clear": {
+     "places": 11,
+     "floors": 14.274143573783318,
+     "give_or_take": 0.03238840449096054
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 14.24820793789512,
+     "give_or_take": 0.06243746442894698
+    },
+    "hidden": {
+     "places": 29,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 71,
+     "floors": 13.935139012623424,
+     "give_or_take": 0.02297605431261196
+    },
+    "found_at_floors": {
+     "2": 0.00011267605633802817,
+     "3": 0.0004507042253521127,
+     "4": 0.0011549295774647887,
+     "5": 0.003126760563380282,
+     "6": 0.007154929577464789,
+     "8": 0.030591549295774647,
+     "12": 0.27067605633802816
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.24936305548217597,
+     "radius_smaller": 0.5589295774647888,
+     "radius_right": 0.4410704225352113,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "disk",
+   "radius": 15,
+   "floor_uK": 10.492569802814737,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9635178909971018,
+    "give_or_take": 0.0065957340563723285,
+    "over_1.96": 1.0018132508990372
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 38,
+     "floors": 1.9863983479999814,
+     "give_or_take": 0.010132453201790485,
+     "over_1.96": 1.0134871679624924
+    },
+    "mostly clear": {
+     "places": 21,
+     "floors": 2.108645378581502,
+     "give_or_take": 0.01346969490429761,
+     "over_1.96": 1.0758592480342637
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 2.352901828669797,
+     "give_or_take": 0.027354093455811888,
+     "over_1.96": 1.2004821758099569
+    },
+    "hidden": {
+     "places": 35,
+     "floors": 2.924160502001173,
+     "give_or_take": 0.018541442796513603,
+     "over_1.96": 1.49194603832855
+    },
+    "not hidden": {
+     "places": 65,
+     "floors": 2.0539266799935323,
+     "give_or_take": 0.009860262535305503,
+     "over_1.96": 1.0479410316692777
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 38,
+     "floors": 15.197885814492755,
+     "give_or_take": 0.029725608330317118
+    },
+    "mostly clear": {
+     "places": 21,
+     "floors": 15.4429092386642,
+     "give_or_take": 0.04261960258772902
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 16.02178411384026,
+     "give_or_take": 0.08987349978800924
+    },
+    "hidden": {
+     "places": 35,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 65,
+     "floors": 15.352730960523095,
+     "give_or_take": 0.022959905661278063
+    },
+    "found_at_floors": {
+     "2": 9.23076923076923e-05,
+     "3": 0.0003076923076923077,
+     "4": 0.0008615384615384615,
+     "5": 0.001969230769230769,
+     "6": 0.004030769230769231,
+     "8": 0.016923076923076923,
+     "12": 0.1656923076923077
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.02722857130514263,
+     "radius_smaller": 0.36,
+     "radius_right": 0.6399076923076923,
+     "radius_larger": 9.23076923076923e-05
+    }
+   }
+  },
+  {
+   "shape": "disk",
+   "radius": 20,
+   "floor_uK": 9.13678371886797,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9560008662269726,
+    "give_or_take": 0.008620273381488373,
+    "over_1.96": 0.9979779637052812
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 34,
+     "floors": 1.9839540946535472,
+     "give_or_take": 0.008884007340662326,
+     "over_1.96": 1.0122400770130084
+    },
+    "mostly clear": {
+     "places": 18,
+     "floors": 2.1091528325253504,
+     "give_or_take": 0.011284389298669992,
+     "over_1.96": 1.0761181578651848
+    },
+    "partly hidden": {
+     "places": 11,
+     "floors": 2.415070742169799,
+     "give_or_take": 0.019163100004537664,
+     "over_1.96": 1.2322015920800429
+    },
+    "hidden": {
+     "places": 37,
+     "floors": 2.7215977546193493,
+     "give_or_take": 0.00973587195104375,
+     "over_1.96": 1.3885957987427142
+    },
+    "not hidden": {
+     "places": 63,
+     "floors": 2.090850947578328,
+     "give_or_take": 0.006059885461334861,
+     "over_1.96": 1.0667802898781271
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 34,
+     "floors": 16.182939986536688,
+     "give_or_take": 0.034661751243535495
+    },
+    "mostly clear": {
+     "places": 18,
+     "floors": 16.57236404060549,
+     "give_or_take": 0.04324138925089319
+    },
+    "partly hidden": {
+     "places": 11,
+     "floors": 17.154275087654504,
+     "give_or_take": 0.05544210261015063
+    },
+    "hidden": {
+     "places": 37,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 63,
+     "floors": 16.47974004674811,
+     "give_or_take": 0.023795816971252715
+    },
+    "found_at_floors": {
+     "2": 3.1746031746031745e-05,
+     "3": 0.00012698412698412698,
+     "4": 0.0004126984126984127,
+     "5": 0.0011746031746031746,
+     "6": 0.002476190476190476,
+     "8": 0.010666666666666666,
+     "12": 0.10926984126984127
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.01814261438334915,
+     "radius_smaller": 0.24085714285714285,
+     "radius_right": 0.7591428571428571,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "disk",
+   "radius": 30,
+   "floor_uK": 7.5592254735530116,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9652019394067337,
+    "give_or_take": 0.00886903588456132,
+    "over_1.96": 1.002672475059744
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 27,
+     "floors": 2.03700079099501,
+     "give_or_take": 0.012775893251741176,
+     "over_1.96": 1.0393052153318185
+    },
+    "mostly clear": {
+     "places": 16,
+     "floors": 2.2360643531602222,
+     "give_or_take": 0.019299794770647617,
+     "over_1.96": 1.1408701235318672
+    },
+    "partly hidden": {
+     "places": 14,
+     "floors": 2.5511117077459677,
+     "give_or_take": 0.028169638012221897,
+     "over_1.96": 1.3016115234100276
+    },
+    "hidden": {
+     "places": 43,
+     "floors": 2.5039139019316834,
+     "give_or_take": 0.013221636292999293,
+     "over_1.96": 1.2775305677462632
+    },
+    "not hidden": {
+     "places": 57,
+     "floors": 2.202042450109663,
+     "give_or_take": 0.011143211272638164,
+     "over_1.96": 1.123511690765286
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 27,
+     "floors": 17.67178365024355,
+     "give_or_take": 0.03191416207590107
+    },
+    "mostly clear": {
+     "places": 16,
+     "floors": 18.379673948920562,
+     "give_or_take": 0.0460737093432765
+    },
+    "partly hidden": {
+     "places": 14,
+     "floors": 19.28550055601939,
+     "give_or_take": 0.11081617907513398
+    },
+    "hidden": {
+     "places": 43,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 57,
+     "floors": 18.258132282296206,
+     "give_or_take": 0.03213036065135227
+    },
+    "found_at_floors": {
+     "2": 0.0,
+     "3": 3.508771929824561e-05,
+     "4": 0.00014035087719298245,
+     "5": 0.0004210526315789474,
+     "6": 0.0008771929824561404,
+     "8": 0.005192982456140351,
+     "12": 0.05350877192982456
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.011251957044825182,
+     "radius_smaller": 0.024210526315789474,
+     "radius_right": 0.9757543859649123,
+     "radius_larger": 3.508771929824561e-05
+    }
+   }
+  },
+  {
+   "shape": "disk",
+   "radius": 45,
+   "floor_uK": 6.376644815450279,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9627084382472555,
+    "give_or_take": 0.011155548912553883,
+    "over_1.96": 1.001400257213321
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 11,
+     "floors": 2.029737299313722,
+     "give_or_take": 0.010491276757256897,
+     "over_1.96": 1.0355992841317652
+    },
+    "mostly clear": {
+     "places": 14,
+     "floors": 2.2693435661498085,
+     "give_or_take": 0.016003794634318943,
+     "over_1.96": 1.157849625835016
+    },
+    "partly hidden": {
+     "places": 28,
+     "floors": 2.4122861522109984,
+     "give_or_take": 0.009024772092980287,
+     "over_1.96": 1.2307808568110454
+    },
+    "hidden": {
+     "places": 47,
+     "floors": 2.317543826981328,
+     "give_or_take": 0.009659964340573878,
+     "over_1.96": 1.1824420475385355
+    },
+    "not hidden": {
+     "places": 53,
+     "floors": 2.279121283906751,
+     "give_or_take": 0.006351503742064202,
+     "over_1.96": 1.162838349012619
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 11,
+     "floors": 19.129986184809475,
+     "give_or_take": 0.05045194707730562
+    },
+    "mostly clear": {
+     "places": 14,
+     "floors": 20.62647547405776,
+     "give_or_take": 0.06661480924949204
+    },
+    "partly hidden": {
+     "places": 28,
+     "floors": 21.741819856404476,
+     "give_or_take": 0.044515840993921585
+    },
+    "hidden": {
+     "places": 47,
+     "floors": 62.239074195092236,
+     "give_or_take": 0.5257677143620666
+    },
+    "not hidden": {
+     "places": 53,
+     "floors": 20.852202470046414,
+     "give_or_take": 0.03546524781196903
+    },
+    "found_at_floors": {
+     "2": 0.0,
+     "3": 3.7735849056603776e-05,
+     "4": 3.7735849056603776e-05,
+     "5": 0.00022641509433962264,
+     "6": 0.0004905660377358491,
+     "8": 0.001849056603773585,
+     "12": 0.02267924528301887
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.006761830290375163,
+     "radius_smaller": 0.0018113207547169811,
+     "radius_right": 0.9977358490566037,
+     "radius_larger": 0.0004528301886792453
+    }
+   }
+  },
+  {
+   "shape": "disk",
+   "radius": 60,
+   "floor_uK": 5.781246115052782,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9740549724361445,
+    "give_or_take": 0.006598480832224494,
+    "over_1.96": 1.0071894116459477
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 4,
+     "floors": 2.1636545275462904,
+     "give_or_take": 0.04315592077990929,
+     "over_1.96": 1.1039256560900716
+    },
+    "mostly clear": {
+     "places": 7,
+     "floors": 2.5007176069461985,
+     "give_or_take": 0.028661318426714495,
+     "over_1.96": 1.275899775032368
+    },
+    "partly hidden": {
+     "places": 48,
+     "floors": 2.345138939829722,
+     "give_or_take": 0.005742546132349381,
+     "over_1.96": 1.1965214454591404
+    },
+    "hidden": {
+     "places": 41,
+     "floors": 2.216787757283145,
+     "give_or_take": 0.010589193085416216,
+     "over_1.96": 1.1310349449116843
+    },
+    "not hidden": {
+     "places": 59,
+     "floors": 2.3518537832177615,
+     "give_or_take": 0.005088381799257538,
+     "over_1.96": 1.1999474489168598
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 4,
+     "floors": 20.151418372362194,
+     "give_or_take": 0.11296978630937426
+    },
+    "mostly clear": {
+     "places": 7,
+     "floors": 23.298516822229985,
+     "give_or_take": 0.08970939533794424
+    },
+    "partly hidden": {
+     "places": 48,
+     "floors": 23.79476684045946,
+     "give_or_take": 0.046290886468967736
+    },
+    "hidden": {
+     "places": 41,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 59,
+     "floors": 23.46730388706062,
+     "give_or_take": 0.05031924710320888
+    },
+    "found_at_floors": {
+     "2": 0.0,
+     "3": 0.0,
+     "4": 3.389830508474576e-05,
+     "5": 0.00013559322033898305,
+     "6": 0.0002711864406779661,
+     "8": 0.0007457627118644068,
+     "12": 0.01064406779661017
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.004298710024055866,
+     "radius_smaller": 0.00013559322033898305,
+     "radius_right": 0.999864406779661,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "disk",
+   "radius": 90,
+   "floor_uK": 5.400752854472465,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9782014311208171,
+    "give_or_take": 0.003909255717372398,
+    "over_1.96": 1.0093049906654499
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "mostly clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "partly hidden": {
+     "places": 100,
+     "floors": 2.2396746617792402,
+     "give_or_take": 0.005576327184651699,
+     "over_1.96": 1.1427121515729413
+    },
+    "hidden": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "not hidden": {
+     "places": 100,
+     "floors": 2.2396746617792402,
+     "give_or_take": 0.005576327184651699,
+     "over_1.96": 1.1427121515729413
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "mostly clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "partly hidden": {
+     "places": 100,
+     "floors": 20.558975012902096,
+     "give_or_take": 0.027621825009399928
+    },
+    "hidden": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 100,
+     "floors": 20.558975012902096,
+     "give_or_take": 0.027621825009399928
+    },
+    "found_at_floors": {
+     "2": 4e-05,
+     "3": 4e-05,
+     "4": 0.00014,
+     "5": 0.00056,
+     "6": 0.001,
+     "8": 0.00336,
+     "12": 0.03222
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.0031293588915284128,
+     "radius_smaller": 0.0,
+     "radius_right": 1.0,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge025",
+   "radius": 2,
+   "floor_uK": 30.56882440770753,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9349978884403376,
+    "give_or_take": 0.014606727756449478,
+    "over_1.96": 0.9872619618030506
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 63,
+     "floors": 1.961084950325012,
+     "give_or_take": 0.006320199878755665,
+     "over_1.96": 1.0005719318282378
+    },
+    "mostly clear": {
+     "places": 6,
+     "floors": 2.033312971929393,
+     "give_or_take": 0.02377857261175085,
+     "over_1.96": 1.0374236404178374
+    },
+    "partly hidden": {
+     "places": 5,
+     "floors": 2.177295967636325,
+     "give_or_take": 0.029931163439171918,
+     "over_1.96": 1.1108857023958387
+    },
+    "hidden": {
+     "places": 26,
+     "floors": 6340.03503605652,
+     "give_or_take": 58.94145137557626,
+     "over_1.96": 3234.77119276982
+    },
+    "not hidden": {
+     "places": 74,
+     "floors": 1.981854948661877,
+     "give_or_take": 0.004612247901504812,
+     "over_1.96": 1.0111690644800089
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 63,
+     "floors": 9.517640666379041,
+     "give_or_take": 0.017164434746005767
+    },
+    "mostly clear": {
+     "places": 6,
+     "floors": 9.690968010064026,
+     "give_or_take": 0.04903021130528359
+    },
+    "partly hidden": {
+     "places": 5,
+     "floors": 9.579504722046723,
+     "give_or_take": 0.05237905244248756
+    },
+    "hidden": {
+     "places": 26,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 74,
+     "floors": 9.533936868182604,
+     "give_or_take": 0.00991943073960064
+    },
+    "found_at_floors": {
+     "2": 0.00021621621621621621,
+     "3": 0.0009729729729729729,
+     "4": 0.004297297297297297,
+     "5": 0.015486486486486487,
+     "6": 0.046,
+     "8": 0.23467567567567568,
+     "12": 0.8815945945945945
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.10256719189973289,
+     "radius_smaller": 0.0,
+     "radius_right": 0.9999729729729729,
+     "radius_larger": 2.7027027027027027e-05
+    }
+   }
+  },
+  {
+   "shape": "edge025",
+   "radius": 3,
+   "floor_uK": 24.379411156979113,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9480179282092052,
+    "give_or_take": 0.014365901161458935,
+    "over_1.96": 0.9939049613028209
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 61,
+     "floors": 1.9874115380850261,
+     "give_or_take": 0.00863630808349014,
+     "over_1.96": 1.0140041111783047
+    },
+    "mostly clear": {
+     "places": 9,
+     "floors": 2.134380029561895,
+     "give_or_take": 0.023978823192052374,
+     "over_1.96": 1.0889894132737195
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 2.211819801766217,
+     "give_or_take": 0.03041550387297311,
+     "over_1.96": 1.1285002271535445
+    },
+    "hidden": {
+     "places": 24,
+     "floors": 928.7400953564046,
+     "give_or_take": 36.03954782363592,
+     "over_1.96": 473.85569463632396
+    },
+    "not hidden": {
+     "places": 76,
+     "floors": 2.0179665731620444,
+     "give_or_take": 0.008877023012767996,
+     "over_1.96": 1.0295937012514043
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 61,
+     "floors": 9.735677218297614,
+     "give_or_take": 0.018409060897628702
+    },
+    "mostly clear": {
+     "places": 9,
+     "floors": 9.8699825089834,
+     "give_or_take": 0.04413009018076197
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 10.156120563674243,
+     "give_or_take": 0.05273130850109457
+    },
+    "hidden": {
+     "places": 24,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 76,
+     "floors": 9.779881378130822,
+     "give_or_take": 0.014260220378180864
+    },
+    "found_at_floors": {
+     "2": 0.0003421052631578947,
+     "3": 0.0015,
+     "4": 0.0055,
+     "5": 0.018078947368421052,
+     "6": 0.047605263157894734,
+     "8": 0.21752631578947368,
+     "12": 0.84
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.278531039438909,
+     "radius_smaller": 0.8912631578947369,
+     "radius_right": 0.10873684210526316,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge025",
+   "radius": 5,
+   "floor_uK": 18.429798380788682,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9272830947072044,
+    "give_or_take": 0.006910926465722698,
+    "over_1.96": 0.983325770223008
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 52,
+     "floors": 1.9727801948496806,
+     "give_or_take": 0.008190283450750471,
+     "over_1.96": 1.006539002966748
+    },
+    "mostly clear": {
+     "places": 13,
+     "floors": 2.0443323212552893,
+     "give_or_take": 0.009365708786668942,
+     "over_1.96": 1.0430458607304633
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 2.2838829145318233,
+     "give_or_take": 0.02283780259645429,
+     "over_1.96": 1.1652677970344356
+    },
+    "hidden": {
+     "places": 25,
+     "floors": 6.426614885714183,
+     "give_or_take": 0.04659219274574229,
+     "over_1.96": 3.2789453971636733
+    },
+    "not hidden": {
+     "places": 75,
+     "floors": 2.0204947844211674,
+     "give_or_take": 0.007215656481243535,
+     "over_1.96": 1.0308836286577572
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 52,
+     "floors": 11.909369022682316,
+     "give_or_take": 0.02314783159652087
+    },
+    "mostly clear": {
+     "places": 13,
+     "floors": 12.229679975439884,
+     "give_or_take": 0.03731036380879432
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 12.084290713772075,
+     "give_or_take": 0.05210256317008565
+    },
+    "hidden": {
+     "places": 25,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 75,
+     "floors": 11.989311715974482,
+     "give_or_take": 0.01882211314000106
+    },
+    "found_at_floors": {
+     "2": 8e-05,
+     "3": 0.00034666666666666667,
+     "4": 0.0014666666666666667,
+     "5": 0.00408,
+     "6": 0.011093333333333334,
+     "8": 0.06245333333333333,
+     "12": 0.5018133333333333
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.04333982745118975,
+     "radius_smaller": 0.0,
+     "radius_right": 0.9998666666666667,
+     "radius_larger": 0.00013333333333333334
+    }
+   }
+  },
+  {
+   "shape": "edge025",
+   "radius": 7,
+   "floor_uK": 15.503635152103705,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.951620118278604,
+    "give_or_take": 0.0064886704990372145,
+    "over_1.96": 0.9957428471506286
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 52,
+     "floors": 1.9708653110153003,
+     "give_or_take": 0.008892874449593349,
+     "over_1.96": 1.0055620034659996
+    },
+    "mostly clear": {
+     "places": 12,
+     "floors": 2.0837586406036106,
+     "give_or_take": 0.019321191133488146,
+     "over_1.96": 1.0631616994189859
+    },
+    "partly hidden": {
+     "places": 8,
+     "floors": 2.221340547685083,
+     "give_or_take": 0.022020409430732243,
+     "over_1.96": 1.1333578398413104
+    },
+    "hidden": {
+     "places": 28,
+     "floors": 4.240200232694184,
+     "give_or_take": 0.014315474269195999,
+     "over_1.96": 2.1634072187756215
+    },
+    "not hidden": {
+     "places": 72,
+     "floors": 2.0132421201582362,
+     "give_or_take": 0.006162753492719909,
+     "over_1.96": 1.0271832217522532
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 52,
+     "floors": 12.468854551118707,
+     "give_or_take": 0.0238286808731513
+    },
+    "mostly clear": {
+     "places": 12,
+     "floors": 12.876534126293757,
+     "give_or_take": 0.0351129493879683
+    },
+    "partly hidden": {
+     "places": 8,
+     "floors": 12.711239117896797,
+     "give_or_take": 0.0748853191944802
+    },
+    "hidden": {
+     "places": 28,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 72,
+     "floors": 12.56364174360546,
+     "give_or_take": 0.021457480838985164
+    },
+    "found_at_floors": {
+     "2": 0.00019444444444444443,
+     "3": 0.0005833333333333334,
+     "4": 0.0018333333333333333,
+     "5": 0.004805555555555556,
+     "6": 0.011805555555555555,
+     "8": 0.05616666666666666,
+     "12": 0.42327777777777775
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.2584717657806137,
+     "radius_smaller": 0.6931111111111111,
+     "radius_right": 0.3068888888888889,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge025",
+   "radius": 10,
+   "floor_uK": 13.01777241844543,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.964121563948921,
+    "give_or_take": 0.009500259883432432,
+    "over_1.96": 1.0021212529626367
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 50,
+     "floors": 2.0005666920217813,
+     "give_or_take": 0.007618133806184414,
+     "over_1.96": 1.0207160477447526
+    },
+    "mostly clear": {
+     "places": 11,
+     "floors": 2.172298246358014,
+     "give_or_take": 0.014465905681459754,
+     "over_1.96": 1.108335797745686
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 2.384902444913284,
+     "give_or_take": 0.017877058201085136,
+     "over_1.96": 1.2168093208472657
+    },
+    "hidden": {
+     "places": 29,
+     "floors": 3.490514552774984,
+     "give_or_take": 0.028875893386802437,
+     "over_1.96": 1.7809074964171372
+    },
+    "not hidden": {
+     "places": 71,
+     "floors": 2.073529309524583,
+     "give_or_take": 0.006459377260072419,
+     "over_1.96": 1.0579425570471284
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 50,
+     "floors": 13.581006070296603,
+     "give_or_take": 0.021895194487001345
+    },
+    "mostly clear": {
+     "places": 11,
+     "floors": 14.025681885246367,
+     "give_or_take": 0.03208598357454938
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 13.99453247546438,
+     "give_or_take": 0.061163030624661094
+    },
+    "hidden": {
+     "places": 29,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 71,
+     "floors": 13.692120988853347,
+     "give_or_take": 0.022575033789117373
+    },
+    "found_at_floors": {
+     "2": 0.00011267605633802817,
+     "3": 0.0005352112676056338,
+     "4": 0.0012676056338028169,
+     "5": 0.003323943661971831,
+     "6": 0.007830985915492958,
+     "8": 0.03419718309859155,
+     "12": 0.2939718309859155
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.2533854759024538,
+     "radius_smaller": 0.5657183098591549,
+     "radius_right": 0.43428169014084506,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge025",
+   "radius": 15,
+   "floor_uK": 10.68498602974729,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9640809665338972,
+    "give_or_take": 0.006811168931008038,
+    "over_1.96": 1.0021005396151752
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 38,
+     "floors": 1.9865124596796755,
+     "give_or_take": 0.010327768936137193,
+     "over_1.96": 1.0135453892770645
+    },
+    "mostly clear": {
+     "places": 21,
+     "floors": 2.1080517290832157,
+     "give_or_take": 0.013897452724679613,
+     "over_1.96": 1.0755563600715417
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 2.3466144553919546,
+     "give_or_take": 0.027901692626412494,
+     "over_1.96": 1.1972742733548933
+    },
+    "hidden": {
+     "places": 35,
+     "floors": 2.9252212065842498,
+     "give_or_take": 0.01791761112528992,
+     "over_1.96": 1.4924872240806575
+    },
+    "not hidden": {
+     "places": 65,
+     "floors": 2.052230763112349,
+     "give_or_take": 0.010125997959024607,
+     "over_1.96": 1.0470757520546723
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 38,
+     "floors": 14.933341500014626,
+     "give_or_take": 0.02898761165667884
+    },
+    "mostly clear": {
+     "places": 21,
+     "floors": 15.176503806995044,
+     "give_or_take": 0.041512254862717674
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 15.743888786705343,
+     "give_or_take": 0.0885225325167343
+    },
+    "hidden": {
+     "places": 35,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 65,
+     "floors": 15.0839176892608,
+     "give_or_take": 0.022437623223404903
+    },
+    "found_at_floors": {
+     "2": 9.23076923076923e-05,
+     "3": 0.0004,
+     "4": 0.0009846153846153846,
+     "5": 0.0020923076923076924,
+     "6": 0.004276923076923077,
+     "8": 0.018584615384615383,
+     "12": 0.18153846153846154
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.027826407929558043,
+     "radius_smaller": 0.3631384615384615,
+     "radius_right": 0.6367692307692308,
+     "radius_larger": 9.23076923076923e-05
+    }
+   }
+  },
+  {
+   "shape": "edge025",
+   "radius": 20,
+   "floor_uK": 9.305213208984412,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9600129952470897,
+    "give_or_take": 0.00764980062665468,
+    "over_1.96": 1.000025005922263
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 34,
+     "floors": 1.9862735692162783,
+     "give_or_take": 0.008220120345267857,
+     "over_1.96": 1.0134235041479083
+    },
+    "mostly clear": {
+     "places": 18,
+     "floors": 2.1094923906885406,
+     "give_or_take": 0.011712713981732964,
+     "over_1.96": 1.076291405009453
+    },
+    "partly hidden": {
+     "places": 11,
+     "floors": 2.4152391238731883,
+     "give_or_take": 0.02141347459048311,
+     "over_1.96": 1.2322875026910118
+    },
+    "hidden": {
+     "places": 37,
+     "floors": 2.715976828038187,
+     "give_or_take": 0.011417063978093398,
+     "over_1.96": 1.3857279263606197
+    },
+    "not hidden": {
+     "places": 63,
+     "floors": 2.089269582773809,
+     "give_or_take": 0.006229534216223536,
+     "over_1.96": 1.0659734562745546
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 34,
+     "floors": 15.897100786818465,
+     "give_or_take": 0.03391516462851546
+    },
+    "mostly clear": {
+     "places": 18,
+     "floors": 16.28173296923488,
+     "give_or_take": 0.04227218075419277
+    },
+    "partly hidden": {
+     "places": 11,
+     "floors": 16.851317958699198,
+     "give_or_take": 0.05448758730703409
+    },
+    "hidden": {
+     "places": 37,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 63,
+     "floors": 16.189223538926502,
+     "give_or_take": 0.023389858018879814
+    },
+    "found_at_floors": {
+     "2": 3.1746031746031745e-05,
+     "3": 0.00015873015873015873,
+     "4": 0.0005079365079365079,
+     "5": 0.0013015873015873017,
+     "6": 0.0026666666666666666,
+     "8": 0.011492063492063493,
+     "12": 0.12063492063492064
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.018562765624197054,
+     "radius_smaller": 0.2433968253968254,
+     "radius_right": 0.7566031746031746,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge025",
+   "radius": 30,
+   "floor_uK": 7.701234735892738,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9710202341907195,
+    "give_or_take": 0.008285988860609035,
+    "over_1.96": 1.005641047354888
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 27,
+     "floors": 2.0348638166018933,
+     "give_or_take": 0.01333877602886902,
+     "over_1.96": 1.038214902239347
+    },
+    "mostly clear": {
+     "places": 16,
+     "floors": 2.2364678068603845,
+     "give_or_take": 0.01799445665980605,
+     "over_1.96": 1.141075971038936
+    },
+    "partly hidden": {
+     "places": 14,
+     "floors": 2.541747967364305,
+     "give_or_take": 0.027587618292250676,
+     "over_1.96": 1.2968340170601547
+    },
+    "hidden": {
+     "places": 43,
+     "floors": 2.505578782668544,
+     "give_or_take": 0.014117334996885385,
+     "over_1.96": 1.278380012302384
+    },
+    "not hidden": {
+     "places": 57,
+     "floors": 2.2015665601862153,
+     "give_or_take": 0.010869707054292984,
+     "over_1.96": 1.123268885322328
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 27,
+     "floors": 17.3546658287428,
+     "give_or_take": 0.03147893522064684
+    },
+    "mostly clear": {
+     "places": 16,
+     "floors": 18.047827459165216,
+     "give_or_take": 0.04516043223028174
+    },
+    "partly hidden": {
+     "places": 14,
+     "floors": 18.93595838404997,
+     "give_or_take": 0.1088743820044125
+    },
+    "hidden": {
+     "places": 43,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 57,
+     "floors": 17.92952532712108,
+     "give_or_take": 0.031494446694191464
+    },
+    "found_at_floors": {
+     "2": 0.0,
+     "3": 3.508771929824561e-05,
+     "4": 0.00014035087719298245,
+     "5": 0.0004210526315789474,
+     "6": 0.000912280701754386,
+     "8": 0.005894736842105263,
+     "12": 0.06024561403508772
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.011683098039465609,
+     "radius_smaller": 0.024385964912280702,
+     "radius_right": 0.9755789473684211,
+     "radius_larger": 3.508771929824561e-05
+    }
+   }
+  },
+  {
+   "shape": "edge025",
+   "radius": 45,
+   "floor_uK": 6.496601961783271,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9614112880521657,
+    "give_or_take": 0.011925362400351401,
+    "over_1.96": 1.0007384337281338
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 11,
+     "floors": 2.027494751301592,
+     "give_or_take": 0.009999966231921294,
+     "over_1.96": 1.0344551059581768
+    },
+    "mostly clear": {
+     "places": 14,
+     "floors": 2.268723304025722,
+     "give_or_take": 0.01618257098345173,
+     "over_1.96": 1.1575331597524863
+    },
+    "partly hidden": {
+     "places": 28,
+     "floors": 2.407292196773034,
+     "give_or_take": 0.008943850274409993,
+     "over_1.96": 1.228232873543314
+    },
+    "hidden": {
+     "places": 47,
+     "floors": 2.3141618896166105,
+     "give_or_take": 0.009929740418045722,
+     "over_1.96": 1.1807165375845803
+    },
+    "not hidden": {
+     "places": 53,
+     "floors": 2.280108579810909,
+     "give_or_take": 0.006293063545611484,
+     "over_1.96": 1.163342080668887
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 11,
+     "floors": 18.784546046881292,
+     "give_or_take": 0.04949335383166818
+    },
+    "mostly clear": {
+     "places": 14,
+     "floors": 20.254618969324948,
+     "give_or_take": 0.06549459115428226
+    },
+    "partly hidden": {
+     "places": 28,
+     "floors": 21.349944418212782,
+     "give_or_take": 0.04350432025955916
+    },
+    "hidden": {
+     "places": 47,
+     "floors": 61.08866266067157,
+     "give_or_take": 0.5161624471391996
+    },
+    "not hidden": {
+     "places": 53,
+     "floors": 20.475365405224647,
+     "give_or_take": 0.0352151706780589
+    },
+    "found_at_floors": {
+     "2": 0.0,
+     "3": 3.7735849056603776e-05,
+     "4": 3.7735849056603776e-05,
+     "5": 0.0002641509433962264,
+     "6": 0.0005660377358490566,
+     "8": 0.0019245283018867925,
+     "12": 0.02547169811320755
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.006917513707201571,
+     "radius_smaller": 0.0018113207547169811,
+     "radius_right": 0.9977358490566037,
+     "radius_larger": 0.0004528301886792453
+    }
+   }
+  },
+  {
+   "shape": "edge025",
+   "radius": 60,
+   "floor_uK": 5.890450136161684,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9702376551609324,
+    "give_or_take": 0.007481508713069601,
+    "over_1.96": 1.0052417650027836
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 4,
+     "floors": 2.1600629323152396,
+     "give_or_take": 0.04436709027476384,
+     "over_1.96": 1.1020931758713632
+    },
+    "mostly clear": {
+     "places": 7,
+     "floors": 2.495513984813013,
+     "give_or_take": 0.02537779477229203,
+     "over_1.96": 1.2732448169952657
+    },
+    "partly hidden": {
+     "places": 48,
+     "floors": 2.343913250781403,
+     "give_or_take": 0.005873206993035206,
+     "over_1.96": 1.195896082412683
+    },
+    "hidden": {
+     "places": 41,
+     "floors": 2.2189249336088075,
+     "give_or_take": 0.010698751671445962,
+     "over_1.96": 1.1321253610328579
+    },
+    "not hidden": {
+     "places": 59,
+     "floors": 2.3501069016458147,
+     "give_or_take": 0.004568483937491492,
+     "over_1.96": 1.199056166431199
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 4,
+     "floors": 19.789341628384385,
+     "give_or_take": 0.11103291948081101
+    },
+    "mostly clear": {
+     "places": 7,
+     "floors": 22.875178381568155,
+     "give_or_take": 0.08786999099568381
+    },
+    "partly hidden": {
+     "places": 48,
+     "floors": 23.364594823450105,
+     "give_or_take": 0.04542342868451609
+    },
+    "hidden": {
+     "places": 41,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 59,
+     "floors": 23.04382753531232,
+     "give_or_take": 0.049257267245120855
+    },
+    "found_at_floors": {
+     "2": 0.0,
+     "3": 0.0,
+     "4": 3.389830508474576e-05,
+     "5": 0.00013559322033898305,
+     "6": 0.0002711864406779661,
+     "8": 0.000847457627118644,
+     "12": 0.011559322033898305
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.004388548052425617,
+     "radius_smaller": 0.00013559322033898305,
+     "radius_right": 0.999864406779661,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge025",
+   "radius": 90,
+   "floor_uK": 5.503361655596078,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9800990751667458,
+    "give_or_take": 0.004054334642389378,
+    "over_1.96": 1.0102731941941356
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "mostly clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "partly hidden": {
+     "places": 100,
+     "floors": 2.2400545570337544,
+     "give_or_take": 0.005091641427612881,
+     "over_1.96": 1.1429059792440164
+    },
+    "hidden": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "not hidden": {
+     "places": 100,
+     "floors": 2.2400545570337544,
+     "give_or_take": 0.005091641427612881,
+     "over_1.96": 1.1429059792440164
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "mostly clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "partly hidden": {
+     "places": 100,
+     "floors": 20.191225794107417,
+     "give_or_take": 0.027538540878152693
+    },
+    "hidden": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 100,
+     "floors": 20.191225794107417,
+     "give_or_take": 0.027538540878152693
+    },
+    "found_at_floors": {
+     "2": 4e-05,
+     "3": 4e-05,
+     "4": 0.00016,
+     "5": 0.0006,
+     "6": 0.00106,
+     "8": 0.00366,
+     "12": 0.03618
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.0032402317656794657,
+     "radius_smaller": 0.0,
+     "radius_right": 1.0,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge1",
+   "radius": 2,
+   "floor_uK": 37.7496040454664,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9359562947448574,
+    "give_or_take": 0.018520855570608216,
+    "over_1.96": 0.987750953596818
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 63,
+     "floors": 1.96589694158102,
+     "give_or_take": 0.008405345867497865,
+     "over_1.96": 1.0030270745216567
+    },
+    "mostly clear": {
+     "places": 6,
+     "floors": 2.0010070720283273,
+     "give_or_take": 0.019503606859725693,
+     "over_1.96": 1.0209407355502529
+    },
+    "partly hidden": {
+     "places": 5,
+     "floors": 2.100967571675063,
+     "give_or_take": 0.026586441665779108,
+     "over_1.96": 1.0719419276309297
+    },
+    "hidden": {
+     "places": 26,
+     "floors": 3014.117520303113,
+     "give_or_take": 43.16492415897778,
+     "over_1.96": 1537.8433196110173
+    },
+    "not hidden": {
+     "places": 74,
+     "floors": 1.9788107372891248,
+     "give_or_take": 0.0073626169272006155,
+     "over_1.96": 1.0096158668719075
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 63,
+     "floors": 8.388668456386931,
+     "give_or_take": 0.015061464446368382
+    },
+    "mostly clear": {
+     "places": 6,
+     "floors": 8.527927274280152,
+     "give_or_take": 0.04622361397350034
+    },
+    "partly hidden": {
+     "places": 5,
+     "floors": 8.396754421312206,
+     "give_or_take": 0.04021974383825447
+    },
+    "hidden": {
+     "places": 26,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 74,
+     "floors": 8.40015808074511,
+     "give_or_take": 0.009412766016629735
+    },
+    "found_at_floors": {
+     "2": 0.0003243243243243243,
+     "3": 0.002,
+     "4": 0.009567567567567568,
+     "5": 0.033891891891891894,
+     "6": 0.09908108108108109,
+     "8": 0.415,
+     "12": 0.973945945945946
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.12412373116336346,
+     "radius_smaller": 0.0,
+     "radius_right": 0.9999729729729729,
+     "radius_larger": 2.7027027027027027e-05
+    }
+   }
+  },
+  {
+   "shape": "edge1",
+   "radius": 3,
+   "floor_uK": 29.160902566056695,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9317477623863275,
+    "give_or_take": 0.013434130170380578,
+    "over_1.96": 0.9856037037535932
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 61,
+     "floors": 1.9741024714860838,
+     "give_or_take": 0.008926357084103765,
+     "over_1.96": 1.007213646300418
+    },
+    "mostly clear": {
+     "places": 9,
+     "floors": 2.1111570872856253,
+     "give_or_take": 0.020006257014164017,
+     "over_1.96": 1.0771407556149823
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 2.1857786969748765,
+     "give_or_take": 0.03336362396986802,
+     "over_1.96": 1.1152137050558173
+    },
+    "hidden": {
+     "places": 24,
+     "floors": 665.5946986583715,
+     "give_or_take": 21.67456159360435,
+     "over_1.96": 339.59537211321106
+    },
+    "not hidden": {
+     "places": 76,
+     "floors": 2.0067389486692493,
+     "give_or_take": 0.007902393825102855,
+     "over_1.96": 1.0238652161458834
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 61,
+     "floors": 8.362077878266861,
+     "give_or_take": 0.01681262674131664
+    },
+    "mostly clear": {
+     "places": 9,
+     "floors": 8.457909817475898,
+     "give_or_take": 0.0384930345822989
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 8.75284566997472,
+     "give_or_take": 0.04599485451352416
+    },
+    "hidden": {
+     "places": 24,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 76,
+     "floors": 8.406464357014706,
+     "give_or_take": 0.01195478232111549
+    },
+    "found_at_floors": {
+     "2": 0.0005,
+     "3": 0.0029210526315789475,
+     "4": 0.01213157894736842,
+     "5": 0.03976315789473684,
+     "6": 0.108,
+     "8": 0.418,
+     "12": 0.9692894736842105
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.23461337018584824,
+     "radius_smaller": 0.9546842105263158,
+     "radius_right": 0.04531578947368421,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge1",
+   "radius": 5,
+   "floor_uK": 21.88124802164389,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9272145181959175,
+    "give_or_take": 0.007877627354667448,
+    "over_1.96": 0.9832907815641205
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 52,
+     "floors": 1.9632402728305338,
+     "give_or_take": 0.007972018448946884,
+     "over_1.96": 1.0016716063745674
+    },
+    "mostly clear": {
+     "places": 13,
+     "floors": 2.048196372098185,
+     "give_or_take": 0.014767384630160066,
+     "over_1.96": 1.0450173514687497
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 2.239060239837509,
+     "give_or_take": 0.02583263368603992,
+     "over_1.96": 1.1423986652300402
+    },
+    "hidden": {
+     "places": 25,
+     "floors": 7.089276561397156,
+     "give_or_take": 0.07765291814170097,
+     "over_1.96": 3.617044301485367
+    },
+    "not hidden": {
+     "places": 75,
+     "floors": 2.011251733086059,
+     "give_or_take": 0.0069308137904960845,
+     "over_1.96": 1.0261676994835396
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 52,
+     "floors": 10.332587472291285,
+     "give_or_take": 0.019988517814039902
+    },
+    "mostly clear": {
+     "places": 13,
+     "floors": 10.608148427285618,
+     "give_or_take": 0.03354740963655497
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 10.455071591944703,
+     "give_or_take": 0.04268652715566835
+    },
+    "hidden": {
+     "places": 25,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 75,
+     "floors": 10.396827252340577,
+     "give_or_take": 0.017114490308999735
+    },
+    "found_at_floors": {
+     "2": 0.00010666666666666667,
+     "3": 0.0006933333333333333,
+     "4": 0.0028266666666666666,
+     "5": 0.009253333333333334,
+     "6": 0.026186666666666667,
+     "8": 0.14618666666666666,
+     "12": 0.7651466666666666
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.060133737345568074,
+     "radius_smaller": 0.0,
+     "radius_right": 0.9998666666666667,
+     "radius_larger": 0.00013333333333333334
+    }
+   }
+  },
+  {
+   "shape": "edge1",
+   "radius": 7,
+   "floor_uK": 18.363872403747497,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9437809356296871,
+    "give_or_take": 0.008564114335595611,
+    "over_1.96": 0.9917431906718609
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 52,
+     "floors": 1.96577139405955,
+     "give_or_take": 0.007926805350127675,
+     "over_1.96": 1.002963018486719
+    },
+    "mostly clear": {
+     "places": 12,
+     "floors": 2.0747390195618625,
+     "give_or_take": 0.020487592170640508,
+     "over_1.96": 1.0585597673871252
+    },
+    "partly hidden": {
+     "places": 8,
+     "floors": 2.1830659224406785,
+     "give_or_take": 0.02486423094753031,
+     "over_1.96": 1.1138296109828671
+    },
+    "hidden": {
+     "places": 28,
+     "floors": 4.244523284639892,
+     "give_or_take": 0.023796563124610638,
+     "over_1.96": 2.1656128980533063
+    },
+    "not hidden": {
+     "places": 72,
+     "floors": 2.0055656448418415,
+     "give_or_take": 0.0057552148167812804,
+     "over_1.96": 1.0232665807440788
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 52,
+     "floors": 10.640212880144277,
+     "give_or_take": 0.02097381929725077
+    },
+    "mostly clear": {
+     "places": 12,
+     "floors": 10.988212508219581,
+     "give_or_take": 0.030411608637281422
+    },
+    "partly hidden": {
+     "places": 8,
+     "floors": 10.854054071486004,
+     "give_or_take": 0.06296946852539018
+    },
+    "hidden": {
+     "places": 28,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 72,
+     "floors": 10.724508766152873,
+     "give_or_take": 0.017990938882565824
+    },
+    "found_at_floors": {
+     "2": 0.0002777777777777778,
+     "3": 0.0010555555555555555,
+     "4": 0.0035833333333333333,
+     "5": 0.010805555555555556,
+     "6": 0.0275,
+     "8": 0.1348611111111111,
+     "12": 0.6985833333333333
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.252526531405874,
+     "radius_smaller": 0.7954722222222222,
+     "radius_right": 0.20452777777777778,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge1",
+   "radius": 10,
+   "floor_uK": 15.359050320893864,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9630047541128555,
+    "give_or_take": 0.007161991726577847,
+    "over_1.96": 1.0015514415554503
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 50,
+     "floors": 1.990952739592407,
+     "give_or_take": 0.010243818097260339,
+     "over_1.96": 1.0158108798410523
+    },
+    "mostly clear": {
+     "places": 11,
+     "floors": 2.161195455315919,
+     "give_or_take": 0.015040030147276045,
+     "over_1.96": 1.1026710043465866
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 2.333250327564852,
+     "give_or_take": 0.018513484620590884,
+     "over_1.96": 1.1904557154974444
+    },
+    "hidden": {
+     "places": 29,
+     "floors": 3.4896461273120796,
+     "give_or_take": 0.022243625413367992,
+     "over_1.96": 1.7804644140596273
+    },
+    "not hidden": {
+     "places": 71,
+     "floors": 2.058376812397839,
+     "give_or_take": 0.007220446606779875,
+     "over_1.96": 1.0502115491070514
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 50,
+     "floors": 11.606451816707276,
+     "give_or_take": 0.019996235975098867
+    },
+    "mostly clear": {
+     "places": 11,
+     "floors": 11.971994798580242,
+     "give_or_take": 0.028139571267023995
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 11.960274685292687,
+     "give_or_take": 0.05340461703930467
+    },
+    "hidden": {
+     "places": 29,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 71,
+     "floors": 11.706927309052158,
+     "give_or_take": 0.020492241933641322
+    },
+    "found_at_floors": {
+     "2": 0.00019718309859154928,
+     "3": 0.0007887323943661971,
+     "4": 0.0028169014084507044,
+     "5": 0.007098591549295774,
+     "6": 0.016732394366197185,
+     "8": 0.08433802816901409,
+     "12": 0.5427042253521127
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.2630952469943909,
+     "radius_smaller": 0.6408169014084507,
+     "radius_right": 0.3591830985915493,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge1",
+   "radius": 15,
+   "floor_uK": 12.600967598107388,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.952913738919046,
+    "give_or_take": 0.005592969710286968,
+    "over_1.96": 0.9964028698095376
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 38,
+     "floors": 1.988364586216282,
+     "give_or_take": 0.007641468421518572,
+     "over_1.96": 1.0144903691599685
+    },
+    "mostly clear": {
+     "places": 21,
+     "floors": 2.0976950938296715,
+     "give_or_take": 0.009520916940384977,
+     "over_1.96": 1.070272265396723
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 2.337253796018156,
+     "give_or_take": 0.028134274696743712,
+     "over_1.96": 1.1924983389766932
+    },
+    "hidden": {
+     "places": 35,
+     "floors": 2.8972878938949185,
+     "give_or_take": 0.018049570290502043,
+     "over_1.96": 1.4782352720500764
+    },
+    "not hidden": {
+     "places": 65,
+     "floors": 2.0479157597390203,
+     "give_or_take": 0.007828246696710511,
+     "over_1.96": 1.0448741792669247
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 38,
+     "floors": 12.751108370136375,
+     "give_or_take": 0.024641342306717013
+    },
+    "mostly clear": {
+     "places": 21,
+     "floors": 12.943432149201232,
+     "give_or_take": 0.03496396829307423
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 13.425495999988575,
+     "give_or_take": 0.07579013011785002
+    },
+    "hidden": {
+     "places": 35,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 65,
+     "floors": 12.87566264040525,
+     "give_or_take": 0.01847124222718922
+    },
+    "found_at_floors": {
+     "2": 0.0001846153846153846,
+     "3": 0.0005846153846153846,
+     "4": 0.0015076923076923078,
+     "5": 0.004030769230769231,
+     "6": 0.009476923076923077,
+     "8": 0.04686153846153846,
+     "12": 0.38184615384615384
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.04004558172623549,
+     "radius_smaller": 0.4024923076923077,
+     "radius_right": 0.5974153846153846,
+     "radius_larger": 9.23076923076923e-05
+    }
+   }
+  },
+  {
+   "shape": "edge1",
+   "radius": 20,
+   "floor_uK": 10.981072666062367,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9573955868764157,
+    "give_or_take": 0.009844775856161902,
+    "over_1.96": 0.9986895689492779
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 34,
+     "floors": 1.9817322450130792,
+     "give_or_take": 0.007873738909409013,
+     "over_1.96": 1.0111064594271784
+    },
+    "mostly clear": {
+     "places": 18,
+     "floors": 2.122653337857361,
+     "give_or_take": 0.013463008643716051,
+     "over_1.96": 1.0830062973608596
+    },
+    "partly hidden": {
+     "places": 11,
+     "floors": 2.413898828071846,
+     "give_or_take": 0.015292429663948098,
+     "over_1.96": 1.2316036657369074
+    },
+    "hidden": {
+     "places": 37,
+     "floors": 2.683810977092061,
+     "give_or_take": 0.011541069897854547,
+     "over_1.96": 1.3693164763544736
+    },
+    "not hidden": {
+     "places": 63,
+     "floors": 2.0891003973483113,
+     "give_or_take": 0.005056474046241033,
+     "over_1.96": 1.06588713559375
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 34,
+     "floors": 13.55709138431521,
+     "give_or_take": 0.029403755658008457
+    },
+    "mostly clear": {
+     "places": 18,
+     "floors": 13.876398059831388,
+     "give_or_take": 0.03908180112310376
+    },
+    "partly hidden": {
+     "places": 11,
+     "floors": 14.343580831483354,
+     "give_or_take": 0.049357437443701926
+    },
+    "hidden": {
+     "places": 37,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 63,
+     "floors": 13.798372026813311,
+     "give_or_take": 0.02010016573074691
+    },
+    "found_at_floors": {
+     "2": 3.1746031746031745e-05,
+     "3": 0.00025396825396825396,
+     "4": 0.0010476190476190477,
+     "5": 0.0024444444444444444,
+     "6": 0.006349206349206349,
+     "8": 0.02892063492063492,
+     "12": 0.2795873015873016
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.02392588615955517,
+     "radius_smaller": 0.272,
+     "radius_right": 0.728,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge1",
+   "radius": 30,
+   "floor_uK": 9.106394418879404,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9662994084581575,
+    "give_or_take": 0.008070165277422258,
+    "over_1.96": 1.0032324185383388
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 27,
+     "floors": 2.0206183377061144,
+     "give_or_take": 0.008657200168496209,
+     "over_1.96": 1.0309466672063845
+    },
+    "mostly clear": {
+     "places": 16,
+     "floors": 2.2299799527646655,
+     "give_or_take": 0.011210349552832925,
+     "over_1.96": 1.1377657805727366
+    },
+    "partly hidden": {
+     "places": 14,
+     "floors": 2.521798309018611,
+     "give_or_take": 0.025106261563357154,
+     "over_1.96": 1.2866554329111324
+    },
+    "hidden": {
+     "places": 43,
+     "floors": 2.495085107198406,
+     "give_or_take": 0.01292163084875843,
+     "over_1.96": 1.2730259978649197
+    },
+    "not hidden": {
+     "places": 57,
+     "floors": 2.1865489192209733,
+     "give_or_take": 0.007914307401004647,
+     "over_1.96": 1.1156066828105986
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 27,
+     "floors": 14.750899720583362,
+     "give_or_take": 0.028615911218749325
+    },
+    "mostly clear": {
+     "places": 16,
+     "floors": 15.331158493566276,
+     "give_or_take": 0.038355335514160656
+    },
+    "partly hidden": {
+     "places": 14,
+     "floors": 16.07938155107549,
+     "give_or_take": 0.09481019907993403
+    },
+    "hidden": {
+     "places": 43,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 57,
+     "floors": 15.234604754107332,
+     "give_or_take": 0.026069191687224633
+    },
+    "found_at_floors": {
+     "2": 3.508771929824561e-05,
+     "3": 3.508771929824561e-05,
+     "4": 0.0002807017543859649,
+     "5": 0.0008771929824561404,
+     "6": 0.002631578947368421,
+     "8": 0.014210526315789474,
+     "12": 0.1624561403508772
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.014712272338087052,
+     "radius_smaller": 0.026701754385964914,
+     "radius_right": 0.9732631578947368,
+     "radius_larger": 3.508771929824561e-05
+    }
+   }
+  },
+  {
+   "shape": "edge1",
+   "radius": 45,
+   "floor_uK": 7.687815810015486,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.956980563485334,
+    "give_or_take": 0.012546438512207552,
+    "over_1.96": 0.9984778184302094
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 11,
+     "floors": 2.0225833396235933,
+     "give_or_take": 0.013085166123320465,
+     "over_1.96": 1.031949237627565
+    },
+    "mostly clear": {
+     "places": 14,
+     "floors": 2.2694289856004164,
+     "give_or_take": 0.016643266370742066,
+     "over_1.96": 1.1578932079881992
+    },
+    "partly hidden": {
+     "places": 28,
+     "floors": 2.393008473930459,
+     "give_or_take": 0.008909448614724766,
+     "over_1.96": 1.22094512593405
+    },
+    "hidden": {
+     "places": 47,
+     "floors": 2.295762287675958,
+     "give_or_take": 0.0056209764399272385,
+     "over_1.96": 1.1713288130724024
+    },
+    "not hidden": {
+     "places": 53,
+     "floors": 2.2765177000913104,
+     "give_or_take": 0.0061449907481206404,
+     "over_1.96": 1.1615099655137502
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 11,
+     "floors": 15.954451196346287,
+     "give_or_take": 0.04200412156230183
+    },
+    "mostly clear": {
+     "places": 14,
+     "floors": 17.185467387439346,
+     "give_or_take": 0.05629142151451168
+    },
+    "partly hidden": {
+     "places": 28,
+     "floors": 18.1259378317857,
+     "give_or_take": 0.037457038173894626
+    },
+    "hidden": {
+     "places": 47,
+     "floors": 51.607650974008024,
+     "give_or_take": 0.4375165844435436
+    },
+    "not hidden": {
+     "places": 53,
+     "floors": 17.383436560725176,
+     "give_or_take": 0.030222040219679384
+    },
+    "found_at_floors": {
+     "2": 3.7735849056603776e-05,
+     "3": 3.7735849056603776e-05,
+     "4": 0.00011320754716981132,
+     "5": 0.0004905660377358491,
+     "6": 0.0009056603773584906,
+     "8": 0.005433962264150944,
+     "12": 0.07211320754716981
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.009061321907226935,
+     "radius_smaller": 0.0019245283018867925,
+     "radius_right": 0.9976226415094339,
+     "radius_larger": 0.0004528301886792453
+    }
+   }
+  },
+  {
+   "shape": "edge1",
+   "radius": 60,
+   "floor_uK": 6.978136329042177,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9659992455999054,
+    "give_or_take": 0.0065475673655992555,
+    "over_1.96": 1.0030792714087895
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 4,
+     "floors": 2.1416277203602383,
+     "give_or_take": 0.04237354524531929,
+     "over_1.96": 1.0926872826506633
+    },
+    "mostly clear": {
+     "places": 7,
+     "floors": 2.4879459070969836,
+     "give_or_take": 0.02455193990837064,
+     "over_1.96": 1.269383481901496
+    },
+    "partly hidden": {
+     "places": 48,
+     "floors": 2.332422948577495,
+     "give_or_take": 0.003042652511324034,
+     "over_1.96": 1.190033575604118
+    },
+    "hidden": {
+     "places": 41,
+     "floors": 2.2207932510463326,
+     "give_or_take": 0.010977747612765067,
+     "over_1.96": 1.1330786017312902
+    },
+    "not hidden": {
+     "places": 59,
+     "floors": 2.338370720962702,
+     "give_or_take": 0.00483520452219172,
+     "over_1.96": 1.1930682091137754
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 4,
+     "floors": 16.819967454230678,
+     "give_or_take": 0.09442028373707226
+    },
+    "mostly clear": {
+     "places": 7,
+     "floors": 19.40334017024678,
+     "give_or_take": 0.07244121227815767
+    },
+    "partly hidden": {
+     "places": 48,
+     "floors": 19.840208962173392,
+     "give_or_take": 0.038583228042702415
+    },
+    "hidden": {
+     "places": 41,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 59,
+     "floors": 19.567472666976435,
+     "give_or_take": 0.04193933026022563
+    },
+    "found_at_floors": {
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.00010169491525423729,
+     "5": 0.0002711864406779661,
+     "6": 0.0004406779661016949,
+     "8": 0.002711864406779661,
+     "12": 0.03484745762711865
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.00604753812778305,
+     "radius_smaller": 0.00013559322033898305,
+     "radius_right": 0.999864406779661,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge1",
+   "radius": 90,
+   "floor_uK": 6.528630059330217,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9804388190231246,
+    "give_or_take": 0.006719455907281239,
+    "over_1.96": 1.0104465360815675
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "mostly clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "partly hidden": {
+     "places": 100,
+     "floors": 2.225490082923136,
+     "give_or_take": 0.003574550605585494,
+     "over_1.96": 1.1354749885597482
+    },
+    "hidden": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "not hidden": {
+     "places": 100,
+     "floors": 2.225490082923136,
+     "give_or_take": 0.003574550605585494,
+     "over_1.96": 1.1354749885597482
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "mostly clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "partly hidden": {
+     "places": 100,
+     "floors": 17.18319985068884,
+     "give_or_take": 0.02273949059932268
+    },
+    "hidden": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 100,
+     "floors": 17.18319985068884,
+     "give_or_take": 0.02273949059932268
+    },
+    "found_at_floors": {
+     "2": 4e-05,
+     "3": 0.0001,
+     "4": 0.00056,
+     "5": 0.001,
+     "6": 0.00204,
+     "8": 0.00886,
+     "12": 0.09492
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.004146941677660684,
+     "radius_smaller": 0.0,
+     "radius_right": 1.0,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge3",
+   "radius": 2,
+   "floor_uK": 69.1753768541706,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9327763392380557,
+    "give_or_take": 0.013085552756968832,
+    "over_1.96": 0.9861284975048261
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 63,
+     "floors": 1.9733278683268636,
+     "give_or_take": 0.0068509789870917544,
+     "over_1.96": 1.0068184333448074
+    },
+    "mostly clear": {
+     "places": 6,
+     "floors": 1.9521481245669603,
+     "give_or_take": 0.021392308399113373,
+     "over_1.96": 0.9960122430642888
+    },
+    "partly hidden": {
+     "places": 5,
+     "floors": 2.0540539020069684,
+     "give_or_take": 0.02404510828489561,
+     "over_1.96": 1.0480059420525498
+    },
+    "hidden": {
+     "places": 26,
+     "floors": 1909.278177294245,
+     "give_or_take": 24.728040069372213,
+     "over_1.96": 974.1394190680992
+    },
+    "not hidden": {
+     "places": 74,
+     "floors": 1.9772532709209447,
+     "give_or_take": 0.0047430781444117425,
+     "over_1.96": 1.0088212265721546
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 63,
+     "floors": 7.055401844911332,
+     "give_or_take": 0.013692030245275436
+    },
+    "mostly clear": {
+     "places": 6,
+     "floors": 7.154365004948762,
+     "give_or_take": 0.04078185307314368
+    },
+    "partly hidden": {
+     "places": 5,
+     "floors": 7.105998319946996,
+     "give_or_take": 0.03368863514015717
+    },
+    "hidden": {
+     "places": 26,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 74,
+     "floors": 7.067383011297873,
+     "give_or_take": 0.009049367188496546
+    },
+    "found_at_floors": {
+     "2": 0.0007567567567567568,
+     "3": 0.005513513513513513,
+     "4": 0.027135135135135133,
+     "5": 0.09702702702702702,
+     "6": 0.2533783783783784,
+     "8": 0.7222702702702702,
+     "12": 0.9994594594594595
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.20387974291260602,
+     "radius_smaller": 0.0,
+     "radius_right": 0.9994864864864865,
+     "radius_larger": 0.0005135135135135136
+    }
+   }
+  },
+  {
+   "shape": "edge3",
+   "radius": 3,
+   "floor_uK": 44.89169872219563,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9199213430869095,
+    "give_or_take": 0.012993782687179756,
+    "over_1.96": 0.9795697054797967
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 61,
+     "floors": 1.960120796571045,
+     "give_or_take": 0.008862202743541556,
+     "over_1.96": 1.0000800076084193
+    },
+    "mostly clear": {
+     "places": 9,
+     "floors": 2.0659053961663956,
+     "give_or_take": 0.024622500785304917,
+     "over_1.96": 1.0540527338573535
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 2.1044207230233605,
+     "give_or_take": 0.017362151998087084,
+     "over_1.96": 1.0737037719176286
+    },
+    "hidden": {
+     "places": 24,
+     "floors": 1370.125955830275,
+     "give_or_take": 13.344641739933838,
+     "over_1.96": 699.0567003463603
+    },
+    "not hidden": {
+     "places": 76,
+     "floors": 1.9828328065727048,
+     "give_or_take": 0.0053707702355678105,
+     "over_1.96": 1.0116679807450735
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 61,
+     "floors": 6.762873338047395,
+     "give_or_take": 0.012589328926308683
+    },
+    "mostly clear": {
+     "places": 9,
+     "floors": 6.8215976601174,
+     "give_or_take": 0.030340664368783417
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 7.11917282658247,
+     "give_or_take": 0.03612004737361435
+    },
+    "hidden": {
+     "places": 24,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 76,
+     "floors": 6.799721795860322,
+     "give_or_take": 0.009572854275501237
+    },
+    "found_at_floors": {
+     "2": 0.0012631578947368421,
+     "3": 0.007736842105263158,
+     "4": 0.03668421052631579,
+     "5": 0.12644736842105264,
+     "6": 0.3055,
+     "8": 0.7802631578947369,
+     "12": 0.9996842105263158
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.19304010812923209,
+     "radius_smaller": 0.9864473684210526,
+     "radius_right": 0.013552631578947368,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge3",
+   "radius": 5,
+   "floor_uK": 31.075302562503495,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.920644594102149,
+    "give_or_take": 0.00795474767189241,
+    "over_1.96": 0.9799387178805063
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 52,
+     "floors": 1.9528234558956132,
+     "give_or_take": 0.006510810152282613,
+     "over_1.96": 0.9963568061960504
+    },
+    "mostly clear": {
+     "places": 13,
+     "floors": 2.0308720959816817,
+     "give_or_take": 0.01599561721911982,
+     "over_1.96": 1.0361782726626314
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 2.1681022933156537,
+     "give_or_take": 0.017843904299004162,
+     "over_1.96": 1.1061949660388497
+    },
+    "hidden": {
+     "places": 25,
+     "floors": 12.133949504462388,
+     "give_or_take": 0.15396837306161032,
+     "over_1.96": 6.190904322820947
+    },
+    "not hidden": {
+     "places": 75,
+     "floors": 1.9927299202899356,
+     "give_or_take": 0.005688145894333943,
+     "over_1.96": 1.0167176213483182
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 52,
+     "floors": 8.350996811107445,
+     "give_or_take": 0.016338469074190794
+    },
+    "mostly clear": {
+     "places": 13,
+     "floors": 8.554712983119243,
+     "give_or_take": 0.027725706250122644
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 8.377923335095867,
+     "give_or_take": 0.0319843042655136
+    },
+    "hidden": {
+     "places": 25,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 75,
+     "floors": 8.38736241997736,
+     "give_or_take": 0.015662115576455457
+    },
+    "found_at_floors": {
+     "2": 0.0003733333333333333,
+     "3": 0.002213333333333333,
+     "4": 0.009493333333333333,
+     "5": 0.03424,
+     "6": 0.09754666666666667,
+     "8": 0.4205333333333333,
+     "12": 0.9757333333333333
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.11050179260926236,
+     "radius_smaller": 0.0,
+     "radius_right": 0.99984,
+     "radius_larger": 0.00016
+    }
+   }
+  },
+  {
+   "shape": "edge3",
+   "radius": 7,
+   "floor_uK": 25.641390399351287,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9280272661950026,
+    "give_or_take": 0.012203145099907813,
+    "over_1.96": 0.9837054565303424
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 52,
+     "floors": 1.9575496402877726,
+     "give_or_take": 0.006290405060538742,
+     "over_1.96": 0.9987681690728373
+    },
+    "mostly clear": {
+     "places": 12,
+     "floors": 2.0623487196703634,
+     "give_or_take": 0.01887386508888101,
+     "over_1.96": 1.0522380696471503
+    },
+    "partly hidden": {
+     "places": 8,
+     "floors": 2.139491090354246,
+     "give_or_take": 0.026969796010634064,
+     "over_1.96": 1.0915971452691369
+    },
+    "hidden": {
+     "places": 28,
+     "floors": 4.430683876697825,
+     "give_or_take": 0.03868491816637793,
+     "over_1.96": 2.2605945372703244
+    },
+    "not hidden": {
+     "places": 72,
+     "floors": 1.9977969305510406,
+     "give_or_take": 0.005496826424554238,
+     "over_1.96": 1.0193028781699092
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 52,
+     "floors": 8.004037309277132,
+     "give_or_take": 0.01429947798318097
+    },
+    "mostly clear": {
+     "places": 12,
+     "floors": 8.260137015889336,
+     "give_or_take": 0.022652725708133842
+    },
+    "partly hidden": {
+     "places": 8,
+     "floors": 8.166109007916795,
+     "give_or_take": 0.044491746162085656
+    },
+    "hidden": {
+     "places": 28,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 72,
+     "floors": 8.065616577530015,
+     "give_or_take": 0.013491743105224222
+    },
+    "found_at_floors": {
+     "2": 0.0006388888888888889,
+     "3": 0.003472222222222222,
+     "4": 0.014611111111111111,
+     "5": 0.04833333333333333,
+     "6": 0.1328888888888889,
+     "8": 0.48569444444444443,
+     "12": 0.9850833333333333
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.1932888807509056,
+     "radius_smaller": 0.9705277777777778,
+     "radius_right": 0.029472222222222223,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge3",
+   "radius": 10,
+   "floor_uK": 21.31143045155644,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.960481087952879,
+    "give_or_take": 0.009879954021727729,
+    "over_1.96": 1.0002638331198448
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 50,
+     "floors": 1.9668303259648405,
+     "give_or_take": 0.007221939587559856,
+     "over_1.96": 1.0035032997947653
+    },
+    "mostly clear": {
+     "places": 11,
+     "floors": 2.0847840279326433,
+     "give_or_take": 0.018387077950535815,
+     "over_1.96": 1.0636848658328182
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 2.265186470994425,
+     "give_or_take": 0.015386660795323935,
+     "over_1.96": 1.155728619945023
+    },
+    "hidden": {
+     "places": 29,
+     "floors": 3.618715287437593,
+     "give_or_take": 0.022998012048655803,
+     "over_1.96": 1.8463172364296272
+    },
+    "not hidden": {
+     "places": 71,
+     "floors": 2.023551427166963,
+     "give_or_take": 0.0073062921988252235,
+     "over_1.96": 1.0324431689196734
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 50,
+     "floors": 8.657893449816614,
+     "give_or_take": 0.017351034496243575
+    },
+    "mostly clear": {
+     "places": 11,
+     "floors": 8.917925966881237,
+     "give_or_take": 0.014236141897738152
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 8.902656209751155,
+     "give_or_take": 0.040685697211303884
+    },
+    "hidden": {
+     "places": 29,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 71,
+     "floors": 8.733349643539334,
+     "give_or_take": 0.0158737207269016
+    },
+    "found_at_floors": {
+     "2": 0.0006197183098591549,
+     "3": 0.0028732394366197183,
+     "4": 0.009971830985915493,
+     "5": 0.031661971830985916,
+     "6": 0.08788732394366197,
+     "8": 0.3586760563380282,
+     "12": 0.9489295774647888
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.23565829282758624,
+     "radius_smaller": 0.8775211267605634,
+     "radius_right": 0.12247887323943663,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge3",
+   "radius": 15,
+   "floor_uK": 17.471399322655724,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9589104714215035,
+    "give_or_take": 0.008630035870876364,
+    "over_1.96": 0.9994624834298689
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 38,
+     "floors": 1.9648331461887307,
+     "give_or_take": 0.008150868888960706,
+     "over_1.96": 1.0024843117970963
+    },
+    "mostly clear": {
+     "places": 21,
+     "floors": 2.098201671177235,
+     "give_or_take": 0.010516063834956355,
+     "over_1.96": 1.0705307279764231
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 2.318623189162119,
+     "give_or_take": 0.03798782540146444,
+     "over_1.96": 1.1829927526480706
+    },
+    "hidden": {
+     "places": 35,
+     "floors": 2.8916841699947624,
+     "give_or_take": 0.014829978267077283,
+     "over_1.96": 1.4753761767073263
+    },
+    "not hidden": {
+     "places": 65,
+     "floors": 2.036062746989552,
+     "give_or_take": 0.007458208685757028,
+     "over_1.96": 1.0388266126570462
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 38,
+     "floors": 9.461078206383437,
+     "give_or_take": 0.016526843557125172
+    },
+    "mostly clear": {
+     "places": 21,
+     "floors": 9.583976806457919,
+     "give_or_take": 0.02090771641787841
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 9.915126553307571,
+     "give_or_take": 0.04335990558881489
+    },
+    "hidden": {
+     "places": 35,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 65,
+     "floors": 9.546590012471938,
+     "give_or_take": 0.013328030208305794
+    },
+    "found_at_floors": {
+     "2": 0.00046153846153846153,
+     "3": 0.0018153846153846154,
+     "4": 0.006153846153846154,
+     "5": 0.01843076923076923,
+     "6": 0.05246153846153846,
+     "8": 0.24073846153846154,
+     "12": 0.8692615384615384
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.23725128985401314,
+     "radius_smaller": 0.5814153846153847,
+     "radius_right": 0.4184923076923077,
+     "radius_larger": 9.23076923076923e-05
+    }
+   }
+  },
+  {
+   "shape": "edge3",
+   "radius": 20,
+   "floor_uK": 15.239816284482089,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9624490418265261,
+    "give_or_take": 0.008993505395202866,
+    "over_1.96": 1.0012679096687866
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 34,
+     "floors": 1.9814803750661993,
+     "give_or_take": 0.00849162820906627,
+     "over_1.96": 1.0109779519908855
+    },
+    "mostly clear": {
+     "places": 18,
+     "floors": 2.0910733771534544,
+     "give_or_take": 0.014210641983773484,
+     "over_1.96": 1.0668937764405746
+    },
+    "partly hidden": {
+     "places": 11,
+     "floors": 2.3879113947810944,
+     "give_or_take": 0.011242740183185919,
+     "over_1.96": 1.2183445275610343
+    },
+    "hidden": {
+     "places": 37,
+     "floors": 2.6547876447119814,
+     "give_or_take": 0.01134760865896473,
+     "over_1.96": 1.35450838160936
+    },
+    "not hidden": {
+     "places": 63,
+     "floors": 2.076611223531451,
+     "give_or_take": 0.006951489222547073,
+     "over_1.96": 1.059514991046517
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 34,
+     "floors": 10.021670682637565,
+     "give_or_take": 0.018807628211742616
+    },
+    "mostly clear": {
+     "places": 18,
+     "floors": 10.244098868153111,
+     "give_or_take": 0.03442046944630451
+    },
+    "partly hidden": {
+     "places": 11,
+     "floors": 10.528207608391382,
+     "give_or_take": 0.036390681520973744
+    },
+    "hidden": {
+     "places": 37,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 63,
+     "floors": 10.182910170128137,
+     "give_or_take": 0.015117949416479285
+    },
+    "found_at_floors": {
+     "2": 0.00022222222222222223,
+     "3": 0.001142857142857143,
+     "4": 0.003904761904761905,
+     "5": 0.011904761904761904,
+     "6": 0.032952380952380955,
+     "8": 0.16974603174603176,
+     "12": 0.7862857142857143
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.07127536675611135,
+     "radius_smaller": 0.4075873015873016,
+     "radius_right": 0.5924126984126984,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge3",
+   "radius": 30,
+   "floor_uK": 12.664921528090431,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9576566376609184,
+    "give_or_take": 0.010432197888574772,
+    "over_1.96": 0.9988227605724719
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 27,
+     "floors": 1.9957307872506103,
+     "give_or_take": 0.012302992325685982,
+     "over_1.96": 1.018248704054095
+    },
+    "mostly clear": {
+     "places": 16,
+     "floors": 2.1908126289878256,
+     "give_or_take": 0.014868244670945578,
+     "over_1.96": 1.117782084910068
+    },
+    "partly hidden": {
+     "places": 14,
+     "floors": 2.47349035419276,
+     "give_or_take": 0.01652570452170491,
+     "over_1.96": 1.2620080642824747
+    },
+    "hidden": {
+     "places": 43,
+     "floors": 2.46415065877278,
+     "give_or_take": 0.007962929916325969,
+     "over_1.96": 1.2572428259956234
+    },
+    "not hidden": {
+     "places": 57,
+     "floors": 2.1570842629392,
+     "give_or_take": 0.006089585824919728,
+     "over_1.96": 1.1005734186719784
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 27,
+     "floors": 10.857979149254886,
+     "give_or_take": 0.023038591963516798
+    },
+    "mostly clear": {
+     "places": 16,
+     "floors": 11.2490731254871,
+     "give_or_take": 0.0296534848250161
+    },
+    "partly hidden": {
+     "places": 14,
+     "floors": 11.76702411084197,
+     "give_or_take": 0.0691437901559955
+    },
+    "hidden": {
+     "places": 43,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 57,
+     "floors": 11.178252147638144,
+     "give_or_take": 0.01996629200326922
+    },
+    "found_at_floors": {
+     "2": 3.508771929824561e-05,
+     "3": 0.0004210526315789474,
+     "4": 0.0017543859649122807,
+     "5": 0.006210526315789474,
+     "6": 0.016912280701754386,
+     "8": 0.09403508771929825,
+     "12": 0.6314736842105263
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.03250364086496964,
+     "radius_smaller": 0.03873684210526316,
+     "radius_right": 0.9612280701754385,
+     "radius_larger": 3.508771929824561e-05
+    }
+   }
+  },
+  {
+   "shape": "edge3",
+   "radius": 45,
+   "floor_uK": 10.729108313072006,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.92740258214629,
+    "give_or_take": 0.012108836205788653,
+    "over_1.96": 0.9833867343223629
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 11,
+     "floors": 2.0350873378608547,
+     "give_or_take": 0.016943919306126563,
+     "over_1.96": 1.0383289457935778
+    },
+    "mostly clear": {
+     "places": 14,
+     "floors": 2.27673102246976,
+     "give_or_take": 0.012201740217459232,
+     "over_1.96": 1.1616188054618983
+    },
+    "partly hidden": {
+     "places": 28,
+     "floors": 2.3874830977536883,
+     "give_or_take": 0.017494202064368317,
+     "over_1.96": 1.218126004654091
+    },
+    "hidden": {
+     "places": 47,
+     "floors": 2.285874138162135,
+     "give_or_take": 0.006474025768251937,
+     "over_1.96": 1.1662837461263669
+    },
+    "not hidden": {
+     "places": 53,
+     "floors": 2.2793197355002692,
+     "give_or_take": 0.008051759914910184,
+     "over_1.96": 1.1629396016861802
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 11,
+     "floors": 11.70007344079688,
+     "give_or_take": 0.031330065334431466
+    },
+    "mostly clear": {
+     "places": 14,
+     "floors": 12.554010475056364,
+     "give_or_take": 0.04335309628247577
+    },
+    "partly hidden": {
+     "places": 28,
+     "floors": 13.240160935078924,
+     "give_or_take": 0.028348994869218918
+    },
+    "hidden": {
+     "places": 47,
+     "floors": 36.880797086659086,
+     "give_or_take": 0.31656220746516195
+    },
+    "not hidden": {
+     "places": 53,
+     "floors": 12.70981506880417,
+     "give_or_take": 0.021669547473030525
+    },
+    "found_at_floors": {
+     "2": 3.7735849056603776e-05,
+     "3": 0.00022641509433962264,
+     "4": 0.0006037735849056604,
+     "5": 0.0022264150943396227,
+     "6": 0.006415094339622641,
+     "8": 0.04188679245283019,
+     "12": 0.4009056603773585
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.019528590002266064,
+     "radius_smaller": 0.002377358490566038,
+     "radius_right": 0.9971320754716981,
+     "radius_larger": 0.0004905660377358491
+    }
+   }
+  },
+  {
+   "shape": "edge3",
+   "radius": 60,
+   "floor_uK": 9.779788792952532,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9573622742308483,
+    "give_or_take": 0.008131771684961589,
+    "over_1.96": 0.9986725723892236
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 4,
+     "floors": 2.187832287686533,
+     "give_or_take": 0.028942165791632793,
+     "over_1.96": 1.11626147467192
+    },
+    "mostly clear": {
+     "places": 7,
+     "floors": 2.511257558552887,
+     "give_or_take": 0.015705294528422564,
+     "over_1.96": 1.2812774001774352
+    },
+    "partly hidden": {
+     "places": 48,
+     "floors": 2.3162397210857617,
+     "give_or_take": 0.008975914045741924,
+     "over_1.96": 1.1817766751613628
+    },
+    "hidden": {
+     "places": 41,
+     "floors": 2.2110233777048958,
+     "give_or_take": 0.014307435046541899,
+     "over_1.96": 1.1280938808800398
+    },
+    "not hidden": {
+     "places": 59,
+     "floors": 2.329009188586164,
+     "give_or_take": 0.00806043201959017,
+     "over_1.96": 1.1882918293178302
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 4,
+     "floors": 12.387766798690114,
+     "give_or_take": 0.07043433895467162
+    },
+    "mostly clear": {
+     "places": 7,
+     "floors": 14.145579413137165,
+     "give_or_take": 0.050819060223214425
+    },
+    "partly hidden": {
+     "places": 48,
+     "floors": 14.51546326300465,
+     "give_or_take": 0.02795220550151459
+    },
+    "hidden": {
+     "places": 41,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 59,
+     "floors": 14.310706054164013,
+     "give_or_take": 0.028793740171889282
+    },
+    "found_at_floors": {
+     "2": 0.0,
+     "3": 0.00013559322033898305,
+     "4": 0.0003728813559322034,
+     "5": 0.0009830508474576271,
+     "6": 0.003254237288135593,
+     "8": 0.019152542372881356,
+     "12": 0.23257627118644067
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.012822193525382367,
+     "radius_smaller": 0.00013559322033898305,
+     "radius_right": 0.999864406779661,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "edge3",
+   "radius": 90,
+   "floor_uK": 9.196948449832984,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9823938971710342,
+    "give_or_take": 0.007010564314305203,
+    "over_1.96": 1.0114440432619702
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "mostly clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "partly hidden": {
+     "places": 100,
+     "floors": 2.213980102223676,
+     "give_or_take": 0.004678130703546518,
+     "over_1.96": 1.1296024415179404
+    },
+    "hidden": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "not hidden": {
+     "places": 100,
+     "floors": 2.213980102223676,
+     "give_or_take": 0.004678130703546518,
+     "over_1.96": 1.1296024415179404
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "mostly clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "partly hidden": {
+     "places": 100,
+     "floors": 12.697327869054872,
+     "give_or_take": 0.01644128895116847
+    },
+    "hidden": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 100,
+     "floors": 12.697327869054872,
+     "give_or_take": 0.01644128895116847
+    },
+    "found_at_floors": {
+     "2": 4e-05,
+     "3": 0.00056,
+     "4": 0.00156,
+     "5": 0.0038,
+     "6": 0.0101,
+     "8": 0.05246,
+     "12": 0.40686
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.008891975605191312,
+     "radius_smaller": 0.0,
+     "radius_right": 1.0,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "ramp",
+   "radius": 2,
+   "floor_uK": 49.402822146663716,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9643562192918873,
+    "give_or_take": 0.01111955717937611,
+    "over_1.96": 1.0022409772763574
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 63,
+     "floors": 1.9591534677507467,
+     "give_or_take": 0.00874351762604677,
+     "over_1.96": 0.9995864634270321
+    },
+    "mostly clear": {
+     "places": 6,
+     "floors": 1.978634321558186,
+     "give_or_take": 0.022731588987202424,
+     "over_1.96": 1.0095258571919694
+    },
+    "partly hidden": {
+     "places": 5,
+     "floors": 2.0689839137895665,
+     "give_or_take": 0.02627875212644455,
+     "over_1.96": 1.055623434976075
+    },
+    "hidden": {
+     "places": 26,
+     "floors": 4476.022341952961,
+     "give_or_take": 62.393136878652285,
+     "over_1.96": 2283.726832359806
+    },
+    "not hidden": {
+     "places": 74,
+     "floors": 1.9673029262129018,
+     "give_or_take": 0.00792929425124471,
+     "over_1.96": 1.003744426801072
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 63,
+     "floors": 10.564473642688592,
+     "give_or_take": 0.020126362370466385
+    },
+    "mostly clear": {
+     "places": 6,
+     "floors": 10.686125130400145,
+     "give_or_take": 0.056221913105154474
+    },
+    "partly hidden": {
+     "places": 5,
+     "floors": 10.180278153362709,
+     "give_or_take": 0.05559308021927269
+    },
+    "hidden": {
+     "places": 26,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 74,
+     "floors": 10.55076882103787,
+     "give_or_take": 0.013896436065098038
+    },
+    "found_at_floors": {
+     "2": 0.00016216216216216215,
+     "3": 0.0006756756756756757,
+     "4": 0.0026756756756756758,
+     "5": 0.009378378378378379,
+     "6": 0.027054054054054054,
+     "8": 0.1384054054054054,
+     "12": 0.7311351351351352
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.14570222364149898,
+     "radius_smaller": 0.0,
+     "radius_right": 1.0,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "ramp",
+   "radius": 3,
+   "floor_uK": 41.72619667397247,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9388342925763982,
+    "give_or_take": 0.013830598292460474,
+    "over_1.96": 0.9892193468194701
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 61,
+     "floors": 1.9671243060961208,
+     "give_or_take": 0.00869689725005967,
+     "over_1.96": 1.0036532924138128
+    },
+    "mostly clear": {
+     "places": 9,
+     "floors": 2.069964433202962,
+     "give_or_take": 0.022504357300294237,
+     "over_1.96": 1.0561237091755653
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 2.2109358982919507,
+     "give_or_take": 0.028110888822616347,
+     "over_1.96": 1.1280492477063513
+    },
+    "hidden": {
+     "places": 24,
+     "floors": 2671.2145529933014,
+     "give_or_take": 28.13874288344056,
+     "over_1.96": 1362.8896112701566
+    },
+    "not hidden": {
+     "places": 76,
+     "floors": 1.9981588894277786,
+     "give_or_take": 0.006478242437144106,
+     "over_1.96": 1.0194875544596744
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 61,
+     "floors": 7.901095364503121,
+     "give_or_take": 0.012601701452079611
+    },
+    "mostly clear": {
+     "places": 9,
+     "floors": 7.920478632497958,
+     "give_or_take": 0.0276482267985303
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 8.357907074017302,
+     "give_or_take": 0.04210226028826837
+    },
+    "hidden": {
+     "places": 24,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 76,
+     "floors": 7.938676007543818,
+     "give_or_take": 0.008243377629340463
+    },
+    "found_at_floors": {
+     "2": 0.00047368421052631577,
+     "3": 0.003105263157894737,
+     "4": 0.013868421052631578,
+     "5": 0.04976315789473684,
+     "6": 0.13894736842105262,
+     "8": 0.5142631578947369,
+     "12": 0.9886052631578948
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.11647416081992795,
+     "radius_smaller": 0.9998157894736842,
+     "radius_right": 0.00018421052631578948,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "ramp",
+   "radius": 5,
+   "floor_uK": 35.735780362043855,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9247470178205246,
+    "give_or_take": 0.0093870181340273,
+    "over_1.96": 0.9820318296676284
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 52,
+     "floors": 1.9556419347861231,
+     "give_or_take": 0.011929240314886035,
+     "over_1.96": 0.9977948320540465
+    },
+    "mostly clear": {
+     "places": 13,
+     "floors": 2.0220381033946597,
+     "give_or_take": 0.012992018693978218,
+     "over_1.96": 1.0316710507663602
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 2.186353132244703,
+     "give_or_take": 0.014556858527829735,
+     "over_1.96": 1.1155067896606152
+    },
+    "hidden": {
+     "places": 25,
+     "floors": 21.297445351583562,
+     "give_or_take": 0.41196080534182467,
+     "over_1.96": 10.866243216495352
+    },
+    "not hidden": {
+     "places": 75,
+     "floors": 1.99521301835267,
+     "give_or_take": 0.007056891356218745,
+     "over_1.96": 1.0179845313947888
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 52,
+     "floors": 11.55716630429026,
+     "give_or_take": 0.022289028480241047
+    },
+    "mostly clear": {
+     "places": 13,
+     "floors": 11.64855790955912,
+     "give_or_take": 0.03697711621206859
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 11.198064317460341,
+     "give_or_take": 0.05008644704342026
+    },
+    "hidden": {
+     "places": 25,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 75,
+     "floors": 11.529242819759055,
+     "give_or_take": 0.02047410152681404
+    },
+    "found_at_floors": {
+     "2": 0.00010666666666666667,
+     "3": 0.0005333333333333334,
+     "4": 0.0019466666666666666,
+     "5": 0.005706666666666666,
+     "6": 0.016026666666666668,
+     "8": 0.08445333333333334,
+     "12": 0.57472
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.1191787303103597,
+     "radius_smaller": 0.0,
+     "radius_right": 0.9999733333333334,
+     "radius_larger": 2.6666666666666667e-05
+    }
+   }
+  },
+  {
+   "shape": "ramp",
+   "radius": 7,
+   "floor_uK": 33.23563630954649,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9222814758717206,
+    "give_or_take": 0.007382553059395075,
+    "over_1.96": 0.9807738769867363
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 52,
+     "floors": 1.958143059514517,
+     "give_or_take": 0.007258964924106742,
+     "over_1.96": 0.9990709395479201
+    },
+    "mostly clear": {
+     "places": 12,
+     "floors": 2.064780903427954,
+     "give_or_take": 0.023636758612129872,
+     "over_1.96": 1.0534790025299865
+    },
+    "partly hidden": {
+     "places": 8,
+     "floors": 2.1071005084999963,
+     "give_or_take": 0.014993265505770938,
+     "over_1.96": 1.0750710345294794
+    },
+    "hidden": {
+     "places": 28,
+     "floors": 5.961038606925686,
+     "give_or_take": 0.04834927274022742,
+     "over_1.96": 3.041402114500878
+    },
+    "not hidden": {
+     "places": 72,
+     "floors": 1.989944621038828,
+     "give_or_take": 0.0065646402985689535,
+     "over_1.96": 1.015296524188841
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 52,
+     "floors": 8.326075672948509,
+     "give_or_take": 0.017003907262730215
+    },
+    "mostly clear": {
+     "places": 12,
+     "floors": 8.557849994049201,
+     "give_or_take": 0.021774953874049978
+    },
+    "partly hidden": {
+     "places": 8,
+     "floors": 8.387170175822199,
+     "give_or_take": 0.04677006629716181
+    },
+    "hidden": {
+     "places": 28,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 72,
+     "floors": 8.3707862891729,
+     "give_or_take": 0.013792551662256305
+    },
+    "found_at_floors": {
+     "2": 0.00047222222222222224,
+     "3": 0.002361111111111111,
+     "4": 0.01011111111111111,
+     "5": 0.035527777777777776,
+     "6": 0.10119444444444445,
+     "8": 0.42386111111111113,
+     "12": 0.9758611111111111
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.09766315204105609,
+     "radius_smaller": 0.9997222222222222,
+     "radius_right": 0.0002777777777777778,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "ramp",
+   "radius": 10,
+   "floor_uK": 31.538512350208094,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9342447521172301,
+    "give_or_take": 0.016444120443900305,
+    "over_1.96": 0.9868777015161023
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 50,
+     "floors": 1.9542549187159002,
+     "give_or_take": 0.006576855550714936,
+     "over_1.96": 0.9970871577900481
+    },
+    "mostly clear": {
+     "places": 11,
+     "floors": 2.0274601831157684,
+     "give_or_take": 0.016207554953267055,
+     "over_1.96": 1.034437468804588
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 2.1871190243652014,
+     "give_or_take": 0.028673870967496407,
+     "over_1.96": 1.1158975581270458
+    },
+    "hidden": {
+     "places": 29,
+     "floors": 4.275638574667834,
+     "give_or_take": 0.02865451881875343,
+     "over_1.96": 2.181488337741676
+    },
+    "not hidden": {
+     "places": 71,
+     "floors": 1.9921330125524088,
+     "give_or_take": 0.005794689907287265,
+     "over_1.96": 1.0164130709880896
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 50,
+     "floors": 7.987295724255251,
+     "give_or_take": 0.015416476209449139
+    },
+    "mostly clear": {
+     "places": 11,
+     "floors": 8.20859224254445,
+     "give_or_take": 0.019330054013620823
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 8.094600965084105,
+     "give_or_take": 0.04644028240550304
+    },
+    "hidden": {
+     "places": 29,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 71,
+     "floors": 8.033019812743452,
+     "give_or_take": 0.01374667092354822
+    },
+    "found_at_floors": {
+     "2": 0.0006478873239436619,
+     "3": 0.003126760563380282,
+     "4": 0.012450704225352112,
+     "5": 0.0452112676056338,
+     "6": 0.12859154929577465,
+     "8": 0.49228169014084505,
+     "12": 0.9874929577464788
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.10721287452238644,
+     "radius_smaller": 0.999887323943662,
+     "radius_right": 0.00011267605633802817,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "ramp",
+   "radius": 15,
+   "floor_uK": 30.62103229167119,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9516645236721304,
+    "give_or_take": 0.011656640355211552,
+    "over_1.96": 0.9957655033799658
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 38,
+     "floors": 1.9384980386689588,
+     "give_or_take": 0.012403345258116658,
+     "over_1.96": 0.989047785550951
+    },
+    "mostly clear": {
+     "places": 21,
+     "floors": 2.0284253396077836,
+     "give_or_take": 0.012998875797668206,
+     "over_1.96": 1.0349299046348526
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 2.203567054634903,
+     "give_or_take": 0.020155425361351134,
+     "over_1.96": 1.1242895645105515
+    },
+    "hidden": {
+     "places": 35,
+     "floors": 3.2083936820478933,
+     "give_or_take": 0.014553247717642246,
+     "over_1.96": 1.6369656316928747
+    },
+    "not hidden": {
+     "places": 65,
+     "floors": 1.9927533651069549,
+     "give_or_take": 0.00923999006856663,
+     "over_1.96": 1.0167295832094565
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 38,
+     "floors": 7.342063618590689,
+     "give_or_take": 0.014400827578449247
+    },
+    "mostly clear": {
+     "places": 21,
+     "floors": 7.410078723316565,
+     "give_or_take": 0.016527114274705247
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 7.5565425466440574,
+     "give_or_take": 0.03290027676513685
+    },
+    "hidden": {
+     "places": 35,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 65,
+     "floors": 7.379523915577403,
+     "give_or_take": 0.01126865613579384
+    },
+    "found_at_floors": {
+     "2": 0.0008615384615384615,
+     "3": 0.004953846153846154,
+     "4": 0.02,
+     "5": 0.07538461538461538,
+     "6": 0.20316923076923077,
+     "8": 0.6429846153846154,
+     "12": 0.9974461538461539
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.12318714743444545,
+     "radius_smaller": 0.9997538461538461,
+     "radius_right": 0.0002153846153846154,
+     "radius_larger": 3.076923076923077e-05
+    }
+   }
+  },
+  {
+   "shape": "ramp",
+   "radius": 20,
+   "floor_uK": 30.551345118141757,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9710828008802563,
+    "give_or_take": 0.008976895560007974,
+    "over_1.96": 1.005672969721845
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 34,
+     "floors": 1.9539091959896526,
+     "give_or_take": 0.011192433468672894,
+     "over_1.96": 0.9969107654027519
+    },
+    "mostly clear": {
+     "places": 18,
+     "floors": 2.0202432182235683,
+     "give_or_take": 0.010144662220429826,
+     "over_1.96": 1.0307552761984349
+    },
+    "partly hidden": {
+     "places": 11,
+     "floors": 2.2426659216771596,
+     "give_or_take": 0.01370221434753413,
+     "over_1.96": 1.1442383326260188
+    },
+    "hidden": {
+     "places": 37,
+     "floors": 2.861454394135574,
+     "give_or_take": 0.010120545718271909,
+     "over_1.96": 1.4599525382641525
+    },
+    "not hidden": {
+     "places": 63,
+     "floors": 2.0206542685344697,
+     "give_or_take": 0.0072073641623606076,
+     "over_1.96": 1.0309649995985297
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 34,
+     "floors": 7.199626922305703,
+     "give_or_take": 0.015956664563405148
+    },
+    "mostly clear": {
+     "places": 18,
+     "floors": 7.300988004924144,
+     "give_or_take": 0.023970711383949624
+    },
+    "partly hidden": {
+     "places": 11,
+     "floors": 7.304954452832356,
+     "give_or_take": 0.0181590169677437
+    },
+    "hidden": {
+     "places": 37,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 63,
+     "floors": 7.247941290123069,
+     "give_or_take": 0.012120602452639496
+    },
+    "found_at_floors": {
+     "2": 0.0006984126984126984,
+     "3": 0.004761904761904762,
+     "4": 0.020634920634920634,
+     "5": 0.08022222222222222,
+     "6": 0.21907936507936507,
+     "8": 0.6761587301587302,
+     "12": 0.9983809523809524
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.11503002954552646,
+     "radius_smaller": 0.9996825396825397,
+     "radius_right": 0.00031746031746031746,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "ramp",
+   "radius": 30,
+   "floor_uK": 31.29566449591014,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9733551476012552,
+    "give_or_take": 0.007407089467053075,
+    "over_1.96": 1.0068323515976971
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 27,
+     "floors": 1.9869005845073653,
+     "give_or_take": 0.009749366711796726,
+     "over_1.96": 1.0137434157871184
+    },
+    "mostly clear": {
+     "places": 16,
+     "floors": 2.0762240846793314,
+     "give_or_take": 0.012126606328687166,
+     "over_1.96": 1.0593174675944672
+    },
+    "partly hidden": {
+     "places": 14,
+     "floors": 2.232165919385539,
+     "give_or_take": 0.013395542206613735,
+     "over_1.96": 1.1388810901590942
+    },
+    "hidden": {
+     "places": 43,
+     "floors": 2.5116595977844045,
+     "give_or_take": 0.008646345975472989,
+     "over_1.96": 1.281482526003567
+    },
+    "not hidden": {
+     "places": 57,
+     "floors": 2.065097577406805,
+     "give_or_take": 0.0066171517946498545,
+     "over_1.96": 1.0536405738554542
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 27,
+     "floors": 6.201329072505449,
+     "give_or_take": 0.014188557560882374
+    },
+    "mostly clear": {
+     "places": 16,
+     "floors": 6.29650652220741,
+     "give_or_take": 0.022578046119105327
+    },
+    "partly hidden": {
+     "places": 14,
+     "floors": 6.3465027291330935,
+     "give_or_take": 0.029601840783910153
+    },
+    "hidden": {
+     "places": 43,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 57,
+     "floors": 6.2668548381041,
+     "give_or_take": 0.009735095505502153
+    },
+    "found_at_floors": {
+     "2": 0.0011578947368421054,
+     "3": 0.010421052631578947,
+     "4": 0.05143859649122807,
+     "5": 0.18073684210526317,
+     "6": 0.4249122807017544,
+     "8": 0.893859649122807,
+     "12": 1.0
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.13653541820954912,
+     "radius_smaller": 0.998561403508772,
+     "radius_right": 0.0014385964912280703,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "ramp",
+   "radius": 45,
+   "floor_uK": 33.5019194496435,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9855885425935935,
+    "give_or_take": 0.008742481963849354,
+    "over_1.96": 1.013073994346663
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 11,
+     "floors": 1.9779937372426926,
+     "give_or_take": 0.012465367819865411,
+     "over_1.96": 1.0091990224539098
+    },
+    "mostly clear": {
+     "places": 14,
+     "floors": 2.15140367274249,
+     "give_or_take": 0.011382072435764041,
+     "over_1.96": 1.0976751051103426
+    },
+    "partly hidden": {
+     "places": 28,
+     "floors": 2.125529519280557,
+     "give_or_take": 0.011551286598510872,
+     "over_1.96": 1.0844737638275308
+    },
+    "hidden": {
+     "places": 47,
+     "floors": 2.2412841399883994,
+     "give_or_take": 0.004689966979175688,
+     "over_1.96": 1.1435333290138814
+    },
+    "not hidden": {
+     "places": 53,
+     "floors": 2.101272658984369,
+     "give_or_take": 0.006405994694217123,
+     "over_1.96": 1.0720975872816745
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 11,
+     "floors": 5.589420349758639,
+     "give_or_take": 0.018871549724832588
+    },
+    "mostly clear": {
+     "places": 14,
+     "floors": 5.773630578547326,
+     "give_or_take": 0.020478669434112744
+    },
+    "partly hidden": {
+     "places": 28,
+     "floors": 5.902784379971962,
+     "give_or_take": 0.013428062737679582
+    },
+    "hidden": {
+     "places": 47,
+     "floors": 40.41301735692523,
+     "give_or_take": 0.29068238737259644
+    },
+    "not hidden": {
+     "places": 53,
+     "floors": 5.802365080252699,
+     "give_or_take": 0.009980671972965961
+    },
+    "found_at_floors": {
+     "2": 0.0015094339622641509,
+     "3": 0.013924528301886792,
+     "4": 0.07698113207547169,
+     "5": 0.2692075471698113,
+     "6": 0.5602264150943396,
+     "8": 0.9453584905660377,
+     "12": 0.9996981132075472
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.10645741770273484,
+     "radius_smaller": 0.9500377358490566,
+     "radius_right": 0.04988679245283019,
+     "radius_larger": 7.547169811320755e-05
+    }
+   }
+  },
+  {
+   "shape": "ramp",
+   "radius": 60,
+   "floor_uK": 37.2321225353226,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9839046198502002,
+    "give_or_take": 0.012347768106429607,
+    "over_1.96": 1.012214834302562
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 4,
+     "floors": 2.0473827598767267,
+     "give_or_take": 0.0221720708041449,
+     "over_1.96": 1.0446022355646434
+    },
+    "mostly clear": {
+     "places": 7,
+     "floors": 2.2392612838036605,
+     "give_or_take": 0.023601079789757635,
+     "over_1.96": 1.1425012405670043
+    },
+    "partly hidden": {
+     "places": 48,
+     "floors": 2.1329637720391337,
+     "give_or_take": 0.009956504378391707,
+     "over_1.96": 1.088266819627136
+    },
+    "hidden": {
+     "places": 41,
+     "floors": 2.145941001056398,
+     "give_or_take": 0.012139210760464576,
+     "over_1.96": 1.0948879765053374
+    },
+    "not hidden": {
+     "places": 59,
+     "floors": 2.1400283523741197,
+     "give_or_take": 0.009522972487416782,
+     "over_1.96": 1.091871263581571
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 4,
+     "floors": 5.271607993283886,
+     "give_or_take": 0.021281796956965714
+    },
+    "mostly clear": {
+     "places": 7,
+     "floors": 5.5101285021068795,
+     "give_or_take": 0.021216193142463827
+    },
+    "partly hidden": {
+     "places": 48,
+     "floors": 5.890968797268406,
+     "give_or_take": 0.007414506003251439
+    },
+    "hidden": {
+     "places": 41,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 59,
+     "floors": 5.789413509819565,
+     "give_or_take": 0.00776155351577001
+    },
+    "found_at_floors": {
+     "2": 0.0012542372881355931,
+     "3": 0.013016949152542373,
+     "4": 0.07938983050847458,
+     "5": 0.2743728813559322,
+     "6": 0.5591186440677967,
+     "8": 0.9091864406779661,
+     "12": 0.9952203389830508
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.08072268062407782,
+     "radius_smaller": 0.8830169491525424,
+     "radius_right": 0.11698305084745762,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "ramp",
+   "radius": 90,
+   "floor_uK": 54.4567250858084,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 2.00749900452783,
+    "give_or_take": 0.01158100018919877,
+    "over_1.96": 1.0242530068729456
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "mostly clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "partly hidden": {
+     "places": 100,
+     "floors": 2.1545293990518553,
+     "give_or_take": 0.005184684477687163,
+     "over_1.96": 1.0992698927360443
+    },
+    "hidden": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "not hidden": {
+     "places": 100,
+     "floors": 2.1545293990518553,
+     "give_or_take": 0.005184684477687163,
+     "over_1.96": 1.0992698927360443
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "mostly clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "partly hidden": {
+     "places": 100,
+     "floors": 7.0232108648384886,
+     "give_or_take": 0.01834005689130639
+    },
+    "hidden": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 100,
+     "floors": 7.0232108648384886,
+     "give_or_take": 0.01834005689130639
+    },
+    "found_at_floors": {
+     "2": 0.0006,
+     "3": 0.006,
+     "4": 0.0361,
+     "5": 0.1358,
+     "6": 0.31272,
+     "8": 0.61078,
+     "12": 0.66
+    },
+    "ever_found": 0.74,
+    "finding_cell": {
+     "median_distance_over_radius": 0.05418755960613235,
+     "radius_smaller": 0.8918918918918919,
+     "radius_right": 0.10810810810810811,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "bump",
+   "radius": 2,
+   "floor_uK": 60.8826230712278,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.950882502865523,
+    "give_or_take": 0.011993558460490186,
+    "over_1.96": 0.9953665058408396
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 63,
+     "floors": 1.9594509635355986,
+     "give_or_take": 0.00766996116726876,
+     "over_1.96": 0.9997382497798418
+    },
+    "mostly clear": {
+     "places": 6,
+     "floors": 1.9620804329571988,
+     "give_or_take": 0.018654446829587803,
+     "over_1.96": 1.001079840463314
+    },
+    "partly hidden": {
+     "places": 5,
+     "floors": 2.0080875984469366,
+     "give_or_take": 0.023118740460965275,
+     "over_1.96": 1.024553315411138
+    },
+    "hidden": {
+     "places": 26,
+     "floors": 4101.96132557636,
+     "give_or_take": 37.55256200471153,
+     "over_1.96": 2092.8758680935503
+    },
+    "not hidden": {
+     "places": 74,
+     "floors": 1.9636268290273091,
+     "give_or_take": 0.0076294294452210025,
+     "over_1.96": 1.0018688325480198
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 63,
+     "floors": 9.749655512025974,
+     "give_or_take": 0.01943792867493563
+    },
+    "mostly clear": {
+     "places": 6,
+     "floors": 9.821972092739683,
+     "give_or_take": 0.05130193531576156
+    },
+    "partly hidden": {
+     "places": 5,
+     "floors": 9.421090815450933,
+     "give_or_take": 0.04956682210415922
+    },
+    "hidden": {
+     "places": 26,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 74,
+     "floors": 9.736150685120702,
+     "give_or_take": 0.013132261570120473
+    },
+    "found_at_floors": {
+     "2": 0.00021621621621621621,
+     "3": 0.0010270270270270271,
+     "4": 0.004378378378378379,
+     "5": 0.015027027027027027,
+     "6": 0.04216216216216216,
+     "8": 0.21437837837837836,
+     "12": 0.8531081081081081
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.16877935567237773,
+     "radius_smaller": 0.0,
+     "radius_right": 0.9999729729729729,
+     "radius_larger": 2.7027027027027027e-05
+    }
+   }
+  },
+  {
+   "shape": "bump",
+   "radius": 3,
+   "floor_uK": 52.321546452635815,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.934580397982439,
+    "give_or_take": 0.013943546060463328,
+    "over_1.96": 0.9870489525532931
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 61,
+     "floors": 1.9627448656656648,
+     "give_or_take": 0.00827619250108205,
+     "over_1.96": 1.0014188429723943
+    },
+    "mostly clear": {
+     "places": 9,
+     "floors": 2.035824959787642,
+     "give_or_take": 0.02450007129861244,
+     "over_1.96": 1.0387052904267475
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 2.1261248452102244,
+     "give_or_take": 0.027381070782485573,
+     "over_1.96": 1.0847775071281034
+    },
+    "hidden": {
+     "places": 24,
+     "floors": 2747.906003752212,
+     "give_or_take": 39.242828153584256,
+     "over_1.96": 1402.0186214784273
+    },
+    "not hidden": {
+     "places": 76,
+     "floors": 1.9836169736345974,
+     "give_or_take": 0.005372251082788222,
+     "over_1.96": 1.012068073332528
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 61,
+     "floors": 7.373409605598125,
+     "give_or_take": 0.011186280477064773
+    },
+    "mostly clear": {
+     "places": 9,
+     "floors": 7.36876081805125,
+     "give_or_take": 0.02650005935571004
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 7.7976507475379995,
+     "give_or_take": 0.035555271961871485
+    },
+    "hidden": {
+     "places": 24,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 76,
+     "floors": 7.400099584363246,
+     "give_or_take": 0.008437956018547885
+    },
+    "found_at_floors": {
+     "2": 0.0006578947368421052,
+     "3": 0.004394736842105263,
+     "4": 0.0215,
+     "5": 0.07489473684210526,
+     "6": 0.2026315789473684,
+     "8": 0.6396842105263157,
+     "12": 0.9966578947368421
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.12501404502142185,
+     "radius_smaller": 0.9997894736842106,
+     "radius_right": 0.0002105263157894737,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "bump",
+   "radius": 5,
+   "floor_uK": 45.706078786898374,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9200591791932,
+    "give_or_take": 0.009569896054568606,
+    "over_1.96": 0.9796400313160762
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 52,
+     "floors": 1.9507722004051589,
+     "give_or_take": 0.008628042012418458,
+     "over_1.96": 0.9953102280412299
+    },
+    "mostly clear": {
+     "places": 13,
+     "floors": 2.002580669011692,
+     "give_or_take": 0.010243412285368703,
+     "over_1.96": 1.0217436059069416
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 2.156277471442751,
+     "give_or_take": 0.016120925238333094,
+     "over_1.96": 1.1001617827935577
+    },
+    "hidden": {
+     "places": 25,
+     "floors": 783.7802539903089,
+     "give_or_take": 14.276192550225383,
+     "over_1.96": 399.8952328576788
+    },
+    "not hidden": {
+     "places": 75,
+     "floors": 1.9807020167987353,
+     "give_or_take": 0.005752757727237814,
+     "over_1.96": 1.0105808231285167
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 52,
+     "floors": 10.373902420350522,
+     "give_or_take": 0.020076221585582973
+    },
+    "mostly clear": {
+     "places": 13,
+     "floors": 10.466180872846163,
+     "give_or_take": 0.034334806567097226
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 10.084316458763412,
+     "give_or_take": 0.046489883973511316
+    },
+    "hidden": {
+     "places": 25,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 75,
+     "floors": 10.352381960142718,
+     "give_or_take": 0.0183429329951817
+    },
+    "found_at_floors": {
+     "2": 0.00016,
+     "3": 0.00096,
+     "4": 0.0033866666666666667,
+     "5": 0.01112,
+     "6": 0.03032,
+     "8": 0.15658666666666668,
+     "12": 0.7630133333333333
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.16203964496193038,
+     "radius_smaller": 0.0,
+     "radius_right": 0.99992,
+     "radius_larger": 8e-05
+    }
+   }
+  },
+  {
+   "shape": "bump",
+   "radius": 7,
+   "floor_uK": 43.113943765838776,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9205475453837852,
+    "give_or_take": 0.008381555747693895,
+    "over_1.96": 0.9798892023184198
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 52,
+     "floors": 1.9479092298758065,
+     "give_or_take": 0.007874616467102009,
+     "over_1.96": 0.9938495019503757
+    },
+    "mostly clear": {
+     "places": 12,
+     "floors": 2.0640338249610513,
+     "give_or_take": 0.016132509071568806,
+     "over_1.96": 1.053097833042794
+    },
+    "partly hidden": {
+     "places": 8,
+     "floors": 2.0519678851626217,
+     "give_or_take": 0.023125555773191118,
+     "over_1.96": 1.0469416281871926
+    },
+    "hidden": {
+     "places": 28,
+     "floors": 13.757495539893865,
+     "give_or_take": 0.2026999276039391,
+     "over_1.96": 7.019259358034757
+    },
+    "not hidden": {
+     "places": 72,
+     "floors": 1.9785947873646959,
+     "give_or_take": 0.005947615927247534,
+     "over_1.96": 1.009505686314442
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 52,
+     "floors": 7.604731894503514,
+     "give_or_take": 0.015793388091144982
+    },
+    "mostly clear": {
+     "places": 12,
+     "floors": 7.794150843984741,
+     "give_or_take": 0.02017380184039183
+    },
+    "partly hidden": {
+     "places": 8,
+     "floors": 7.600734102398303,
+     "give_or_take": 0.041324244924222694
+    },
+    "hidden": {
+     "places": 28,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 72,
+     "floors": 7.640079089805935,
+     "give_or_take": 0.013223723169747362
+    },
+    "found_at_floors": {
+     "2": 0.0006388888888888889,
+     "3": 0.004,
+     "4": 0.017666666666666667,
+     "5": 0.06219444444444444,
+     "6": 0.17030555555555554,
+     "8": 0.5839166666666666,
+     "12": 0.9952222222222222
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.11939308254600879,
+     "radius_smaller": 0.9995277777777778,
+     "radius_right": 0.00047222222222222224,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "bump",
+   "radius": 10,
+   "floor_uK": 41.56662838892934,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9117246881553944,
+    "give_or_take": 0.011916542214553544,
+    "over_1.96": 0.9753876618319699
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 50,
+     "floors": 1.9456443664840568,
+     "give_or_take": 0.00820100357016364,
+     "over_1.96": 0.992693938169809
+    },
+    "mostly clear": {
+     "places": 11,
+     "floors": 2.006826166360833,
+     "give_or_take": 0.015284286331554889,
+     "over_1.96": 1.0239097157858112
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 2.0910662893950214,
+     "give_or_take": 0.021650377704122478,
+     "over_1.96": 1.0668901601708427
+    },
+    "hidden": {
+     "places": 29,
+     "floors": 5.747530838524346,
+     "give_or_take": 0.041129867476926554,
+     "over_1.96": 2.932467577904562
+    },
+    "not hidden": {
+     "places": 71,
+     "floors": 1.971786667416991,
+     "give_or_take": 0.0065687734787706585,
+     "over_1.96": 1.006032091900766
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 50,
+     "floors": 7.177384001600627,
+     "give_or_take": 0.013533735970203568
+    },
+    "mostly clear": {
+     "places": 11,
+     "floors": 7.364753780138605,
+     "give_or_take": 0.018118056131776788
+    },
+    "partly hidden": {
+     "places": 10,
+     "floors": 7.219785286715429,
+     "give_or_take": 0.042429621725608754
+    },
+    "hidden": {
+     "places": 29,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 71,
+     "floors": 7.210001751553035,
+     "give_or_take": 0.011805984217970692
+    },
+    "found_at_floors": {
+     "2": 0.0008732394366197183,
+     "3": 0.005408450704225352,
+     "4": 0.023014084507042253,
+     "5": 0.08605633802816902,
+     "6": 0.22715492957746478,
+     "8": 0.6876338028169015,
+     "12": 0.9985915492957746
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.12437362606476476,
+     "radius_smaller": 0.9996901408450705,
+     "radius_right": 0.00030985915492957747,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "bump",
+   "radius": 15,
+   "floor_uK": 41.12148218733106,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9483129079947423,
+    "give_or_take": 0.013063595899795421,
+    "over_1.96": 0.9940554639589227
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 38,
+     "floors": 1.933946563364681,
+     "give_or_take": 0.01152410686185377,
+     "over_1.96": 0.9867255616018482
+    },
+    "mostly clear": {
+     "places": 21,
+     "floors": 1.9852956254609624,
+     "give_or_take": 0.008895218051448524,
+     "over_1.96": 1.0129245440838306
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 2.1200509262636706,
+     "give_or_take": 0.01980369157872611,
+     "over_1.96": 1.081678511945302
+    },
+    "hidden": {
+     "places": 35,
+     "floors": 3.41125703421297,
+     "give_or_take": 0.012445532751484259,
+     "over_1.96": 1.740469243884342
+    },
+    "not hidden": {
+     "places": 65,
+     "floors": 1.9684875927833252,
+     "give_or_take": 0.00524377187124427,
+     "over_1.96": 1.004348859627271
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 38,
+     "floors": 6.448346413561196,
+     "give_or_take": 0.012649350431100347
+    },
+    "mostly clear": {
+     "places": 21,
+     "floors": 6.501398174023033,
+     "give_or_take": 0.01464526360336581
+    },
+    "partly hidden": {
+     "places": 6,
+     "floors": 6.56129917325636,
+     "give_or_take": 0.028542836085651148
+    },
+    "hidden": {
+     "places": 35,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 65,
+     "floors": 6.472375377060357,
+     "give_or_take": 0.009718430724884307
+    },
+    "found_at_floors": {
+     "2": 0.0014153846153846154,
+     "3": 0.009015384615384616,
+     "4": 0.04436923076923077,
+     "5": 0.15649230769230768,
+     "6": 0.3727384615384615,
+     "8": 0.8523692307692308,
+     "12": 0.9999384615384616
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.13074160404239096,
+     "radius_smaller": 0.9996923076923077,
+     "radius_right": 0.00027692307692307695,
+     "radius_larger": 3.076923076923077e-05
+    }
+   }
+  },
+  {
+   "shape": "bump",
+   "radius": 20,
+   "floor_uK": 41.582957339911246,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9715086531318182,
+    "give_or_take": 0.008477000589528993,
+    "over_1.96": 1.0058902452712535
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 34,
+     "floors": 1.9413948416616453,
+     "give_or_take": 0.015242660383158845,
+     "over_1.96": 0.9905257734198792
+    },
+    "mostly clear": {
+     "places": 18,
+     "floors": 2.0118395551340327,
+     "give_or_take": 0.012271657490827616,
+     "over_1.96": 1.0264676142026927
+    },
+    "partly hidden": {
+     "places": 11,
+     "floors": 2.112259220955109,
+     "give_or_take": 0.00998371062624233,
+     "over_1.96": 1.0777030790444828
+    },
+    "hidden": {
+     "places": 37,
+     "floors": 3.0175100622762536,
+     "give_or_take": 0.016118299473447013,
+     "over_1.96": 1.5395742401788952
+    },
+    "not hidden": {
+     "places": 63,
+     "floors": 1.9887372095584075,
+     "give_or_take": 0.007746263789064735,
+     "over_1.96": 1.014680486603485
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 34,
+     "floors": 6.383572461089614,
+     "give_or_take": 0.014875036290327616
+    },
+    "mostly clear": {
+     "places": 18,
+     "floors": 6.454751632566167,
+     "give_or_take": 0.020829942538552304
+    },
+    "partly hidden": {
+     "places": 11,
+     "floors": 6.384297752190262,
+     "give_or_take": 0.013371955638576932
+    },
+    "hidden": {
+     "places": 37,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 63,
+     "floors": 6.404949789700105,
+     "give_or_take": 0.011381897456345198
+    },
+    "found_at_floors": {
+     "2": 0.0013015873015873017,
+     "3": 0.009015873015873015,
+     "4": 0.04555555555555556,
+     "5": 0.16206349206349208,
+     "6": 0.38812698412698415,
+     "8": 0.8674920634920635,
+     "12": 1.0
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.14959454872980635,
+     "radius_smaller": 0.9992698412698413,
+     "radius_right": 0.0007301587301587302,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "bump",
+   "radius": 30,
+   "floor_uK": 43.36083854261763,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9792578582278684,
+    "give_or_take": 0.008778288185903406,
+    "over_1.96": 1.0098439939917274
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 27,
+     "floors": 1.9841025883900787,
+     "give_or_take": 0.008616522511469786,
+     "over_1.96": 1.0123158405156558
+    },
+    "mostly clear": {
+     "places": 16,
+     "floors": 1.9865225779048235,
+     "give_or_take": 0.01469371659400237,
+     "over_1.96": 1.0135505517316952
+    },
+    "partly hidden": {
+     "places": 14,
+     "floors": 2.0518747558586115,
+     "give_or_take": 0.014106749189429153,
+     "over_1.96": 1.0468941123630524
+    },
+    "hidden": {
+     "places": 43,
+     "floors": 2.4853021018599364,
+     "give_or_take": 0.010262611168516615,
+     "over_1.96": 1.2680345768920667
+    },
+    "not hidden": {
+     "places": 57,
+     "floors": 2.0014025596127882,
+     "give_or_take": 0.006021987850203431,
+     "over_1.96": 1.0211425186378915
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 27,
+     "floors": 5.3940776348203,
+     "give_or_take": 0.011737638722682808
+    },
+    "mostly clear": {
+     "places": 16,
+     "floors": 5.457114992041381,
+     "give_or_take": 0.01948400880021712
+    },
+    "partly hidden": {
+     "places": 14,
+     "floors": 5.42902186834596,
+     "give_or_take": 0.022274310877535362
+    },
+    "hidden": {
+     "places": 43,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 57,
+     "floors": 5.42314785568,
+     "give_or_take": 0.008162270265263333
+    },
+    "found_at_floors": {
+     "2": 0.0027368421052631577,
+     "3": 0.021964912280701753,
+     "4": 0.11901754385964912,
+     "5": 0.36305263157894735,
+     "6": 0.6828421052631579,
+     "8": 0.9836491228070176,
+     "12": 1.0
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.14493475262551042,
+     "radius_smaller": 0.9983157894736842,
+     "radius_right": 0.0015789473684210526,
+     "radius_larger": 0.00010526315789473685
+    }
+   }
+  },
+  {
+   "shape": "bump",
+   "radius": 45,
+   "floor_uK": 47.25817483629311,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.9706387115641202,
+    "give_or_take": 0.008537535261136788,
+    "over_1.96": 1.0054463893766759
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 11,
+     "floors": 2.005517382971251,
+     "give_or_take": 0.01573550444464254,
+     "over_1.96": 1.0232419568882472
+    },
+    "mostly clear": {
+     "places": 14,
+     "floors": 2.0399135976609486,
+     "give_or_take": 0.010102199480109647,
+     "over_1.96": 1.0407913684902004
+    },
+    "partly hidden": {
+     "places": 28,
+     "floors": 1.9982594067500086,
+     "give_or_take": 0.011250018781408428,
+     "over_1.96": 1.0195388397501302
+    },
+    "hidden": {
+     "places": 47,
+     "floors": 2.169389909170118,
+     "give_or_take": 0.007134466722075357,
+     "over_1.96": 1.106851924975147
+    },
+    "not hidden": {
+     "places": 53,
+     "floors": 2.010489398912781,
+     "give_or_take": 0.006869733401959774,
+     "over_1.96": 1.0257787463296595
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 11,
+     "floors": 4.930785311406631,
+     "give_or_take": 0.015664193080734298
+    },
+    "mostly clear": {
+     "places": 14,
+     "floors": 5.05302871083775,
+     "give_or_take": 0.017634807944344126
+    },
+    "partly hidden": {
+     "places": 28,
+     "floors": 5.1053989755113545,
+     "give_or_take": 0.011345068899941258
+    },
+    "hidden": {
+     "places": 47,
+     "floors": 25.02128559447408,
+     "give_or_take": 0.16191815442099652
+    },
+    "not hidden": {
+     "places": 53,
+     "floors": 5.056964528667699,
+     "give_or_take": 0.008301027116812796
+    },
+    "found_at_floors": {
+     "2": 0.0032452830188679244,
+     "3": 0.031547169811320754,
+     "4": 0.17181132075471697,
+     "5": 0.4799245283018868,
+     "6": 0.793622641509434,
+     "8": 0.983622641509434,
+     "12": 1.0
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.10696461341151015,
+     "radius_smaller": 0.9545283018867925,
+     "radius_right": 0.0449811320754717,
+     "radius_larger": 0.0004905660377358491
+    }
+   }
+  },
+  {
+   "shape": "bump",
+   "radius": 60,
+   "floor_uK": 53.51926327903811,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 1.983275372134722,
+    "give_or_take": 0.012843877323409855,
+    "over_1.96": 1.011893783650386
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 4,
+     "floors": 1.997011334127697,
+     "give_or_take": 0.02052035628908966,
+     "over_1.96": 1.0189020563030073
+    },
+    "mostly clear": {
+     "places": 7,
+     "floors": 2.044282519456863,
+     "give_or_take": 0.03464027315433622,
+     "over_1.96": 1.0430204511827272
+    },
+    "partly hidden": {
+     "places": 48,
+     "floors": 2.043782623142363,
+     "give_or_take": 0.009388065208051959,
+     "over_1.96": 1.0427653973560023
+    },
+    "hidden": {
+     "places": 41,
+     "floors": 2.131066577860128,
+     "give_or_take": 0.009641247109478697,
+     "over_1.96": 1.0872988456266082
+    },
+    "not hidden": {
+     "places": 59,
+     "floors": 2.040962558922649,
+     "give_or_take": 0.009268135281973967,
+     "over_1.96": 1.0413265626417125
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 4,
+     "floors": 5.022957014369225,
+     "give_or_take": 0.023631396751923005
+    },
+    "mostly clear": {
+     "places": 7,
+     "floors": 5.1359515910501665,
+     "give_or_take": 0.021460539713988216
+    },
+    "partly hidden": {
+     "places": 48,
+     "floors": 5.391640453898891,
+     "give_or_take": 0.00628027535473292
+    },
+    "hidden": {
+     "places": 41,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 59,
+     "floors": 5.33069630617897,
+     "give_or_take": 0.006275991599916293
+    },
+    "found_at_floors": {
+     "2": 0.002033898305084746,
+     "3": 0.02264406779661017,
+     "4": 0.12945762711864406,
+     "5": 0.39722033898305087,
+     "6": 0.6948474576271186,
+     "8": 0.9302033898305084,
+     "12": 0.9963389830508474
+    },
+    "ever_found": 1.0,
+    "finding_cell": {
+     "median_distance_over_radius": 0.08120729688100943,
+     "radius_smaller": 0.8870169491525424,
+     "radius_right": 0.11298305084745763,
+     "radius_larger": 0.0
+    }
+   }
+  },
+  {
+   "shape": "bump",
+   "radius": 90,
+   "floor_uK": 81.67106141443044,
+   "oracle_whole": {
+    "places": 30,
+    "floors": 2.019703921192919,
+    "give_or_take": 0.009557782716622236,
+    "over_1.96": 1.0304801195961182
+   },
+   "oracle_masked": {
+    "clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "mostly clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "partly hidden": {
+     "places": 100,
+     "floors": 2.1089174489588536,
+     "give_or_take": 0.006850153977250307,
+     "over_1.96": 1.075998062002019
+    },
+    "hidden": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null,
+     "over_1.96": null
+    },
+    "not hidden": {
+     "places": 100,
+     "floors": 2.1089174489588536,
+     "give_or_take": 0.006850153977250307,
+     "over_1.96": 1.075998062002019
+    }
+   },
+   "baseline": {
+    "clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "mostly clear": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "partly hidden": {
+     "places": 100,
+     "floors": 6.217447193727241,
+     "give_or_take": 0.01679465842463695
+    },
+    "hidden": {
+     "places": 0,
+     "floors": null,
+     "give_or_take": null
+    },
+    "not hidden": {
+     "places": 100,
+     "floors": 6.217447193727241,
+     "give_or_take": 0.01679465842463695
+    },
+    "found_at_floors": {
+     "2": 0.0012,
+     "3": 0.0126,
+     "4": 0.07794,
+     "5": 0.24676,
+     "6": 0.46086,
+     "8": 0.65034,
+     "12": 0.66
+    },
+    "ever_found": 0.66,
+    "finding_cell": {
+     "median_distance_over_radius": 0.054114170821100295,
+     "radius_smaller": 1.0,
+     "radius_right": 0.0,
+     "radius_larger": 0.0
+    }
+   }
+  }
+ ]
+}

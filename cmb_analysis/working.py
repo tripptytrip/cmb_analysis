@@ -65,6 +65,12 @@ def base_to_coarse_factor(name):
     return window(nside, fwhm) / window(*PAIRS["base"], lmax=lmax)
 
 
+def to_coarse(masked_base_map, name, keep):
+    """Bring a masked base map down to the working map `name`, and mask it there with `keep`."""
+    lmax = lmax_of(PAIRS["base"][0])
+    return masked(rebuild(waves(masked_base_map, lmax), lmax, base_to_coarse_factor(name), PAIRS[name][0]), keep)
+
+
 def to_share(x):
     """A share of unmasked sky as a whole number out of SHARE_STEPS."""
     return np.clip(np.rint(np.asarray(x) * SHARE_STEPS), 0, SHARE_STEPS).astype(np.uint16)
