@@ -52,7 +52,12 @@ while pod_alive; do
         log "the pod's job is DONE; final pull"
         pull_all
         for f in $EXTRA; do
-            "${RP[@]}" pull "$POD" "/root/cmb_analysis/$f" "data/derived/working/pod/$NAME/" >> "$LOG" 2>&1 || log "could not fetch $f"
+            fetched=0  # a refused call (the API's rate limit, or its answer a moment late) must not lose a file: look 1 lost one so
+            for _ in 1 2 3 4 5 6; do
+                if "${RP[@]}" pull "$POD" "/root/cmb_analysis/$f" "data/derived/working/pod/$NAME/" >> "$LOG" 2>&1; then fetched=1; break; fi
+                sleep 30
+            done
+            [ "$fetched" = 1 ] || log "could not fetch $f"
         done
         missing=0
         for f in $MUST; do
