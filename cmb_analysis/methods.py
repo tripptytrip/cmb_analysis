@@ -145,7 +145,8 @@ def edge_finder(setting):
 def matched(shape, setting):
     """The matched filter for one shape, at the eleven radii. It reports the size of the pattern it is tuned to."""
     return harness.Search(setting, [harness.matched_filter(shape, r, setting) for r in shapes.RADII],
-                          sizes=[harness.pattern_size(shape, r) for r in shapes.RADII], name=f"matched filter, {shape}")
+                          sizes=[harness.pattern_size(shape, r) for r in shapes.RADII], name=f"matched filter, {shape}",
+                          tuned=[(shape, r) for r in shapes.RADII])
 
 
 def matched_band(shape, band, setting):
@@ -159,4 +160,5 @@ def matched_band(shape, band, setting):
         k[~keep] = 0.0
         kernels.append(k)
     return harness.Search(setting, kernels, sizes=[harness.pattern_size(shape, r) for r in shapes.RADII],
-                          name=f"matched filter, {shape}, {('coarse', 'medium', 'fine')[band]} band")
+                          name=f"matched filter, {shape}, {('coarse', 'medium', 'fine')[band]} band",
+                          tuned=[(shape, r) for r in shapes.RADII])

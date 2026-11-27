@@ -206,14 +206,16 @@ class Search:
     multipole of the map by one number per radius. The baseline, the plain disk average, is `Search.disks`.
 
     `sizes` says, for each of its filters, the size of pattern that filter is tuned to, in degrees. Left out, it is
-    the list of radii."""
+    the list of radii. `tuned` says which kind of pattern that is, as (shape, radius). Left out, it is the flat disk
+    of each radius."""
 
-    def __init__(self, setting, kernels, sizes=None, name=""):
+    def __init__(self, setting, kernels, sizes=None, name="", tuned=None):
         self.setting = setting
         self.nside = setting.grid
         self.top = setting.top
         self.kernels = list(kernels)                       # one per radius of shapes.RADII
         self.sizes = tuple(shapes.RADII) if sizes is None else tuple(float(x) for x in sizes)
+        self.tuned = [("disk", r) for r in shapes.RADII] if tuned is None else list(tuned)
         self.name = name
 
     @classmethod
@@ -236,6 +238,57 @@ def searched_cells(setting, whole=False):
     return disks.maps(keep_waves(setting)) >= CLEAR_SHARE
 
 
+@lru_cache(maxsize=None)
+def _nodes(count, lmax):
+    """Gauss-Legendre points and weights in the cosine of the angle, and P_0 to P_lmax at the points."""
+    x, w = np.polynomial.legendre.leggauss(count)
+    return x, w, shapes.legendre(lmax, x)
+
+
+@lru_cache(maxsize=None)
+def mask_weight_waves(setting):
+    """The waves, up to the grid's limit, of what the mask does to a map on the source grid: its share where a
+    pixel is kept, nothing where it is not."""
+    m = inputs.masks()[setting.source]
+    lmax = working.lmax_of(working.PAIRS[setting.source][0])
+    return cut(working.waves(m["share"] * m["keep"], lmax), lmax, working.lmax_of(setting.grid))
+
+
+def answers(search):
+    """For each of a method's filters and each pixel of the grid: the filter's answer there to the pattern it is
+    tuned to, centred there, with the mask, as a share of its answer on a whole sky. An array (filters, pixels).
+
+    The answer to a pattern centred where the filter is read is the sum over the sky of filter times pattern, and
+    the mask takes away the part of that sum that falls on masked sky. So the share is the mask's weight map run
+    through a filter whose weights are the product of the two. Where a filter has no answer to its own pattern even
+    on a whole sky, the share is put at zero everywhere."""
+    setting = search.setting
+    source_lmax = working.lmax_of(working.PAIRS[setting.source][0])
+    grid_lmax = working.lmax_of(setting.grid)
+    count = (setting.top + source_lmax + grid_lmax) // 2 + 2               # enough points for the sums to be exact
+    x, w, table = _nodes(count, max(source_lmax, grid_lmax))
+    weight = (2 * np.arange(table.shape[0]) + 1) / (4 * np.pi)
+    mask = mask_weight_waves(setting)
+    out = np.zeros((len(search.kernels), hp.nside2npix(setting.grid)))
+    for i, (kernel, (shape, radius)) in enumerate(zip(search.kernels, search.tuned)):
+        t = floor.template(shape, radius, setting.source)
+        low = weight[: setting.top + 1]
+        whole = float(np.sum(low * kernel * t[: setting.top + 1]))
+        if abs(whole) <= 1e-9 * float(np.sqrt(np.sum(low * kernel ** 2) * np.sum(low * t[: setting.top + 1] ** 2))):
+            continue                                        # the filter is blind to its own pattern: nothing to search
+        k_at = (weight[: setting.top + 1] * kernel) @ table[: setting.top + 1]
+        t_at = (weight[: source_lmax + 1] * t) @ table[: source_lmax + 1]
+        product = 2 * np.pi * (table[: grid_lmax + 1] @ (w * k_at * t_at))
+        out[i] = hp.alm2map(hp.almxfl(mask, product), setting.grid, lmax=grid_lmax) / whole
+    return out
+
+
+def searched_by(search):
+    """The cells a method searches: those where a pattern of the kind its filter is tuned to would not be hidden
+    from it, its answer with the mask being at least CLEAR_SHARE of its answer on a whole sky. (filters, pixels)."""
+    return answers(search) >= CLEAR_SHARE
+
+
 def match_cells(nside, centre, size_deg, sizes=shapes.RADII):
     """The cells where a candidate would count as finding a pattern of this size centred here: pixels within half
     the size of the centre (never more than 5 degrees), at filters whose own size is within a factor of 1.5 of it.
@@ -256,17 +309,22 @@ class Planted:
     would count, and how much a pattern of strength 1 moves the standard score there."""
 
     def __init__(self):
-        self.size, self.pix, self.gain, self.away, self.count = [], [], [], [], []
+        self.size, self.pix, self.gain, self.away, self.ok, self.count = [], [], [], [], [], []
 
     @classmethod
-    def from_arrays(cls, size, pix, gain, away, count):
+    def from_arrays(cls, size, pix, gain, away, count, ok=None):
         """A closed set rebuilt from the arrays of one that was saved."""
         self = cls()
         self.size, self.pix, self.gain, self.away, self.count = [size], [pix], [gain], [away], list(count)
+        self.ok = [np.ones(len(size), dtype=bool) if ok is None else np.asarray(ok, dtype=bool)]
         return self.close()
 
-    def add(self, search, alm, centre, size_deg, sigma, searched):
-        """Add one pattern of this size (its waves, as a pattern of strength +1) to the set."""
+    def add(self, search, alm, centre, size_deg, sigma, searched, keep_all=False):
+        """Add one pattern of this size (its waves, as a pattern of strength +1) to the set.
+
+        Only the cells that are searched are kept, unless `keep_all`: then every cell that would count is kept with
+        a mark saying whether it is searched, so that a rule joining several methods can ask for the cells that all
+        of them search."""
         size, pix = match_cells(search.nside, centre, size_deg, search.sizes)
         gain = np.empty(size.size)
         for s in np.unique(size):
@@ -274,22 +332,31 @@ class Planted:
             gain[here] = search.one(alm, s)[pix[here]] / sigma[s, pix[here]]
         ok = searched[size, pix]
         away = np.degrees(np.arccos(np.clip(pixel_vectors(search.nside)[pix] @ np.asarray(centre), -1.0, 1.0)))
+        if keep_all:
+            self.size.append(size); self.pix.append(pix); self.gain.append(gain); self.away.append(away)
+            self.ok.append(ok); self.count.append(int(size.size))
+            return
         if not ok.any():                                    # nowhere to be found: one cell that can never pass
             size, pix, gain, away, ok = size[:1], pix[:1], np.zeros(1), away[:1], np.ones(1, dtype=bool)
         self.size.append(size[ok]); self.pix.append(pix[ok]); self.gain.append(gain[ok]); self.away.append(away[ok])
-        self.count.append(int(ok.sum()))
+        self.ok.append(np.ones(int(ok.sum()), dtype=bool)); self.count.append(int(ok.sum()))
 
     def close(self):
         self.size, self.pix, self.gain, self.away = (np.concatenate(x) for x in (self.size, self.pix, self.gain, self.away))
+        self.ok = np.concatenate(self.ok)
         self.count = np.array(self.count)
         self.starts = np.concatenate([[0], np.cumsum(self.count)[:-1]])
-        self.owner = np.repeat(np.arange(self.count.size), self.count)
+        self.owner = np.repeat(np.arange(self.count.size, dtype=np.int32), self.count)
         return self
 
-    def cell_needs(self, z, threshold, signs):
+    def cell_needs(self, z, threshold, signs, ok=None):
         """For one empty sky's standard scores `z` (11, pixels): at every cell of every pattern, the strength at
-        which that cell alone would find its pattern."""
-        return strength_to_find(threshold, signs[self.owner], z[self.size, self.pix], self.gain)
+        which that cell alone would find its pattern. `threshold` is one number, or one for each of the method's
+        filters. A cell that is not searched (this set's own marks, or `ok` if given) never finds anything."""
+        level = np.asarray(threshold, dtype=np.float64)
+        level = level[self.size] if level.ndim else level
+        need = strength_to_find(level, signs[self.owner], z[self.size, self.pix], self.gain)
+        return np.where(self.ok if ok is None else ok, need, np.inf)
 
     def least(self, need):
         """The least of the cells' strengths, pattern by pattern."""

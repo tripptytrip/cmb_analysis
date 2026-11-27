@@ -112,3 +112,39 @@ its place it will be when the shape is not known, or against things the simulate
 - What not knowing the shape costs.
 - What agreement adds.
 - A proposal for what stage 3 registers: which methods go forward, the predictions, and how many skies each needs.
+
+## After look 1 (2026-11-27): one fault mended, two things added, and a second look
+
+Look 1 was made as written above (code at 20cb42b; `docs/data/stage2/look1/`). It ran on a pod, because two other
+sessions' jobs held this machine: the owner confirmed the cost first, and it came to nine cents.
+
+**The fault.** §3 changed how a pattern is called hidden (by the oracle's answer) and §2 left the cells that are
+searched as in stage 1 (those whose disk is at least 70% kept). The two do not fit. A large edged pattern can have
+most of its rim in view, and so not be hidden, while less than 70% of its disk is kept, so that no cell near its
+centre was searched by anything. In look 1 that made 21 to 36% of the not-hidden patterns at 45° and 60°
+unfindable by every method, the matched filters included, and its numbers at those radii are not to be used.
+
+**Mended so, in look 2.** A method searches a cell if a pattern of the kind its filter is tuned to, centred there,
+would not be hidden from it: its answer to that pattern with the mask is at least 70% of its answer on a whole sky.
+For a matched filter the kind is its own shape; for every other method it is the flat disk of that radius. For the
+plain disk average this is stage 1's rule, near enough (the share of the disk kept; over 99% of cells agree up to
+30°). An agreement rule searches the cells that all its members search.
+
+**Added, because look 1 raised them.**
+
+- **A threshold shared out by radius.** With one threshold for all radii, the small radii, which have the most
+  independent places, set it, and a large pattern has to clear a bar set for small ones. Look 1 showed it: for
+  bumps of 30° and more the plain disk average beat the matched filter for a bump, not by reading the sky better
+  but because its one threshold was lower (4.7 against 5.2). So each method is also scored with a threshold for
+  each radius: that radius's own 1-in-20 level, all raised by one factor so that 1 empty sky in 20 still reaches
+  any of them. Both ways are reported. *This is a choice about how the false-alarm allowance is spread over
+  sizes, and it is the owner's to make before stage 3 registers anything.*
+- **Two either-or rules,** to see how few filters do when the shape is not known: the matched filters for the 1°
+  edge and the ramp together, and the Mexican hat with the edge finder.
+
+**Also corrected.** §1 called the matched filter for the right shape, searched, "the best a search can do". It is
+the best single test at one cell. Over a whole search the threshold matters as much as the filter, and look 1 shows
+another method can come out ahead of it. It stays the mark the others are measured against, and is not a bound.
+
+**Sizes for look 2:** set A 1 to 400, set B 1,001 to 2,000 (a thousand, so that a level by radius rests on 50 skies
+beyond it), set C 2,001 to 2,300, and 60 places from seed 21.

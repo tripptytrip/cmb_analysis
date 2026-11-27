@@ -123,3 +123,43 @@ def test_an_agreement_rule_worked_out_agrees_with_planting_for_real():
 
     assert not found(0.999 * need)
     assert found(1.001 * need)
+
+
+def test_a_filters_answer_map_is_its_answer_to_a_real_masked_pattern():
+    """The share of a filter's answer that the mask leaves, worked out for every pixel at once, against really
+    drawing the pattern at a pixel centre, masking it, and reading the filter there."""
+    L = harness.LOW
+    method = methods.matched("edge1", L)
+    index, kind = shapes.RADII.index(30), harness.PAIRS.index(("edge1", 30))
+    share = harness.answers(method)[index]
+    import healpy as hp
+    for pix in (1000, 60000, 150000):
+        v = np.array(hp.pix2vec(L.grid, pix))
+        real = harness.Oracle(L, v[None, :]).response(harness.map_waves(harness.pattern_map("edge1", 30, v, L.source, False), L), 0, kind)
+        assert share[pix] == pytest.approx(real, abs=0.01)
+
+
+def test_the_disk_average_searches_where_the_disk_is_mostly_kept():
+    # for the plain disk average the new rule is stage 1's rule, near enough: the share of the disk that is kept
+    L = harness.LOW
+    new, old = harness.searched_by(methods.disk_average(L)), harness.searched_cells(L)
+    for radius in (2, 10, 30):
+        i = shapes.RADII.index(radius)
+        assert (new[i] == old[i]).mean() > 0.99
+
+
+def test_a_filter_blind_to_its_own_pattern_searches_nothing():
+    # the needlet at 90 degrees reads the quadrupole alone, and a hemisphere has none
+    L = harness.LOW
+    assert not harness.searched_by(methods.needlet(L))[shapes.RADII.index(90)].any()
+
+
+def test_cells_keep_their_marks_and_take_a_threshold_for_each_filter():
+    planted = harness.Planted.from_arrays(size=np.array([0, 1, 1]), pix=np.array([0, 0, 1]), gain=np.array([1.0, 1.0, 2.0]),
+                                          away=np.zeros(3), count=[3], ok=np.array([True, False, True]))
+    z = np.zeros((2, 4))
+    sign = np.array([1.0])
+    assert planted.cell_needs(z, 4.0, sign).tolist() == [4.0, np.inf, 2.0]                       # the unsearched cell never finds
+    assert planted.cell_needs(z, np.array([4.0, 6.0]), sign).tolist() == [4.0, np.inf, 3.0]       # a threshold for each filter
+    assert planted.cell_needs(z, 4.0, sign, ok=np.array([False, True, True])).tolist() == [np.inf, 4.0, 2.0]
+    assert planted.least(planted.cell_needs(z, 4.0, sign))[0] == 2.0
