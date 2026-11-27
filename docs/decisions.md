@@ -599,3 +599,10 @@ Stage 1 ends here, for his go or stop. Four things are his.
 
 **Impact:** `docs/data/stage1/run1/`, `docs/seeds.md` (50,001 to 56,002 spent), the README's status. Nothing of
 stage 2 is built.
+
+**The owner's answer, 2026-11-27:** "stage 1 stands, merge, go for stage 2". So stage 1 stands as passed with its
+five departures from the plan, `stage1` is merged into `main`, and stage 2 begins on its own branch. He was also
+told what I would do about the two things stage 2 has to settle (take a pattern's size as the radius at which it
+has fallen to half its central value; call a pattern clear by the share of the oracle's own weights that fall on
+kept sky) and gave the go without objecting. That is not the same as his choosing them: they go into stage 2 as my
+choices, his to overrule.
