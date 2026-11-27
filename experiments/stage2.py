@@ -2,6 +2,7 @@
 
     python -W error::RuntimeWarning -m experiments.stage2 smoke      a few minutes of everything, to prove the plumbing
     python -W error::RuntimeWarning -m experiments.stage2 look       the look, on building seeds
+    python -W error::RuntimeWarning -m experiments.stage2 report     the look's tables, from its saved summary
 
 Every method and every agreement rule is put through the harness of stage 1: its threshold from one set of empty
 skies, and from another the exact strength at which each planted pattern is first found. Summaries go to
@@ -242,9 +243,79 @@ def evaluate(tag):
     say(f"the {tag} is done in {timing['whole'] / 60:.0f} minutes (it claims nothing)")
 
 
+# ---------------------------------------------------------------- reading the look
+
+def geometric(values):
+    v = np.array([x for x in values if x is not None and np.isfinite(x)], dtype=float)
+    return float(np.exp(np.mean(np.log(v)))) if v.size else None
+
+
+def report(tag="look1"):
+    """Print the look's tables from its saved summary. Every number is a half-found strength over patterns that are
+    not hidden, and the mark is the matched filter for the right shape, searched."""
+    r = json.loads((OUT / tag / "result.json").read_text())
+    T, radii, kinds = r["table"], list(shapes.RADII), harness.PAIRS
+    floors = lambda name: np.array([row["not hidden"]["floors"] if row["not hidden"]["floors"] is not None else np.inf for row in T[name]])
+    mark = np.array([floors(f"M4 {shape}")[k] for k, (shape, _) in enumerate(kinds)])
+    oracle = floors("oracle")
+    grid = lambda v: v.reshape(len(shapes.SHAPES), len(radii))
+    def show(title, v, fmt="%6.2f"):
+        print("\n" + title)
+        print("  %-8s" % "" + " ".join("%6d" % x for x in radii))
+        for shape, row in zip(shapes.SHAPES, grid(np.asarray(v, dtype=float))):
+            print("  %-8s" % shape + " ".join(("   inf" if not np.isfinite(x) else fmt % x) for x in row))
+
+    print("skies", r["skies"], "places", r["places"], "seconds", r["seconds"])
+    print("\nthresholds (1 empty sky in 20 reaches it somewhere):")
+    for name, value in r["threshold"].items():
+        print("  %-28s %5.2f" % (name, value))
+    show("the oracle (one test at the true place, shape and size): half-found strength in floors", oracle)
+    show("THE MARK: the matched filter for the right shape, searched: half-found strength in floors", mark)
+    show("the mark over the oracle: what searching costs", mark / oracle)
+    for name in [n for n in T if n not in ("oracle",) and not any(n.endswith(b) for b in BAND_NAMES)]:
+        show(f"{name}: half-found strength over the mark's", floors(name) / mark)
+
+    print("\nby shape, the geometric mean over the eleven radii of (half-found strength over the mark's); columns are the patterns' shapes")
+    print("  %-28s" % "" + " ".join("%8s" % s for s in shapes.SHAPES) + "      all")
+    for name in T:
+        if name == "oracle":
+            continue
+        ratio = grid(floors(name) / mark)
+        cells = [geometric(row) if np.all(np.isfinite(row)) else None for row in ratio]
+        whole = geometric(ratio.ravel()) if np.all(np.isfinite(ratio)) else None
+        print("  %-28s" % name + " ".join("%8s" % ("never" if c is None else "%.2f" % c) for c in cells) + "   " + ("never" if whole is None else "%.2f" % whole))
+
+    print("\nthe best method that does not need to be told the shape, kind by kind (over the mark):")
+    blind = [n for n in T if n != "oracle" and not n.startswith("M4 ") or n == ANY]
+    blind = [n for n in blind if n != "oracle"]
+    best = np.array([[floors(n)[k] for n in blind] for k in range(len(kinds))])
+    show("  its half-found strength over the mark's", best.min(axis=1) / mark)
+    names = np.array(blind)[best.argmin(axis=1)].reshape(len(shapes.SHAPES), len(radii))
+    for shape, row in zip(shapes.SHAPES, names):
+        print("  %-8s" % shape + " | ".join(n.replace("M4 any shape", "M4any").replace(" and ", "+").split(" ")[0] if " and " not in n else n.replace(" and ", "+") for n in row))
+
+    print("\nnever found, share of pairs (patterns not hidden), where it is not zero:")
+    for name in T:
+        for row in T[name]:
+            ever = row.get("ever_found")
+            if ever is not None and ever < 0.995:
+                print("  %-28s %-8s %2d   %.0f%%" % (name, row["shape"], row["radius"], 100 * (1 - ever)))
+
+    alike = np.array(r["alike"]["by_radius"])                      # (11, methods, methods)
+    names = r["alike"]["methods"]
+    print("\nhow alike two methods' scores are at the same cell on empty skies (1 = the same, 0 = unrelated), by radius:")
+    print("  %-34s" % "" + " ".join("%6d" % x for x in radii))
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            print("  %-34s" % (names[i].split(" ", 1)[0] + " " + names[i].split(" ", 1)[1][:12] + " ~ " + names[j].split(" ", 1)[0] + " " + names[j].split(" ", 1)[1][:10])
+                  + " ".join("%6.2f" % alike[k, i, j] for k in range(len(radii))))
+
+
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
     if command in SIZES:
         evaluate(command)
+    elif command == "report":
+        report(*sys.argv[2:3])
     else:
         sys.exit(__doc__)
