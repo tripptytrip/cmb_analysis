@@ -406,3 +406,196 @@ pilot ran the mended code.
 
 **Impact:** `docs/prereg/stage1.md` with its "After the pilots", `docs/data/stage1/pilot/`, the new modules and
 tests, `docs/seeds.md` (50,001 to 56,002 claimed).
+
+## D5 — Stage 1 passes: the harness measures what the floor predicts
+
+**Date:** 2026-11-27 (the run was made on 2026-11-26, from 20:09 to 21:26)  
+**Why:** the registered run of stage 1 (`docs/prereg/stage1.md`), made once, from a clean tree at 874167d, on seeds
+nobody had looked at: three sets of 2,000 empty skies (50,001 to 56,000), 200 places (seed 56,001) carrying all 66
+kinds of pattern, and 300 checks by planting for real (seed 56,002). One core, 76 minutes; the governor paused it
+once, for twelve seconds, when the processor reached 95 °C. The preregistration, the pilots and amendment 1 were on
+GitHub before the run began, by ten seconds: the push landed at 20:09:14 and the run started at 20:09:24. They had
+been committed here before that, and the registered seeds were first touched by this run. Results:
+`docs/data/stage1/run1/`. The real sky was not read.
+
+### The five predictions, as they came out
+
+| | prediction | came out | |
+|---|---|---|---|
+| P1 | whole sky: for each of the 66 kinds, the oracle's half-found strength is within 10% of 1.96 floors | 0.994 to 1.006 of it | held |
+| P2 | with the mask, over clear patterns: the same, for each kind with at least 20 clear places | 1.000 to 1.036, for the 54 kinds judged (radii up to 45°) | held |
+| P3 | the short cut is right: all 300 checks by planting for real | 300 of 300 not found just under the worked-out strength, 300 of 300 found just over | held |
+| P4 (a) | the oracle's share of false alarms is 1 in 20 | whole sky 0.0503 (band 0.0491 to 0.0509); with the mask 0.0501 (band 0.0492 to 0.0508) | held |
+| P4 (b) | the baseline gives a candidate in 65 to 135 of set C's 2,000 empty skies | 94 | held |
+| P5 | nothing under the floor, and the baseline never ahead of the oracle | lowest half-found strength anywhere 1.95 floors (the bar was 1.76); the baseline is behind the oracle for all 66 kinds | held |
+
+**Stage 1 passes.** P1 and P2 are the plan's rule; P3, P4 and P5 are the harness's own checks.
+
+P4 (a) was judged by the rule as amended before the run (the preregistration's amendment 1). It also holds by the
+rule as first registered: the shares are 1.4 and 0.7 of set C's standard errors from 0.05, where 2.58 were allowed. So
+the amendment changed no verdict.
+
+### What that says, and what it does not
+
+- **The machinery is right on the case that can be worked out beforehand.** Told the shape, the radius and the
+  place, on a whole sky, the best possible detector finds half of the planted patterns at 1.96 times the floor's
+  one-sigma strength. The harness measured that, for every shape and radius, to within 0.6%.
+- **The short cut is exact.** The strength at which a pattern is first found, worked out from the empty sky and the
+  pattern apart, agreed with really adding the pattern to the map and searching the sum in every one of 300 checks,
+  to within the half percent tested.
+- **False alarms are as set.** 94 of 2,000 fresh empty skies gave the baseline a candidate, where 1 in 20 is 100.
+- **It says nothing about the real sky,** which was not read; nothing about any method but the oracle and the plain
+  disk average; and nothing above multipole 256.
+- **A "give or take" in these tables** is the spread between ten blocks of set C's skies: at most 0.3% on the whole
+  sky and 0.3% for clear patterns. The luck of set A and of the draw of places is not in it (the
+  preregistration's caution).
+
+### The floor at this stage's setting
+
+One-sigma strength in µK, reading multipoles 2 to 256 of the base map.
+
+| shape | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| disk | 29.9 | 23.9 | 18.1 | 15.2 | 12.8 | 10.5 | 9.1 | 7.6 | 6.4 | 5.8 | 5.4 |
+| edge025 | 30.6 | 24.4 | 18.4 | 15.5 | 13.0 | 10.7 | 9.3 | 7.7 | 6.5 | 5.9 | 5.5 |
+| edge1 | 37.7 | 29.2 | 21.9 | 18.4 | 15.4 | 12.6 | 11.0 | 9.1 | 7.7 | 7.0 | 6.5 |
+| edge3 | 69.2 | 44.9 | 31.1 | 25.6 | 21.3 | 17.5 | 15.2 | 12.7 | 10.7 | 9.8 | 9.2 |
+| ramp | 49.4 | 41.7 | 35.7 | 33.2 | 31.5 | 30.6 | 30.6 | 31.3 | 33.5 | 37.2 | 54.5 |
+| bump | 60.9 | 52.3 | 45.7 | 43.1 | 41.6 | 41.1 | 41.6 | 43.4 | 47.3 | 53.5 | 81.7 |
+
+### The oracle on a whole sky: half-found strength over 1.96 floors (P1)
+
+| shape | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| disk | 1.001 | 0.995 | 0.996 | 1.004 | 1.003 | 0.999 | 0.995 | 1.001 | 1.003 | 1.002 | 1.001 |
+| edge025 | 1.001 | 0.995 | 0.997 | 1.004 | 1.002 | 0.999 | 0.994 | 1.000 | 1.003 | 1.002 | 1.002 |
+| edge1 | 1.004 | 0.997 | 0.998 | 1.004 | 0.998 | 0.999 | 0.994 | 0.999 | 1.002 | 1.004 | 1.003 |
+| edge3 | 1.002 | 0.999 | 1.002 | 1.005 | 1.000 | 0.996 | 0.994 | 1.001 | 1.001 | 1.001 | 1.003 |
+| ramp | 1.005 | 1.004 | 0.998 | 1.001 | 1.006 | 0.996 | 1.002 | 0.998 | 1.000 | 1.001 | 1.002 |
+| bump | 1.005 | 1.003 | 1.000 | 1.000 | 1.001 | 0.999 | 0.999 | 1.000 | 1.004 | 1.004 | 1.006 |
+
+### The oracle with the mask
+
+**Over clear patterns** (95% or more of the disk kept): half-found strength over 1.96 floors. P2 judged the radii
+with at least 20 clear places, 2° to 45°.
+
+| shape | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| disk | 1.010 | 1.007 | 1.011 | 1.012 | 1.011 | 1.019 | 1.011 | 1.024 | 1.034 | 1.093 | – |
+| edge025 | 1.010 | 1.007 | 1.011 | 1.012 | 1.011 | 1.019 | 1.011 | 1.024 | 1.035 | 1.092 | – |
+| edge1 | 1.008 | 1.006 | 1.010 | 1.009 | 1.009 | 1.018 | 1.010 | 1.023 | 1.034 | 1.094 | – |
+| edge3 | 1.006 | 1.006 | 1.011 | 1.007 | 1.007 | 1.015 | 1.009 | 1.021 | 1.036 | 1.100 | – |
+| ramp | 1.006 | 1.005 | 1.005 | 1.007 | 1.002 | 1.005 | 1.008 | 1.006 | 1.006 | 1.024 | – |
+| bump | 1.005 | 1.002 | 1.004 | 1.005 | 1.000 | 1.005 | 1.005 | 1.005 | 1.008 | 1.021 | – |
+| *clear places, of 200* | 118 | 113 | 104 | 101 | 90 | 80 | 67 | 64 | 34 | 12 | 0 |
+
+**Over all patterns that are not hidden** (70% or more of the disk kept):
+
+| shape | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| disk | 1.025 | 1.022 | 1.034 | 1.036 | 1.042 | 1.056 | 1.059 | 1.093 | 1.139 | 1.184 | 1.170 |
+| edge025 | 1.025 | 1.022 | 1.033 | 1.036 | 1.041 | 1.055 | 1.059 | 1.093 | 1.139 | 1.185 | 1.170 |
+| edge1 | 1.021 | 1.018 | 1.030 | 1.033 | 1.038 | 1.051 | 1.056 | 1.091 | 1.139 | 1.182 | 1.167 |
+| edge3 | 1.015 | 1.014 | 1.025 | 1.026 | 1.034 | 1.043 | 1.051 | 1.087 | 1.135 | 1.175 | 1.159 |
+| ramp | 1.020 | 1.016 | 1.021 | 1.023 | 1.025 | 1.027 | 1.032 | 1.038 | 1.055 | 1.073 | 1.078 |
+| bump | 1.017 | 1.012 | 1.016 | 1.016 | 1.018 | 1.018 | 1.016 | 1.014 | 1.016 | 1.025 | 1.039 |
+| *places, of 200* | 145 | 141 | 144 | 141 | 139 | 130 | 119 | 112 | 104 | 119 | 200 |
+
+- **The mask costs a pattern in clear view almost nothing:** 0 to 2% up to 20°; at 30° and 45°, 2 to 4% for the
+  edged shapes and under 1% for the smooth ones.
+- **At 60°, where only 12 places were clear and the rule did not judge, the edged shapes came out at 1.09 to 1.10**
+  and the smooth ones at 1.02. A 60° disk can be 95% kept by area and still have a good part of its rim behind the
+  mask, and the rim is where an edged pattern's information is. So "how much of the disk is kept" is the wrong
+  measure of how clear a large edged pattern is; the share of its rim would be nearer.
+- **Over everything not hidden** the mask costs 1 to 6% up to 20° and 9 to 18% from 30° up for the edged shapes,
+  2 to 8% for the ramp, 1 to 4% for the bump.
+- **A small pattern behind the mask is lost:** for the hidden class at 2° and 3° the half-found strength is
+  hundreds to thousands of times the floor.
+
+### The baseline: the plain disk average, searched
+
+Its threshold is **4.60**: searched over every place and eleven radii, it needs a score that high before 1 empty
+sky in 20 gives a candidate. The oracle, which makes one test, needs 1.96. Searching alone costs a factor of
+2.3. Radius by radius the threshold would be 4.59, 4.40, 4.17, 4.03, 3.87, 3.70, 3.61, 3.50, 3.33, 3.34, 3.55: the small radii,
+with the most independent places, set it.
+
+Half-found strength in floors, over patterns that are not hidden:
+
+| shape | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| disk | 9.5 | 9.7 | 11.8 | 12.4 | 13.5 | 14.8 | 15.8 | 17.4 | 19.4 | 21.8 | 20.7 |
+| edge025 | 9.3 | 9.5 | 11.6 | 12.2 | 13.3 | 14.6 | 15.5 | 17.1 | 19.1 | 21.4 | 20.4 |
+| edge1 | 8.2 | 8.2 | 10.1 | 10.4 | 11.4 | 12.4 | 13.2 | 14.5 | 16.2 | 18.2 | 17.3 |
+| edge3 | 6.9 | 6.6 | 8.2 | 7.8 | 8.5 | 9.2 | 9.8 | 10.6 | 11.8 | 13.3 | 12.8 |
+| ramp | 10.3 | 7.7 | 11.2 | 8.1 | 7.8 | 7.2 | 7.0 | 6.0 | 5.5 | 5.5 | 6.6 |
+| bump | 9.5 | 7.2 | 10.1 | 7.4 | 7.0 | 6.3 | 6.2 | 5.2 | 4.8 | 5.1 | 5.9 |
+
+The same in µK, with the oracle's beside it for 10°: the baseline needs 173 µK for the sharp disk and
+292 µK for the bump, where the oracle needs 26 and 83.
+
+As a multiple of the oracle's over the same patterns, the baseline's half-found strength runs from 2.4 to 9.4:
+
+| shape | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| disk | 4.7 | 4.8 | 5.8 | 6.1 | 6.6 | 7.2 | 7.6 | 8.1 | 8.7 | 9.4 | 9.0 |
+| edge025 | 4.6 | 4.8 | 5.8 | 6.0 | 6.5 | 7.1 | 7.5 | 8.0 | 8.5 | 9.2 | 8.9 |
+| edge1 | 4.1 | 4.1 | 5.0 | 5.1 | 5.6 | 6.0 | 6.4 | 6.8 | 7.3 | 7.8 | 7.6 |
+| edge3 | 3.5 | 3.3 | 4.1 | 3.9 | 4.2 | 4.5 | 4.7 | 5.0 | 5.3 | 5.8 | 5.6 |
+| ramp | 5.2 | 3.9 | 5.6 | 4.1 | 3.9 | 3.6 | 3.5 | 3.0 | 2.7 | 2.6 | 3.1 |
+| bump | 4.8 | 3.6 | 5.1 | 3.7 | 3.5 | 3.1 | 3.1 | 2.6 | 2.4 | 2.5 | 2.9 |
+
+### What the baseline's numbers suggest for stage 2 (nothing here is a claim about a later method)
+
+1. **For large smooth patterns a plain disk average is already near the best a search can do.** For ramps and
+   bumps of 30° to 60° it needs 2.4 to 3.0 times the oracle's strength, and searching alone costs 2.3. A cleverer
+   method has little left to win there.
+2. **For sharp-edged patterns there is a factor of 2 to 4 to win.** There the baseline needs 5 to 9 times the
+   oracle's strength. In µK the baseline needs nearly the same strength whatever the edge (173 to 181 µK at 10°
+   for the four disks): a disk average does not see an edge. The oracle does: 26 µK for the sharp disk, 43 µK with
+   the edge blurred to 3°.
+3. **The found rule's size condition bites on smooth shapes.** A ramp or a bump has most of its weight near its
+   centre, and the disk that answers it best is smaller than its radius: the cell that first finds one is at a
+   smaller radius of the list every time there is one within the factor of 1.5. At 2° and 5° there is none, and the
+   baseline's half-found strength there is a third or more worse than at the radii either side. That is the scoring
+   rule, not the method. Stage 2 should settle what "the right size" means for a pattern with no edge before it
+   compares methods on them.
+4. **A hemisphere-wide smooth pattern can be invisible to the disk average.** At 90° the baseline never finds 23%
+   of the ramps and 32% of the bumps, however strong. They are the ones centred on or near the Galaxy's band: their
+   centres lie at a median latitude of 10°, against 35° to 40° for the rest, and more than half are inside the
+   mask. The maps carry no average level and no dipole, and a smooth pattern that wide is mostly those two. What
+   is left of it is strongest at its centre, and when the mask hides the centre a disk's average over the rest
+   does not rise with the pattern's strength. (On a whole sky the hemisphere's own average is blind to a 90° ramp
+   altogether: less its average and dipole the ramp holds only even multipoles, and a hemisphere's average reads
+   only odd ones. It is found through the 60° disk.) The half-found strength is still a number there, because more
+   than half are found, but it hides this. The flat disk at 90° is found at every place.
+5. **How far the finding cell is from the truth.** For the sharp disks of 30° and more it is at the right radius
+   and within a hundredth of a radius of the centre. Below that it is often at the next radius down and up to a
+   quarter of a radius off.
+
+### Lessons for the method
+
+- **A map cut at its mask's edge holds its own waves cleanly only up to about its Nside** (D4). Stage 4 needs the
+  cut softened or a finer map before it reads finer detail.
+- **Three sets of skies, not two.** The spread a score is divided by, the threshold, and the test each need their
+  own skies; a sky that helped measure the spread flatters its own score.
+- **Go through every prediction for luck that is left out, before the run.** Doing so found the fault in P4 (a).
+  It did not decide the outcome this time. In stage 0 the same kind of fault did.
+- **Two jobs under the machine's governor stall each other** when a third job holds a core; the later one should
+  wait for the earlier one to end.
+
+### For the owner
+
+Stage 1 ends here, for his go or stop. Four things are his.
+
+1. **Whether stage 1 stands as passed,** given the five places where the preregistration departs from the plan
+   (D4): above all that the oracle with the mask is not a strict ceiling, only the floor is, and that "with the
+   mask" was judged on clear patterns up to 45°.
+2. **Merging `stage1` into `main`.**
+3. **Stage 2:** the first look at methods M0 to M5 on six shapes and eleven radii at this setting. It claims
+   nothing and chooses what stage 3 registers.
+4. **Two things stage 2 has to settle and he may want a say in:** what counts as the right size for a pattern with
+   no edge (point 3 above), and whether patterns are called clear by the share of their rim kept and not of their
+   disk.
+
+**Impact:** `docs/data/stage1/run1/`, `docs/seeds.md` (50,001 to 56,002 spent), the README's status. Nothing of
+stage 2 is built.
