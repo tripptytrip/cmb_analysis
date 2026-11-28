@@ -205,22 +205,6 @@ def block_c(seeds):
 
 # ---------------------------------------------------------------- thresholds
 
-def reached_by(values, beyond):
-    """The level that `beyond` of the values reach."""
-    return float(np.sort(values)[::-1][beyond - 1])
-
-
-def shared_out(tops, beyond):
-    """Thresholds shared out by radius for one method, or for several under one factor. `tops` is the highest score
-    at each radius on each empty sky: (skies, radii), or (skies, members, radii). Each radius's own level is the
-    one that `beyond` skies reach there; all are raised by one factor so that `beyond` skies reach any of them."""
-    own = np.apply_along_axis(reached_by, 0, tops, beyond)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        ratio = np.where(own > 0, tops / own, 0.0)
-    raised = reached_by(ratio.reshape(len(tops), -1).max(axis=1), beyond)
-    return own, raised, np.where(own > 0, raised * own, np.inf)
-
-
 def half_found(need, f1):
     """Half-found strength in floors of strengths-to-find (skies, places), and its spread over ten blocks of skies."""
     if need.shape[1] == 0:
@@ -317,14 +301,14 @@ def evaluate(tag):
     level = {"by radius": {}, "one": {}, "either": {}, "together": {}}
     raised, own = {}, {}
     for name, i in index.items():
-        own[name], raised[name], level["by radius"][name] = shared_out(tops[:, i], beyond)
-        level["one"][name] = reached_by(tops[:, i].max(axis=1), beyond)
+        own[name], raised[name], level["by radius"][name] = harness.shared_out(tops[:, i], beyond)
+        level["one"][name] = harness.reached_by(tops[:, i].max(axis=1), beyond)
     for rule, members in EITHER.items():
-        _, raised[rule], thresholds = shared_out(tops[:, [index[m] for m in members]], beyond)
+        _, raised[rule], thresholds = harness.shared_out(tops[:, [index[m] for m in members]], beyond)
         level["either"][rule] = {m: thresholds[i] for i, m in enumerate(members)}
-    level["bank one"] = reached_by(tops[:, [index[m] for m in BANK_OF]].max(axis=(1, 2)), beyond)
+    level["bank one"] = harness.reached_by(tops[:, [index[m] for m in BANK_OF]].max(axis=(1, 2)), beyond)
     for i, rule in enumerate(TOGETHER):
-        own[rule], raised[rule], level["together"][rule] = shared_out(b["tops_together"][:, i], beyond)
+        own[rule], raised[rule], level["together"][rule] = harness.shared_out(b["tops_together"][:, i], beyond)
     say("raised by:", "  ".join(f"{k} {v:.3f}" for k, v in raised.items()))
 
     # ---- the patterns: what each does to each method

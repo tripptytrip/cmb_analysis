@@ -13,3 +13,5 @@ node_modules/
 
 # Pods (cloud/)
 cloud/__pycache__/
+# A pod keeps its job's record here while a run is made on it
+/job/
