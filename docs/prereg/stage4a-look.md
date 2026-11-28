@@ -170,3 +170,65 @@ Also reported:
 - A proposal for the registered run: the predictions, their bars by rule, and the sizes. Before that run the
   look's own uncertainty is measured, as stage 3 learned to (D7).
 - What it suggests for 4b: whether reading further up is worth its cost, and for which shapes.
+
+## Before the look was run (2026-11-28): two steps, and a map that is not cut
+
+**What was seen.** While the look's code was being proved on a few building skies, the curve of question 1 came
+out. It is the first thing the code makes: on 20 empty skies (seeds 1 to 20), what the masked finer map holds in
+each band of multipoles, over what a whole map would hold there. 1.00 is a map that holds no more than its own.
+
+| multipoles | 224–288 | 288–352 | 352–416 | 416–480 | 480–512 | 512–640 | 640–768 | 768–1024 |
+|---|---|---|---|---|---|---|---|---|
+| cut, as §5 has it | 1.01 | 1.06 | 1.18 | 1.23 | 1.21 | 1.29 | 1.75 | 3.58 |
+| not cut | 1.01 | 1.02 | 1.06 | 1.05 | 1.04 | 1.04 | 1.08 | 1.09 |
+
+So the cut map holds about a fifth too much over the upper third of the fine setting's band. The same map **not
+cut** (weakened by the mask's share everywhere, with no pixel set to nothing) holds its own waves to within a tenth
+all the way to multipole 1024, which is twice as far as this look meant to read.
+
+*Why that is believable.* The cut is made after the map is smoothed. What it spills into fine waves is therefore
+not smoothed, while the sky's own fine waves are, so the spill grows against them the further up one reads. The
+mask's share is smoothed along with the map, and what it spills stays in proportion. A map that is not cut is also
+simply what masking a sky at full resolution and then smoothing it gives.
+
+**What changes.** §6 had the uncut map as a fallback, to be tried only if the cut one failed. Instead the look is
+made in two steps, and both maps are measured.
+
+### Step 1: how the map is masked, and how far up it is read
+
+The oracle only, so it is cheap.
+
+- **Two masked maps of the same skies:** cut, and not cut.
+- **Four tops:** multipoles 256, 512, 768 and 1024. *Rule: stage 0's limit for a grid is twice its Nside.*
+- **The measure,** for each map, top and kind: the oracle's one-sigma strength with the mask (its spread on empty
+  skies over its answer to the pattern) in floors of that top, as the median over clear places (the oracle's
+  answer there 0.95 or more).
+- **The bar** is §8's: at most 1.10 for every kind with at least 20 clear places.
+- **The rule that picks the fine setting:** the highest top over 256 at which a masked map is within the bar for
+  every kind judged. If both maps are within it there, the cut one, since every earlier stage used it.
+- **The grid** that goes with a top is the coarsest of Planck's whose pixel is under two thirds of the finest wave
+  read: Nside 256 for 512, Nside 512 for 768 and for 1024.
+- 400 skies (seeds 1 to 400), 60 places (seed 21), all 66 kinds.
+
+### Step 2: the look itself, at the setting step 1 picks
+
+As §7 and §8, with three things made definite.
+
+- **Every filter reads the one map** that step 1 picks.
+- **A filter reads to the fine top only if its shape gains by it:** the sharp disk's, the 0.25° blur's, and the
+  edge finder. The other four (the 1° edge, the 3° edge, the ramp, the bump) read to 256 and score on Nside 128,
+  where §3 says they already have all there is. *Rule: a shape's filter reads fine if the floor's ratio, the fine
+  top over 256, is under 0.99 at every radius.*
+- **The bank of six** is the two fine filters and the four low ones under shared thresholds. Beside it: the bank
+  of five with the fine disk (what a filter for the 0.25° blur adds), and stage 3's bank of five at 256 (the
+  control, and what fine detail is measured against).
+
+**What this does to the plan above.** One curve of the look was seen, on 20 building skies, before any run of
+it. The change does not narrow what is measured to suit that curve: it measures both maps at four tops and fixes
+the choice by a rule written here first.
+
+**One thing step 1 cannot settle.** Our empty skies are masked the short way: the smoothed sky times the mask's
+smoothed share. A real sky is masked at full resolution and then smoothed. For large features under a sharp mask
+the two are the same thing. Where they differ, by my reckoning the short way spills more into fine waves and not
+less, so it should err on the careful side. That is an argument and not a measurement. 4b measures it, on skies
+masked at full resolution.

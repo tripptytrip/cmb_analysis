@@ -14,6 +14,8 @@ STREAMS = {
     "places": "where planted patterns are centred",
     "checks": "which pairs of sky and pattern are checked by planting for real",
     "resampling": "which skies and places are drawn again, to say how uncertain a number is",
+    "sky by multipole": "the background's waves in a finer empty sky, drawn multipole by multipole",
+    "noise by multipole": "the instrument noise in a finer empty sky, drawn multipole by multipole",
 }
 
 

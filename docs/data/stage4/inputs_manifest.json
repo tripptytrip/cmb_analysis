@@ -1,0 +1,38 @@
+{
+ "commit": "87efd9526ee6e1ec04fce60e34523dab8434e743",
+ "dirty": true,
+ "settings": {
+  "fine": {
+   "w512": [
+    512,
+    20.0
+   ]
+  },
+  "keep_share": 0.9
+ },
+ "seeds": null,
+ "command": "/home/michael/Documents/dev/cmb-collisions/experiments/stage4.py inputs /media/michael/disk2/cmb-collisions-data/raw",
+ "python": "3.12.3",
+ "numpy": "2.5.5",
+ "healpy": "1.20.1",
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "wall_seconds": 22.5,
+ "written": "2026-11-28T18:41:49Z",
+ "sky_kept": {
+  "full mask": 0.7794118722279867,
+  "w512, share 0.9 or more": 0.7557118733723959,
+  "w512, share under 0.99 among the kept": 0.045855655913689015,
+  "w512, mean share": 0.7794118129171131
+ },
+ "noise_against_the_base_table_up_to_767": [
+  0.9999630876245994,
+  1.0319019259613065
+ ],
+ "raw_files": [
+  "COM_CMB_IQU-smica_2048_R3.00_hm1.fits",
+  "COM_CMB_IQU-smica_2048_R3.00_hm2.fits",
+  "COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits",
+  "COM_Mask_CMB-HM-Misspix-Mask-Int_2048_R3.00.fits"
+ ]
+}

@@ -10,6 +10,11 @@ import healpy as hp
 
 # name: (Nside, smoothing FWHM in arcminutes). Planck's pairs.
 PAIRS = {"base": (256, 40.0), "w128": (128, 80.0), "w64": (64, 160.0), "w32": (32, 320.0), "w16": (16, 640.0)}
+# Finer than the base, and made straight from the full map as the base is. Planck's pair for this grid too.
+# `w512s` is the same map not cut: weakened by the mask's share everywhere, with no pixel set to nothing. A cut
+# spills large-scale strength into fine waves (stage 1); the mask's share, which is smooth, hardly does.
+FINE = {"w512": (512, 20.0), "w512s": (512, 20.0)}
+NOT_CUT = {"w512s": "w512"}       # a map that is not cut, and the map whose mask it shares
 KEEP_SHARE = 0.9          # a coarse pixel is kept if at least this share of the sky that fed it was unmasked
 EDGE_SHARE = 0.99         # kept pixels below this share are "near the mask's edge"
 SHARE_STEPS = 65535       # shares are stored as whole numbers out of this, so thresholds are exact everywhere
@@ -18,6 +23,11 @@ SHARE_STEPS = 65535       # shares are stored as whole numbers out of this, so t
 def lmax_of(nside):
     """The highest multipole a grid can hold: three times Nside, less one."""
     return 3 * nside - 1
+
+
+def pair(name):
+    """The grid and the smoothing of a working map, the base, a coarser one or a finer one."""
+    return PAIRS[name] if name in PAIRS else FINE[name]
 
 
 def window(nside, fwhm_arcmin, lmax=None):
@@ -46,16 +56,22 @@ def rebuild(alm, lmax_in, factor, nside_out):
     return hp.alm2map(hp.almxfl(alm, factor), nside_out, lmax=lmax_out)
 
 
-def full_to_base_factor(blur_in, nside_in=2048):
-    """The rescaling from a full map to the base: (new smoothing x new pixels) / (the map's own blur x its pixels).
+def full_to_factor(name, blur_in, nside_in=2048):
+    """The rescaling from a full map to a working map made straight from it (the base, or a finer one):
+    (new smoothing x new pixels) / (the map's own blur x its pixels).
 
     The SMICA blur table is zero at multipoles 0 and 1, so there the blur is taken as 1.
     """
-    nside, fwhm = PAIRS["base"]
+    nside, fwhm = pair(name)
     lmax = lmax_of(nside)
     blur = np.array(blur_in[: lmax + 1], dtype=np.float64)
     blur[:2] = 1.0
     return window(nside, fwhm) / (blur * hp.pixwin(nside_in, lmax=lmax))
+
+
+def full_to_base_factor(blur_in, nside_in=2048):
+    """The rescaling from a full map to the base."""
+    return full_to_factor("base", blur_in, nside_in)
 
 
 def base_to_coarse_factor(name):
