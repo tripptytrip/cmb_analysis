@@ -1,0 +1,51 @@
+{
+ "commit": "50152a6ada5b3d290f9504cf5669aa3058e640b0",
+ "dirty": false,
+ "settings": {
+  "setting": {
+   "source": "base",
+   "top": 256,
+   "grid": 128
+  },
+  "sizes": {
+   "A": [
+    1,
+    400
+   ],
+   "B": [
+    1001,
+    2000
+   ],
+   "C": [
+    2001,
+    2300
+   ],
+   "places_seed": 21,
+   "places": 60
+  }
+ },
+ "seeds": {
+  "A": [
+   1,
+   400
+  ],
+  "B": [
+   1001,
+   2000
+  ],
+  "C": [
+   2001,
+   2300
+  ],
+  "places": 21
+ },
+ "command": "/root/cmb_analysis/experiments/stage2.py look",
+ "python": "3.12.3",
+ "numpy": "2.5.5",
+ "healpy": "1.20.1",
+ "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "wall_seconds": 3478.2,
+ "written": "2026-11-27T17:31:23Z",
+ "registered": false
+}
