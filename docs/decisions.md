@@ -1071,3 +1071,156 @@ points above:
    skies, for the shapes with an edge, with the bank and the edge finder; a first look and then a registered run,
    on pods at about $3 in all, to be confirmed with him once its plan is written. 4b: full resolution and Planck's
    own simulated skies, its cost and the download settled with 4a's numbers in hand.
+
+## D9 — Stage 4 opens: the theory predicts no jump at the edge; a finer map left uncut reads four times as far; the first look at fine detail
+
+**Date:** 2026-11-28  
+**Why:** the owner's go for stage 4 (D8), in two parts. This is 4a: fine detail on a finer map, on our own skies.
+
+**None of this is a registered result.** The look is on building seeds. It claims nothing, and what it finds
+chooses what the registered run of 4a registers (`docs/prereg/stage4a.md`).
+
+### The theory on the edge (`docs/theory-edge.md`)
+
+The plan asks that stage 4 open with a reading of the current theory on the edge, because the first of its risks
+turns on it. Twenty-five papers were read, and the quotes the reading rests on were checked against their text.
+
+1. **The theory predicts no jump at the edge of a collision's imprint.** Every theory paper from 2011 on has the
+   temperature continuous there, with at most a change of slope, rounded over about a degree by sound waves before
+   the light was released. The first search (2011) allowed a jump and found none. Later searches dropped it.
+2. **The predicted pattern is this project's ramp, or something gentler,** and all there is to know about it lies
+   under multipole 256. Stage 3's bank already reads all of it.
+3. **So fine detail is a search for what the theory does not predict.** It is where a jump would show, if there
+   were one, and a jump would then be seen much further down.
+4. **No search in Planck's maps has been published,** as far as the reading could find. Two papers say why little
+   would be gained for the predicted pattern: WMAP already read all the sky has to say about it.
+5. **Two shapes the theory names are not among the six:** the ramp with its kink rounded, and a squared start.
+   Before the freeze both should be planted, to see what the frozen bank needs to find them.
+
+### What the floor says
+
+Only two of the six shapes have anything to gain from finer detail: the sharp disk (a pattern 1.4 times weaker at
+multipole 512, 2.1 times at 1024, 4 times at full resolution) and the disk blurred by 0.25° (1.25 times, 1.4
+times, and no more after that). For the other four, stage 3's search already reads all there is.
+
+### What was built
+
+- **A finer working map:** Nside 512, smoothed to 20′, Planck's own next pair. Its mask's share and its noise
+  were measured as stage 0 measured the base's. The real sky's map was not read.
+- **Finer skies,** drawn multipole by multipole from streams of their own, so that one seed gives the same sky at
+  any fineness.
+- **The same map not cut:** weakened by the mask's share everywhere, with no pixel set to nothing.
+- The harness and the floor read from either. `experiments/stage4.py` holds the look's two steps, the registered
+  run and its judging. 97 tests, 14 of them new.
+
+### Three things found while building, before any run
+
+1. **A map cut at its mask's edge spills into its own fine waves; the same map not cut hardly does.** What the
+   masked map holds, over what a whole map would hold (20 building skies):
+
+   | multipoles | 288–352 | 352–416 | 416–480 | 480–512 | 512–640 | 640–768 | 768–1024 |
+   |---|---|---|---|---|---|---|---|
+   | cut | 1.06 | 1.18 | 1.23 | 1.21 | 1.29 | 1.75 | 3.58 |
+   | not cut | 1.02 | 1.06 | 1.05 | 1.04 | 1.04 | 1.08 | 1.09 |
+
+   The cut is made after the map is smoothed, so what it spills is not smoothed while the sky's own fine waves
+   are. The mask's share is smoothed along with the map. This changed the look, which had the uncut map only as a
+   fallback: the look's plan records the change, made before any run, and the rule that would pick the setting.
+2. **The library that gave a filter's output at a point fails from multipole 646 on.** The small test of step 1
+   showed it: the oracle read nothing finite at 768 and 1024, and nothing stopped. It is replaced by a stable
+   recurrence, checked against the old values up to multipole 200, against an exact identity up to 1100, and
+   against whole maps at 1024. Every phase now stops on a value that is not finite. *From this commit on the
+   oracle's numbers agree with the recorded ones to rounding, and not to the bit.*
+3. **A cell's spread, measured on few skies, raises the thresholds.** Every score is divided by the spread of
+   that filter's output at that cell, measured on set A. With N skies it is known to one part in the root of 2N,
+   differently from cell to cell, and the cells whose spread came out too small pass a threshold more often. The
+   threshold that holds 1 empty sky in 20 therefore sits higher than it would with the spreads known exactly.
+   Worked out for a threshold of 6: by 2.0% with 400 skies (this look's, and stage 2's), 0.8% with 1,000, 0.4%
+   with 2,000 (stage 3's run). So a look's strengths read a point or two higher than a run's for this reason
+   alone. Ratios between two methods of one run are hardly touched. **The frozen search should measure its
+   spreads on many more skies than any run so far.**
+
+### The owner on the cost (2026-11-28, by question, with the theory reading put to him first)
+
+"Go ahead, up to $3": the look, then the registered run, every launch and its cost reported. I stop and ask after
+the look only if reading fine detail costs the predicted shapes more than a few percent.
+
+### Step 1 of the look: how the map is masked, and how far up it is read
+
+The oracle alone, on the cut map and the uncut one, at four tops (400 skies, 60 places). Its one-sigma strength
+with the mask, in floors, over clear patterns: the least and the most over the kinds that could be judged.
+
+| | to 256 | to 512 | to 768 | to 1024 |
+|---|---|---|---|---|
+| cut | 0.99 to 1.01 | 0.99 to 1.04 | 0.99 to 1.07 | 0.99 to 2.01 |
+| not cut | 0.98 to 1.02 | 0.98 to 1.02 | 0.98 to 1.02 | 0.98 to 1.03 |
+
+**By the rule written beforehand, the fine setting is the map not cut, read to multipole 1024 and scored on Nside
+512.** That is an octave further than the look set out to read.
+
+### Step 2 of the look: what fine detail gains, and what it costs
+
+400, 1,000 and 300 skies, 60 places, all 66 kinds, at the setting step 1 picked. Only the filters for the sharp
+disk and for the 0.25° blur (and the edge finder) read to 1024; the other four read to 256, where they already
+have all there is.
+
+1. **The oracle gets what the floor promises.** Reading to 1024 in place of 256, it needs 0.47 to 0.50 of the
+   strength for the sharp disk (the floor: 0.46 to 0.48) and 0.71 to 0.73 for the 0.25° blur (0.70 to 0.72).
+2. **Searching costs more at fine detail.** A filter that reads finer detail has more places to be wrong in. The
+   matched filter for the right shape, searched, needs 3.2 to 3.3 times the oracle for the sharp disk at 1024,
+   against 2.8 at 256.
+3. **The bank of six** (two fine filters and four low ones under shared thresholds) **finds sharp disks at 0.56
+   to 0.58 of the strength stage 3's bank needs, and the 0.25° blur at 0.79 to 0.82.** In µK, where half are
+   found:
+
+   | | 2° | 5° | 10° | 20° | 30° | 60° | 90° |
+   |---|---|---|---|---|---|---|---|
+   | sharp disk, the bank of six | 100 | 63 | 45 | 32 | 28 | 22 | 20 |
+   | sharp disk, stage 3's bank read from this map | 179 | 108 | 77 | 56 | 48 | 38 | 34 |
+   | 0.25° blur, the bank of six | 144 | 90 | 63 | 46 | 39 | 31 | 28 |
+
+4. **It costs the other four shapes nothing that can be measured.** For the 1° edge, the 3° edge, the ramp and
+   the bump the bank of six needs 0.996 to 1.001 of what the bank of five needs, each known to 0.4%. The fine
+   filters' false alarms hardly overlap the low ones', and the factor the bank's thresholds are raised by did not
+   grow (1.176 against 1.180). *So the condition on which I was to stop and ask did not arise.*
+5. **The 0.25° blur needs a filter of its own at this fineness.** With it the bank needs 0.88 to 0.91 of what it
+   needs without. At multipole 256 the disk's filter did for both.
+6. **The edge finder no longer checks the bank at fine detail.** Its rings take the sky as they find it; the
+   matched filter weighs each multipole by how little of the sky's own there is in it, and at fine detail that
+   matters. The edge finder needs 1.6 times the matched filter's strength for the sharp disk at 1024 and 1.2 to
+   1.3 times for the blur. At 256 it is within 1 to 7%, as in stage 3. **So at fine detail the bank's gain rests
+   on the sky's fine strengths being what the model says,** and nothing built apart confirms it. That is 4b's
+   business: skies that are not ours.
+7. **The harness's own checks pass:** 80 of 80 checks by planting for real, and 10 to 22 skies of 300 reaching a
+   threshold where 15 are expected.
+8. **Read from the uncut finer map, stage 3's bank does what it did.** Over clear patterns the look's bank of
+   five at 256 needs 1.00 to 1.03 of what stage 3's registered bank needed, in floors, of which about a point is
+   the look's smaller set A.
+
+### The grid: a rule of the look that came due
+
+The look's plan said that if the best pixel of the grid kept over two points less of the oracle's answer at the
+fine reading than at the low one, a grid twice as fine would be tried. For the sharp disk it keeps 93% against
+97%. The trial was made small and on this machine (`experiments/stage4_grid.py`: 40 places, 120 building skies),
+with its criterion set first: the finer grid is taken if it lowers the strength a pattern needs by more than 5%.
+
+- On Nside 1024 the best pixel keeps 99% of the answer, against 93 to 95% on Nside 512.
+- A finer grid also catches more of every chance peak of an empty sky: the highest score rises by 3 to 4%.
+- Net, a pattern needs 0.98 to 1.00 of the strength on the finer grid (the median 0.985). **Not taken.** A point
+  and a half does not repay four times the memory and twice the time.
+
+### Pods
+
+Stage 4a so far: step 1, 42 minutes on an 8-core pod, $0.21; step 2, 79 minutes on an 8-core pod with 32 GB,
+$0.51 (a 16-core one was asked for first and none was in stock; nothing was created). Together $0.72 of the $3.
+
+### What is registered next
+
+`docs/prereg/stage4a.md`: the fine setting, the bank of six's gain and its price, the uncut finer map as the one
+map for every filter, and the harness's checks, on seeds 70,001 to 73,502.
+
+**Impact:** `docs/theory-edge.md`, `docs/prereg/stage4a-look.md`, `docs/prereg/stage4a.md`,
+`docs/data/stage4/` (`setting1`, `look1`, `grid_trial.json`), `experiments/stage4.py`, `stage4_bars.py`,
+`stage4_grid.py`, the finer map in `cmb_analysis/` (`working`, `inputs`, `skies`, `floor`, `harness`, `points`),
+`docs/seeds.md` (70,001 to 73,502 claimed).
+

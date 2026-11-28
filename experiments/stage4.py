@@ -5,7 +5,9 @@
     python -W error::RuntimeWarning -m experiments.stage4 setting           step 1 of the look: how the finer map is masked and how far up it is read
     python -W error::RuntimeWarning -m experiments.stage4 smoke             a few minutes of everything, to prove the plumbing
     python -W error::RuntimeWarning -m experiments.stage4 blocks            the same over several blocks, to compare numbers of processes
-    python -W error::RuntimeWarning -m experiments.stage4 look              the first look, on building seeds (it claims nothing)
+    python -W error::RuntimeWarning -m experiments.stage4 look              step 2 of the look, on building seeds (it claims nothing)
+    python -W error::RuntimeWarning -m experiments.stage4 run               the registered run (docs/prereg/stage4a.md)
+    python -W error::RuntimeWarning -m experiments.stage4 judge [run1]      the predictions, judged from a result
     python -W error::RuntimeWarning -m experiments.stage4 report [look1]
 
 `inputs` reads the Planck mask files and the two half-mission maps (their difference only, which holds the noise and
@@ -52,9 +54,16 @@ SIZES = {
                "checks_seed": 22, "checks": 3, "out": "blocks"},
     "look": {"A": (1, 400), "B": (1_001, 2_000), "C": (2_001, 2_300), "places_seed": 21, "places": 60,
              "checks_seed": 22, "checks": 40, "out": "look1"},
+    "run": {"A": (70_001, 71_000), "B": (71_001, 73_000), "C": (73_001, 73_500), "places_seed": 73_501, "places": 150,
+            "checks_seed": 73_502, "checks": 100, "out": "run1"},
 }
 CHECKED = ("bank of six", "bank of five, low")       # the banks checked by planting for real
 CHECK_AT = (0.995, 1.005)
+Z99 = 2.5758293035489004
+# The bars of the registered run (docs/prereg/stage4a.md, section 7).
+BARS = {"P1": 1.10, "P2_disk": 0.62, "P2_edge025": 0.86, "P3": 1.03, "P4": (0.95, 1.05), "P5": 1.15}
+FALSE_ALARMS_JUDGED = ("bank of six", "bank of five, low", "M4 disk fine", "M4 edge025 fine",
+                       *(f"M4 {shape} low" for shape in shapes.SHAPES))
 BLOCK = 50                                           # skies in a block of work
 PLACES_IN_A_BLOCK = 2
 BANKS = {"bank of six": ("M4 disk fine", "M4 edge025 fine", *(f"M4 {shape} low" for shape in LOW4)),
@@ -541,6 +550,11 @@ def evaluate(tag):
     configure(*chosen_setting(tag))
     source = SET["fine"].source
     out = (LOCAL if tag in ("smoke", "blocks") else OUT) / cfg["out"]
+    if tag == "run":
+        if state["dirty"]:
+            sys.exit("the tree is not clean: commit first (docs/determinism.md, rule 5)")
+        if (out / "result.json").exists():
+            sys.exit(f"this run has been made already: its results are in {out}. A registered run is made once.")
     out.mkdir(parents=True, exist_ok=True)
     clean = state["dirty"] is False
     local = LOCAL / (f"{cfg['out']}_{state['commit'][:10]}" if clean else f"{cfg['out']}_uncommitted")
@@ -756,7 +770,8 @@ def evaluate(tag):
     alarms = {name: int(np.sum(c["reach"][:, i] >= 1.0)) for i, name in enumerate(reaches)}
     timing["whole"] = round(time.time() - started, 1)
     none = lambda v: [None if not np.isfinite(x) else float(x) for x in v]
-    result = {"registered": False, "what": "step 2 of the first look of stage 4a, on building seeds; it claims nothing",
+    result = {"registered": tag == "run",
+              "what": "the registered run of stage 4a" if tag == "run" else "step 2 of the first look of stage 4a, on building seeds; it claims nothing",
               "settings": {t: S._asdict() for t, S in SET.items()}, "sharp": list(SHARP), "skies": {k: list(cfg[k]) for k in "ABC"},
               "places": P, "workers": workers, "methods": names, "banks": {k: list(v) for k, v in BANKS.items()},
               "skies_beyond_a_level": beyond,
@@ -774,10 +789,84 @@ def evaluate(tag):
     manifest.write(out / "manifest.json", settings={"settings": {t: S._asdict() for t, S in SET.items()},
                                                     "sizes": {k: v for k, v in cfg.items() if k != "out"}, "block": BLOCK, "workers": workers},
                    seeds={k: list(cfg[k]) for k in "ABC"} | {"places": cfg["places_seed"], "checks": cfg["checks_seed"]},
-                   started=started, state=state, extra={"registered": False})
+                   started=started, state=state, extra={"registered": tag == "run"})
     say("false alarms:", alarms, "of", n_c)
     say("checks:", json.dumps(checks_summary))
-    say(f"the {tag} (it claims nothing) is done in {timing['whole'] / 60:.0f} minutes")
+    say(("the registered run" if tag == "run" else f"the {tag} (it claims nothing)"), f"is done in {timing['whole'] / 60:.0f} minutes")
+
+
+# ---------------------------------------------------------------- the predictions of the registered run
+
+def judge(tag="run1"):
+    """The predictions of docs/prereg/stage4a.md, judged from a result. It reads the result and nothing else, so it
+    can be tried on the look's result before the registered run is made."""
+    base = (LOCAL if tag in ("smoke", "blocks") else OUT) / tag
+    r = json.loads((base / "result.json").read_text())
+    T, kinds = r["table"], harness.PAIRS
+    K = len(kinds)
+    sharp = tuple(r["sharp"])
+    sh = np.array([shape for shape, _ in kinds])
+    value = lambda name, group="not hidden": np.array([row[group]["uK"] if row[group]["uK"] is not None else np.inf for row in T[name]])
+    places = lambda name, group: np.array([row[group]["places"] for row in T[name]])
+    mark = np.array([value(mark_of(shape))[k] for k, (shape, _) in enumerate(kinds)])
+    f_fine, f_low = np.array(r["floors_uK"]["fine"]), np.array(r["floors_uK"]["low"])
+    label = lambda bad: [f"{s} {rad}" for (s, rad), b in zip(kinds, bad) if b]
+
+    def judged(values, where, low=None, high=None):
+        v = values[where]
+        bad = np.zeros(K, dtype=bool)
+        bad[where] = np.isnan(v) | ((v < low) if low is not None else False) | ((v > high) if high is not None else False)
+        finite = v[np.isfinite(v)]
+        return {"held": None if low is None and high is None else bool(not bad.any()), "kinds": int(where.sum()),
+                "least": float(finite.min()) if finite.size else None, "most": float(v.max()) if v.size and np.all(np.isfinite(v)) else None,
+                "outside": label(bad)}
+
+    with np.errstate(invalid="ignore", divide="ignore"):
+        against_floor = value("oracle fine", "clear fine") / f_fine / harness.TWO_SIDED_1_IN_20
+        p1 = judged(against_floor, places("oracle fine", "clear fine") >= CLEAR_PLACES, high=BARS["P1"])
+        gain = value("bank of six") / value("bank of five, low")
+        p2 = {shape: judged(gain, sh == shape, high=BARS[f"P2_{shape}"]) for shape in sharp}
+        p3 = judged(gain, ~np.isin(sh, sharp), high=BARS["P3"])
+        # P4, the control: over clear patterns, this map's bank of five at low against stage 3's registered bank, both in
+        # floors; for each shape, the median over the radii that have enough clear places in both runs.
+        stage3 = json.loads((ROOT / "docs" / "data" / "stage3" / "run1" / "result.json").read_text())["table"]["the bank"]
+        was = np.array([row["clear"]["floors"] if row["clear"]["floors"] is not None else np.nan for row in stage3])
+        enough = (places("bank of five, low", "clear") >= CLEAR_PLACES) & (np.array([row["clear"]["places"] for row in stage3]) >= CLEAR_PLACES)
+        control = value("bank of five, low", "clear") / f_low / was
+        medians = {shape: float(np.median(control[enough & (sh == shape)])) if (enough & (sh == shape)).any() else None for shape in shapes.SHAPES}
+        inside = [v is not None and BARS["P4"][0] <= v <= BARS["P4"][1] for v in medians.values()]
+        p4 = {"held": bool(all(inside)), "median_by_shape": medians, "kinds": int(enough.sum()),
+              "least": float(np.nanmin(control[enough])) if enough.any() else None, "most": float(np.nanmax(control[enough])) if enough.any() else None,
+              "outside": [shape for shape, ok in zip(medians, inside) if not ok]}
+        p5 = judged(value("bank of six") / mark, np.ones(K, dtype=bool), high=BARS["P5"])
+    n_c, n_b = r["false_alarms"]["of"], r["skies"]["B"][1] - r["skies"]["B"][0] + 1
+    scatter = np.sqrt(harness.FALSE_ALARMS * (1 - harness.FALSE_ALARMS) * (n_c + n_c ** 2 / n_b))
+    band = [int(np.ceil(harness.FALSE_ALARMS * n_c - Z99 * scatter)), int(np.floor(harness.FALSE_ALARMS * n_c + Z99 * scatter))]
+    alarms = {name: r["false_alarms"]["skies_reaching_a_threshold"][name] for name in FALSE_ALARMS_JUDGED}
+    outside = [name for name, count in alarms.items() if not band[0] <= count <= band[1]]
+    checks = r["checks"]
+    p7 = all(v["not_found_just_under"] == v["pairs"] and v["found_just_over"] == v["pairs"] for v in checks.values())
+    held = lambda *parts: None if any(x["held"] is None for x in parts) else all(x["held"] for x in parts)
+    predictions = {
+        "P1": p1,
+        "P2": {"held": held(*p2.values()), **p2},
+        "P3": p3,
+        "P4": p4,
+        "P5": p5,
+        "P6": {"held": len(outside) <= 1 and "bank of six" not in outside, "skies_reaching_a_threshold": alarms, "of": n_c, "band": band,
+               "outside": outside},
+        "P7": {"held": bool(p7), **checks},
+    }
+    forward = {"the fine setting stands": p1["held"],
+               "the bank of six goes forward": held(p2[sharp[0]], p2[sharp[1]], p3) if len(sharp) == 2 else None,
+               "the finer map not cut serves the filters that read to 256": p4["held"],
+               "the harness's own checks hold": predictions["P6"]["held"] and predictions["P7"]["held"]}
+    out = {"registered": r["registered"], "of": tag, "bars": BARS, "predictions": predictions, "what goes forward": forward}
+    (base / "predictions.json").write_text(json.dumps(out, indent=1) + "\n")
+    for key, v in predictions.items():
+        print(key, {True: "held", False: "NOT HELD", None: "no bar set"}[v["held"]],
+              json.dumps({k: x for k, x in v.items() if k != "held"})[:700])
+    print("what goes forward:", json.dumps(forward))
 
 
 # ---------------------------------------------------------------- reading a result
@@ -857,6 +946,8 @@ if __name__ == "__main__":
         setting(command)
     elif command in SIZES:
         evaluate(command)
+    elif command == "judge":
+        judge(*sys.argv[2:3])
     elif command == "report":
         tag = sys.argv[2] if len(sys.argv) > 2 else "look1"
         (report_setting if tag.startswith("setting") else report)(tag)

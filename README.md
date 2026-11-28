@@ -30,7 +30,12 @@ it. Stage 2, the first look at the methods, is done (D6): it claims nothing, and
 The owner agreed, and stage 3, the registered test of what the look found, has passed (D7, D8): on fresh seeds all
 seven predictions hold. One bank of five matched filters goes forward as the detection method: it needs at most 7%
 more than a filter told the shape. Asking methods to agree does not find more. The owner accepted it and gave
-the go for stage 4, fine detail, which is in hand on branch `stage4`.
+the go for stage 4, fine detail, which is in hand on branch `stage4`. It opened with a reading of the theory
+(`docs/theory-edge.md`): a collision's imprint is predicted to have no jump at its edge, so fine detail is a
+search for what the theory does not predict. A first look (D9, which claims nothing) found that a finer map left
+uncut can be read to multipole 1024, and that a bank with two filters reading that far finds sharp disks at a
+little over half the strength, at no cost to the other shapes. The registered test of that is preregistered
+(`docs/prereg/stage4a.md`).
 
 ## Setting up
 

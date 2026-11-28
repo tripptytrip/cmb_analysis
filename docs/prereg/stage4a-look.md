@@ -262,3 +262,23 @@ look of §9's sizes is about 5 hours of one core, and about $0.50 on a pod.
 **Added to step 2: checks by planting for real,** 40 for each of two banks (the bank of six, and stage 3's bank of
 five at 256). With them the look runs exactly the code a registered run would, so no separate pilot is needed
 before one.
+
+## After step 2 (2026-11-28)
+
+Step 2 was run as written (the code at c362f67; on a pod, 79 minutes, $0.51; `docs/data/stage4/look1/`). What it
+found is in `docs/decisions.md` D9. In a line: the bank of six finds sharp disks at 0.56 to 0.58 of the strength
+stage 3's bank needs and the 0.25° blur at 0.79 to 0.82, and costs the other four shapes nothing that can be
+measured.
+
+**The grid (§8).** The best pixel keeps 93% of the oracle's answer for the sharp disk at the fine reading, against
+97% at the low one, so by §8 a grid twice as fine was tried: small, on this machine, with its criterion set first
+(`experiments/stage4_grid.py`, `docs/data/stage4/grid_trial.json`). It would lower the strength a sharp disk needs
+by a point and a half. Not taken.
+
+**The look's own uncertainty** was measured before anything was registered on it
+(`experiments/stage4_bars.py`, `docs/data/stage4/look1/bars.json`): a ratio of two half-found strengths is known
+to 0.2 to 1.7%, and a bank's own strength to 1.1 to 2.2%.
+
+**The judging of the registered run was tried on the look's result** (`docs/data/stage4/look1/predictions.json`).
+It claims nothing: the bars were set from this same result.
+
