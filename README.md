@@ -27,7 +27,10 @@ on fresh seeds, and both runs are on record. The owner accepted it and gave the 
 baseline and the ceiling). Stage 1 has passed too (D4, D5): on the one case that can be worked out beforehand, the
 harness measures what the floor predicts, to within 0.6% on a whole sky and 4% with the mask. The owner accepted
 it. Stage 2, the first look at the methods, is done (D6): it claims nothing, and proposed what stage 3 registers.
-The owner agreed, and stage 3, the registered test of what the look found, is in hand on branch `stage3`.
+The owner agreed, and stage 3, the registered test of what the look found, has passed (D7, D8): on fresh seeds all
+seven predictions hold. One bank of five matched filters goes forward as the detection method: it needs at most 7%
+more than a filter told the shape. Asking methods to agree does not find more. The owner accepted it and gave
+the go for stage 4, fine detail, which is in hand on branch `stage4`.
 
 ## Setting up
 

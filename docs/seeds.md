@@ -16,5 +16,10 @@ seeds nobody has seen. This table is the record.
 | 52,001 – 54,000 | stage 1: set B, the baseline's threshold | spent 2026-11-26 |
 | 54,001 – 56,000 | stage 1: set C, planting and false alarms | spent 2026-11-26 |
 | 56,001 – 56,002 | stage 1: the places of the planted patterns, and which pairs are checked by planting for real | spent 2026-11-26 |
+| 56,003 – 60,000 | not used | open |
+| 60,001 – 62,000 | stage 3: set A, the spread of every method's output (`docs/prereg/stage3.md` §5) | spent 2026-11-28 |
+| 62,001 – 64,000 | stage 3: set B, the thresholds | spent 2026-11-28 |
+| 64,001 – 65,000 | stage 3: set C, planting and false alarms | spent 2026-11-28 |
+| 65,001 – 65,002 | stage 3: the places of the planted patterns, and which pairs are checked by planting for real | spent 2026-11-28 |
 
 Registered ranges are added above as each preregistration claims them.

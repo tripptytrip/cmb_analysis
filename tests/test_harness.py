@@ -119,3 +119,24 @@ def test_the_short_cut_agrees_with_planting_for_real():
 
         assert not found(0.999 * need[0])
         assert found(1.001 * need[0])
+
+
+def test_thresholds_shared_out_by_radius():
+    gen = np.random.default_rng(8)
+    tops = np.abs(gen.standard_normal((400, 5))) * np.array([1.0, 2.0, 3.0, 0.5, 0.0])      # nothing searched at the last
+    own, raised, thresholds = harness.shared_out(tops, 20)
+    for r in range(4):
+        assert np.sum(tops[:, r] >= own[r]) == 20                    # each radius's own level: 20 skies reach it
+    assert own[4] == 0 and np.isinf(thresholds[4])
+    assert raised > 1.0
+    assert thresholds[:4] == pytest.approx(raised * own[:4], rel=0, abs=0)
+    assert np.sum((tops >= thresholds).any(axis=1)) == 20            # and 20 skies reach any of the thresholds
+
+
+def test_a_bank_shares_one_factor():
+    gen = np.random.default_rng(9)
+    tops = np.abs(gen.standard_normal((300, 3, 4))) * np.array([1.0, 1.5, 2.0])[None, :, None]
+    own, raised, thresholds = harness.shared_out(tops, 15)
+    assert own.shape == (3, 4) and thresholds.shape == (3, 4)
+    assert thresholds == pytest.approx(raised * own, rel=0, abs=0)
+    assert np.sum((tops >= thresholds).any(axis=(1, 2))) == 15

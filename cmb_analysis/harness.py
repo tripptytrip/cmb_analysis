@@ -199,6 +199,26 @@ def agree(scores):
     return np.where(low > 0, low, np.where(high < 0, high, 0.0))
 
 
+def reached_by(values, beyond):
+    """The level that `beyond` of the values reach."""
+    return float(np.sort(values)[::-1][beyond - 1])
+
+
+def shared_out(tops, beyond):
+    """Thresholds shared out by radius, for one method or for several under one factor (docs/prereg/stage3.md §3).
+
+    `tops` is the highest score at each radius on each empty sky: (skies, radii), or (skies, members, radii). Each
+    radius's own level is the one that `beyond` skies reach there. All are raised by one factor, chosen so that
+    `beyond` skies reach any of the thresholds. Returns the own levels, the factor, and the thresholds; where
+    nothing is searched at a radius the threshold is infinite."""
+    tops = np.asarray(tops, dtype=np.float64)
+    own = np.apply_along_axis(reached_by, 0, tops, beyond)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ratio = np.where(own > 0, tops / own, 0.0)
+    raised = reached_by(ratio.reshape(len(tops), -1).max(axis=1), beyond)
+    return own, raised, np.where(own > 0, raised * own, np.inf)
+
+
 # ---------------------------------------------------------------- searching: a score at every place and size
 
 class Search:
