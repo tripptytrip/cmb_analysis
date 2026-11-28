@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 import healpy as hp
 
-from cmb_analysis import floor, harness, inputs, manifest, methods, shapes, skies, working
+from cmb_analysis import floor, harness, inputs, manifest, methods, rng, shapes, skies, working
 from cmb_analysis.blocks import in_blocks
 from experiments import stage0
 
@@ -45,11 +45,16 @@ SET = {}                                             # step 2's two settings; `c
 SHARP = ("disk", "edge025")                          # the shapes that gain from fine detail: their filters read to the fine top
 LOW4 = ("edge1", "edge3", "ramp", "bump")            # the shapes that do not: their filters read to 256
 SIZES = {
-    "smoke": {"A": (1, 20), "B": (1_001, 1_040), "C": (2_001, 2_010), "places_seed": 21, "places": 4, "out": "smoke"},
+    "smoke": {"A": (1, 20), "B": (1_001, 1_040), "C": (2_001, 2_010), "places_seed": 21, "places": 4,
+              "checks_seed": 22, "checks": 3, "out": "smoke"},
     # the smoke at a size that spans several blocks of each set: run it with one process and with several, and compare
-    "blocks": {"A": (1, 110), "B": (1_001, 1_110), "C": (2_001, 2_060), "places_seed": 21, "places": 5, "out": "blocks"},
-    "look": {"A": (1, 400), "B": (1_001, 2_000), "C": (2_001, 2_300), "places_seed": 21, "places": 60, "out": "look1"},
+    "blocks": {"A": (1, 110), "B": (1_001, 1_110), "C": (2_001, 2_060), "places_seed": 21, "places": 5,
+               "checks_seed": 22, "checks": 3, "out": "blocks"},
+    "look": {"A": (1, 400), "B": (1_001, 2_000), "C": (2_001, 2_300), "places_seed": 21, "places": 60,
+             "checks_seed": 22, "checks": 40, "out": "look1"},
 }
+CHECKED = ("bank of six", "bank of five, low")       # the banks checked by planting for real
+CHECK_AT = (0.995, 1.005)
 BLOCK = 50                                           # skies in a block of work
 PLACES_IN_A_BLOCK = 2
 BANKS = {"bank of six": ("M4 disk fine", "M4 edge025 fine", *(f"M4 {shape} low" for shape in LOW4)),
@@ -180,7 +185,8 @@ def standard(name, alm):
 # ---------------------------------------------------------------- the work of one block
 
 def block_a(seeds):
-    """The sums of squares of every method's output over a block of empty skies."""
+    """The sums of squares of every method's output over a block of empty skies. The sums are large on a fine grid,
+    so a block leaves them in a file of its own and hands back the file's path."""
     names, M = W["names"], W["M"]
     total = {name: np.zeros((len(shapes.RADII), hp.nside2npix(M[name].nside))) for name in names}
     total_o = {tag: 0.0 for tag in SET}
@@ -190,7 +196,9 @@ def block_a(seeds):
             total_o[tag] = total_o[tag] + W["oracle"][tag].scores(alm[tag]) ** 2
         for name in names:
             total[name] += M[name].maps(alm[tag_of(name)]) ** 2
-    return total_o, total
+    path = W["spill"] / f"sums_{seeds[0]}.npz"
+    np.savez(path, **total)
+    return total_o, path
 
 
 def block_b(seeds):
@@ -571,7 +579,7 @@ def evaluate(tag):
         harness.pixel_vectors(nside)                                   # made once, before the processes start
     for shape, radius in kinds:
         harness.shown_table(shape, radius, source)
-    W.update(M=M, names=names, vec=vec, sign=sign, size_of=size_of, keys=keys,
+    W.update(M=M, names=names, vec=vec, sign=sign, size_of=size_of, keys=keys, spill=local,
              oracle={t: harness.Oracle(S, vec) for t, S in SET.items()},
              searched={name: harness.searched_by(M[name]) for name in names})
     say(f"the fine setting: {SET['fine']}; {len(names)} filters' worth of methods, {len(BANKS)} banks, {P} places, {K} kinds, "
@@ -580,7 +588,10 @@ def evaluate(tag):
     # ---- A: the spread of every method's output on empty skies
     def phase_a():
         total, total_o, done = None, None, 0
-        for part_o, part in in_blocks(block_a, seeds("A"), BLOCK, workers):
+        for part_o, path in in_blocks(block_a, seeds("A"), BLOCK, workers):       # in block order, whatever the number of processes
+            with np.load(path) as z:
+                part = {name: z[name] for name in names}
+            path.unlink()
             if total is None:
                 total_o, total = part_o, part
             else:
@@ -682,6 +693,43 @@ def evaluate(tag):
     n_c = c["need"].shape[1]
     need = {name: c["need"][i].reshape(n_c, P, K) for i, name in enumerate(entries)}          # views, single precision
 
+    # ---- checks by planting for real: is the short cut right at this setting?
+    def found_by(bank, alm, j, k, the_sign):
+        """Does this bank find pattern k at place j in a map with these waves? Worked out from the start."""
+        for m in BANKS[bank]:
+            which, pix = harness.match_cells(M[m].nside, vec[j], size_of[k], M[m].sizes)
+            for size in np.unique(which):
+                here = pix[which == size]
+                here = here[W["searched"][m][size, here]]
+                if np.any(the_sign * M[m].one(alm[tag_of(m)], size)[here] / W["sigma"][m][size, here] >= level_bank[bank][m][size]):
+                    return True
+        return False
+
+    def phase_checks():
+        gen = rng.stream(cfg["checks_seed"], "checks")
+        rows = []
+        for b, bank in enumerate(CHECKED):
+            ok = np.flatnonzero((need[bank] > 0) & np.isfinite(need[bank]))
+            for flat in np.sort(gen.choice(ok, size=cfg["checks"], replace=False)):
+                e, j, k = np.unravel_index(flat, need[bank].shape)
+                shape, radius = kinds[k]
+                whole = skies.whole_sky(cfg["C"][0] + int(e), source)
+                drawn = harness.draw(shape, radius, vec[j], source)
+                found = []
+                for factor in CHECK_AT:
+                    full = harness.map_waves(harness.mask_like_a_sky(whole + sign[j] * factor * float(need[bank][e, j, k]) * drawn, source),
+                                             SET["fine"])
+                    found.append(found_by(bank, {"fine": full, "low": harness.cut(full, SET["fine"].top, SET["low"].top)}, j, k, sign[j]))
+                rows.append([b, int(e), int(j), int(k), float(need[bank][e, j, k]), int(found[0]), int(found[1])])
+            say(f"checks: {bank} done")
+        return {"rows": np.array(rows)}
+
+    checks = saved("checks", phase_checks)["rows"]
+    checks_summary = {bank: {"pairs": int(np.sum(checks[:, 0] == b)),
+                             "not_found_just_under": int(np.sum((checks[:, 0] == b) & (checks[:, 5] == 0))),
+                             "found_just_over": int(np.sum((checks[:, 0] == b) & (checks[:, 6] == 1)))}
+                      for b, bank in enumerate(CHECKED)}
+
     # ---- the numbers, in µK
     groups = {"not hidden": answer["low"] >= NOT_HIDDEN, "clear": answer["low"] >= CLEAR, "clear fine": answer["fine"] >= CLEAR}
     table = {name: [] for name in entries}
@@ -716,18 +764,19 @@ def evaluate(tag):
                             "bank": {bank: {m: none(v) for m, v in members.items()} for bank, members in level_bank.items()}},
               "cells_searched": {name: [float(x.mean()) for x in W["searched"][name]] for name in names},
               "floors_uK": {t: [float(x) for x in f1[t]] for t in SET}, "sizes_deg": [float(x) for x in size_of],
-              "false_alarms": {"skies_reaching_a_threshold": alarms, "of": n_c},
+              "false_alarms": {"skies_reaching_a_threshold": alarms, "of": n_c}, "checks": checks_summary,
               "best_pixel_keeps": {t: kept_by_best_pixel(t) for t in SET}, "seconds": timing, "table": table}
     (out / "result.json").write_text(json.dumps(result, indent=1) + "\n")
-    np.savez_compressed(out / "places.npz", vec=vec, sign=sign, tops=tops.astype(np.float32), reach=c["reach"],
+    np.savez_compressed(out / "places.npz", vec=vec, sign=sign, tops=tops.astype(np.float32), reach=c["reach"], checks=checks,
                         **{f"answer {t}": answer[t] for t in SET}, **{f"best {t}": pat[f"best {t}"] for t in SET},
                         **{f"sig_o {t}": W["sig_o"][t] for t in SET},
                         **{f"median {name}": np.median(need[name], axis=0).astype(np.float32) for name in entries})
     manifest.write(out / "manifest.json", settings={"settings": {t: S._asdict() for t, S in SET.items()},
                                                     "sizes": {k: v for k, v in cfg.items() if k != "out"}, "block": BLOCK, "workers": workers},
-                   seeds={k: list(cfg[k]) for k in "ABC"} | {"places": cfg["places_seed"]}, started=started, state=state,
-                   extra={"registered": False})
+                   seeds={k: list(cfg[k]) for k in "ABC"} | {"places": cfg["places_seed"], "checks": cfg["checks_seed"]},
+                   started=started, state=state, extra={"registered": False})
     say("false alarms:", alarms, "of", n_c)
+    say("checks:", json.dumps(checks_summary))
     say(f"the {tag} (it claims nothing) is done in {timing['whole'] / 60:.0f} minutes")
 
 
@@ -791,6 +840,7 @@ def report(tag="look1"):
         for m, v in members.items():
             print("  %-22s            " % m + " ".join("  inf" if x is None else "%5.2f" % x for x in v))
     print("\nskies of the planting set reaching a threshold, of %d:" % r["false_alarms"]["of"], r["false_alarms"]["skies_reaching_a_threshold"])
+    print("checks by planting for real:", json.dumps(r.get("checks")))
     print("\nnever found (percent of pairs, patterns not hidden), where over 0.5%:")
     for name in [*r["banks"], *r["methods"]]:
         bad = [(row["shape"], row["radius"], 100 * (1 - row["ever_found"])) for row in T[name] if row.get("ever_found") is not None and row["ever_found"] < 0.995]

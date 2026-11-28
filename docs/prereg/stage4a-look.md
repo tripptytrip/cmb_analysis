@@ -232,3 +232,33 @@ smoothed share. A real sky is masked at full resolution and then smoothed. For l
 the two are the same thing. Where they differ, by my reckoning the short way spills more into fine waves and not
 less, so it should err on the careful side. That is an argument and not a measurement. 4b measures it, on skies
 masked at full resolution.
+
+## After step 1 (2026-11-28)
+
+Step 1 was run as written above (the code at 9903dbd; on a pod, 42 minutes, $0.21; `docs/data/stage4/setting1/`).
+It is on building seeds and claims nothing.
+
+**What it found.** The oracle's one-sigma strength with the mask, in floors, over clear patterns: the least and
+the most over the kinds judged (39 or 40 of the 66 have 20 clear places or more).
+
+| | to 256 | to 512 | to 768 | to 1024 |
+|---|---|---|---|---|
+| cut | 0.99 to 1.01 | 0.99 to 1.04 | 0.99 to 1.07 | 0.99 to 2.01, seven kinds over the bar |
+| not cut | 0.98 to 1.02 | 0.98 to 1.02 | 0.98 to 1.02 | 0.98 to 1.03 |
+
+For the sharp disk alone, which has the most to lose: cut, 1.01 to 1.04 at 512, 1.04 to 1.07 at 768 and 1.5 to 2.0
+at 1024; not cut, 0.99 to 1.02, 0.99 to 1.02 and 1.01 to 1.04.
+
+**The fine setting, by the rule: the map not cut, read to multipole 1024, scored on Nside 512.** That is one
+octave further than this look set out to read.
+
+**Two checks on a whole map,** where there is no mask to blame. The oracle's spread is 0.97 to 1.01 of the floor
+at every top. Its answer to a pattern of strength 1 is 1.000 at 256, 512 and 768, and 0.996 to 1.000 at 1024:
+that top is at the grid's limit of twice its Nside, and at most 0.4% is lost there.
+
+**Step 2 at this setting.** A small test at it took about 6 seconds a sky and 2 seconds a pattern on one core, so a
+look of §9's sizes is about 5 hours of one core, and about $0.50 on a pod.
+
+**Added to step 2: checks by planting for real,** 40 for each of two banks (the bank of six, and stage 3's bank of
+five at 256). With them the look runs exactly the code a registered run would, so no separate pilot is needed
+before one.
