@@ -817,3 +817,14 @@ Stage 2 ends here, for his go or stop. Five things are his.
 
 **Impact:** `docs/prereg/stage2-look.md`, `docs/data/stage2/look1/` and `look2/`, `cmb_analysis/methods.py`, the
 searching and agreement code in `harness.py`, `cloud/`, `experiments/stage2.py`. Nothing of stage 3 is built.
+
+**The owner's answer, 2026-11-28:** "agree on all, proceed as recommended". So, on the five points above:
+
+1. The false-alarm allowance is **shared out by radius**.
+2. **Agreement is not a detection method.** One bank of matched filters detects; independent data verifies; edge
+   and blob filters are compared only to say what shape a found pattern has. Stage 3 still tests on fresh seeds
+   that agreement does not find more, since the first look that showed it claims nothing.
+3. **The two scoring choices stand** (a pattern's size is where it falls to half its central value; how clear it
+   is, is the oracle's answer to it with the mask), and with them look 2's rule for the cells a method searches.
+4. **Stage 3 as proposed,** its pilot and its run on pods at about $0.65 in all, each launch and its cost reported.
+5. `stage2` is merged into `main`.
