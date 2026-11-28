@@ -1,0 +1,71 @@
+{
+ "commit": "c3cfd4f07fe660079edf7c8f81de0a6a97ef9574",
+ "dirty": false,
+ "settings": {
+  "setting": {
+   "source": "base",
+   "top": 256,
+   "grid": 128
+  },
+  "sizes": {
+   "A": [
+    1,
+    500
+   ],
+   "B": [
+    1001,
+    1500
+   ],
+   "C": [
+    2001,
+    2250
+   ],
+   "places_seed": 21,
+   "places": 40,
+   "checks_seed": 22,
+   "checks": 20
+  },
+  "bars": {
+   "P1": 1.13,
+   "P2a": [
+    2.31,
+    3.05
+   ],
+   "P2b_smooth": 0.86,
+   "P2b_edged": 1.13,
+   "P3a": 1.13,
+   "P3b": 1.16,
+   "P4a": 1.0,
+   "P4b": 0.95,
+   "P5_edged": 0.74,
+   "P5_smooth": 1.07
+  },
+  "block": 50,
+  "workers": 4
+ },
+ "seeds": {
+  "A": [
+   1,
+   500
+  ],
+  "B": [
+   1001,
+   1500
+  ],
+  "C": [
+   2001,
+   2250
+  ],
+  "places": 21,
+  "checks": 22
+ },
+ "command": "/root/cmb_analysis/experiments/stage3.py pilot",
+ "python": "3.12.3",
+ "numpy": "2.5.5",
+ "healpy": "1.20.1",
+ "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "wall_seconds": 868.1,
+ "written": "2026-11-28T16:04:51Z",
+ "registered": false
+}
