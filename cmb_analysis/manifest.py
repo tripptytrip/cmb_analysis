@@ -21,8 +21,9 @@ def _git(*args):
 
 
 def tree_state():
-    """The commit the code is at, and whether any tracked file differs from it."""
-    status = _git("status", "--porcelain", "--untracked-files=no")
+    """The commit the code is at, and whether the tree differs from it: a tracked file changed, or a file there that
+    is neither tracked nor ignored. A new script that has not been committed makes the tree as unclean as an edit."""
+    status = _git("status", "--porcelain")
     return {"commit": _git("rev-parse", "HEAD"), "dirty": None if status is None else bool(status)}
 
 
