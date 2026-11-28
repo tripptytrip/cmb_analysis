@@ -925,3 +925,139 @@ overrule: the run reports P4 as registered beside P4 as amended.
 **Impact:** `docs/prereg/stage3.md` with its "After the pilot" and two amendments, `experiments/stage3.py`,
 `experiments/stage3_bars.py`, `cmb_analysis/blocks.py`, `harness.shared_out`, `manifest.tree_state`, the
 `resampling` stream, `docs/data/stage3/pilot/`, `docs/seeds.md` (60,001 to 65,002 claimed).
+
+## D8 — Stage 3 passes: one bank of matched filters goes forward, and agreement does not find more
+
+**Date:** 2026-11-28  
+**Why:** the registered run of stage 3 (`docs/prereg/stage3.md`, with the two amendments of D7).
+
+### The run
+
+- Made once, from a clean tree at a594b93, with numerical warnings as errors, on seeds 60,001 to 65,002.
+- On an 8-core pod (an AMD EPYC 9575F, six processes), in 37 minutes. Before the run the pod ran this
+  project's tests, the recorded-bits test among them: its bits are this project's machine's.
+- **The order of events, read off the records.** The preregistration with its amendments was pushed at 16:59:47
+  UTC (`git reflog show origin/stage3`). The pod was launched at 17:31:31. The run began at 17:32:56 and ended at
+  18:09:57 (the pod's own record, `~/cmb-runs/s3-run-a7i8bdj96w05fd-job/`). The results were home and the pod
+  gone at 18:11:42.
+- **Cost.** 40 minutes at $0.28 an hour: $0.19. With the pilot's four cents, stage 3's pods cost $0.23 of the
+  $0.65 agreed.
+- The results were committed as they came out (928fb5f) before anything else was touched.
+
+### The predictions
+
+All seven hold. "Clear of the bar" is how far the run's value nearest the bar is from it, counted in the run's own
+uncertainty on that value (0.5 to 1.9%; `docs/data/stage3/run1/bars.json`).
+
+| | bar | the run | clear of the bar by | |
+|---|---|---|---|---|
+| **P1** the bank over the mark, 66 kinds | at most 1.13 | 0.97 to 1.07 | 10 uncertainties | **held** |
+| **P2** (a) the mark over the oracle, 44 kinds with an edge | 2.31 to 3.05 | 2.43 to 2.84 | 7 | **held** |
+| (b) the bank, shared out by radius over one threshold: ramp and bump at 45°, 60°, 90° | at most 0.86 | 0.67 to 0.78 | 11 | |
+| (b) the same for the kinds with an edge | at most 1.13 | 0.96 to 1.07 | 9 | |
+| **P3** (a) the edge finder over the mark, 33 kinds | at most 1.13 | 1.02 to 1.06 | 9 | **held** |
+| (b) the Mexican hat over the mark, the bump | at most 1.16 | 1.01 to 1.10 | 7 | |
+| **P4** (a) three bands over the mark, the 1° edge | at least 0.95 | 1.13 to 1.19 | 14 | **held** |
+| (a) three bands over the mark, the bump up to 60° | at least 0.95 | 1.07 to 1.32 | 8 | |
+| (b) the best pair rule over the mark, 66 kinds | at least 0.95 | 0.99 to 2.63 | 2.5 | |
+| **P5** the bank over the disk average, kinds with an edge | at most 0.74 | 0.30 to 0.71 | 3.5 | **held** |
+| the same for the ramp and the bump | at most 1.07 | 0.50 to 1.01 | 4 | |
+| **P6** skies of set C reaching a threshold, of 1,000 | 29 to 71 | the bank 50; the other ten 48 to 64 | | **held** |
+| **P7** checks by planting for real | all 300 | 300 | | **held** |
+
+**P4 holds as registered too.** The run worked out what the wording before the two amendments would have said:
+(a) with the bar at 1.00, the three-band rule's least is 1.07 times the mark; (b) against the bank, the best pair
+rule's least is 0.99, over a bar of 0.95. So neither amendment changed a verdict. Under the amended wording
+P4 (b) came nearer its bar than under the registered one (2.5 uncertainties against 3.5).
+
+### What goes forward
+
+1. **The bank of five matched filters is the detection method** (P1). It needs at most 7% more strength than a
+   filter told the shape, and for the ramp at 45° and 60° a little less.
+2. **Agreement stays out of detection** (P4). Asking three levels of detail to agree costs 7 to 32%. No pair of
+   methods asked to agree does better than 0.7% ahead of the matched filter for the right shape, at one kind of
+   the 66, which is inside the run's uncertainty there (1.8%).
+3. **The harness's own checks hold** (P6, P7), so the numbers of this run can be relied on.
+
+### What the bank can find
+
+The strength at which the bank finds half of the patterns that are not hidden, in µK, at 1 false alarm in 20 empty
+skies over the whole search. This is for the low setting (multipoles up to 256).
+
+| | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| sharp disk | 179 | 142 | 108 | 92 | 77 | 63 | 55 | 46 | 41 | 38 | 34 |
+| disk blurred by 0.25° | 182 | 144 | 110 | 93 | 78 | 64 | 56 | 47 | 42 | 39 | 35 |
+| 1° edge | 214 | 165 | 123 | 105 | 88 | 72 | 63 | 52 | 47 | 44 | 39 |
+| 3° edge | 373 | 237 | 160 | 134 | 112 | 93 | 81 | 68 | 61 | 57 | 52 |
+| ramp | 287 | 232 | 191 | 172 | 162 | 154 | 149 | 145 | 146 | 163 | 233 |
+| bump | 350 | 286 | 238 | 217 | 203 | 193 | 187 | 182 | 183 | 199 | 300 |
+
+In floors that is 5.2 to 6.6 for the shapes with an edge and 3.7 to 5.8 for the smooth ones. Each number is known
+to about 1% (0.6 to 1.5%, worked out the way `experiments/stage3_bars.py` does it for the bars). Most of that is
+the thresholds' luck; the skies alone give 0.1 to 0.2%.
+
+### Reported, deciding nothing
+
+- **What searching costs.** The matched filter for the right shape, searched, needs 2.4 to 2.8 times what the
+  oracle needs for a shape with an edge. For the smooth shapes it falls from 2.8 times at 2° to 2.0 times (the
+  ramp) and 1.75 times (the bump) at 90°, because a large smooth pattern has few places to be and its threshold
+  is lower.
+- **Sharing the allowance out by radius** costs the shapes with an edge up to 7% and gains the ramp and the bump
+  up to a third at 45° and more, as the look said.
+- **The two methods built apart from the bank agree with it.** The edge finder is 2 to 6% behind the matched
+  filter for the sharp disk, the 0.25° blur and the 1° edge. The Mexican hat is 1 to 10% behind for the bump.
+  Each is poor for the other family (the edge finder up to 7 times worse for smooth shapes, the Mexican hat up to
+  11 times worse for sharp ones).
+- **Fewer filters.** The Mexican hat and the edge finder as a bank of two stay within 9% of the bank of five for
+  every shape but the 3° edge (up to 35% worse there). The matched filters for the 1° edge and the ramp as a bank
+  of two stay within 6% for four shapes, and fall behind for the 3° edge (up to 12%) and the bump (up to 32%).
+- **The plain disk average** needs 1.4 to 3.3 times what the bank needs for a shape with an edge. For ramps and
+  bumps of 30° and more it runs from 1% ahead of the bank to 25% behind: for a large smooth pattern a plain
+  average is nearly as good as anything.
+- **A pair rule can beat both of its own members,** as in the pilot: at 3 or 4 kinds of the 66 for the two pairs
+  with the edge finder, by up to 8% (on the 3° edge at 10° and 20°), where it is still 15 to 18% behind the
+  matched filter.
+- **Never found.** The bank finds every pattern that is not hidden, if it is strong enough. The plain disk average
+  never finds 35% of the disks at 60°, however strong, and the three-band rules miss whole kinds.
+- **What the mask costs the bank.** Over clear patterns it needs up to 4% less than over all that are not hidden,
+  at radii up to 30°, and up to 10% less at 45° and 60°. No pattern of 90° is clear.
+- **Places.** Every kind had 65 to 135 of the 150 places not hidden (the preregistration wanted at least 50).
+
+### What the pilot's worries came to
+
+- The preregistration's note put the chance of some bar being missed with nothing wrong at about one in five.
+  None was. The two bars the pilot sat nearest held with room: P3 (b) at 1.10 against 1.16, and the smooth part of
+  P5 at 1.01 against 1.07.
+- The pilot's low value that set off amendment 1 (the three bands on the bump at 30°: 1.02 times the mark) was
+  the pilot's luck. The run has 1.09 there.
+
+### A fault in the report, mended
+
+`experiments.stage3 report` printed the share of patterns a method never finds as if it were a percentage (0.35
+shown as "0%"). It prints numbers for reading and judges nothing; no number in any entry came from that line, and
+the shares above are read from the result itself. Mended after the run.
+
+### For the owner
+
+Stage 3 ends here, for his go or stop.
+
+1. **Does stage 3 stand,** with the two amendments made after the pilot and before the run (D7)? Neither changed
+   a verdict.
+2. **Merging `stage3` into `main`.**
+3. **Stage 4,** the plan's fine detail: does the sharp edge's advantage survive the mask, the blur and realistic
+   skies? Everything above is for multipoles up to 256, where the sharp disk keeps 6% of its information, so
+   stage 4 is where the numbers for sharp edges can fall by a large factor. I recommend taking it in two parts,
+   each ending with his go or stop:
+   - **4a, at Nside 512** (multipoles to about 500), on our own skies, for the shapes with an edge, with the bank
+     and the edge finder only. It needs the mask's cut softened first (stage 1 found that a map cut at its mask's
+     edge holds its waves cleanly only to about its Nside). A first look, then a registered run. On pods I put it
+     at about $3 in all, to be confirmed with the stage's plan.
+   - **4b, at full resolution and on Planck's own simulated skies.** Its cost, and how many of Planck's skies to
+     fetch (all of them are 785 GB and about 14 hours of download onto the 8 TB drive), are best settled with
+     4a's numbers in hand.
+
+**Impact:** `docs/data/stage3/run1/` (the result, the places and medians, the manifest, and the bars against the
+run's own uncertainty), `docs/seeds.md` (60,001 to 65,002 spent), `README.md`, `experiments/stage3.py` (the
+report's printing). The strength-to-find of every pair is on the local disk
+(`data/derived/working/pod/s3-run/C.npz`, 1 GB).

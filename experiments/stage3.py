@@ -541,9 +541,9 @@ def report(tag="run1"):
         show(f"{rule} over the bank", floors(rule) / bank)
     for name, shape in MATCHED.items():
         show(f"{name} over the mark (what the wrong shape costs)", floors(name) / mark)
-    print("\nnever found (share of pairs, patterns not hidden), where over 0.5%:")
+    print("\nnever found (percent of pairs, patterns not hidden), where over 0.5%:")
     for name in [BANK, *SIMPLE, *r["rules"]["together"]]:
-        bad = [(row["shape"], row["radius"], 1 - row["ever_found"]) for row in T[name] if row.get("ever_found") is not None and row["ever_found"] < 0.995]
+        bad = [(row["shape"], row["radius"], 100 * (1 - row["ever_found"])) for row in T[name] if row.get("ever_found") is not None and row["ever_found"] < 0.995]
         if bad:
             print("  %-22s %2d kinds: " % (name, len(bad)) + ", ".join("%s %d %.0f%%" % x for x in bad[:8]) + (" ..." if len(bad) > 8 else ""))
     print("\nhow alike two methods' scores are at the same cell on empty skies, by radius:")
