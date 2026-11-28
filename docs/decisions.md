@@ -1061,3 +1061,13 @@ Stage 3 ends here, for his go or stop.
 run's own uncertainty), `docs/seeds.md` (60,001 to 65,002 spent), `README.md`, `experiments/stage3.py` (the
 report's printing). The strength-to-find of every pair is on the local disk
 (`data/derived/working/pod/s3-run/C.npz`, 1 GB).
+
+**The owner's answer, 2026-11-28:** "stands, merge, go for stage 4 with your recomendations". So, on the three
+points above:
+
+1. **Stage 3 stands,** with its two amendments.
+2. `stage3` is merged into `main`.
+3. **Stage 4 goes ahead as recommended, in two parts, each ending with his go or stop.** 4a: Nside 512, on our own
+   skies, for the shapes with an edge, with the bank and the edge finder; a first look and then a registered run,
+   on pods at about $3 in all, to be confirmed with him once its plan is written. 4b: full resolution and Planck's
+   own simulated skies, its cost and the download settled with 4a's numbers in hand.
