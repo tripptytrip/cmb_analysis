@@ -66,9 +66,12 @@ CLEAR, NOT_HIDDEN = 0.95, 0.70
 BLOCKS = 10
 Z99 = 2.5758293035489004
 EDGED, SMOOTH = ("disk", "edge025", "edge1", "edge3"), ("ramp", "bump")
-# The bars of docs/prereg/stage3.md §7.
-BARS = {"P1": 1.13, "P2a": (2.31, 3.05), "P2b_smooth": 0.86, "P2b_edged": 1.13, "P3a": 1.13, "P3b": 1.16, "P4a": 1.00,
+# The bars of docs/prereg/stage3.md §7, as amended after the pilot and before the run:
+# P4a was registered at 1.00 times the mark and is 0.95 (amendment 1);
+# P4b was registered at 0.95 of the bank and is 0.95 of the mark (amendment 2).
+BARS = {"P1": 1.13, "P2a": (2.31, 3.05), "P2b_smooth": 0.86, "P2b_edged": 1.13, "P3a": 1.13, "P3b": 1.16, "P4a": 0.95,
         "P4b": 0.95, "P5_edged": 0.74, "P5_smooth": 1.07}
+AS_REGISTERED = {"P4a": 1.00, "P4b_of_the_bank": 0.95}       # reported beside the amended ones, and judged nothing
 FALSE_ALARMS_JUDGED = (BANK, *MATCHED, "M5 edge finder", "M2 Mexican hat", "M1 ring contrast", "M0 disk average")
 
 W = {}                                               # what a worker process needs, set before the processes start
@@ -437,7 +440,11 @@ def evaluate(tag):
         p4a_edge = judged(strength("three bands, edge1") / mark, which(lambda s, r: s == "edge1"), low=BARS["P4a"])
         p4a_bump = judged(strength("three bands, bump") / mark, which(lambda s, r: s == "bump" and r <= 60), low=BARS["P4a"])
         best_pair = np.minimum.reduce([strength(rule) for rule in PAIRS_OF])
-        p4b = judged(best_pair / bank, np.ones(kinds, dtype=bool), low=BARS["P4b"])
+        p4b = judged(best_pair / mark, np.ones(kinds, dtype=bool), low=BARS["P4b"])
+        three_bands = np.where(which(lambda s, r: s == "edge1"), strength("three bands, edge1"), strength("three bands, bump"))
+        as_registered = {
+            "a": judged(three_bands / mark, which(lambda s, r: s == "edge1" or (s == "bump" and r <= 60)), low=AS_REGISTERED["P4a"]),
+            "b": judged(best_pair / bank, np.ones(kinds, dtype=bool), low=AS_REGISTERED["P4b_of_the_bank"])}
         p5_edged = judged(bank / m0, is_edged, high=BARS["P5_edged"])
         p5_smooth = judged(bank / m0, ~is_edged, high=BARS["P5_smooth"])
 
@@ -450,7 +457,8 @@ def evaluate(tag):
         "P1": p1,
         "P2": {"held": p2a["held"] and p2b_smooth["held"] and p2b_edged["held"], "a": p2a, "b_smooth": p2b_smooth, "b_edged": p2b_edged},
         "P3": {"held": p3a["held"] and p3b["held"], "a": p3a, "b": p3b},
-        "P4": {"held": p4a_edge["held"] and p4a_bump["held"] and p4b["held"], "a_edge1": p4a_edge, "a_bump": p4a_bump, "b": p4b},
+        "P4": {"held": p4a_edge["held"] and p4a_bump["held"] and p4b["held"], "a_edge1": p4a_edge, "a_bump": p4a_bump, "b": p4b,
+               "as_registered_before_the_amendments": as_registered},
         "P5": {"held": p5_edged["held"] and p5_smooth["held"], "edged": p5_edged, "smooth": p5_smooth},
         "P6": {"held": len(outside) <= 1 and BANK not in outside, "skies_reaching_a_threshold": alarms, "of": n_c, "band": band, "outside": outside},
         "P7": {"held": bool(p7), **checks_summary},
@@ -460,6 +468,7 @@ def evaluate(tag):
 
     timing["whole"] = round(time.time() - started, 1)
     result = {"registered": tag == "run", "predictions": predictions, "what goes forward": goes_forward, "bars": BARS,
+              "bars_as_registered": AS_REGISTERED,
               "setting": S._asdict(), "skies": {k: list(cfg[k]) for k in "ABC"}, "places": P, "workers": workers,
               "methods": names, "rules": {"either": {k: list(v) for k, v in EITHER.items()}, "together": {k: list(v) for k, v in TOGETHER.items()}},
               "skies_beyond_a_level": beyond,

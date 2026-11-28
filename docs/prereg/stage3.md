@@ -169,3 +169,110 @@ the owner with it.
 `docs/data/stage3/run1/`: the settings, thresholds, every half-found strength with its spread over ten blocks of
 set C, the false-alarm counts, the 300 checks, the predictions judged, a manifest. The pilot's in
 `docs/data/stage3/pilot/`. The strength-to-find of every pair stays on the local disk.
+
+## After the pilot (2026-11-28, before the run; none of this claims anything)
+
+The pilot was made on building seeds at a quarter of the run's size (sets A and B of 500 skies, set C of 250, 40
+places, 20 checks a rule), on a 4-core pod, with the code at c3cfd4f. It took 14 minutes and cost about four cents.
+Its numbers: `docs/data/stage3/pilot/`.
+
+**One process and several give the same bits.** A test in the suite holds it for the joining of blocks
+(`tests/test_blocks.py`). The whole of this stage's code was also run at c3cfd4f over several blocks of each set
+with three processes and with one: all 16,377 numbers of the two summaries and all 34 saved arrays are the same to
+the last bit.
+
+### How uncertain the pilot's numbers are
+
+§6 took a number from the look and the same number from the run to carry about 1 to 1.5% of luck each. Before the
+run I measured it on the pilot, by drawing the pilot's skies and places again (`experiments/stage3_bars.py`, which
+says how; its table is `docs/data/stage3/pilot/bars.json`). **The pilot's own uncertainty on a ratio of two
+half-found strengths is 1.2 to 3.8%.** That makes the look's about 0.9 to 2.7% (its thresholds rest on twice the
+skies) and the run's about 0.6 to 1.9% (four times). It is largest for the agreement rules and for large smooth
+patterns, whose thresholds rest on fewer independent places. So §6's figure was about right for the run and low
+for the look on those.
+
+### What the predictions rest on, as the pilot measured it
+
+"Away" is how far the pilot's value nearest the bar is from it, counted in the pilot's own uncertainty on that
+value. "Misses" is the chance that the run misses the bar with nothing wrong, if the pilot were all that is known.
+
+| | bar | the pilot | away | misses |
+|---|---|---|---|---|
+| P1 the bank over the mark, 66 kinds | at most 1.13 | 0.985 to 1.065 | 4.6 | under 0.1% |
+| P2 (a) the mark over the oracle, 44 kinds with an edge | 2.31 to 3.05 | 2.44 to 2.92 | 2.7 | 3% |
+| P2 (b) the bank, shared out by radius over one threshold: ramp and bump at 45°, 60°, 90° | at most 0.86 | 0.65 to 0.80 | 3.5 | 0.1% |
+| P2 (b) the same for the kinds with an edge | at most 1.13 | 0.95 to 1.07 | 4.0 | 0.1% |
+| P3 (a) the edge finder over the mark, 33 kinds | at most 1.13 | 1.04 to 1.08 | 3.5 | 0.4% |
+| P3 (b) the Mexican hat over the mark, the bump | at most 1.16 | 1.02 to 1.13 | 1.9 | 5% |
+| P4 (a) as registered: three bands over the mark, the 1° edge, and the bump up to 60° | at least 1.00 | 1.10 to 1.17, and 1.02 to 1.26 | 0.7 | 47% |
+| **P4 (a) as amended below** | at least 0.95 | the same | 2.3 | 3.5% |
+| P4 (b) as registered: the best pair rule over the bank, 66 kinds | at least 0.95 | 0.98 to 2.52 | 1.7 | 22% |
+| **P4 (b) as amended below: the best pair rule over the mark** | at least 0.95 | 1.03 to 2.65 | 3.0 | 2.4% |
+| P5 the bank over the disk average, kinds with an edge | at most 0.74 | 0.35 to 0.70 | 2.4 | 2.4% |
+| P5 the same for the ramp and the bump | at most 1.07 | 0.50 to 1.02 | 1.9 | 7% |
+| P6 skies of set C reaching a threshold, eleven methods | 2 to 23 of 250 for the pilot's size | 5 to 13 | | |
+| P7 checks by planting for real | all | 60 of 60 | | |
+
+### Amendment 1: the bar of P4 (a) is 0.95, not 1.00
+
+§6 said that the two bars set by argument would be looked at again if the pilot put either within two of its own
+uncertainties of its bar. For P4 (a) it did: for the bump at 30° the three-band rule came out at 1.02 times the
+mark, which is 0.7 of the pilot's uncertainty there (3.0%) from 1.00.
+
+**The argument I gave for 1.00 was wrong for a search, and I should have known it.** That the matched filter's
+score holds all there is to know is true of one test at one cell. In a search a rule's thresholds matter as much
+as its filter, and a rule can come out a few percent ahead or behind through them alone. Stage 2's look had shown
+exactly this, and D6 says so. A bar at 1.00 leaves no room for it: by the pilot's numbers the run would miss it
+about one time in two, with nothing found.
+
+**So P4 (a) reads: for the 1° edge at every radius, and for the bump at every radius up to 60°, the three-band
+rule's half-found strength is at least 0.95 times the mark's.** What the stage asks is unchanged: agreement does
+not find more, to within the few percent that thresholds alone can move a rule.
+
+### Amendment 2: P4 (b) is judged against the mark, not against the bank
+
+The provision catches P4 (b) as well. Two pair rules came within two of the pilot's uncertainties of 0.95 of the
+bank: the ring contrast with the edge finder (0.984 for the 1° edge at 5°, 1.8 uncertainties away) and the disk
+average with the Mexican hat (0.997 for the bump at 45°, 1.7 away). The third, the Mexican hat with the edge
+finder, came within 2.1 (0.992 for the 1° edge at 3°).
+
+**Looking again, the fault is in what the bar is set against, not in its number.** The bank pays for covering five
+shapes: its thresholds are higher than one filter's, and P1 allows it to need up to 13% more than the mark for
+that. At those three kinds it needs 4 to 5% more. A pair rule covers one family of shapes and pays no such price.
+So a pair rule can come out ahead of the bank without agreement having found anything, and that is what the pilot
+shows: at those same kinds the pair rules need 3 to 4% *more* than the plain matched filter for the right shape.
+
+What P4 asks is whether asking methods to agree finds more than one method can. The proposal the owner agreed to
+said it that way (D6: "no agreement rule beats the best single method by more than a stated margin anywhere").
+Setting the pair rules against the bank was my wording in §7, and it let the bank's price, which is P1's business,
+into P4.
+
+**So P4 (b) reads: for each of the 66 kinds, no pair rule's half-found strength is under 0.95 of the mark's.** That
+is the same thing P4 (a) is set against, and the same margin.
+
+- *Why the mark and not "the best single method".* The mark is fixed beforehand; the best of ten methods would be
+  picked after the run, partly by luck among them. It is also the harder test of the two, since nothing single is
+  counted as better than the mark. In the pilot the best single method was the mark, or within 2.6% of it, for
+  every kind.
+- **What the registered wording would have said is still worked out and reported,** for both parts of P4, beside
+  the amended ones (`as_registered_before_the_amendments` in the result). It is judged nothing.
+
+Both amendments are made before the run, on building seeds. The code that judges changes by the one bar and the
+one reference, and adds the registered wording's own answer.
+
+### Left as registered
+
+The other bars come from the look by §6's rule and are not touched. Two of them are within two of the pilot's
+uncertainties of the pilot's nearest value: P3 (b) (the Mexican hat on the bump at 5°: 1.13 against 1.16) and the
+smooth part of P5 (the bank against the plain disk average on the bump at 45°: 1.02 against 1.07). §6's provision
+is for the two bars set by argument and does not reach these. Neither decides anything by itself (§8). If either
+misses, it is reported as it came out.
+
+**Taken together,** if the pilot were all that is known, the chance that the run misses some bar with nothing
+wrong is about one in five, and over half of that is those two. The look, whose thresholds rest on twice the
+pilot's skies (the pilot's are among them), gave much the same values, so the real chance is somewhat smaller.
+
+### The run
+
+On an 8-core pod with 16 GB, six processes, about 45 minutes, about $0.22. The pilot's four cents and this make
+about a quarter of a dollar of the $0.65 agreed for the stage.

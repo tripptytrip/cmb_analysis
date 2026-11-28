@@ -828,3 +828,100 @@ searching and agreement code in `harness.py`, `cloud/`, `experiments/stage2.py`.
    is, is the oracle's answer to it with the mask), and with them look 2's rule for the cells a method searches.
 4. **Stage 3 as proposed,** its pilot and its run on pods at about $0.65 in all, each launch and its cost reported.
 5. `stage2` is merged into `main`.
+
+## D7 — Stage 3 preregistered, built and piloted, and two bars of my own mended before the run
+
+**Date:** 2026-11-28  
+**Why:** the owner's answer on stage 2 (D6): thresholds shared out by radius, agreement out of detection, and
+stage 3 as proposed, with its pilot and its run on pods.
+
+This entry is written before the registered run. It records what was registered and built, what the pilot showed,
+and two amendments to the preregistration made after the pilot and before the run. None of it is a registered
+result. The run is D8.
+
+### What was registered
+
+`docs/prereg/stage3.md`, committed (4b7d1ff) before any of this stage's code. Seven predictions, to be judged on
+seeds 60,001 to 65,002, which nobody has looked at.
+
+- **P1** the bank of five matched filters needs at most 1.13 times what the filter for the right shape needs (the
+  mark), for all 66 kinds. *It decides whether the bank goes forward.*
+- **P2** what searching costs, and what sharing the false-alarm allowance out by radius does.
+- **P3** the edge finder and the Mexican hat, built apart from the bank, agree with it.
+- **P4** agreement does not find more. *It decides whether agreement stays out of detection.*
+- **P5** the bank against the plain disk average.
+- **P6** false alarms are 1 sky in 20, and **P7** the short cut is right. *The harness's own checks.*
+
+Every bar but two is the look's worst value moved 5% further out. The look had no number for the two parts of P4,
+so I set those by argument, with a provision: if the pilot put either within two of its own uncertainties of its
+bar, the bar would be looked at again before the run, in a dated note.
+
+### What was built
+
+- **Thresholds shared out by radius** (`harness.shared_out`), with tests.
+- **`experiments/stage3.py`:** the bank, the agreement rules scored the same way as every other method, the checks
+  by planting for real, and the predictions judged in code.
+- **Work shared among processes without changing the answer** (`cmb_analysis/blocks.py`). The skies are worked
+  through in fixed blocks of 50 and the blocks joined in order. A test holds it, and the whole of this stage's code
+  run with three processes and with one gave the same 16,377 numbers and 34 arrays to the last bit.
+- 83 tests.
+
+**A fault in the provenance check, found while building and mended.** A tree holding a new file not yet committed
+was read as clean, and a smoke test picked up another's saved parts because of it. `manifest.tree_state` now
+counts such files. No kept number was touched by it.
+
+### The pilot
+
+On building seeds, at a quarter of the run's size. Pods with 8 cores were out of stock, so it ran on one with 4
+(an EPYC 9575F, four processes): 14 minutes, about four cents. Every prediction's rule held at that size. The
+table is in the preregistration under "After the pilot".
+
+### Going through every prediction for luck left out of its bar
+
+D3 and D4 each record the same mistake of mine: a bar that left out part of the luck. So before this run every
+bar was set against the pilot's own uncertainty, and this time the uncertainty was measured, by drawing the
+pilot's skies and places again (`experiments/stage3_bars.py`).
+
+1. **I had first taken the pilot's uncertainty to be about 1.5% without measuring it.** By that guess only P4 (a)
+   was inside the provision. Measured, it is 1.2 to 3.8%, and P4 (b) was inside it too.
+2. **Amendment 1: the bar of P4 (a) is 0.95 times the mark, not 1.00.** My argument for 1.00 (the matched filter's
+   score holds all there is to know) is true of one test at one cell. In a search the thresholds matter as much,
+   and can put a rule a few percent ahead or behind by themselves. Stage 2 had shown it and D6 says it, and I
+   still wrote the bar as if it were a bound. By the pilot's numbers the run would have missed 1.00 about one
+   time in two, with nothing found.
+3. **Amendment 2: P4 (b) is judged against the mark, not against the bank.** Here the fault was in what the bar
+   was set against. The bank pays for covering five shapes, and P1 allows it up to 13% for that. A pair rule
+   covers one family of shapes and pays nothing. So a pair rule can come out ahead of the bank without agreement
+   having found anything, and in the pilot that is what the nearest ones do: 0.3 to 1.6% ahead of the bank, and
+   3 to 4% *behind* the plain matched filter for the right shape. The proposal the owner agreed to in D6 had it
+   right ("no agreement rule beats the best single method"); the wording against the bank was mine. As
+   registered, the run would have missed it about one time in five.
+4. **What the registered wording would have said is still worked out and reported** by the run, for both parts.
+5. **Two bars set from the look are near the pilot's values and are left alone:** P3 (b) (the Mexican hat on the
+   bump at 5°: 1.13 against 1.16) and the smooth part of P5 (the bank against the disk average on the bump at
+   45°: 1.02 against 1.07). The provision does not reach them and neither decides anything by itself. If the pilot
+   were all that is known, the chance that the run misses some bar with nothing wrong is about one in five, over
+   half of it those two.
+
+### What the pilot shows about agreement (nothing is claimed)
+
+- **Three levels of detail asked to agree:** 2 to 26% worse than the plain matched filter.
+- **Two methods asked to agree:** the best pair rule for a kind needs 3% to 165% more than the matched filter for
+  the right shape.
+- **A pair rule can beat both of its own members.** It does at 5 or 6 of the 66 kinds for the two pairs with the
+  edge finder, by up to 7% (the Mexican hat with the edge finder, on the 3° edge at 10°), and there it is still
+  14% behind the matched filter. So asking two imperfect methods to agree can make a slightly better method than
+  either. It does not get past one filter of the right shape.
+
+### Pods
+
+Stage 3 so far: one pod, about $0.04 of the $0.65 agreed. The run is put at about $0.22.
+
+### For the owner
+
+Both amendments are mine, made under the preregistration's own provision and before the run. They are his to
+overrule: the run reports P4 as registered beside P4 as amended.
+
+**Impact:** `docs/prereg/stage3.md` with its "After the pilot" and two amendments, `experiments/stage3.py`,
+`experiments/stage3_bars.py`, `cmb_analysis/blocks.py`, `harness.shared_out`, `manifest.tree_state`, the
+`resampling` stream, `docs/data/stage3/pilot/`, `docs/seeds.md` (60,001 to 65,002 claimed).
