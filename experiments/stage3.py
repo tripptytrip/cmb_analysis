@@ -16,7 +16,6 @@ the blocks' results joined in block order, so the result is the same to the last
 import cmb_analysis  # noqa: F401  (first: it pins the thread counts)
 
 import json
-import multiprocessing
 import os
 import sys
 import time
@@ -26,6 +25,7 @@ import numpy as np
 import healpy as hp
 
 from cmb_analysis import floor, harness, manifest, methods, rng, shapes, skies
+from cmb_analysis.blocks import in_blocks
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL = ROOT / "data" / "derived" / "working" / "stage3"
@@ -86,23 +86,7 @@ def build_methods(S):
     return out
 
 
-# ---------------------------------------------------------------- work in blocks, in any number of processes
-
-def _call(args):
-    function, block = args
-    return globals()[function](block)
-
-
-def in_blocks(function, items, size, workers):
-    """Run the named function over consecutive blocks of `items`, and give the results in block order."""
-    blocks = [(function, items[i:i + size]) for i in range(0, len(items), size)]
-    if workers <= 1:
-        for b in blocks:
-            yield _call(b)
-        return
-    with multiprocessing.get_context("fork").Pool(workers) as pool:
-        yield from pool.imap(_call, blocks, chunksize=1)
-
+# ---------------------------------------------------------------- the work of one block
 
 def waves(seed):
     return harness.map_waves(skies.empty_sky(seed), W["S"])
@@ -181,7 +165,10 @@ def block_c(seeds):
         for n, seed in enumerate(seeds):
             alm = waves(seed)
             z = scores(alm)
-            got = {name: z[name][planted[name].size, planted[name].pix] for name in names}
+            tops = {name: np.abs(z[name]).max(axis=1) for name in names}
+            # the scores at the cells that count, kept in single precision: sixteen methods' worth of them is large
+            got = {name: z[name][planted[name].size, planted[name].pix].astype(np.float32) for name in names}
+            del z
             for name in [*SIMPLE, *MATCHED]:
                 need[where[name], n] = planted[name].least(cells(name, got, level["by radius"][name]))
             for name in MATCHED:
@@ -194,7 +181,6 @@ def block_c(seeds):
                 need[where[rule], n] = planted[members[0]].least(joined)
             zo = W["oracle"].scores(alm) / W["sig_o"]
             need[where["oracle"], n] = harness.strength_to_find(harness.TWO_SIDED_1_IN_20, W["sign"][:, None], zo, W["answer"] / W["sig_o"]).ravel()
-            tops = {name: np.abs(z[name]).max(axis=1) for name in names}
             for i, name in enumerate(FALSE_ALARMS_JUDGED):
                 if name == BANK:
                     reach[n, i] = max(float(np.max(tops[m] / level["either"][BANK][m])) for m in BANK_OF)
@@ -209,10 +195,10 @@ def half_found(need, f1):
     """Half-found strength in floors of strengths-to-find (skies, places), and its spread over ten blocks of skies."""
     if need.shape[1] == 0:
         return None, None
-    value = float(np.median(need) / f1)
+    value = float(np.median(need)) / f1
     if not np.isfinite(value):
         return None, None
-    blocks = np.array([np.median(b) / f1 for b in np.array_split(need, BLOCKS, axis=0)])
+    blocks = np.array([float(np.median(b)) / f1 for b in np.array_split(need, BLOCKS, axis=0)])
     return value, (float(blocks.std(ddof=1) / np.sqrt(BLOCKS)) if np.all(np.isfinite(blocks)) else None)
 
 
@@ -270,7 +256,7 @@ def evaluate(tag):
     # ---- A: the spread of every method's output on empty skies
     def phase_a():
         total, total_o, done = 0.0, 0.0, 0
-        for part_o, part in in_blocks("block_a", seeds("A"), BLOCK, workers):
+        for part_o, part in in_blocks(block_a, seeds("A"), BLOCK, workers):
             total_o, total, done = total_o + part_o, total + part, done + BLOCK
             if done % 250 == 0:
                 say(f"A: {min(done, len(seeds('A'))):,} of {len(seeds('A')):,} skies")
@@ -283,7 +269,7 @@ def evaluate(tag):
     # ---- B: thresholds, and how alike the methods' scores are on empty skies
     def phase_b():
         parts, done = [], 0
-        for part in in_blocks("block_b", seeds("B"), BLOCK, workers):
+        for part in in_blocks(block_b, seeds("B"), BLOCK, workers):
             parts.append(part)
             done += BLOCK
             if done % 250 == 0:
@@ -314,7 +300,7 @@ def evaluate(tag):
     # ---- the patterns: what each does to each method
     def phase_patterns():
         answers, parts, done = [], {name: [] for name in names}, 0
-        for answer, part in in_blocks("block_patterns", list(range(P)), PLACES_IN_A_BLOCK, workers):
+        for answer, part in in_blocks(block_patterns, list(range(P)), PLACES_IN_A_BLOCK, workers):
             answers.append(answer)
             for name in names:
                 parts[name].append(part[name])
@@ -351,7 +337,7 @@ def evaluate(tag):
     # ---- C: planting, and the false alarms
     def phase_c():
         needs, reaches, done = [], [], 0
-        for need, reach in in_blocks("block_c", seeds("C"), BLOCK, workers):
+        for need, reach in in_blocks(block_c, seeds("C"), BLOCK, workers):
             needs.append(need)
             reaches.append(reach)
             done += BLOCK
@@ -361,7 +347,7 @@ def evaluate(tag):
 
     c = saved("C", phase_c)
     n_c = c["need"].shape[1]
-    need = {name: c["need"][i].astype(np.float64).reshape(n_c, P, kinds) for i, name in enumerate(entries)}
+    need = {name: c["need"][i].reshape(n_c, P, kinds) for i, name in enumerate(entries)}      # views, single precision
 
     # ---- checks by planting for real
     def found_by(rule, alm, j, k, the_sign):
@@ -396,7 +382,7 @@ def evaluate(tag):
                 shape, radius = harness.PAIRS[k]
                 whole = skies.whole_sky(cfg["C"][0] + int(e), "base")
                 drawn = harness.draw(shape, radius, vec[j], S.source)
-                found = [found_by(rule, harness.map_waves(harness.mask_like_a_sky(whole + sign[j] * factor * need[rule][e, j, k] * drawn), S),
+                found = [found_by(rule, harness.map_waves(harness.mask_like_a_sky(whole + sign[j] * factor * float(need[rule][e, j, k]) * drawn), S),
                                   j, k, sign[j]) for factor in CHECK_AT]
                 rows.append([r, int(e), int(j), int(k), float(need[rule][e, j, k]), int(found[0]), int(found[1])])
             say(f"checks: {rule} done")
