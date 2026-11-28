@@ -1,6 +1,7 @@
 """Stage 3: which method goes forward, and does agreement find more? (docs/prereg/stage3.md)
 
     python -W error::RuntimeWarning -m experiments.stage3 smoke      a few minutes of everything, to prove the plumbing
+    python -W error::RuntimeWarning -m experiments.stage3 blocks     the same over several blocks, to compare numbers of processes
     python -W error::RuntimeWarning -m experiments.stage3 pilot      the whole run in small, on building seeds
     python -W error::RuntimeWarning -m experiments.stage3 run        the registered run
     python -W error::RuntimeWarning -m experiments.stage3 report [pilot|run1]
@@ -34,6 +35,9 @@ SETTING = harness.LOW
 SIZES = {
     "smoke": {"A": (1, 20), "B": (1_001, 1_040), "C": (2_001, 2_010), "places_seed": 21, "places": 4,
               "checks_seed": 22, "checks": 3, "out": "smoke"},
+    # the smoke at a size that spans several blocks of each set: run it with one process and with several, and compare
+    "blocks": {"A": (1, 110), "B": (1_001, 1_110), "C": (2_001, 2_060), "places_seed": 21, "places": 5,
+               "checks_seed": 22, "checks": 3, "out": "blocks"},
     "pilot": {"A": (1, 500), "B": (1_001, 1_500), "C": (2_001, 2_250), "places_seed": 21, "places": 40,
               "checks_seed": 22, "checks": 20, "out": "pilot"},
     "run": {"A": (60_001, 62_000), "B": (62_001, 64_000), "C": (64_001, 65_000), "places_seed": 65_001, "places": 150,
@@ -235,7 +239,7 @@ def evaluate(tag):
     workers = int(os.environ.get("CMB_WORKERS", "1"))
     started = time.time()
     state = manifest.tree_state()
-    out = (LOCAL if tag == "smoke" else OUT) / cfg["out"]
+    out = (LOCAL if tag in ("smoke", "blocks") else OUT) / cfg["out"]
     if tag == "run":
         if state["dirty"]:
             sys.exit("the tree is not clean: commit first (docs/determinism.md, rule 5)")
