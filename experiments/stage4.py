@@ -12,9 +12,10 @@
 not the sky) and writes `cmb_analysis/inputs/masks_fine.npz` and `noise_tt_fine.txt`, kept in the repository. The
 real sky's map is not read, here or anywhere in this stage.
 
-The look puts the same empty skies and the same patterns through two settings, both read from the finer map: `fine`
-(multipoles to 512, scores on Nside 256) and `low` (multipoles to 256, scores on Nside 128, which is stage 3's
-reading made from the finer map). Summaries go to `docs/data/stage4/`; the bulky arrays stay on the local disk
+Step 1 (`setting`) asks the oracle alone how the finer map is best masked and how far up it can be read. Step 2
+(`look`) puts the same empty skies and the same patterns through two settings read from the one map step 1 picks:
+`fine` (to the top step 1 picks) and `low` (multipoles to 256, scores on Nside 128, which is stage 3's reading).
+Only the filters whose shape gains from fine detail read to the fine top. Summaries go to `docs/data/stage4/`; the bulky arrays stay on the local disk
 under `data/derived/working/stage4/`.
 
 CMB_WORKERS=n shares the work among n processes. The skies are worked through in blocks of 50 in seed order and
@@ -40,7 +41,9 @@ LOCAL = ROOT / "data" / "derived" / "working" / "stage4"
 OUT = ROOT / "docs" / "data" / "stage4"
 
 FINE = "w512"
-SET = {"fine": harness.Setting(FINE, 512, 256), "low": harness.Setting(FINE, 256, 128)}
+SET = {}                                             # step 2's two settings; `configure` fills them from step 1's pick
+SHARP = ("disk", "edge025")                          # the shapes that gain from fine detail: their filters read to the fine top
+LOW4 = ("edge1", "edge3", "ramp", "bump")            # the shapes that do not: their filters read to 256
 SIZES = {
     "smoke": {"A": (1, 20), "B": (1_001, 1_040), "C": (2_001, 2_010), "places_seed": 21, "places": 4, "out": "smoke"},
     # the smoke at a size that spans several blocks of each set: run it with one process and with several, and compare
@@ -49,10 +52,10 @@ SIZES = {
 }
 BLOCK = 50                                           # skies in a block of work
 PLACES_IN_A_BLOCK = 2
-BANK5 = ("disk", "edge1", "edge3", "ramp", "bump")   # stage 3's bank: no filter of its own for the 0.25 degree blur
-BANKS = {"bank of six, fine": tuple(f"M4 {shape} fine" for shape in shapes.SHAPES),
-         "bank of five, fine": tuple(f"M4 {shape} fine" for shape in BANK5),
-         "bank of five, low": tuple(f"M4 {shape} low" for shape in BANK5)}
+BANKS = {"bank of six": ("M4 disk fine", "M4 edge025 fine", *(f"M4 {shape} low" for shape in LOW4)),
+         "bank of five, fine disk": ("M4 disk fine", *(f"M4 {shape} low" for shape in LOW4)),
+         "bank of five, low": ("M4 disk low", *(f"M4 {shape} low" for shape in LOW4))}   # stage 3's bank
+PATTERNS_AT_A_TIME = 2000                            # how many patterns' cells are worked at once
 CLEAR, NOT_HIDDEN = 0.95, 0.70
 CLEAR_PLACES = 20                                    # a kind is judged against the floor if it has this many clear places
 WITHIN = 1.10                                        # the oracle with the mask is to be within this of the floor
@@ -119,15 +122,33 @@ def cmd_inputs(raw):
 
 
 
-# ---------------------------------------------------------------- the methods
+# ---------------------------------------------------------------- the methods of step 2
+
+def configure(source, top, grid):
+    """The two settings of step 2: the fine one that step 1 picked, and the low one, both read from one map."""
+    SET.clear()
+    SET.update(fine=harness.Setting(source, top, grid), low=harness.Setting(source, 256, 128))
+
+
+def chosen_setting(tag):
+    """The fine setting step 1 picked by its rule. The small tests may be given another: CMB_SETTING="map top grid"."""
+    override = os.environ.get("CMB_SETTING")
+    if override and tag in ("smoke", "blocks"):
+        source, top, grid = override.split()
+        return source, int(top), int(grid)
+    picked = json.loads((OUT / "setting1" / "result.json").read_text())["the fine setting"]
+    if picked is None:
+        sys.exit("step 1 picked no fine setting: there is nothing for step 2 to look at")
+    return picked["source"], int(picked["top"]), int(picked["grid"])
+
 
 def build_methods():
-    """Every searching method of the look, by name. A name ends with its setting."""
-    out = {}
-    for tag, S in SET.items():
-        for shape in shapes.SHAPES:
-            out[f"M4 {shape} {tag}"] = methods.matched(shape, S)
-        out[f"M5 {tag}"] = methods.edge_finder(S)
+    """Every searching method of the look, by name. A name ends with its setting. Only the filters whose shape
+    gains from fine detail read to the fine top."""
+    out = {f"M4 {shape} fine": methods.matched(shape, SET["fine"]) for shape in SHARP}
+    out["M5 fine"] = methods.edge_finder(SET["fine"])
+    out.update({f"M4 {shape} low": methods.matched(shape, SET["low"]) for shape in shapes.SHAPES})
+    out["M5 low"] = methods.edge_finder(SET["low"])
     return out
 
 
@@ -135,14 +156,19 @@ def tag_of(name):
     return name.rsplit(" ", 1)[1]
 
 
+def mark_of(shape, fine=True):
+    """The matched filter for the right shape, reading as far as the shape gains by."""
+    return f"M4 {shape} fine" if fine and shape in SHARP else f"M4 {shape} low"
+
+
 def waves(seed):
-    """An empty sky's waves at each setting: the masked finer map's, to each setting's top."""
-    alm = harness.map_waves(harness.sky_map(seed, FINE, whole=False), SET["fine"])
+    """An empty sky's waves at each setting: the masked map's, to each setting's top."""
+    alm = harness.map_waves(harness.sky_map(seed, SET["fine"].source, whole=False), SET["fine"])
     return {"fine": alm, "low": harness.cut(alm, SET["fine"].top, SET["low"].top)}
 
 
 def pattern_waves(shape, radius, centre):
-    alm = harness.map_waves(harness.pattern_map(shape, radius, centre, FINE, False), SET["fine"])
+    alm = harness.map_waves(harness.pattern_map(shape, radius, centre, SET["fine"].source, False), SET["fine"])
     return {"fine": alm, "low": harness.cut(alm, SET["fine"].top, SET["low"].top)}
 
 
@@ -198,9 +224,12 @@ def block_patterns(places):
                                   keep_all=True)
             own = shapes.RADII.index(radius)
             for tag in SET:
-                p = planted[f"M4 {shape} {tag}"]
+                name = f"M4 {shape} {tag}"
+                if name not in planted:
+                    continue
+                p = planted[name]
                 at = p.size[-1] == own
-                raw = p.gain[-1][at] * W["sigma"][f"M4 {shape} {tag}"][own, p.pix[-1][at]]
+                raw = p.gain[-1][at] * W["sigma"][name][own, p.pix[-1][at]]
                 if answer[tag][row, k] > 0 and raw.size:
                     best[tag][row, k] = float(raw.max()) / answer[tag][row, k]
     cells, gains = {}, {}
@@ -217,8 +246,8 @@ def block_patterns(places):
 
 def block_c(seeds):
     """For a block of empty skies: the strength at which every pattern is first found by every method and bank, and
-    how far each method's and bank's highest score came to its thresholds. One method at a time, to keep the
-    memory small."""
+    how far each method's and bank's highest score came to its thresholds. One method at a time, and its cells a
+    few thousand patterns at a time, to keep the memory small."""
     names, planted, signs = W["names"], W["planted"], W["signs"]
     own, of_bank, entries, reaches = W["level_own"], W["level_bank"], W["entries"], W["reaches"]
     patterns = planted[names[0]].count.size
@@ -226,11 +255,7 @@ def block_c(seeds):
     reach = np.zeros((len(seeds), len(reaches)))
     where = {name: i for i, name in enumerate(entries)}
     at = {name: i for i, name in enumerate(reaches)}
-
-    def least(name, got, threshold):
-        p = planted[name]
-        level = np.asarray(threshold, dtype=np.float64)[p.size]
-        return p.least(np.where(p.ok, harness.strength_to_find(level, signs[name], got, p.gain), np.inf))
+    pieces = [(a, min(a + PATTERNS_AT_A_TIME, patterns)) for a in range(0, patterns, PATTERNS_AT_A_TIME)]
 
     with np.errstate(over="ignore"):
         for n, seed in enumerate(seeds):
@@ -240,13 +265,24 @@ def block_c(seeds):
                 z = standard(name, alm)
                 tops = np.abs(z).max(axis=1)
                 p = planted[name]
-                got = z[p.size, p.pix].astype(np.float32)                 # the scores at the cells that count
+                levels = {name: np.asarray(own[name], dtype=np.float64)}
+                levels.update({bank: np.asarray(of_bank[bank][name], dtype=np.float64) for bank, members in BANKS.items() if name in members})
+                least = {which: np.empty(patterns) for which in levels}
+                for a, b in pieces:
+                    lo = p.starts[a]
+                    hi = p.starts[b] if b < patterns else p.size.size
+                    size, gain, ok = p.size[lo:hi], p.gain[lo:hi], p.ok[lo:hi]
+                    got = z[size, p.pix[lo:hi]]                             # the scores at the cells that count
+                    first = p.starts[a:b] - lo
+                    for which, level in levels.items():
+                        cell = np.where(ok, harness.strength_to_find(level[size], signs[name][lo:hi], got, gain), np.inf)
+                        least[which][a:b] = np.minimum.reduceat(cell, first)
                 del z
-                need[where[name], n] = least(name, got, own[name])
+                need[where[name], n] = least[name]
                 reach[n, at[name]] = float(np.max(tops / own[name]))
-                for bank, members in BANKS.items():
-                    if name in members:
-                        together[bank] = np.minimum(together[bank], least(name, got, of_bank[bank][name]))
+                for bank in levels:
+                    if bank != name:
+                        together[bank] = np.minimum(together[bank], least[bank])
                         reach[n, at[bank]] = max(reach[n, at[bank]], float(np.max(tops / of_bank[bank][name])))
             for bank in BANKS:
                 need[where[bank], n] = together[bank]
@@ -476,7 +512,7 @@ def report_setting(tag="setting1"):
 
 
 
-# ---------------------------------------------------------------- the look
+# ---------------------------------------------------------------- step 2: the look itself
 
 def half_found(need):
     """Half-found strength (µK) of strengths-to-find (skies, places), and its spread over ten blocks of skies."""
@@ -494,6 +530,8 @@ def evaluate(tag):
     workers = int(os.environ.get("CMB_WORKERS", "1"))
     started = time.time()
     state = manifest.tree_state()
+    configure(*chosen_setting(tag))
+    source = SET["fine"].source
     out = (LOCAL if tag in ("smoke", "blocks") else OUT) / cfg["out"]
     out.mkdir(parents=True, exist_ok=True)
     clean = state["dirty"] is False
@@ -526,21 +564,18 @@ def evaluate(tag):
     names = list(M)
     kinds = harness.PAIRS
     K = len(kinds)
-    f1 = {t: np.array([floor.one_sigma(shape, radius, FINE, S.top) for shape, radius in kinds]) for t, S in SET.items()}
+    f1 = {t: np.array([floor.one_sigma(shape, radius, source, S.top) for shape, radius in kinds]) for t, S in SET.items()}
     size_of = np.array([harness.pattern_size(shape, radius) for shape, radius in kinds])
     keys = {name: (tag_of(name), tuple(M[name].sizes)) for name in names}
-    for nside in {working.pair(FINE)[0], *(S.grid for S in SET.values())}:
+    for nside in {working.pair(source)[0], *(S.grid for S in SET.values())}:
         harness.pixel_vectors(nside)                                   # made once, before the processes start
     for shape, radius in kinds:
-        harness.shown_table(shape, radius, FINE)
+        harness.shown_table(shape, radius, source)
     W.update(M=M, names=names, vec=vec, sign=sign, size_of=size_of, keys=keys,
              oracle={t: harness.Oracle(S, vec) for t, S in SET.items()},
              searched={name: harness.searched_by(M[name]) for name in names})
-    say(f"{len(names)} filters' worth of methods, {len(BANKS)} banks, {P} places, {K} kinds, {workers} process(es)")
-
-    # ---- how far up the masked map holds its own waves
-    leaks = saved("leak", lambda: {"json": np.array(json.dumps(leak()))})
-    leaks = json.loads(str(leaks["json"]))
+    say(f"the fine setting: {SET['fine']}; {len(names)} filters' worth of methods, {len(BANKS)} banks, {P} places, {K} kinds, "
+        f"{workers} process(es)")
 
     # ---- A: the spread of every method's output on empty skies
     def phase_a():
@@ -560,6 +595,8 @@ def evaluate(tag):
                 **{f"sig {name}": np.sqrt(total[name] / count).astype(np.float32) for name in names}}
 
     a = saved("A", phase_a)
+    if not all(np.isfinite(v).all() for v in a.values()):
+        sys.exit("a spread is not finite: nothing from this run can be used")
     W.update(sig_o={t: a[f"sig_o {t}"] for t in SET},
              sigma={name: np.where(W["searched"][name], a[f"sig {name}"].astype(np.float64), 1.0) for name in names})
     del a
@@ -575,6 +612,8 @@ def evaluate(tag):
         return {"tops": np.concatenate(parts)}
 
     tops = saved("B", phase_b)["tops"]                                         # (skies, methods, radii)
+    if not np.isfinite(tops).all():
+        sys.exit("a highest score is not finite: nothing from this run can be used")
     beyond = max(1, int(round(harness.FALSE_ALARMS * len(tops))))
     index = {name: i for i, name in enumerate(names)}
     level_own, level_bank, raised = {}, {}, {}
@@ -610,6 +649,8 @@ def evaluate(tag):
 
     pat = saved("patterns", phase_patterns)
     answer = {t: pat[f"answer {t}"] for t in SET}
+    if not all(np.isfinite(answer[t]).all() for t in SET) or not all(np.isfinite(pat[f"gain {name}"]).all() for name in names):
+        sys.exit("an answer to a pattern is not finite: nothing from this run can be used")
     number_of = {key: number for number, key in enumerate(sorted(set(keys.values())))}
     planted, signs_at = {}, {}
     signs_flat = np.repeat(sign, K)
@@ -636,10 +677,12 @@ def evaluate(tag):
         return {"need": np.concatenate(needs, axis=1), "reach": np.concatenate(reached)}
 
     c = saved("C", phase_c)
+    if np.isnan(c["need"]).any() or not np.isfinite(c["reach"]).all():
+        sys.exit("a strength-to-find is not a number: nothing from this run can be used")
     n_c = c["need"].shape[1]
     need = {name: c["need"][i].reshape(n_c, P, K) for i, name in enumerate(entries)}          # views, single precision
 
-    # ---- the numbers
+    # ---- the numbers, in µK
     groups = {"not hidden": answer["low"] >= NOT_HIDDEN, "clear": answer["low"] >= CLEAR, "clear fine": answer["fine"] >= CLEAR}
     table = {name: [] for name in entries}
     for k, (shape, radius) in enumerate(kinds):
@@ -648,21 +691,11 @@ def evaluate(tag):
             for group, mask in groups.items():
                 sel = mask[:, k]
                 value, error = half_found(need[name][:, sel, k])
-                floors = f1[tag_of(name)][k]
-                row[group] = {"places": int(sel.sum()), "uK": value, "floors": None if value is None else value / floors,
-                              "give_or_take": None if error is None else error / floors}
+                row[group] = {"places": int(sel.sum()), "uK": value, "give_or_take_uK": error}
             sel = groups["not hidden"][:, k]
             if sel.any():
                 row["ever_found"] = float(np.isfinite(need[name][:, sel, k]).mean())
             table[name].append(row)
-
-    # Question 2: over clear patterns, the oracle at the fine setting against the floor.
-    against = np.array([(row["clear fine"]["floors"] or np.inf) / harness.TWO_SIDED_1_IN_20 if row["clear fine"]["places"] >= CLEAR_PLACES
-                        else np.nan for row in table["oracle fine"]])
-    judged = np.isfinite(against) | np.isinf(against)
-    stands = {"held": bool(np.all(against[judged] <= WITHIN)) if judged.any() else None, "kinds": int(judged.sum()),
-              "least": float(np.nanmin(against)) if judged.any() else None, "most": float(np.nanmax(against)) if judged.any() else None,
-              "outside": [f"{s} {r}" for (s, r), v in zip(kinds, against) if np.isfinite(v) and v > WITHIN]}
 
     def kept_by_best_pixel(t):
         values = []
@@ -675,16 +708,16 @@ def evaluate(tag):
     alarms = {name: int(np.sum(c["reach"][:, i] >= 1.0)) for i, name in enumerate(reaches)}
     timing["whole"] = round(time.time() - started, 1)
     none = lambda v: [None if not np.isfinite(x) else float(x) for x in v]
-    result = {"registered": False, "what": "the first look of stage 4a, on building seeds; it claims nothing",
-              "the fine setting against the floor": stands, "within": WITHIN,
-              "settings": {t: S._asdict() for t, S in SET.items()}, "skies": {k: list(cfg[k]) for k in "ABC"}, "places": P,
-              "workers": workers, "methods": names, "banks": {k: list(v) for k, v in BANKS.items()}, "skies_beyond_a_level": beyond,
+    result = {"registered": False, "what": "step 2 of the first look of stage 4a, on building seeds; it claims nothing",
+              "settings": {t: S._asdict() for t, S in SET.items()}, "sharp": list(SHARP), "skies": {k: list(cfg[k]) for k in "ABC"},
+              "places": P, "workers": workers, "methods": names, "banks": {k: list(v) for k, v in BANKS.items()},
+              "skies_beyond_a_level": beyond,
               "threshold": {"by_radius": {name: none(level_own[name]) for name in names}, "raised_by": raised,
                             "bank": {bank: {m: none(v) for m, v in members.items()} for bank, members in level_bank.items()}},
               "cells_searched": {name: [float(x.mean()) for x in W["searched"][name]] for name in names},
               "floors_uK": {t: [float(x) for x in f1[t]] for t in SET}, "sizes_deg": [float(x) for x in size_of],
               "false_alarms": {"skies_reaching_a_threshold": alarms, "of": n_c},
-              "best_pixel_keeps": {t: kept_by_best_pixel(t) for t in SET}, "leak": leaks, "seconds": timing, "table": table}
+              "best_pixel_keeps": {t: kept_by_best_pixel(t) for t in SET}, "seconds": timing, "table": table}
     (out / "result.json").write_text(json.dumps(result, indent=1) + "\n")
     np.savez_compressed(out / "places.npz", vec=vec, sign=sign, tops=tops.astype(np.float32), reach=c["reach"],
                         **{f"answer {t}": answer[t] for t in SET}, **{f"best {t}": pat[f"best {t}"] for t in SET},
@@ -694,7 +727,6 @@ def evaluate(tag):
                                                     "sizes": {k: v for k, v in cfg.items() if k != "out"}, "block": BLOCK, "workers": workers},
                    seeds={k: list(cfg[k]) for k in "ABC"} | {"places": cfg["places_seed"]}, started=started, state=state,
                    extra={"registered": False})
-    say("the fine setting against the floor:", json.dumps(stands))
     say("false alarms:", alarms, "of", n_c)
     say(f"the {tag} (it claims nothing) is done in {timing['whole'] / 60:.0f} minutes")
 
@@ -704,54 +736,52 @@ def evaluate(tag):
 def report(tag="look1"):
     r = json.loads(((LOCAL if tag in ("smoke", "blocks") else OUT) / tag / "result.json").read_text())
     T, radii, kinds = r["table"], list(shapes.RADII), harness.PAIRS
-    value = lambda name, what="uK", group="not hidden": np.array([row[group][what] if row[group][what] is not None else np.inf for row in T[name]])
-    mark = lambda t, what="uK", group="not hidden": np.array([value(f"M4 {shape} {t}", what, group)[k] for k, (shape, _) in enumerate(kinds)])
+    sharp = np.array([shape in r["sharp"] for shape, _ in kinds])
+    value = lambda name, group="not hidden": np.array([row[group]["uK"] if row[group]["uK"] is not None else np.inf for row in T[name]])
+    mark = lambda fine=True, group="not hidden": np.array([value(mark_of(shape, fine), group)[k] for k, (shape, _) in enumerate(kinds)])
     grid = lambda v: np.asarray(v, dtype=float).reshape(len(shapes.SHAPES), len(radii))
+    f_fine, f_low = np.array(r["floors_uK"]["fine"]), np.array(r["floors_uK"]["low"])
 
-    def show(title, v, fmt="%6.2f"):
+    def show(title, v, fmt="%6.2f", only=None):
         print("\n" + title)
         print("  %-8s" % "" + " ".join("%6d" % x for x in radii))
         for shape, row in zip(shapes.SHAPES, grid(v)):
-            print("  %-8s" % shape + " ".join(("     -" if not np.isfinite(x) else fmt % x) for x in row))
+            if only is None or shape in only:
+                print("  %-8s" % shape + " ".join(("     -" if not np.isfinite(x) else fmt % x) for x in row))
 
-    print(r["what"], "| skies", r["skies"], "| places", r["places"], "| processes", r["workers"], "| seconds", r["seconds"])
-    print("the fine setting against the floor (question 2):", json.dumps(r["the fine setting against the floor"]))
-    print("\nhow far up the masked finer map holds its own waves (1.00 is no more than a whole map would hold):")
-    print("  %-10s" % "multipoles" + " ".join("%9s" % f"{a}-{b}" for a, b in r["leak"]["bands"]))
-    for name in ("cut", "not cut"):
-        print("  %-10s" % name + " ".join("%9.2f" % x for x in r["leak"][name]))
+    print(r["what"], "| settings", r["settings"], "| skies", r["skies"], "| places", r["places"], "| processes", r["workers"],
+          "| seconds", r["seconds"])
     with np.errstate(invalid="ignore", divide="ignore"):
-        show("the oracle at the fine setting, over clear patterns, in floors over 1.96 (question 2)",
-             value("oracle fine", "floors", "clear fine") / harness.TWO_SIDED_1_IN_20)
-        show("clear places at the fine setting", [row["clear fine"]["places"] for row in T["oracle fine"]], "%6.0f")
-        show("the oracle at low again, over clear patterns, in floors over 1.96", value("oracle low", "floors", "clear") / harness.TWO_SIDED_1_IN_20)
-        show("the oracle: fine over low again, in µK (the gain from the second octave)", value("oracle fine") / value("oracle low"))
-        show("the floor's own ratio for it", np.array(r["floors_uK"]["fine"]) / np.array(r["floors_uK"]["low"]))
-        show("the mark over the oracle at the fine setting (what searching costs)", mark("fine") / value("oracle fine"))
-        show("the mark over the oracle at low again", mark("low") / value("oracle low"))
-        show("the mark: fine over low again, in µK", mark("fine") / mark("low"))
-        show("THE BANK OF SIX at the fine setting, µK", value("bank of six, fine"), "%6.0f")
-        show("the bank of six, fine, over the bank of five at low again (under 1: what fine detail gains; over 1: its price)",
-             value("bank of six, fine") / value("bank of five, low"))
-        show("the bank of six over the bank of five, both fine (what a filter for the 0.25 degree blur adds)",
-             value("bank of six, fine") / value("bank of five, fine"))
-        show("the bank of six over the mark, fine", value("bank of six, fine") / mark("fine"))
-        show("the bank of five over the mark, low again", value("bank of five, low") / mark("low"))
-        show("the edge finder over the mark, fine", value("M5 fine") / mark("fine"))
-        show("the edge finder over the mark, low again", value("M5 low") / mark("low"))
-        for name in (f"M4 {shape} fine" for shape in ("disk", "edge025", "edge1")):
-            show(f"{name} over the mark, fine (what the wrong shape costs)", value(name) / mark("fine"))
-        show("how much of the oracle's answer the best pixel keeps, fine", [np.nan if x is None else x for x in r["best_pixel_keeps"]["fine"]], "%6.3f")
-        show("the same at low again", [np.nan if x is None else x for x in r["best_pixel_keeps"]["low"]], "%6.3f")
+        show("the oracle at the fine setting, over patterns clear there, in floors of that setting over 1.96",
+             value("oracle fine", "clear fine") / f_fine / harness.TWO_SIDED_1_IN_20)
+        show("the oracle: fine over low, in µK (the gain from reading further up)", value("oracle fine") / value("oracle low"))
+        show("the floor's own ratio for it", f_fine / f_low)
+        show("the mark over the oracle, fine (what searching costs at this fineness)", mark(True) / value("oracle fine"), only=r["sharp"])
+        show("the mark over the oracle, low", mark(False) / value("oracle low"))
+        show("the mark: fine over low, in µK", mark(True) / mark(False), only=r["sharp"])
+        show("THE BANK OF SIX, µK", value("bank of six"), "%6.0f")
+        show("the bank of six over the bank of five at low (under 1: what fine detail gains; over 1: its price)",
+             value("bank of six") / value("bank of five, low"))
+        show("the bank of six over the bank of five with a fine disk (what a filter for the 0.25 degree blur adds)",
+             value("bank of six") / value("bank of five, fine disk"))
+        show("the bank of six over the mark", value("bank of six") / mark(True))
+        show("the bank of five at low over the mark at low", value("bank of five, low") / mark(False))
+        show("the edge finder, fine, over the mark", value("M5 fine") / mark(True), only=("disk", "edge025", "edge1"))
+        show("the edge finder, low, over the mark at low", value("M5 low") / mark(False), only=("disk", "edge025", "edge1"))
+        for name in (f"M4 {shape} fine" for shape in r["sharp"]):
+            show(f"{name} over the mark (what the wrong shape costs)", value(name) / mark(True), only=("disk", "edge025", "edge1"))
+        show("how much of the oracle's answer the best pixel keeps, fine", [np.nan if x is None else x for x in r["best_pixel_keeps"]["fine"]], "%6.3f",
+             only=r["sharp"])
+        show("the same at low", [np.nan if x is None else x for x in r["best_pixel_keeps"]["low"]], "%6.3f")
     stage3 = ROOT / "docs" / "data" / "stage3" / "run1" / "result.json"
     if stage3.exists():
         s3 = json.loads(stage3.read_text())["table"]
         was = lambda name: np.array([row["not hidden"]["floors"] if row["not hidden"]["floors"] is not None else np.inf for row in s3[name]])
         with np.errstate(invalid="ignore", divide="ignore"):
-            show("the control: the oracle at low again over stage 3's registered oracle, in floors", value("oracle low", "floors") / was("oracle"))
-            show("the control: the mark at low again over stage 3's", mark("low", "floors") / np.array([was(f"M4 {shape}")[k] for k, (shape, _) in enumerate(kinds)]))
-            show("the control: the bank of five at low again over stage 3's bank", value("bank of five, low", "floors") / was("the bank"))
-            show("the control: the edge finder at low again over stage 3's", value("M5 low", "floors") / was("M5 edge finder"))
+            show("the control: the oracle at low over stage 3's registered oracle, both in floors", value("oracle low") / f_low / was("oracle"))
+            show("the control: the mark at low over stage 3's", mark(False) / f_low / np.array([was(f"M4 {shape}")[k] for k, (shape, _) in enumerate(kinds)]))
+            show("the control: the bank of five at low over stage 3's bank", value("bank of five, low") / f_low / was("the bank"))
+            show("the control: the edge finder at low over stage 3's", value("M5 low") / f_low / was("M5 edge finder"))
     print("\nthresholds shared out by radius (each radius's own 1-in-20 level times 'raised by'):")
     print("  %-22s raised by  " % "" + " ".join("%5d" % x for x in radii))
     for name in r["methods"]:
@@ -765,7 +795,7 @@ def report(tag="look1"):
     for name in [*r["banks"], *r["methods"]]:
         bad = [(row["shape"], row["radius"], 100 * (1 - row["ever_found"])) for row in T[name] if row.get("ever_found") is not None and row["ever_found"] < 0.995]
         if bad:
-            print("  %-22s %2d kinds: " % (name, len(bad)) + ", ".join("%s %d %.0f%%" % x for x in bad[:8]) + (" ..." if len(bad) > 8 else ""))
+            print("  %-24s %2d kinds: " % (name, len(bad)) + ", ".join("%s %d %.0f%%" % x for x in bad[:8]) + (" ..." if len(bad) > 8 else ""))
     print("\nplaces not hidden:", {s: [row["not hidden"]["places"] for row in T["oracle low"] if row["shape"] == s] for s in ("disk", "ramp", "bump")})
 
 
