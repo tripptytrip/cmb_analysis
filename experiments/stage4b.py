@@ -44,8 +44,10 @@ SIMS = Path(os.environ.get("CMB_SIMS", "/media/michael/expansion/cmb-collisions-
 FINE = "w512s"                                       # the bank's map: the finer map, not cut (D10)
 SIM_BYTES = 603_987_840                              # every simulated sky's file: two header blocks and the table
 KINDS = ("cmb", "noise")                             # texture and noise, in the files' own words
-LOOK1 = ROOT / "docs" / "data" / "stage4" / "look1"  # the calibration's source: stage 4a's look
-LOOK1_ARRAYS = ROOT / "data" / "derived" / "working" / "pod" / "s4-look"
+# Where a calibration comes from: stage 4a's look (for 4b's look) or stage 4a's registered run (for 4b's run): its
+# result, and the arrays of its highest scores (B.npz) and strengths-to-find (C.npz) kept on the local disk.
+CALIBRATIONS = {"look1": (ROOT / "docs" / "data" / "stage4" / "look1", ROOT / "data" / "derived" / "working" / "pod" / "s4-look"),
+                "run1": (ROOT / "docs" / "data" / "stage4" / "run1", ROOT / "data" / "derived" / "working" / "pod" / "s4-run")}
 
 BANK = "bank of six"
 BANK_OF = stage4.BANKS[BANK]
@@ -54,12 +56,15 @@ KINDS_ALL = [*harness.PAIRS, *harness.THEORY_PAIRS]  # the six shapes' 66 kinds,
 SIZES = {
     "smoke": {"A": (1, 20), "B": (1_001, 1_040), "C": (2_001, 2_010), "places_seed": 21, "places": 4, "planck": (0, 3),
               "routes": (3_201, 3_203), "long_places": 1, "long_kinds": [("disk", 10), ("bump", 30)], "table": (4_001, 4_040),
-              "stand_ins": 3, "noise_only": (4_001, 4_010), "arrival": (0, 1), "reuse": False, "out": "smoke"},
+              "stand_ins": 3, "stand_in_seeds": {"short way": 6_001, "5% stronger": 6_101, "no pixel factor": 6_201},
+              "noise_only": (4_001, 4_010), "arrival": (0, 1), "calibration": "look1", "reuse": False, "check_c": False,
+              "checks": 2, "checks_seed": 22, "real": False, "out": "smoke"},
     "look": {"A": (1, 400), "B": (1_001, 2_000), "C": (2_001, 2_300), "places_seed": 21, "places": 60, "planck": (0, 59),
              "routes": (3_201, 3_300), "long_places": 10, "long_kinds": None, "table": (4_001, 6_000),
-             "stand_ins": 100, "noise_only": (4_001, 4_200), "arrival": (0, 9), "reuse": True, "out": "look1"},
+             "stand_ins": 100, "stand_in_seeds": {"short way": 6_001, "5% stronger": 6_101, "no pixel factor": 6_201},
+             "noise_only": (4_001, 4_200), "arrival": (0, 9), "calibration": "look1", "reuse": True, "check_c": True,
+             "checks": 0, "checks_seed": 22, "real": False, "out": "look1"},
 }
-STAND_IN_SEEDS = {"short way": 6_001, "5% stronger": 6_101, "no pixel factor": 6_201}
 BLOCK, PLACES_IN_A_BLOCK, PATTERNS_AT_A_TIME, LONG_IN_A_BLOCK = 50, 2, 2000, 2
 LIKENESS_BANDS = ((250, 399), (400, 599), (600, 799), (800, 1023))
 LIKENESS_NAMES = [f"band {a}-{b}" for a, b in LIKENESS_BANDS] + ["spread", "skewness", "kurtosis", "edge"]
@@ -375,8 +380,8 @@ def block_measure(items):
 
 def block_stats(items):
     """Likeness statistics only, for a block of skies given as (kind, number); for noise skies, the spread of the
-    pixels whose share is 0.9 or more."""
-    keep = inputs.mask(FINE)["share"] >= working.KEEP_SHARE
+    pixels deep inside the mask (share 0.99 or more), where how the mask gets in no longer matters."""
+    keep = inputs.mask(FINE)["share"] >= working.EDGE_SHARE
     out = []
     for kind, ident in items:
         m = source(kind, ident)
@@ -524,23 +529,25 @@ def cmd_look(tag):
              sigma={name: np.where(W["searched"][name], a[f"sig {name}"].astype(np.float64), 1.0) for name in names})
     del a
 
-    # ---- B: the thresholds; stage 4a's look's highest scores used again if a few skies give the same bits
+    # ---- B: the thresholds; the calibration's highest scores used again if a few skies give the same bits
+    calib_dir, calib_arrays = CALIBRATIONS[cfg["calibration"]]
+
     def phase_b():
         seeds = span(cfg["B"])
-        if cfg["reuse"] and (LOOK1_ARRAYS / "B.npz").exists():
-            look1 = json.loads((LOOK1 / "result.json").read_text())
-            with np.load(LOOK1_ARRAYS / "B.npz") as z:
+        if cfg["reuse"] and (calib_arrays / "B.npz").exists():
+            calib = json.loads((calib_dir / "result.json").read_text())
+            with np.load(calib_arrays / "B.npz") as z:
                 old = z["tops"]
-            W["tops_of"] = look1["methods"]
+            W["tops_of"] = calib["methods"]
             again = np.concatenate(list(in_blocks(block_tops, seeds[:2], BLOCK, 1)))
             if np.array_equal(again, old[:2]):
-                say("B: two of stage 4a's look's skies worked out again give the same bits; its highest scores are used")
+                say(f"B: two of the calibration's ({cfg['calibration']}) skies worked out again give the same bits; its highest scores are used")
                 W["tops_of"] = list(THEORY_MARKS)
                 theory = np.concatenate(list(in_blocks(block_tops, seeds, BLOCK, workers)))
-                tops = np.stack([old[:, look1["methods"].index(name)] if name in look1["methods"] else theory[:, THEORY_MARKS.index(name)]
+                tops = np.stack([old[:, calib["methods"].index(name)] if name in calib["methods"] else theory[:, THEORY_MARKS.index(name)]
                                  for name in names], axis=1)
                 return {"tops": tops, "reused": np.array(1)}
-            say("B: stage 4a's look's skies did NOT come out the same here; all worked out again")
+            say(f"B: the calibration's ({cfg['calibration']}) skies did NOT come out the same here; all worked out again")
         W["tops_of"] = names
         return {"tops": np.concatenate(list(in_blocks(block_tops, seeds, BLOCK, workers))), "reused": np.array(0)}
 
@@ -555,9 +562,10 @@ def cmd_look(tag):
     level_bank = {m: thresholds[i] for i, m in enumerate(BANK_OF)}
     same_thresholds = None
     if int(b["reused"]):
-        old = json.loads((LOOK1 / "result.json").read_text())["threshold"]["bank"][BANK]
+        old = json.loads((calib_dir / "result.json").read_text())["threshold"]["bank"][BANK]
         same_thresholds = all(np.array_equal(level_bank[m], np.array(old[m], dtype=np.float64)) for m in BANK_OF)
-    say("raised by:", "  ".join(f"{k} {v:.3f}" for k, v in raised.items()), "| the bank's thresholds as stage 4a's look's:", same_thresholds)
+    say("raised by:", "  ".join(f"{k} {v:.3f}" for k, v in raised.items()), f"| the bank's thresholds as the calibration's ({cfg['calibration']}):",
+        same_thresholds)
 
     # ---- the patterns: all 88 kinds at the places
     def phase_patterns():
@@ -629,10 +637,10 @@ def cmd_look(tag):
     sets = {"ours": c, "planck": planck, "long": long, "short": short}
 
     reproduces = None
-    if cfg["reuse"] and (LOOK1_ARRAYS / "C.npz").exists():
-        look1 = json.loads((LOOK1 / "result.json").read_text())
+    if cfg["check_c"] and (calib_arrays / "C.npz").exists():
+        look1 = json.loads((calib_dir / "result.json").read_text())
         old_entries = [*look1["methods"], *look1["banks"], "oracle fine", "oracle low"]
-        with np.load(LOOK1_ARRAYS / "C.npz") as z:
+        with np.load(calib_arrays / "C.npz") as z:
             old = z["need"][old_entries.index(BANK), :2]
         mine = c["need"][entries.index(BANK), :2].reshape(2, P, K)[:, :, :len(harness.PAIRS)].reshape(2, -1)
         reproduces = bool(np.array_equal(mine, old))
@@ -652,10 +660,46 @@ def cmd_look(tag):
 
     lp = saved("long_patterns", phase_long)
 
+    # ---- checks by planting for real: is the short cut right for Planck's skies and ours?
+    def found_by_bank(alm, j, k, the_sign):
+        for m in BANK_OF:
+            method = M[m]
+            which, pix = harness.match_cells(method.nside, vec[j], size_of[k], method.sizes)
+            for size in np.unique(which):
+                here = pix[which == size]
+                here = here[W["searched"][m][size, here]]
+                if np.any(the_sign * method.one(alm[stage4.tag_of(m)], size)[here] / W["sigma"][m][size, here] >= level_bank[m][size]):
+                    return True
+        return False
+
+    def phase_checks():
+        gen = rng.stream(cfg["checks_seed"], "checks")
+        rows = []
+        for number, (kind, arrays, idents) in enumerate((("planck", planck, span(cfg["planck"])), ("ours", c, span(cfg["C"])))):
+            need_bank = arrays["need"][entries.index(BANK)]                       # (skies, patterns)
+            ok = np.flatnonzero((need_bank > 0) & np.isfinite(need_bank))
+            for flat in np.sort(gen.choice(ok, size=cfg["checks"], replace=False)):
+                e, pattern = np.unravel_index(flat, need_bank.shape)
+                j, k = divmod(int(pattern), K)
+                shape, radius = KINDS_ALL[k]
+                sky = source(kind, idents[e])
+                drawn = harness.pattern_map(shape, radius, vec[j], FINE, False)
+                found = [found_by_bank(waves_of(sky + sign[j] * factor * float(need_bank[e, pattern]) * drawn), j, k, sign[j])
+                         for factor in stage4.CHECK_AT]
+                rows.append([number, int(e), j, k, float(need_bank[e, pattern]), int(found[0]), int(found[1])])
+            say(f"checks: {kind} done")
+        return {"rows": np.array(rows)}
+
+    checks = saved("checks", phase_checks)["rows"] if cfg["checks"] else np.zeros((0, 7))
+    checks_summary = {kind: {"pairs": int(np.sum(checks[:, 0] == number)),
+                             "not_found_just_under": int(np.sum((checks[:, 0] == number) & (checks[:, 5] == 0))),
+                             "found_just_over": int(np.sum((checks[:, 0] == number) & (checks[:, 6] == 1)))}
+                      for number, kind in enumerate(("planck", "ours"))}
+
     # ---- the likeness check, rehearsed
     def phase_likeness():
         groups = {"table": [("ours", s) for s in span(cfg["table"])]}
-        for kind, first in STAND_IN_SEEDS.items():
+        for kind, first in cfg["stand_in_seeds"].items():
             groups[kind] = [(kind, s) for s in range(first, first + cfg["stand_ins"])]
         groups["noise ours"] = [("noise ours", s) for s in span(cfg["noise_only"])]
         groups["noise planck"] = [("noise planck", i) for i in span(cfg["planck"])]
@@ -666,6 +710,20 @@ def cmd_look(tag):
         return arrays
 
     lk = saved("likeness", phase_likeness)
+
+    # ---- the real sky's statistics (the registered run only): its finer map and its half-mission half-difference
+    def phase_real():
+        assert tag == "run", "the real sky is read by the registered run only"
+        sky = harness.reduce_full(stage0.column(RAW / stage0.SMICA, "I_STOKES") * 1e6, keep_full, FINE)
+        keep_hm = keep_full & (stage0.column(RAW / stage0.MISSING, "TMASK") > 0.5)
+        half = (stage0.column(RAW / stage0.HALVES[0], "I_STOKES") - stage0.column(RAW / stage0.HALVES[1], "I_STOKES")) * 0.5e6
+        noise = harness.reduce_full(half, keep_hm, FINE)
+        lmax = working.lmax_of(working.pair(FINE)[0])
+        share_hm = working.rebuild(working.waves(keep_hm.astype(np.float64), lmax), lmax, working.full_to_factor(FINE, inputs.blur()),
+                                   working.pair(FINE)[0])
+        return {"stats": likeness_stats(sky, waves_of(sky)["fine"]), "noise": np.array(float(noise[share_hm >= working.EDGE_SHARE].std()))}
+
+    real = saved("real", phase_real) if cfg["real"] else None
 
     # ---- the numbers
     not_hidden = answer["low"] >= stage4.NOT_HIDDEN
@@ -752,7 +810,7 @@ def cmd_look(tag):
         return {"outside": int(np.sum((least < outside_at) & (least > 0))), "beyond all": int(np.sum(least == 0)),
                 "passes": bool(np.sum(least == 0) == 0 and np.sum(least < outside_at) <= 1)}
 
-    stand_ins = {label: lk[label] for label in STAND_IN_SEEDS}
+    stand_ins = {label: lk[label] for label in cfg["stand_in_seeds"]}
     stand_ins.update({"planck": planck["stats"], "long way": long["stats"], "short way (the paired seeds)": short["stats"]})
     rehearsal = {label: {"skies": int(len(rows)), "pass": int(sum(judge(r)["passes"] for r in rows)),
                          "how often each statistic is outside or beyond": [int(sum(1 for r in rows if min((table[:, i] < r[i]).sum(), (table[:, i] > r[i]).sum()) < outside_at))
@@ -760,6 +818,13 @@ def cmd_look(tag):
                          "median against the table's median": (np.median(rows, axis=0) / np.median(table, axis=0)).tolist()}
                  for label, rows in stand_ins.items()}
     noise_ratio = float(np.mean(lk["noise planck"]) / np.mean(lk["noise ours"]))
+    real_sky = None
+    if real is not None:
+        verdict = judge(real["stats"])
+        below, above = (table < real["stats"]).sum(axis=0), (table > real["stats"]).sum(axis=0)
+        real_sky = {"statistics": [{"name": n, "real": float(v), "below": int(b), "above": int(a), "table_median": float(m)}
+                                   for n, v, b, a, m in zip(LIKENESS_NAMES, real["stats"], below, above, np.median(table, axis=0))],
+                    **verdict, "noise, real over ours": float(real["noise"]) / float(np.mean(lk["noise ours"]))}
 
     timing["whole"] = round(time.time() - started, 1)
     result = {"registered": False, "what": "the first look of stage 4b, on building seeds and Planck's realizations "
@@ -776,7 +841,8 @@ def cmd_look(tag):
               "half_found_uK": hf, "marks": {kind: v.tolist() for kind, v in mark.items()}, "ratios": ratios, "theory": theory,
               "false_alarms": alarms, "highest_over_the_calibration": highest, "paired": paired, "spreads": spreads,
               "long_patterns": long_patterns, "likeness": {"names": LIKENESS_NAMES, "table": int(len(table)), "outside_if_fewer_than": outside_at,
-                                                            "rehearsal": rehearsal, "noise, planck over ours": noise_ratio},
+                                                            "rehearsal": rehearsal, "noise, planck over ours": noise_ratio, "the real sky": real_sky},
+              "checks": checks_summary,
               "places_not_hidden": not_hidden.sum(axis=0).tolist(), "floors_uK": {t: f1[t].tolist() for t in S}, "seconds": timing}
     (out / "result.json").write_text(json.dumps(for_json(result), indent=1) + "\n")
     np.savez_compressed(out / "places.npz", vec=vec, sign=sign, **{f"answer {t}": answer[t] for t in S}, long_items=lp["items"], long_values=lp["values"],
@@ -786,7 +852,7 @@ def cmd_look(tag):
     manifest.write(out / "manifest.json", settings={"settings": {t: setting._asdict() for t, setting in S.items()},
                                                     "sizes": {k: v for k, v in cfg.items() if k != "out"}, "block": BLOCK, "workers": workers},
                    seeds={k: cfg[k] for k in ("A", "B", "C", "routes", "table", "noise_only")} | {"places": cfg["places_seed"], "planck": cfg["planck"],
-                                                                                             "stand_ins": STAND_IN_SEEDS},
+                                                                                             "stand_ins": cfg["stand_in_seeds"]},
                    started=started, state=state, extra={"registered": False})
     say(f"the {tag} (it claims nothing) is done in {timing['whole'] / 60:.0f} minutes")
 
@@ -866,6 +932,14 @@ def report(tag="look1"):
     for label, v in lk["rehearsal"].items():
         print("  %-30s median over the table's: " % label + " ".join("%.4f" % x for x in v["median against the table's median"]))
     print("  the noise, Planck's over ours: %.4f" % lk["noise, planck over ours"])
+    if lk.get("the real sky"):
+        real = lk["the real sky"]
+        print("\nTHE REAL SKY against %d of our skies: passes %s (outside %d, beyond all %d); the noise, real over ours %.4f" % (
+            lk["table"], real["passes"], real["outside"], real["beyond all"], real["noise, real over ours"]))
+        for row in real["statistics"]:
+            print("  %-12s real %.6g   our median %.6g   below %5d   above %5d" % (row["name"], row["real"], row["table_median"], row["below"], row["above"]))
+    if r.get("checks"):
+        print("\nchecks by planting for real:", json.dumps(r["checks"]))
 
 
 if __name__ == "__main__":
