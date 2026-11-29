@@ -1354,3 +1354,13 @@ Stage 4a ends here, for his go or stop.
 and the ratios against the run's own uncertainty), `docs/seeds.md` (70,001 to 73,502 spent), `README.md`. The
 strength-to-find of every pair is on the local disk (`data/derived/working/pod/s4-run/C.npz`, 0.3 GB).
 
+**The owner's answer, 2026-11-29:** "4a stands, Merge, go on 4b". So:
+
+1. **Stage 4a stands.**
+2. `stage4` is merged into `main`.
+3. **Stage 4b goes ahead as recommended above:** realistic skies at this setting, not full resolution. That
+   includes the two parts that needed his word: fetching 300 of Planck's simulated skies (600 files, about 362 GB),
+   and a likeness check of our finer skies against the real sky on the finer map. Any pod is still asked for first.
+
+He did not answer point 4 (stage 5); it stays open and does not hold up 4b.
+

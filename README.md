@@ -36,7 +36,9 @@ search for what the theory does not predict. A first look (D9, which claims noth
 uncut can be read to multipole 1024, and that a bank with two filters reading that far finds sharp disks at a
 little over half the strength, at no cost to the other shapes. The registered test of that has passed (D10): all
 seven predictions hold on fresh seeds. The bank goes forward as six filters on one finer map, two of them reading
-to multipole 1024. Stage 4a is on branch `stage4`, awaiting the owner's go or stop.
+to multipole 1024. The owner accepted it and gave the go for stage 4b: realistic skies at this setting (Planck's
+own simulated skies, skies masked at full resolution, and a likeness check of our finer skies against the real
+sky), in hand on branch `stage4b`.
 
 ## Setting up
 
