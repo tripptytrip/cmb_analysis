@@ -406,12 +406,12 @@ def block_long(items):
 
 # ---------------------------------------------------------------- the look
 
-def clean(value):
+def for_json(value):
     """A result made fit for JSON: numbers that are not finite become null."""
     if isinstance(value, dict):
-        return {k: clean(v) for k, v in value.items()}
+        return {k: for_json(v) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
-        return [clean(v) for v in value]
+        return [for_json(v) for v in value]
     if isinstance(value, float) and not np.isfinite(value):
         return None
     return value
@@ -763,7 +763,7 @@ def cmd_look(tag):
               "long_patterns": long_patterns, "likeness": {"names": LIKENESS_NAMES, "table": int(len(table)), "outside_if_fewer_than": outside_at,
                                                             "rehearsal": rehearsal, "noise, planck over ours": noise_ratio},
               "places_not_hidden": not_hidden.sum(axis=0).tolist(), "floors_uK": {t: f1[t].tolist() for t in S}, "seconds": timing}
-    (out / "result.json").write_text(json.dumps(clean(result), indent=1) + "\n")
+    (out / "result.json").write_text(json.dumps(for_json(result), indent=1) + "\n")
     np.savez_compressed(out / "places.npz", vec=vec, sign=sign, **{f"answer {t}": answer[t] for t in S}, long_items=lp["items"], long_values=lp["values"],
                         **{f"reach {kind}": arrays["reach"] for kind, arrays in sets.items()},
                         **{f"tops {kind}": arrays["tops"].astype(np.float32) for kind, arrays in sets.items()},
