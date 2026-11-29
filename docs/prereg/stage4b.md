@@ -149,3 +149,12 @@ the owner with it.
 checks by planting, the likeness table's and stand-ins' verdicts, the real sky's statistics (not its map), a
 manifest, and the predictions judged (`predictions.json`, by `python -m experiments.stage4b judge run1`, from the
 result alone). The strengths-to-find stay on the local disk.
+
+## Before the run (2026-11-29): where the small test is made
+
+§4 says the run's new parts were proved on a small test with one of Planck's skies standing in for the real one.
+That test was started on this machine and could not get a core for over half an hour (other sessions' jobs held it,
+and the governor kept it paused). So it is made on the run's own pod, by the same job, immediately before the run
+(`cloud/s4b_run_job.sh`): the run starts only if the small test passes, and the small test's log comes back with the
+run's. Nothing else changes.
+
