@@ -1381,7 +1381,7 @@ nothing, and what it finds chooses what the registered run of 4b registers.
 - **Built:** the theory's two shapes, kept apart from the six (`ramp1`, the ramp through a 1° blur; `ramp2`, the
   ramp squared); skies and patterns made at full resolution and brought down the long way; the noise measured to
   multipole 4096; the look itself (`experiments/stage4b.py`); a tool that measures its own uncertainty
-  (`experiments/stage4b_bars.py`). 113 tests.
+  (`experiments/stage4b_bars.py`). 105 tests.
 - **On a pod, not here.** The look began on this machine and could not get a core: other sessions' jobs were
   running, and the processor reached 97 °C within seconds whenever it started (its first phase took 18 minutes
   instead of 4). The owner agreed to a pod (about $1.10, at most $2.20). The 16-core pod asked for was out of stock
