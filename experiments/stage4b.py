@@ -155,11 +155,23 @@ def cmd_reduce(sims, first, last, wait_hours=6.0):
             tmp = out.with_suffix(".part.npy")
             np.save(tmp, m)
             tmp.rename(out)
+            if i >= int(os.environ.get("CMB_DELETE_RAW_FROM", "1000000")):     # on a pod only: keep its disk small
+                path.unlink()
             with log.open("a") as f:
                 f.write(f"{path.name}\t{out.name}\t{m.std():.4f}\t{time.time() - t:.1f}\t{commit['commit'][:10]}{'+' if commit['dirty'] else ''}\n")
         if (i + 1) % 10 == 0:
             say(f"reduced up to realization {i}")
     say("reduce: done")
+
+
+def wait_for(paths, hours=6.0, size=None):
+    """Wait until every file is there (with the given size, if one is given), as files still arriving will be."""
+    waited = 0.0
+    while not all(p.exists() and (size is None or p.stat().st_size == size) for p in paths):
+        if waited > hours * 3600:
+            raise TimeoutError(f"still missing after {hours} h: " + ", ".join(p.name for p in paths if not p.exists())[:500])
+        time.sleep(20)
+        waited += 20
 
 
 def planck_sky(i, kinds=KINDS):
@@ -478,6 +490,7 @@ def cmd_look(tag):
         weight = 2.0 * np.arange(lmax + 1) + 1.0
         band = lambda cl, ref: [float(np.sum(weight[a:b] * cl[a:b]) / np.sum(weight[a:b] * ref[a:b])) for a, b in ARRIVAL_BANDS]
         rows = []
+        wait_for([SIMS / sim_name(kind, i) for i in span(cfg["arrival"]) for kind in KINDS], size=SIM_BYTES)
         for i in span(cfg["arrival"]):
             texture, noise = read_sim(SIMS / sim_name("cmb", i)), read_sim(SIMS / sim_name("noise", i))
             cl_t = hp.alm2cl(working.waves(texture, lmax))
@@ -609,6 +622,7 @@ def cmd_look(tag):
         return saved(label, make)
 
     c = phase_measure([("ours", s) for s in span(cfg["C"])], False, "C")
+    wait_for([reduced_path(kind, i) for i in span(cfg["planck"]) for kind in KINDS])
     planck = phase_measure([("planck", i) for i in span(cfg["planck"])], True, "planck")
     long = phase_measure([("long", s) for s in span(cfg["routes"])], True, "long")
     short = phase_measure([("ours", s) for s in span(cfg["routes"])], True, "short")
