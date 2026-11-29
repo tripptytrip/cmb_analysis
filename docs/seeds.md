@@ -28,3 +28,15 @@ seeds nobody has seen. This table is the record.
 | 73,501 – 73,502 | stage 4a: the places of the planted patterns, and which pairs are checked by planting for real | spent 2026-11-29 |
 
 Registered ranges are added above as each preregistration claims them.
+
+## Planck's simulated skies
+
+Planck's 2018 end-to-end simulations for SMICA (`dx12_v3_smica_cmb_mc_NNNNN_raw.fits` and
+`dx12_v3_smica_noise_mc_NNNNN_raw.fits`) are numbered realizations, and are kept in the same way: one that has been
+looked at is spent for registered use. A simulated sky is texture realization i plus noise realization i.
+
+| realizations | used for | state |
+|---|---|---|
+| 0 – 59 | stage 4b's first look (`docs/prereg/stage4b-look.md`) | claimed 2026-11-29 |
+| 60 – 299 | kept for stage 4b's registered run | not looked at |
+| 300 – 999 (texture only) | not fetched | open |
