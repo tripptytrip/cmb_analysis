@@ -158,3 +158,23 @@ and the governor kept it paused). So it is made on the run's own pod, by the sam
 (`cloud/s4b_run_job.sh`): the run starts only if the small test passes, and the small test's log comes back with the
 run's. Nothing else changes.
 
+## The first start of the run (2026-11-29): stopped without a result
+
+The run was started at 18:31 UTC on an 8-core pod with 32 GB (the 16-core pod agreed was out of stock; the owner's
+fallback). The small test passed on it first. At about 20:52, while Planck's files were still arriving (the fetch
+took 4.8 hours, where the look's pod took under half an hour for a quarter of them) and being brought down beside
+the run, four of the run's processes were killed for lack of memory, and the pool they belonged to went on waiting
+for their lost work instead of stopping. I found it at 23:26 and stopped the pod at 23:28. It cost $2.00.
+
+**Nothing was produced:** no result, no strength-to-find read out, no statistic of the real sky. The log holds only
+progress lines and the calibration's checks (stage 4a's run's highest scores and thresholds came out bit for bit).
+
+**Mended, before the run is made again:**
+
+- a process that dies now stops the work at once, with an error (`cmb_analysis/blocks.py`, with a test);
+- each process holds its squared outputs once instead of twice;
+- the pod has 64 GB for seven processes, fetches Planck's files on two streams, and logs its memory once a minute.
+
+The run is made again from the start, on the same seeds and the same Planck realizations, none of them looked at,
+with the same bars. It is still made once: this start gave nothing to look at.
+

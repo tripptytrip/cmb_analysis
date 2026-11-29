@@ -349,10 +349,10 @@ def block_patterns(places):
     return answer, cells, gains
 
 
-def measure(alm, squares=False):
+def measure(alm, sums=None):
     """For one sky's waves: every entry's strength-to-find for every pattern; how far every method's and the bank's
-    highest score comes to its thresholds; every method's highest score at each radius; and, if asked, every
-    method's output squared (for the spreads)."""
+    highest score comes to its thresholds; and every method's highest score at each radius. If `sums` is given (a
+    dict), every method's output squared is added into it, in place (for the spreads)."""
     names, planted, signs, own, of_bank = W["names"], W["planted"], W["signs"], W["level_own"], W["level_bank"]
     where = {name: i for i, name in enumerate(W["entries"])}
     at = {name: i for i, name in enumerate(W["reaches"])}
@@ -360,15 +360,18 @@ def measure(alm, squares=False):
     need = np.empty((len(W["entries"]), patterns), dtype=np.float32)
     reach = np.zeros(len(W["reaches"]))
     tops = np.empty((len(names), len(shapes.RADII)))
-    squared = {}
     bank = np.full(patterns, np.inf)
     pieces = [(a, min(a + PATTERNS_AT_A_TIME, patterns)) for a in range(0, patterns, PATTERNS_AT_A_TIME)]
     with np.errstate(over="ignore"):
         for i, name in enumerate(names):
             raw = W["M"][name].maps(alm[stage4.tag_of(name)])
-            if squares:
-                squared[name] = raw ** 2
             z = np.where(W["searched"][name], raw / W["sigma"][name], 0.0)
+            if sums is not None:                       # squared in place, and held once: memory is what a pod runs out of
+                np.multiply(raw, raw, out=raw)
+                if name in sums:
+                    sums[name] += raw
+                else:
+                    sums[name] = raw
             del raw
             tops[i] = np.abs(z).max(axis=1)
             p = planted[name]
@@ -395,23 +398,22 @@ def measure(alm, squares=False):
             zo = W["oracle"][tag].scores(alm[tag]) / W["sig_o"][tag]
             need[where[f"oracle {tag}"]] = harness.strength_to_find(harness.TWO_SIDED_1_IN_20, W["sign"][:, None], zo,
                                                                   W["answer"][tag] / W["sig_o"][tag]).ravel()
-    return need, reach, tops, squared
+    return need, reach, tops
 
 
 def block_measure(items):
     """For a block of skies, each given as (kind, number): `measure` for each, their likeness statistics, and, if
     asked, the sums of their methods' squared output, left in a file."""
-    needs, reaches, tops, stats, sums = [], [], [], [], None
+    needs, reaches, tops, stats = [], [], [], []
+    sums = {} if W["squares"] else None
     for kind, ident in items:
         m = source(kind, ident)
         alm = waves_of(m)
-        need, reach, top, squared = measure(alm, W["squares"])
+        need, reach, top = measure(alm, sums)
         needs.append(need)
         reaches.append(reach)
         tops.append(top)
         stats.append(likeness_stats(m, alm["fine"]))
-        if W["squares"]:
-            sums = squared if sums is None else {name: sums[name] + squared[name] for name in sums}
     path = None
     if W["squares"]:
         path = W["spill"] / f"squares_{items[0][0].replace(' ', '_')}_{items[0][1]}.npz"

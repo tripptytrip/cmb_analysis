@@ -38,3 +38,17 @@ def test_the_block_size_is_part_of_the_answer_and_the_number_of_processes_is_not
     assert sevens.tobytes() == again.tobytes()
     _, tens, _ = joined(2, size=10)
     assert np.allclose(sevens, tens, rtol=1e-12, atol=1e-9)            # another block size adds in another order
+
+
+def dies(seeds):
+    """A block whose process is killed, as one killed for lack of memory would be."""
+    if 13 in seeds:
+        os.kill(os.getpid(), 9)
+    return list(seeds)
+
+
+def test_a_process_that_dies_stops_the_work_instead_of_leaving_it_waiting():
+    import concurrent.futures.process
+    import pytest
+    with pytest.raises(concurrent.futures.process.BrokenProcessPool):
+        list(blocks.in_blocks(dies, list(range(1, 31)), 5, 3))
