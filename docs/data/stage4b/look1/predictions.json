@@ -1,0 +1,95 @@
+{
+ "registered": false,
+ "of": "look1",
+ "bars": {
+  "P1": [
+   0.93,
+   1.06
+  ],
+  "P2": [
+   3,
+   21
+  ],
+  "P3": [
+   0.94,
+   1.06
+  ],
+  "P4": 1.14,
+  "P5_noise": [
+   0.85,
+   1.15
+  ],
+  "P5_wolf": 0.96,
+  "P5_teeth": 0.95,
+  "P6": [
+   5,
+   25
+  ]
+ },
+ "predictions": {
+  "P1": {
+   "held": true,
+   "kinds": 88,
+   "least": 0.9870036388663178,
+   "most": 1.0079333610441048,
+   "outside": []
+  },
+  "P2": {
+   "held": true,
+   "of": 60,
+   "reached": 5,
+   "band": [
+    3,
+    21
+   ]
+  },
+  "P3": {
+   "held": true,
+   "kinds": 88,
+   "least": 0.9991653981272755,
+   "most": 1.003491506520477,
+   "outside": []
+  },
+  "P4": {
+   "held": true,
+   "kinds": 22,
+   "least": 0.9790340725015142,
+   "most": 1.0756771195475185,
+   "outside": []
+  },
+  "P5": {
+   "held": null,
+   "a": {
+    "held": null
+   },
+   "b": {
+    "held": false,
+    "pass": 0,
+    "of": 100
+   },
+   "c": {
+    "held": false,
+    "fail": {}
+   }
+  },
+  "P6": {
+   "held": true,
+   "of": 300,
+   "reached": 14,
+   "band": [
+    5,
+    25
+   ]
+  },
+  "P7": {
+   "held": null
+  }
+ },
+ "what goes forward": {
+  "our skies calibrate the bank for realistic skies": true,
+  "the short way can stand for the bank": true,
+  "no filter is added for the theory's shapes": true,
+  "the real sky is like our skies at the finer map": null,
+  "the harness's own checks hold": null
+ }
+}

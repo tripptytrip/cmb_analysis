@@ -155,3 +155,21 @@ its cost first.
 - A proposal for the registered run of 4b: the predictions, their bars by rule, and the sizes, on Planck's
   realizations 60 to 299, fresh seeds, and the real sky's statistics once. Before it, the look's own uncertainty is
   measured, as stage 3 learned to (D7).
+
+## After the look (2026-11-29)
+
+The look was run as written, on a pod (the owner agreed; this machine could not give it a core), at 9dabcb2, in 160
+minutes, for $1.01 (`docs/data/stage4b/look1/`). What it found is in `docs/decisions.md` D11. In a line: Planck's
+skies behave like ours for the bank (0.987 to 1.008), how the mask gets in changes nothing the bank finds (0.999 to
+1.003) but takes 2% and 6% off the two top bands of the likeness check, so the registered check is made with skies
+brought down the long way; the bank needs at most 8% more than the theory's two shapes' own filters.
+
+Two changes from §5 that the look itself made, before any number was seen: the noise skies are compared over the
+pixels deep inside the mask in the registered run (the look compared them over all the pixels the mask keeps), so
+that the real half-difference, under the half-mission mask, and our noise skies, under the common mask, are
+compared over like pixels; and the pod job kept the files of the first ten realizations for the arrival checks.
+
+The look's own uncertainty was measured before anything was registered on it (`experiments/stage4b_bars.py`,
+`docs/data/stage4b/look1/bars.json`), and the judging of the registered run was tried on the look's result
+(`docs/data/stage4b/look1/predictions.json`, which claims nothing: the bars were set from this same result).
+

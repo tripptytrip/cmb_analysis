@@ -4,6 +4,9 @@
     python -W error::RuntimeWarning -m experiments.stage4b reduce SIMS_DIR FIRST LAST  Planck's simulated skies, brought to the finer map
     python -W error::RuntimeWarning -m experiments.stage4b smoke                       a few minutes of the look, to prove the plumbing
     python -W error::RuntimeWarning -m experiments.stage4b look                        the first look (it claims nothing)
+    python -W error::RuntimeWarning -m experiments.stage4b smoke-run                   the registered run's new parts in small (a Planck sky stands in for the real one)
+    python -W error::RuntimeWarning -m experiments.stage4b run                         the registered run (docs/prereg/stage4b.md)
+    python -W error::RuntimeWarning -m experiments.stage4b judge [run1]                its predictions, judged from its result
     python -W error::RuntimeWarning -m experiments.stage4b report [look1]
 
 `inputs` reads the two half-mission maps (their difference only, which holds the noise and not the sky) and the masks,
@@ -59,16 +62,32 @@ SIZES = {
               "stand_ins": 3, "stand_in_seeds": {"short way": 6_001, "5% stronger": 6_101, "no pixel factor": 6_201},
               "noise_only": (4_001, 4_010), "arrival": (0, 1), "calibration": "look1", "reuse": False, "check_c": False,
               "checks": 2, "checks_seed": 22, "real": False, "out": "smoke"},
+    # the registered run's new parts in small: long-way table and stand-ins, checks, and a stand-in for the real sky
+    "smoke-run": {"A": (1, 20), "B": (1_001, 1_040), "C": (2_001, 2_010), "places_seed": 21, "places": 3, "planck": (0, 3),
+                  "routes": (3_201, 3_202), "long_places": 0, "long_kinds": None, "table": (4_001, 4_030), "table_kind": "long",
+                  "stand_ins": 2, "stand_in_seeds": {"long way": 6_001, "long 5% stronger": 6_101, "long no pixel factor": 6_201},
+                  "noise_only": (4_001, 4_010), "arrival": (0, 1), "calibration": "look1", "reuse": False, "check_c": False,
+                  "checks": 2, "checks_seed": 22, "real": {"stand_in": 1}, "out": "smoke-run"},
     "look": {"A": (1, 400), "B": (1_001, 2_000), "C": (2_001, 2_300), "places_seed": 21, "places": 60, "planck": (0, 59),
              "routes": (3_201, 3_300), "long_places": 10, "long_kinds": None, "table": (4_001, 6_000),
              "stand_ins": 100, "stand_in_seeds": {"short way": 6_001, "5% stronger": 6_101, "no pixel factor": 6_201},
              "noise_only": (4_001, 4_200), "arrival": (0, 9), "calibration": "look1", "reuse": True, "check_c": True,
              "checks": 0, "checks_seed": 22, "real": False, "out": "look1"},
+    # The registered run (docs/prereg/stage4b.md): stage 4a's registered calibration, and everything else fresh.
+    "run": {"A": (70_001, 71_000), "B": (71_001, 73_000), "C": (74_001, 74_300), "places_seed": 74_301, "places": 100,
+            "planck": (60, 299), "routes": (74_401, 74_600), "long_places": 0, "long_kinds": None, "table": (75_001, 77_000),
+            "table_kind": "long", "stand_ins": 300,
+            "stand_in_seeds": {"long way": 77_001, "long 5% stronger": 77_301, "long no pixel factor": 77_601},
+            "noise_only": (77_901, 78_100), "arrival": (60, 69), "calibration": "run1", "reuse": True, "check_c": False,
+            "checks": 100, "checks_seed": 74_302, "real": True, "out": "run1"},
 }
 BLOCK, PLACES_IN_A_BLOCK, PATTERNS_AT_A_TIME, LONG_IN_A_BLOCK = 50, 2, 2000, 2
 LIKENESS_BANDS = ((250, 399), (400, 599), (600, 799), (800, 1023))
 LIKENESS_NAMES = [f"band {a}-{b}" for a, b in LIKENESS_BANDS] + ["spread", "skewness", "kurtosis", "edge"]
 ARRIVAL_BANDS = ((2, 30), (30, 100), (100, 300), (300, 600), (600, 900), (900, 1200), (1200, 1535))
+# The bars of the registered run (docs/prereg/stage4b.md, section 6).
+BARS = {"P1": (0.93, 1.06), "P2": (3, 21), "P3": (0.94, 1.06), "P4": 1.14, "P5_noise": (0.85, 1.15), "P5_wolf": 0.96,
+        "P5_teeth": 0.95, "P6": (5, 25)}
 
 W = {}                                               # what a worker process needs, set before the processes start
 
@@ -211,6 +230,26 @@ def stand_in(seed, kind):
     return harness.mask_like_a_sky(hp.alm2map(alm, nside, lmax=lmax), FINE)
 
 
+def long_stand_in(seed, kind):
+    """A stand-in made at full resolution and brought down the long way: one of our skies as it is, or made 5% too
+    strong, or brought down without the finer grid's pixel factor (a mistake one could make with the real sky)."""
+    keep_full = W["keep_full"]
+    if kind == "long way":
+        return long_way(seed)
+    if kind == "long 5% stronger":
+        lmax = skies.FULL_LMAX
+        texture = skies.draw_waves_by_multipole(rng.stream(seed, "sky by multipole"), inputs.model_strength(lmax) * 1.05)
+        noise = skies.draw_waves_by_multipole(rng.stream(seed, "noise by multipole"), inputs.noise_strength("full")[: lmax + 1])
+        full = hp.alm2map(hp.almxfl(texture, skies.full_window(lmax)) + noise, skies.FULL_NSIDE, lmax=lmax)
+        return harness.reduce_full(full, keep_full, FINE)
+    if kind == "long no pixel factor":
+        nside, fwhm = working.pair(FINE)
+        top = working.lmax_of(nside)
+        factor = hp.gauss_beam(np.radians(fwhm / 60.0), lmax=top) / skies.full_window(top)
+        return working.rebuild(working.waves(working.masked(skies.full_sky(seed), keep_full), top), top, factor, nside)
+    raise KeyError(kind)
+
+
 def noise_only(seed):
     nside, _ = working.pair(FINE)
     return harness.mask_like_a_sky(hp.alm2map(skies.fine_waves(seed, FINE, sky=False), nside, lmax=working.lmax_of(nside)), FINE)
@@ -245,6 +284,8 @@ def source(kind, ident):
         return np.load(reduced_path("noise", ident))
     if kind == "noise ours":
         return noise_only(ident)
+    if kind.startswith("long "):
+        return long_stand_in(ident, kind)
     return stand_in(ident, kind)
 
 
@@ -439,7 +480,12 @@ def cmd_look(tag):
     workers = int(os.environ.get("CMB_WORKERS", "1"))
     started = time.time()
     state = manifest.tree_state()
-    out = (LOCAL if tag == "smoke" else OUT) / cfg["out"]
+    out = (LOCAL if tag.startswith("smoke") else OUT) / cfg["out"]
+    if tag == "run":
+        if state["dirty"]:
+            sys.exit("the tree is not clean: commit first (docs/determinism.md, rule 5)")
+        if (out / "result.json").exists():
+            sys.exit(f"this run has been made already: its results are in {out}. A registered run is made once.")
     out.mkdir(parents=True, exist_ok=True)
     clean = state["dirty"] is False
     local = LOCAL / (f"{cfg['out']}_{state['commit'][:10]}" if clean else f"{cfg['out']}_uncommitted")
@@ -630,11 +676,8 @@ def cmd_look(tag):
         return saved(label, make)
 
     c = phase_measure([("ours", s) for s in span(cfg["C"])], False, "C")
-    wait_for([reduced_path(kind, i) for i in span(cfg["planck"]) for kind in KINDS])
-    planck = phase_measure([("planck", i) for i in span(cfg["planck"])], True, "planck")
     long = phase_measure([("long", s) for s in span(cfg["routes"])], True, "long")
     short = phase_measure([("ours", s) for s in span(cfg["routes"])], True, "short")
-    sets = {"ours": c, "planck": planck, "long": long, "short": short}
 
     reproduces = None
     if cfg["check_c"] and (calib_arrays / "C.npz").exists():
@@ -658,7 +701,46 @@ def cmd_look(tag):
                 say(f"long patterns: {done} of {len(items)}")
         return {"items": np.array(items), "values": np.concatenate(parts)}
 
-    lp = saved("long_patterns", phase_long)
+    lp = saved("long_patterns", phase_long) if cfg["long_places"] else {"items": np.zeros((0, 2), dtype=int), "values": np.zeros((0, 2, 2 + len(BANK_OF)))}
+
+    # ---- the likeness check, rehearsed
+    def phase_likeness():
+        groups = {"table": [(cfg.get("table_kind", "ours"), s) for s in span(cfg["table"])]}
+        for kind, first in cfg["stand_in_seeds"].items():
+            groups[kind] = [(kind, s) for s in range(first, first + cfg["stand_ins"])]
+        groups["noise ours"] = [("noise ours", s) for s in span(cfg["noise_only"])]
+        groups["noise planck"] = [("noise planck", i) for i in span(cfg["planck"])]
+        arrays = {}
+        for label, items in groups.items():
+            arrays[label] = np.concatenate(list(in_blocks(block_stats, items, BLOCK, workers)))
+            say(f"likeness: {label} done")
+        return arrays
+
+    lk = saved("likeness", phase_likeness)
+
+    # ---- the real sky's statistics (the registered run only): its finer map and its half-mission half-difference
+    def phase_real():
+        keep_hm = keep_full & (stage0.column(RAW / stage0.MISSING, "TMASK") > 0.5)
+        if cfg["real"] is True:
+            assert tag == "run", "the real sky is read by the registered run only"
+            sky = harness.reduce_full(stage0.column(RAW / stage0.SMICA, "I_STOKES") * 1e6, keep_full, FINE)
+            half = (stage0.column(RAW / stage0.HALVES[0], "I_STOKES") - stage0.column(RAW / stage0.HALVES[1], "I_STOKES")) * 0.5e6
+        else:                      # the plumbing proved on a stand-in: one of Planck's skies plays the real one, its noise the halves
+            i = cfg["real"]["stand_in"]
+            half = read_sim(SIMS / sim_name("noise", i))
+            sky = harness.reduce_full(read_sim(SIMS / sim_name("cmb", i)) + half, keep_full, FINE)
+        noise = harness.reduce_full(half, keep_hm, FINE)
+        lmax = working.lmax_of(working.pair(FINE)[0])
+        share_hm = working.rebuild(working.waves(keep_hm.astype(np.float64), lmax), lmax, working.full_to_factor(FINE, inputs.blur()),
+                                   working.pair(FINE)[0])
+        return {"stats": likeness_stats(sky, waves_of(sky)["fine"]), "noise": np.array(float(noise[share_hm >= working.EDGE_SHARE].std()))}
+
+    real = saved("real", phase_real) if cfg["real"] else None
+
+    # ---- Planck's skies: last, so that on a pod their fetching overlaps everything above
+    wait_for([reduced_path(kind, i) for i in span(cfg["planck"]) for kind in KINDS])
+    planck = phase_measure([("planck", i) for i in span(cfg["planck"])], True, "planck")
+    sets = {"ours": c, "planck": planck, "long": long, "short": short}
 
     # ---- checks by planting for real: is the short cut right for Planck's skies and ours?
     def found_by_bank(alm, j, k, the_sign):
@@ -696,34 +778,6 @@ def cmd_look(tag):
                              "found_just_over": int(np.sum((checks[:, 0] == number) & (checks[:, 6] == 1)))}
                       for number, kind in enumerate(("planck", "ours"))}
 
-    # ---- the likeness check, rehearsed
-    def phase_likeness():
-        groups = {"table": [("ours", s) for s in span(cfg["table"])]}
-        for kind, first in cfg["stand_in_seeds"].items():
-            groups[kind] = [(kind, s) for s in range(first, first + cfg["stand_ins"])]
-        groups["noise ours"] = [("noise ours", s) for s in span(cfg["noise_only"])]
-        groups["noise planck"] = [("noise planck", i) for i in span(cfg["planck"])]
-        arrays = {}
-        for label, items in groups.items():
-            arrays[label] = np.concatenate(list(in_blocks(block_stats, items, BLOCK, workers)))
-            say(f"likeness: {label} done")
-        return arrays
-
-    lk = saved("likeness", phase_likeness)
-
-    # ---- the real sky's statistics (the registered run only): its finer map and its half-mission half-difference
-    def phase_real():
-        assert tag == "run", "the real sky is read by the registered run only"
-        sky = harness.reduce_full(stage0.column(RAW / stage0.SMICA, "I_STOKES") * 1e6, keep_full, FINE)
-        keep_hm = keep_full & (stage0.column(RAW / stage0.MISSING, "TMASK") > 0.5)
-        half = (stage0.column(RAW / stage0.HALVES[0], "I_STOKES") - stage0.column(RAW / stage0.HALVES[1], "I_STOKES")) * 0.5e6
-        noise = harness.reduce_full(half, keep_hm, FINE)
-        lmax = working.lmax_of(working.pair(FINE)[0])
-        share_hm = working.rebuild(working.waves(keep_hm.astype(np.float64), lmax), lmax, working.full_to_factor(FINE, inputs.blur()),
-                                   working.pair(FINE)[0])
-        return {"stats": likeness_stats(sky, waves_of(sky)["fine"]), "noise": np.array(float(noise[share_hm >= working.EDGE_SHARE].std()))}
-
-    real = saved("real", phase_real) if cfg["real"] else None
 
     # ---- the numbers
     not_hidden = answer["low"] >= stage4.NOT_HIDDEN
@@ -811,7 +865,7 @@ def cmd_look(tag):
                 "passes": bool(np.sum(least == 0) == 0 and np.sum(least < outside_at) <= 1)}
 
     stand_ins = {label: lk[label] for label in cfg["stand_in_seeds"]}
-    stand_ins.update({"planck": planck["stats"], "long way": long["stats"], "short way (the paired seeds)": short["stats"]})
+    stand_ins.update({"planck": planck["stats"], "long way (the paired seeds)": long["stats"], "short way (the paired seeds)": short["stats"]})
     rehearsal = {label: {"skies": int(len(rows)), "pass": int(sum(judge(r)["passes"] for r in rows)),
                          "how often each statistic is outside or beyond": [int(sum(1 for r in rows if min((table[:, i] < r[i]).sum(), (table[:, i] > r[i]).sum()) < outside_at))
                                                                             for i in range(len(LIKENESS_NAMES))],
@@ -857,10 +911,63 @@ def cmd_look(tag):
     say(f"the {tag} (it claims nothing) is done in {timing['whole'] / 60:.0f} minutes")
 
 
+# ---------------------------------------------------------------- the registered run's predictions
+
+def judge(tag="run1"):
+    """The predictions of docs/prereg/stage4b.md, judged from a result alone."""
+    base = (LOCAL if tag.startswith("smoke") else OUT) / tag
+    r = json.loads((base / "result.json").read_text())
+    kinds = [tuple(k) for k in r["kinds"]]
+    six = np.array([shape in shapes.SHAPES for shape, _ in kinds])
+    theory = ~six
+    label = lambda mask: [f"{s} {rad}" for (s, rad), b in zip(kinds, mask) if b]
+
+    def within(values, low, high, where=None):
+        v = np.array([np.nan if x is None else x for x in values], dtype=float)
+        where = np.ones(v.size, dtype=bool) if where is None else where
+        bad = where & (~np.isfinite(v) | (v < low) | (v > high))
+        w = v[where & np.isfinite(v)]
+        return {"held": bool(not bad.any()), "kinds": int(where.sum()), "least": float(w.min()) if w.size else None,
+                "most": float(w.max()) if w.size else None, "outside": label(bad)}
+
+    ratios, alarms, lk = r["ratios"], r["false_alarms"], r["likeness"]
+    p1 = within(ratios["bank of six planck over ours"], *BARS["P1"])
+    p2 = {"held": BARS["P2"][0] <= alarms["planck"]["bank"] <= BARS["P2"][1], "of": alarms["planck"]["skies"], "reached": alarms["planck"]["bank"],
+          "band": list(BARS["P2"])}
+    p3 = within(ratios["bank of six long over short"], *BARS["P3"])
+    p4 = within(r["theory"]["bank over mark"], -np.inf, BARS["P4"], where=theory)
+    real = lk.get("the real sky")
+    rehearsal = lk["rehearsal"]
+    passed = lambda name: rehearsal[name]["pass"] / rehearsal[name]["skies"]
+    p5a = {"held": None if real is None else bool(real["passes"] and BARS["P5_noise"][0] <= real["noise, real over ours"] <= BARS["P5_noise"][1]),
+           **({} if real is None else {"passes": real["passes"], "outside": real["outside"], "beyond all": real["beyond all"],
+                                        "noise, real over ours": real["noise, real over ours"]})}
+    wolf = [name for name in rehearsal if name == "long way"]
+    p5b = {"held": bool(passed("long way") >= BARS["P5_wolf"]), "pass": rehearsal["long way"]["pass"], "of": rehearsal["long way"]["skies"]} if wolf else {"held": None}
+    teeth = {name: 1.0 - passed(name) for name in ("long 5% stronger", "long no pixel factor") if name in rehearsal}
+    p5c = {"held": bool(teeth and all(v >= BARS["P5_teeth"] for v in teeth.values())), "fail": teeth}
+    p6 = {"held": BARS["P6"][0] <= alarms["ours"]["bank"] <= BARS["P6"][1], "of": alarms["ours"]["skies"], "reached": alarms["ours"]["bank"],
+          "band": list(BARS["P6"])}
+    checks = {k: v for k, v in r.get("checks", {}).items() if v["pairs"] > 0}
+    p7 = {"held": (all(v["not_found_just_under"] == v["pairs"] and v["found_just_over"] == v["pairs"] for v in checks.values())
+                   if checks else None), **checks}
+    held = lambda *parts: None if any(x["held"] is None for x in parts) else all(x["held"] for x in parts)
+    predictions = {"P1": p1, "P2": p2, "P3": p3, "P4": p4, "P5": {"held": held(p5a, p5b, p5c), "a": p5a, "b": p5b, "c": p5c}, "P6": p6, "P7": p7}
+    forward = {"our skies calibrate the bank for realistic skies": held(p1, p2), "the short way can stand for the bank": p3["held"],
+               "no filter is added for the theory's shapes": p4["held"], "the real sky is like our skies at the finer map": predictions["P5"]["held"],
+               "the harness's own checks hold": held(p6, p7)}
+    out = {"registered": r["registered"], "of": tag, "bars": {k: list(v) if isinstance(v, tuple) else v for k, v in BARS.items()},
+           "predictions": predictions, "what goes forward": forward}
+    (base / "predictions.json").write_text(json.dumps(for_json(out), indent=1) + "\n")
+    for key, v in predictions.items():
+        print(key, {True: "held", False: "NOT HELD", None: "not judged"}[v["held"]], json.dumps(for_json({k: x for k, x in v.items() if k != "held"}))[:600])
+    print("what goes forward:", json.dumps(forward))
+
+
 # ---------------------------------------------------------------- reading a result
 
 def report(tag="look1"):
-    r = json.loads(((LOCAL if tag == "smoke" else OUT) / tag / "result.json").read_text())
+    r = json.loads(((LOCAL if tag.startswith("smoke") else OUT) / tag / "result.json").read_text())
     radii = list(shapes.RADII)
     rows_of = [*shapes.SHAPES, *shapes.THEORY]
 
@@ -952,5 +1059,7 @@ if __name__ == "__main__":
         cmd_look(command)
     elif command == "report":
         report(*sys.argv[2:3])
+    elif command == "judge":
+        judge(*sys.argv[2:3])
     else:
         sys.exit(__doc__)

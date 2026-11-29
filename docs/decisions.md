@@ -1364,3 +1364,100 @@ strength-to-find of every pair is on the local disk (`data/derived/working/pod/s
 
 He did not answer point 4 (stage 5); it stays open and does not hold up 4b.
 
+## D11 — Stage 4b, the first look: Planck's skies behave like ours for the bank; how the mask gets in matters for the likeness check and not for the bank
+
+**Date:** 2026-11-29  
+**Why:** the owner's go for 4b (D10). The look's plan: `docs/prereg/stage4b-look.md`.
+
+**None of this is a registered result.** The look is on building seeds and Planck's realizations 0 to 59. It claims
+nothing, and what it finds chooses what the registered run of 4b registers.
+
+### What was done
+
+- **Planck's simulated skies.** All 600 files of realizations 0 to 299 (texture and noise) were fetched to the 8 TB
+  drive in 2 h 47 min, none failed, each checked for its exact size and kept with its SHA-256
+  (`/media/michael/expansion/cmb-collisions-sims/raw/SOURCES.tsv`), and brought down to the finer map exactly as
+  the real sky will be (`data/derived/working/planck/`, on the local disk).
+- **Built:** the theory's two shapes, kept apart from the six (`ramp1`, the ramp through a 1° blur; `ramp2`, the
+  ramp squared); skies and patterns made at full resolution and brought down the long way; the noise measured to
+  multipole 4096; the look itself (`experiments/stage4b.py`); a tool that measures its own uncertainty
+  (`experiments/stage4b_bars.py`). 113 tests.
+- **On a pod, not here.** The look began on this machine and could not get a core: other sessions' jobs were
+  running, and the processor reached 97 °C within seconds whenever it started (its first phase took 18 minutes
+  instead of 4). The owner agreed to a pod (about $1.10, at most $2.20). The 16-core pod asked for was out of stock
+  twice (nothing created); it ran on an 8-core one with 32 GB, five processes, in 160 minutes. **Cost: $1.01.**
+  The pod fetched its own 120 files from ESA, so the owner's connection was not used, and its copy of the mask had
+  the same checksum as ours.
+- **The calibration came out bit for bit as stage 4a's look's:** two skies' highest scores, the bank's thresholds,
+  and two skies' strengths-to-find for all 3,960 patterns. So 4a's look's numbers were used again where the plan
+  said, and checked.
+
+### What it found
+
+**1. Planck's skies behave like ours for the bank.** The bank's half-found strength in Planck's skies over ours,
+for all 88 kinds: **0.987 to 1.008**, each known to 0.6 to 1.6%. The oracle's: 0.97 to 1.03, as noisy as 60 skies
+make it. False alarms: 5 of Planck's 60 skies reach the bank's thresholds (3 are expected; within luck), against 14
+of our 300; the median of how far a Planck sky's highest score comes to the thresholds is 1.3% above ours, give or
+take 1.1%.
+
+**2. How the mask gets in does not change what the bank finds.** The same 100 skies made both ways: the bank's
+half-found strength, long way over short way, **0.999 to 1.003** for all 88 kinds, each known to 0.3% or better;
+how far each sky's highest score comes to the thresholds, sky by sky, median 0.9998.
+
+**3. It does change the finest filter's spread, and Planck's skies show exactly the same.** Long way over short
+way, the spread of the fine disk filter: 0.984 to 0.989 in the clear and 0.959 to 0.980 near the mask's edge; the
+0.25° blur's fine filter 0.994 to 0.998; every other filter 1.000 to 1.003. Planck's over ours: 0.985 to 0.989, and
+0.959 to 0.980. D9 had guessed that the short way spills a little extra strength into the finest waves near the
+mask's edge, and so errs on the careful side. **It does:** with the short way's calibration, the sharp disk's fine
+filter is a little too cautious there, and nothing else is touched.
+
+**4. The likeness check sees it strongly.** Rehearsed against 2,000 of our skies made the short way:
+
+| stand-ins | pass | the two top bands, over our median |
+|---|---|---|
+| 100 of our skies made the short way | 99 | 1.000, 1.000 |
+| the same seeds as the long-way skies, made the short way | 100 of 100 | 1.000, 1.000 |
+| 100 made 5% too strong | 0 | 1.05, 1.05 |
+| 100 made without the finer grid's pixel factor | 0 | 1.16, 1.28 |
+| **60 of Planck's skies** | **0** | **0.976, 0.938** |
+| **100 of our skies made the long way** | **0** | **0.978, 0.941** |
+
+The check does not cry wolf and has teeth. But skies made the long way, Planck's and ours alike, have 2% and 6%
+less strength in the bands 600–799 and 800–1023 than skies made the short way, and every one of them fails. The
+real sky is made the long way. **So the registered check must compare the real sky with skies made the long way.**
+
+Planck's skies and our long-way skies agree with each other in all of this (0.976 against 0.978, 0.938 against
+0.941). Lensing, the uneven noise and SMICA's own processing add nothing the check can see at this fineness.
+
+**5. Patterns made the long way** are the same as made the short way, by the median (the oracle 1.000, the bank's
+best push 1.000). Single patterns at the mask's edge differ by up to 5% (the oracle) and 8% (the bank's best push)
+either way.
+
+**6. The theory's two shapes.** The bank's half-found strength over their own matched filter's: the rounded ramp
+**0.979 to 1.045**; the squared start **1.025 to 1.076**. So the bank needs at most 8% more than a filter told either
+shape; their own filters need 1.9 to 2.9 times the oracle. In µK the rounded ramp needs what the ramp needs (149 to
+331), and the squared start 171 to 357, between the ramp and the bump.
+
+**7. On arrival.** The simulated texture's strength over the model with SMICA's blur: 0.98 to 1.02 in every band
+above multipole 30, for all ten realizations checked (the band 2–30 varies with its few waves, as the real sky's
+does). Their noise under the common mask over ours: 0.96 to 0.99 from multipole 100 up, and above ours at the
+largest scales, where noise is a part in ten thousand of the sky. Their noise maps' spread over the pixels the mask
+keeps: 3% above our noise skies'.
+
+### What the look hands on
+
+1. **Our skies, made the short way, calibrate the bank for skies like Planck's,** to about 1% in what it finds.
+2. **The short way can stand for the bank.** It makes the fine disk filter a little cautious near the mask's edge,
+   and changes nothing the bank finds. At the freeze the thresholds could be set on skies made the long way, which
+   is exact and costs about 11 seconds more a sky; that is for stage 6.
+3. **The likeness check on the finer map needs skies made the long way.** The registered run makes its table and
+   its stand-ins that way.
+4. **No filter needs adding for the theory's shapes.**
+5. The registered run's bars, from the look's numbers and its measured uncertainty by 4a's rule:
+   `docs/prereg/stage4b.md`.
+
+**Impact:** `docs/theory-edge.md` (D9), `docs/prereg/stage4b-look.md` with its change before the run,
+`docs/data/stage4b/look1/` (with `bars.json`), `experiments/stage4b.py`, `stage4b_bars.py`, `scripts/fetch_sims.sh`,
+`cloud/s4b_job.sh`, the full-resolution route in `cmb_analysis/`, `docs/seeds.md` (Planck's realizations 0 to 59
+spent).
+
