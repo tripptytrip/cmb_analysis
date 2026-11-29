@@ -64,7 +64,7 @@ def cut(alm, lmax_in, lmax_out):
 
 def map_waves(m, setting):
     """A map's waves, up to the highest multipole the methods read."""
-    lmax = working.lmax_of(working.PAIRS[setting.source][0])
+    lmax = working.lmax_of(working.pair(setting.source)[0])
     return cut(working.waves(m, lmax), lmax, setting.top)
 
 
@@ -72,21 +72,28 @@ def sky_map(seed, name, whole):
     """The working map `name` of this seed's empty sky: whole, or masked the way a real sky is."""
     if whole:
         return skies.whole_sky(seed, name)
+    if name in working.FINE:
+        return mask_like_a_sky(skies.whole_sky(seed, name), name)
     base = skies.empty_sky(seed)
     return base if name == "base" else working.to_coarse(base, name, inputs.masks()[name]["keep"])
 
 
-def mask_like_a_sky(whole_base_map):
-    """What the base mask does to a whole base map: weakened by the mask's share, cut, and the average of what is
-    kept taken away. The same steps as `skies.empty_sky`."""
-    m = inputs.masks()["base"]
-    return working.masked(whole_base_map * m["share"], m["keep"])
+def mask_like_a_sky(whole_map, name="base"):
+    """What its mask does to a whole map on the base grid, or on a finer working map's: weakened by the mask's
+    share, cut, and the average of what is kept taken away. The same steps as `skies.empty_sky`."""
+    m = inputs.mask(name)
+    if name in working.NOT_CUT:
+        # Not cut: what masking at full resolution and then smoothing gives. The average taken away is the kept
+        # sky's, so that a masked pixel reads nothing whatever the level of the map.
+        share = m["share"]
+        return share * (whole_map - np.sum(share * whole_map) / np.sum(share))
+    return working.masked(whole_map * m["share"], m["keep"])
 
 
-def both_maps(seed):
-    """This seed's empty sky on the base grid, whole and masked, from one draw."""
-    whole = skies.whole_sky(seed, "base")
-    return whole, mask_like_a_sky(whole)
+def both_maps(seed, name="base"):
+    """This seed's empty sky on the base grid (or a finer working map's), whole and masked, from one draw."""
+    whole = skies.whole_sky(seed, name)
+    return whole, mask_like_a_sky(whole, name)
 
 
 @lru_cache(maxsize=None)
@@ -101,7 +108,7 @@ def draw(shape, radius_deg, centre, name):
     """The map of a pattern of strength 1 centred at the unit vector `centre`, as the working map `name` would show
     it on a whole sky."""
     theta, values = shown_table(shape, radius_deg, name)
-    cosine = np.clip(pixel_vectors(working.PAIRS[name][0]) @ np.asarray(centre, dtype=np.float64), -1.0, 1.0)
+    cosine = np.clip(pixel_vectors(working.pair(name)[0]) @ np.asarray(centre, dtype=np.float64), -1.0, 1.0)
     return np.interp(np.arccos(cosine), theta, values)
 
 
@@ -110,6 +117,8 @@ def pattern_map(shape, radius_deg, centre, name, whole):
     the base, weakened by the mask's share, masked, brought down)."""
     if whole:
         return draw(shape, radius_deg, centre, name)
+    if name in working.FINE:
+        return mask_like_a_sky(draw(shape, radius_deg, centre, name), name)
     base = mask_like_a_sky(draw(shape, radius_deg, centre, "base"))
     return base if name == "base" else working.to_coarse(base, name, inputs.masks()[name]["keep"])
 
@@ -137,7 +146,7 @@ def disk_filter(radius_deg, setting):
 @lru_cache(maxsize=None)
 def keep_waves(setting):
     """The waves of the mask itself (1 where kept, 0 where masked)."""
-    return map_waves(inputs.masks()[setting.source]["keep"].astype(np.float64), setting)
+    return map_waves(inputs.mask(setting.source)["keep"].astype(np.float64), setting)
 
 
 # ---------------------------------------------------------------- the oracle: the ceiling
@@ -269,9 +278,9 @@ def _nodes(count, lmax):
 def mask_weight_waves(setting):
     """The waves, up to the grid's limit, of what the mask does to a map on the source grid: its share where a
     pixel is kept, nothing where it is not."""
-    m = inputs.masks()[setting.source]
-    lmax = working.lmax_of(working.PAIRS[setting.source][0])
-    return cut(working.waves(m["share"] * m["keep"], lmax), lmax, working.lmax_of(setting.grid))
+    m = inputs.mask(setting.source)
+    lmax = working.lmax_of(working.pair(setting.source)[0])
+    return cut(working.waves(m["share"] * m["keep"], lmax), lmax, min(lmax, working.lmax_of(setting.grid)))
 
 
 def answers(search):
@@ -283,8 +292,8 @@ def answers(search):
     through a filter whose weights are the product of the two. Where a filter has no answer to its own pattern even
     on a whole sky, the share is put at zero everywhere."""
     setting = search.setting
-    source_lmax = working.lmax_of(working.PAIRS[setting.source][0])
-    grid_lmax = working.lmax_of(setting.grid)
+    source_lmax = working.lmax_of(working.pair(setting.source)[0])
+    grid_lmax = min(source_lmax, working.lmax_of(setting.grid))
     count = (setting.top + source_lmax + grid_lmax) // 2 + 2               # enough points for the sums to be exact
     x, w, table = _nodes(count, max(source_lmax, grid_lmax))
     weight = (2 * np.arange(table.shape[0]) + 1) / (4 * np.pi)

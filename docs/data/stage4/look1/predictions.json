@@ -1,0 +1,110 @@
+{
+ "registered": false,
+ "of": "look1",
+ "bars": {
+  "P1": 1.1,
+  "P2_disk": 0.62,
+  "P2_edge025": 0.86,
+  "P3": 1.03,
+  "P4": [
+   0.95,
+   1.05
+  ],
+  "P5": 1.15
+ },
+ "predictions": {
+  "P1": {
+   "held": true,
+   "kinds": 40,
+   "least": 0.9905928971983804,
+   "most": 1.0290287512199403,
+   "outside": []
+  },
+  "P2": {
+   "held": true,
+   "disk": {
+    "held": true,
+    "kinds": 11,
+    "least": 0.5556520545293112,
+    "most": 0.584425153269782,
+    "outside": []
+   },
+   "edge025": {
+    "held": true,
+    "kinds": 11,
+    "least": 0.7897475582870285,
+    "most": 0.8159333498276214,
+    "outside": []
+   }
+  },
+  "P3": {
+   "held": true,
+   "kinds": 44,
+   "least": 0.9955475581835354,
+   "most": 1.0009329755744816,
+   "outside": []
+  },
+  "P4": {
+   "held": true,
+   "median_by_shape": {
+    "disk": 1.0097391721187137,
+    "edge025": 1.0103611851686276,
+    "edge1": 1.013448869328897,
+    "edge3": 1.0157069409291266,
+    "ramp": 1.0139844230241215,
+    "bump": 1.0137203581563554
+   },
+   "kinds": 40,
+   "least": 1.0016551921667922,
+   "most": 1.030730456954523,
+   "outside": []
+  },
+  "P5": {
+   "held": true,
+   "kinds": 66,
+   "least": 0.9665347425245945,
+   "most": 1.0932573764938762,
+   "outside": []
+  },
+  "P6": {
+   "held": true,
+   "skies_reaching_a_threshold": {
+    "bank of six": 14,
+    "bank of five, low": 13,
+    "M4 disk fine": 14,
+    "M4 edge025 fine": 10,
+    "M4 disk low": 15,
+    "M4 edge025 low": 14,
+    "M4 edge1 low": 12,
+    "M4 edge3 low": 22,
+    "M4 ramp low": 14,
+    "M4 bump low": 13
+   },
+   "of": 300,
+   "band": [
+    4,
+    26
+   ],
+   "outside": []
+  },
+  "P7": {
+   "held": true,
+   "bank of six": {
+    "pairs": 40,
+    "not_found_just_under": 40,
+    "found_just_over": 40
+   },
+   "bank of five, low": {
+    "pairs": 40,
+    "not_found_just_under": 40,
+    "found_just_over": 40
+   }
+  }
+ },
+ "what goes forward": {
+  "the fine setting stands": true,
+  "the bank of six goes forward": true,
+  "the finer map not cut serves the filters that read to 256": true,
+  "the harness's own checks hold": true
+ }
+}

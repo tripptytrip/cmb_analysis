@@ -31,8 +31,11 @@ def blur():
 
 
 @lru_cache(maxsize=None)
-def noise_strength():
-    """The instrument noise's C_l in the full map, in µK², for multipoles 0 to 767."""
+def noise_strength(name="base"):
+    """The instrument noise's C_l in the full map, in µK²: multipoles 0 to 767 for the base and the coarser working
+    maps, and 0 to the grid's limit for a finer one (measured the same way, further up; `noise_tt_fine.txt`)."""
+    if name in working.FINE:
+        return np.loadtxt(HERE / "noise_tt_fine.txt")[: working.lmax_of(working.FINE[name][0]) + 1, 1]
     return np.loadtxt(HERE / "noise_tt.txt")[:, 1]
 
 
@@ -45,8 +48,24 @@ def masks():
     out = {}
     with np.load(HERE / "masks.npz") as z:
         for name in z.files:
-            stored = z[name]
-            out[name] = {"share": stored / working.SHARE_STEPS,
-                         "keep": stored >= int(np.ceil(working.KEEP_SHARE * working.SHARE_STEPS)),
-                         "edge": stored < int(np.ceil(working.EDGE_SHARE * working.SHARE_STEPS))}
+            out[name] = _mask(z[name])
     return out
+
+
+def _mask(stored):
+    return {"share": stored / working.SHARE_STEPS,
+            "keep": stored >= int(np.ceil(working.KEEP_SHARE * working.SHARE_STEPS)),
+            "edge": stored < int(np.ceil(working.EDGE_SHARE * working.SHARE_STEPS))}
+
+
+@lru_cache(maxsize=None)
+def mask(name):
+    """One working map's mask: `share` and `keep`, as in `masks()`. A finer map's is kept in its own file
+    (`masks_fine.npz`), so that the file every earlier result was made from stays as it was."""
+    if name in working.FINE:
+        with np.load(HERE / "masks_fine.npz") as z:
+            m = _mask(z[working.NOT_CUT.get(name, name)])
+        if name in working.NOT_CUT:
+            m["keep"] = np.ones(m["keep"].shape, dtype=bool)          # nothing is cut: every pixel keeps its share
+        return m
+    return masks()[name]

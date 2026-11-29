@@ -1,0 +1,42 @@
+{
+ "commit": "9903dbd840efd0d6491bfe430106bd7ea052952e",
+ "dirty": false,
+ "settings": {
+  "maps": {
+   "cut": "w512",
+   "not cut": "w512s"
+  },
+  "tops": [
+   256,
+   512,
+   768,
+   1024
+  ],
+  "sizes": {
+   "A": [
+    1,
+    400
+   ],
+   "places_seed": 21,
+   "places": 60
+  },
+  "block": 50,
+  "workers": 6
+ },
+ "seeds": {
+  "A": [
+   1,
+   400
+  ],
+  "places": 21
+ },
+ "command": "/root/cmb_analysis/experiments/stage4.py setting",
+ "python": "3.12.3",
+ "numpy": "2.5.5",
+ "healpy": "1.20.1",
+ "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "wall_seconds": 2548.8,
+ "written": "2026-11-28T20:18:58Z",
+ "registered": false
+}

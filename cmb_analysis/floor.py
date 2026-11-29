@@ -19,28 +19,31 @@ from . import inputs, shapes, working
 
 def band(name):
     """The highest multipole a filter on this working map may use on a whole sky: twice Nside."""
-    return 2 * working.PAIRS[name][0]
+    return 2 * working.pair(name)[0]
 
 
 def shown(name):
     """What this working map's smoothing and pixels do to each multipole, 0 up to the grid's limit."""
-    return working.window(*working.PAIRS[name])
+    return working.window(*working.pair(name))
 
 
 def whole_sky_strength(name):
     """What the working map holds at each multipole on a whole sky: the model's strength as the map shows it, plus
     the instrument noise brought down the same way. Multipoles 0 up to the grid's limit; 0 and 1 are zero."""
-    lmax = working.lmax_of(working.PAIRS[name][0])
-    factor = working.full_to_base_factor(inputs.blur())[: lmax + 1]
-    if name != "base":
-        factor = factor * working.base_to_coarse_factor(name)
-    return inputs.model_strength(lmax) * shown(name) ** 2 + inputs.noise_strength()[: lmax + 1] * factor ** 2
+    lmax = working.lmax_of(working.pair(name)[0])
+    if name in working.FINE:
+        factor = working.full_to_factor(name, inputs.blur())
+    else:
+        factor = working.full_to_base_factor(inputs.blur())[: lmax + 1]
+        if name != "base":
+            factor = factor * working.base_to_coarse_factor(name)
+    return inputs.model_strength(lmax) * shown(name) ** 2 + inputs.noise_strength(name)[: lmax + 1] * factor ** 2
 
 
 def template(shape, radius_deg, name):
     """The pattern's transform as this working map shows it on a whole sky. Multipoles 0 and 1 are left out: the
     maps carry no average level and no dipole."""
-    lmax = working.lmax_of(working.PAIRS[name][0])
+    lmax = working.lmax_of(working.pair(name)[0])
     t = shapes.transform(shape, radius_deg, lmax) * shown(name)
     t[:2] = 0.0
     return t
