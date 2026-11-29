@@ -36,6 +36,12 @@ def noise_strength(name="base"):
     maps, and 0 to the grid's limit for a finer one (measured the same way, further up; `noise_tt_fine.txt`)."""
     if name in working.FINE:
         return np.loadtxt(HERE / "noise_tt_fine.txt")[: working.lmax_of(working.FINE[name][0]) + 1, 1]
+    if name == "full":
+        # For a sky made at full resolution (stage 4b): the finer map's table as far as it goes, so that such a sky's
+        # waves up to there are exactly a finer sky's, and above it the same measurement taken further up.
+        fine = np.loadtxt(HERE / "noise_tt_fine.txt")[:, 1]
+        full = np.loadtxt(HERE / "noise_tt_full.txt")[:, 1]
+        return np.concatenate([fine, full[fine.size:]])
     return np.loadtxt(HERE / "noise_tt.txt")[:, 1]
 
 

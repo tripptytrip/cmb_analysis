@@ -26,6 +26,7 @@ CLEAR_SHARE = 0.7                          # a disk is searched, and a pattern c
 TABLE_STEP_DEG = 0.005                     # the step of the table a pattern is drawn from
 
 PAIRS = [(shape, radius) for shape in shapes.SHAPES for radius in shapes.RADII]      # the 66 kinds of pattern
+THEORY_PAIRS = [(shape, radius) for shape in shapes.THEORY for radius in shapes.RADII]  # the theory's 22 (stage 4b)
 
 
 class Setting(NamedTuple):
@@ -123,6 +124,60 @@ def pattern_map(shape, radius_deg, centre, name, whole):
     return base if name == "base" else working.to_coarse(base, name, inputs.masks()[name]["keep"])
 
 
+# ---------------------------------------------------------------- the long way down: as the real sky is brought down
+
+def full_mask(path):
+    """The common mask at full resolution, RING order: True where kept. `path` is Planck's mask file (not in the
+    repository)."""
+    from astropy.io import fits
+    with fits.open(path, memmap=False) as h:
+        order = h[1].header["ORDERING"].strip()
+        keep = np.asarray(h[1].data["TMASK"], dtype=np.float64).ravel()
+    keep = hp.reorder(keep, n2r=True) if order == "NESTED" else keep
+    return keep > 0.5
+
+
+def reduce_full(full_map, keep_full, name="w512s"):
+    """A full-resolution map brought to the working map `name` exactly as the real sky is (docs/prereg/stage0.md
+    §2; docs/prereg/stage4b-look.md §3): the average of the kept pixels taken away and the masked ones set to
+    nothing, at full resolution; the waves to the working map's limit; each rescaled from SMICA's blur and the full
+    grid's pixels to the working map's; rebuilt. A map that is cut is then cut at its own mask as well."""
+    nside_in = hp.npix2nside(full_map.size)
+    nside, _ = working.pair(name)
+    lmax = working.lmax_of(nside)
+    alm = working.waves(working.masked(full_map, keep_full), lmax)
+    out = working.rebuild(alm, lmax, working.full_to_factor(name, inputs.blur(), nside_in), nside)
+    if name in working.NOT_CUT:
+        return out
+    return working.masked(out, inputs.mask(name)["keep"])
+
+
+def long_way(seed, keep_full, name="w512s"):
+    """This seed's empty sky made at full resolution and brought down the long way. Its waves up to the working map's
+    limit are those of the short way's sky of the same seed (`skies.full_waves`)."""
+    return reduce_full(skies.full_sky(seed), keep_full, name)
+
+
+def pattern_full(shape, radius_deg, centre, lmax=skies.FULL_LMAX):
+    """A pattern of strength 1 centred at the unit vector `centre`, as the full map would show it (no average level
+    and no dipole), on the full grid: its waves are its transform times the full map's window, times Y*_lm there."""
+    t = shapes.transform(shape, radius_deg, lmax) * skies.full_window(lmax)
+    t[:2] = 0.0
+    theta, phi = hp.vec2ang(np.asarray(centre, dtype=np.float64)[None, :])
+    lam = points.scaled_legendre(lmax, theta)[0]                        # sorted by l, then m
+    ell = np.repeat(np.arange(lmax + 1), np.arange(1, lmax + 2))
+    m = np.concatenate([np.arange(l + 1) for l in range(lmax + 1)])
+    alm = np.zeros(hp.Alm.getsize(lmax), dtype=np.complex128)
+    alm[hp.Alm.getidx(lmax, ell, m)] = t[ell] * lam * np.exp(-1j * m * phi[0])
+    return hp.alm2map(alm, skies.FULL_NSIDE, lmax=lmax)
+
+
+def pattern_map_long(shape, radius_deg, centre, keep_full, name="w512s", lmax=skies.FULL_LMAX):
+    """A pattern of strength 1 made at full resolution and brought down the long way, as one in the real sky would
+    be."""
+    return reduce_full(pattern_full(shape, radius_deg, centre, lmax), keep_full, name)
+
+
 # ---------------------------------------------------------------- filters
 
 def matched_filter(shape, radius_deg, setting, total=None):
@@ -154,14 +209,15 @@ def keep_waves(setting):
 class Oracle:
     """The matched filter told the true shape, size and place, read exactly at that place."""
 
-    def __init__(self, setting, vectors, total=None):
+    def __init__(self, setting, vectors, total=None, kinds=None):
         self.setting = setting
+        self.kinds = PAIRS if kinds is None else list(kinds)
         self.rings = points.Rings(setting.top, vectors)
-        self.filters = np.array([matched_filter(shape, radius, setting, total) for shape, radius in PAIRS])  # (66, top+1)
+        self.filters = np.array([matched_filter(shape, radius, setting, total) for shape, radius in self.kinds])  # (kinds, top+1)
         self.disks = np.array([disk_filter(radius, setting) for radius in shapes.RADII])                      # (11, top+1)
 
     def scores(self, alm, rows=None):
-        """Every filter's output at every place (or the chosen rows of places): an array (places, 66)."""
+        """Every filter's output at every place (or the chosen rows of places): an array (places, kinds)."""
         return self.rings.spectra(alm, rows) @ self.filters.T
 
     def response(self, alm, place, kind):
@@ -189,6 +245,7 @@ def strength_to_find(threshold, sign, score, gain):
     return np.where(gain > 0, need, np.inf)
 
 
+@lru_cache(maxsize=None)
 def pattern_size(shape, radius_deg):
     """The size of a pattern, in degrees: the radius at which it has fallen to half its central value. For the disk
     and its blurred versions that is the disk's radius."""
@@ -196,6 +253,14 @@ def pattern_size(shape, radius_deg):
         return float(np.degrees(np.arccos(0.5 * (1.0 + np.cos(np.radians(radius_deg))))))
     if shape == "bump":
         return float(radius_deg * shapes.BUMP_WIDTH * np.sqrt(2.0 * np.log(2.0)))
+    if shape == "ramp2":
+        c = np.cos(np.radians(radius_deg))
+        return float(np.degrees(np.arccos(c + (1.0 - c) / np.sqrt(2.0))))
+    if shape == "ramp1":                                   # no closed form: read off the profile
+        angle = np.linspace(0.0, radius_deg + 4 * shapes.ROUNDING, 20001)
+        value = shapes.profile(shape, radius_deg, angle)
+        first = int(np.argmax(value < 0.5 * value[0]))     # the first angle below half; the one before is at or above
+        return float(np.interp(0.5 * value[0], [value[first], value[first - 1]], [angle[first], angle[first - 1]]))
     return float(radius_deg)
 
 

@@ -54,6 +54,34 @@ def fine_waves(seed, name="w512", *, sky=True, noise=True, lmax=None):
     return alm
 
 
+FULL_NSIDE, FULL_LMAX = 2048, 4096           # a sky made at full resolution: the full grid, and SMICA's blur table's reach
+
+
+def full_window(lmax=FULL_LMAX):
+    """What the full map does to each multipole: SMICA's blur (taken as 1 at multipoles 0 and 1) and the full grid's
+    pixel factor."""
+    blur = np.array(inputs.blur()[: lmax + 1], dtype=np.float64)
+    blur[:2] = 1.0
+    return blur * hp.pixwin(FULL_NSIDE, lmax=lmax)
+
+
+def full_waves(seed, lmax=FULL_LMAX, *, sky=True, noise=True):
+    """The waves of an empty sky as the full map would show them, up to lmax, drawn multipole by multipole from the
+    finer skies' own streams. Up to multipole 1535 they are the finer sky's of the same seed, before that map's own
+    smoothing: the two differ only in what the full map holds above it."""
+    alm = np.zeros(hp.Alm.getsize(lmax), dtype=np.complex128)
+    if sky:
+        alm += hp.almxfl(draw_waves_by_multipole(rng.stream(seed, "sky by multipole"), inputs.model_strength(lmax)), full_window(lmax))
+    if noise:
+        alm += draw_waves_by_multipole(rng.stream(seed, "noise by multipole"), inputs.noise_strength("full")[: lmax + 1])
+    return alm
+
+
+def full_sky(seed, lmax=FULL_LMAX, **kw):
+    """The full map of an empty sky, in µK, on the full grid."""
+    return hp.alm2map(full_waves(seed, lmax, **kw), FULL_NSIDE, lmax=lmax)
+
+
 def base_waves(seed, *, sky=True, noise=True, strength_factor=1.0, pixel_factor=True):
     """The waves of an empty sky as the base map would show them if nothing were masked."""
     nside, fwhm = working.PAIRS["base"]
