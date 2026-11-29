@@ -694,15 +694,16 @@ def cmd_look(tag):
               "bank's reach, long over short": np.sort(long["reach"][:, at[BANK]] / short["reach"][:, at[BANK]]).tolist()}
 
     def spread_ratio(new, ref):
+        """The spread on the new skies over the reference's, for each method and radius: the root of the ratio of the
+        two variances summed over the cells of a group. (A median of cell-by-cell ratios would carry the bias of a
+        spread measured on few skies: one in three times their number.)"""
         out = {}
         for name in names:
             share = harness.answers(M[name])
-            v = new[f"sig {name}"].astype(np.float64) / np.where(W["searched"][name], ref(name), np.nan)
-            out[name] = {"clear": [float(np.nanmedian(np.where(share[i] >= stage4.CLEAR, v[i], np.nan))) if np.any(share[i] >= stage4.CLEAR) else None
-                                   for i in range(len(shapes.RADII))],
-                         "near the edge": [float(np.nanmedian(np.where((share[i] >= stage4.NOT_HIDDEN) & (share[i] < stage4.CLEAR), v[i], np.nan)))
-                                           if np.any((share[i] >= stage4.NOT_HIDDEN) & (share[i] < stage4.CLEAR)) else None
-                                           for i in range(len(shapes.RADII))]}
+            new_var, ref_var = new[f"sig {name}"].astype(np.float64) ** 2, ref(name) ** 2
+            groups = {"clear": share >= stage4.CLEAR, "near the edge": (share >= stage4.NOT_HIDDEN) & (share < stage4.CLEAR)}
+            out[name] = {label: [float(np.sqrt(new_var[i][g[i]].sum() / ref_var[i][g[i]].sum())) if g[i].any() else None
+                                 for i in range(len(shapes.RADII))] for label, g in groups.items()}
         return out
 
     with np.errstate(divide="ignore", invalid="ignore"):
