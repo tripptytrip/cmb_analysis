@@ -20,7 +20,7 @@ combination, and only then runs it once on the real sky, the Planck satellite's 
 - `scripts/`: fetching the Planck files, reducing them, and building the explorer page
 - `explorer/`: the source of the page for looking at the data
 
-**Status (2026-11-28):** the plan is agreed (D1). Stage 0 has passed (D2, D3): simulated empty skies agree with
+**Status (2026-11-29):** the plan is agreed (D1). Stage 0 has passed (D2, D3): simulated empty skies agree with
 the real sky on 28 statistics, as far as the check can see, which is about 5% in strength. The first run missed one
 of the check's own tests by one sky; the miss was diagnosed, the preregistration amended and the run repeated once
 on fresh seeds, and both runs are on record. The owner accepted it and gave the go for stage 1 (the harness, the
@@ -34,8 +34,9 @@ the go for stage 4, fine detail, which is in hand on branch `stage4`. It opened 
 (`docs/theory-edge.md`): a collision's imprint is predicted to have no jump at its edge, so fine detail is a
 search for what the theory does not predict. A first look (D9, which claims nothing) found that a finer map left
 uncut can be read to multipole 1024, and that a bank with two filters reading that far finds sharp disks at a
-little over half the strength, at no cost to the other shapes. The registered test of that is preregistered
-(`docs/prereg/stage4a.md`).
+little over half the strength, at no cost to the other shapes. The registered test of that has passed (D10): all
+seven predictions hold on fresh seeds. The bank goes forward as six filters on one finer map, two of them reading
+to multipole 1024. Stage 4a is on branch `stage4`, awaiting the owner's go or stop.
 
 ## Setting up
 

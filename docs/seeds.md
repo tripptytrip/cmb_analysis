@@ -22,9 +22,9 @@ seeds nobody has seen. This table is the record.
 | 64,001 – 65,000 | stage 3: set C, planting and false alarms | spent 2026-11-28 |
 | 65,001 – 65,002 | stage 3: the places of the planted patterns, and which pairs are checked by planting for real | spent 2026-11-28 |
 | 65,003 – 70,000 | not used | open |
-| 70,001 – 71,000 | stage 4a: set A, the spread of every method's output (`docs/prereg/stage4a.md` §5). Finer skies, from streams of their own | claimed 2026-11-28 |
-| 71,001 – 73,000 | stage 4a: set B, the thresholds | claimed 2026-11-28 |
-| 73,001 – 73,500 | stage 4a: set C, planting and false alarms | claimed 2026-11-28 |
-| 73,501 – 73,502 | stage 4a: the places of the planted patterns, and which pairs are checked by planting for real | claimed 2026-11-28 |
+| 70,001 – 71,000 | stage 4a: set A, the spread of every method's output (`docs/prereg/stage4a.md` §5). Finer skies, from streams of their own | spent 2026-11-29 |
+| 71,001 – 73,000 | stage 4a: set B, the thresholds | spent 2026-11-29 |
+| 73,001 – 73,500 | stage 4a: set C, planting and false alarms | spent 2026-11-29 |
+| 73,501 – 73,502 | stage 4a: the places of the planted patterns, and which pairs are checked by planting for real | spent 2026-11-29 |
 
 Registered ranges are added above as each preregistration claims them.

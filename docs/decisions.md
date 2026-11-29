@@ -1224,3 +1224,133 @@ map for every filter, and the harness's checks, on seeds 70,001 to 73,502.
 `stage4_grid.py`, the finer map in `cmb_analysis/` (`working`, `inputs`, `skies`, `floor`, `harness`, `points`),
 `docs/seeds.md` (70,001 to 73,502 claimed).
 
+## D10 — Stage 4a passes: the bank goes forward as six filters, two of them reading fine detail, on one finer map left uncut
+
+**Date:** 2026-11-29  
+**Why:** the registered run of stage 4a (`docs/prereg/stage4a.md`).
+
+### The run
+
+- Made once, from a clean tree at f56e6a3, with numerical warnings as errors, on seeds 70,001 to 73,502.
+- On a 16-core pod (an AMD EPYC 9575F, twelve processes), in 105 minutes. Before the run the pod ran this
+  project's tests, the recorded-bits test among them.
+- **The order of events, read off the records.** The preregistration was pushed at 22:35:22 UTC on 2026-11-28
+  (`git reflog show origin/stage4`). The pod was launched at 22:35:37. The run began at 22:37:36 and ended at
+  00:22:50 on 2026-11-29 (the pod's own record, `~/cmb-runs/s4-run-dss9slgdnoxa1o-job/`). The results were home
+  and the pod gone at 00:24:03.
+- **Cost.** 108 minutes at $0.56 an hour: $1.01. With the look's two steps, stage 4a's pods cost $1.73 of the $3
+  agreed.
+- The results were committed as they came out (4fb6688) before anything else was touched. The predictions were
+  then judged from the result alone, by code committed before the run (`python -m experiments.stage4 judge run1`,
+  `docs/data/stage4/run1/predictions.json`).
+
+### The predictions
+
+All seven hold. "Clear of the bar" is how far the run's value nearest the bar is from it, counted in the run's own
+uncertainty on that value (`docs/data/stage4/run1/bars.json`: 0.2 to 1.0% for these ratios).
+
+| | bar | the run | clear of the bar by | |
+|---|---|---|---|---|
+| **P1** the oracle at the fine reading over clear patterns, in 1.96 floors; 49 kinds | at most 1.10 | 1.00 to 1.03 | | **held** |
+| **P2** the bank of six over the bank of five at low: the sharp disk | at most 0.62 | 0.55 to 0.58 | 8 uncertainties | **held** |
+| the same for the disk blurred by 0.25° | at most 0.86 | 0.78 to 0.82 | 7 | |
+| **P3** the same for the other four shapes, 44 kinds | at most 1.03 | 1.000 to 1.004 | 11 | **held** |
+| **P4** the bank of five at low over stage 3's registered bank, clear patterns, each shape's median | 0.95 to 1.05 | 0.99 to 1.00 | | **held** |
+| **P5** the bank of six over the mark, 66 kinds | at most 1.15 | 0.98 to 1.08 | 11 | **held** |
+| **P6** skies of set C reaching a threshold, of 500 | 11 to 39 | the bank of six 26; the other nine 20 to 34 | | **held** |
+| **P7** checks by planting for real | all 200 | 200 | | **held** |
+
+### What goes forward
+
+1. **The fine setting stands** (P1): the finer map (Nside 512, smoothed to 20′), not cut, read to multipole 1024.
+2. **The bank goes forward as six filters** (P2, P3). The filters for the sharp disk and for the 0.25° blur read
+   to multipole 1024 and score on Nside 512. Those for the 1° edge, the 3° edge, the ramp and the bump read to 256
+   and score on Nside 128, as in stage 3. Thresholds are shared out by radius, one factor for the whole bank.
+3. **One map serves every filter** (P4): read from the finer map left uncut, stage 3's bank does what it did on
+   stage 3's map.
+4. **The harness's own checks hold** (P6, P7).
+
+### What the bank of six can find
+
+The strength at which it finds half of the patterns that are not hidden, in µK, at 1 false alarm in 20 empty
+skies over the whole search. Each number is known to about 1%.
+
+| | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| sharp disk | 98 | 80 | 62 | 52 | 43 | 36 | 31 | 27 | 24 | 22 | 19 |
+| disk blurred by 0.25° | 142 | 115 | 88 | 74 | 62 | 51 | 45 | 39 | 34 | 31 | 28 |
+| 1° edge | 215 | 165 | 124 | 104 | 86 | 71 | 63 | 53 | 47 | 43 | 38 |
+| 3° edge | 375 | 238 | 162 | 133 | 111 | 90 | 80 | 69 | 61 | 57 | 50 |
+| ramp | 285 | 234 | 193 | 174 | 161 | 150 | 146 | 144 | 149 | 167 | 232 |
+| bump | 347 | 288 | 238 | 217 | 202 | 189 | 184 | 181 | 184 | 202 | 306 |
+
+Stage 3's bank needed 179, 108, 77, 46 and 34 µK for the sharp disk at 2°, 5°, 10°, 30° and 90°. The last four
+rows are stage 3's to within a few percent, which is the two runs' own luck: for the shapes the theory predicts,
+nothing has changed.
+
+### Reported, deciding nothing
+
+- **The oracle gets what the floor promises.** Reading to 1024 in place of 256 it needs 0.48 to 0.50 of the
+  strength for the sharp disk (the floor: 0.46 to 0.48) and 0.71 to 0.73 for the 0.25° blur (0.70 to 0.72).
+- **Searching costs more at fine detail.** The matched filter for the right shape, searched, needs 3.2 times the
+  oracle for the sharp disk at 1024 and 3.0 to 3.1 times for the blur, against 2.7 to 2.9 at 256. A search told
+  the shape gains 0.54 to 0.57 for the disk and 0.77 to 0.80 for the blur.
+- **The 0.25° blur needs its own filter at this fineness.** With it the bank needs 0.89 to 0.91 of what it needs
+  without.
+- **Not knowing the shape** costs the bank 8% for the two sharp shapes, and from 2% less to 6% more for the others.
+- **The edge finder does not check the bank at fine detail.** It needs 1.6 times the matched filter's strength for
+  the sharp disk at 1024 and 1.2 times for the blur. At 256 it is within 3 to 8%, as in stage 3.
+- **The grid.** The best pixel keeps 93 to 94% of the oracle's answer for the sharp disk at the fine reading, 98%
+  for the blur, and 96 to 97% for the disk at the low one.
+- **The factor the bank's thresholds are raised by** is the same for six filters as for five (1.167). The fine
+  filters' thresholds are higher than a low filter's (6.6 against 5.9 for the disk), which is the cost of
+  searching more places, and they pay it themselves.
+- **Places.** Every kind had 86 to 139 of the 150 places not hidden. Clear places were enough to judge P1 up to
+  30°.
+
+### The look against the run
+
+The look's numbers and the run's agree. The gain for the sharp disk: 0.56 to 0.58 in the look, 0.55 to 0.58 in the
+run. The price for the other four shapes: 0.996 to 1.001, and 1.000 to 1.004. The control against stage 3's bank
+(each shape's median): 1.01 to 1.02 in the look and 0.99 to 1.00 in the run. That difference of a point or two is
+what the look's smaller set A was reckoned to make (D9).
+
+### What this does not show
+
+- **The gain rests on the sky's fine strengths being what the model says.** At fine detail the matched filter
+  weighs each multipole by how little of the sky's own there is in it, and nothing built apart confirms the
+  result there. Our finer skies have not been compared with the real sky at this fineness, nor with skies masked
+  at full resolution and then smoothed, as the real sky is.
+- **The theory predicts no jump** (D9). This is reach for what it does not predict. For the pattern it does
+  predict, the numbers are stage 3's.
+
+### For the owner
+
+Stage 4a ends here, for his go or stop.
+
+1. **Does stage 4a stand?**
+2. **Merging `stage4` into `main`.**
+3. **Stage 4b.** The plan had it as full resolution and Planck's own simulated skies. With the theory reading and
+   this result in hand I recommend it differently.
+   - **Not full resolution.** It would help one shape only, the perfectly sharp disk (perhaps another factor of
+     1.5 to 2 in strength, for some thirty times the computing), and the theory does not predict a jump at all.
+     The 0.25° blur already has all there is at 1024.
+   - **Realistic skies at this setting,** which is what stands between this bank and the freeze:
+     - *Planck's own simulated skies,* 300 of them (600 files, 362 GB to fetch, about 7 hours of his connection;
+       each is brought to the finer map on arrival and need not be kept). They are masked at full resolution and
+       then smoothed, as the real sky will be, so they also test the short way our skies are masked. Thresholds
+       come from our skies; false alarms and found strengths are measured on theirs.
+     - *Our finer skies against the real sky,* a registered likeness check as in stage 0, on the finer map. It
+       reads the real sky's statistics at this fineness and nothing else. The plan's first rule names stage 0's
+       check, so this needs his word.
+     - *The two shapes the theory names that are not among the six* (the ramp with its kink rounded, and the
+       squared start), planted, to see what the bank needs to find them.
+   - Nearly all of it can run on this machine. Any pod is asked for first.
+4. **Stage 5, the learned detector.** The plan builds it only if a gap shows between the best method and the
+   ceiling. The bank is within 8% of a filter told the shape, and what separates that filter from the oracle is
+   the cost of searching, which no detector escapes. I recommend leaving it out.
+
+**Impact:** `docs/data/stage4/run1/` (the result, the places and medians, the manifest, the predictions judged,
+and the ratios against the run's own uncertainty), `docs/seeds.md` (70,001 to 73,502 spent), `README.md`. The
+strength-to-find of every pair is on the local disk (`data/derived/working/pod/s4-run/C.npz`, 0.3 GB).
+
