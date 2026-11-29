@@ -13,8 +13,14 @@ shift 2
 SIMS=/root/sims
 MASK=COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits
 mkdir -p data/raw "$SIMS" job
-curl -sS -L --fail --retry 5 --retry-delay 10 -o "data/raw/$MASK" "https://pla.esac.esa.int/pla/aio/product-action?MAP.MAP_ID=$MASK" || exit 1
-echo "mask: $(sha256sum "data/raw/$MASK" | cut -d' ' -f1)"
+# The registered run also reads the real sky's statistics (REAL=1): the cleaned map, its two halves and the
+# half-mission missing-pixel mask. The look never fetches them.
+FILES="$MASK"
+[ "${REAL:-0}" = "1" ] && FILES="$FILES COM_CMB_IQU-smica_2048_R3.00_full.fits COM_CMB_IQU-smica_2048_R3.00_hm1.fits COM_CMB_IQU-smica_2048_R3.00_hm2.fits COM_Mask_CMB-HM-Misspix-Mask-Int_2048_R3.00.fits"
+for f in $FILES; do
+    curl -sS -L --fail --retry 5 --retry-delay 10 -o "data/raw/$f" "https://pla.esac.esa.int/pla/aio/product-action?MAP.MAP_ID=$f" || exit 1
+    echo "$f: $(stat -c %s "data/raw/$f") bytes, $(sha256sum "data/raw/$f" | cut -d' ' -f1)"
+done
 bash scripts/fetch_sims.sh "$SIMS" "$FIRST" "$LAST" > job/fetch.log 2>&1 &
 FETCH=$!
 KEEP_BELOW=$((FIRST + 10))
