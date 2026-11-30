@@ -42,7 +42,8 @@ sky), on branch `stage4b`. A first look (D11, which claims nothing) found that P
 the bank, and the registered test of that has passed (D12): on fresh seeds and 240 of Planck's simulated skies all
 seven predictions hold. Our skies calibrate the bank for realistic skies, the short way of masking them stands, no
 filter needs adding for the shapes the theory names, and the real sky is like our skies at the finer map as far as
-the check can see (it fails every sky made 5% too strong). Stage 4b ends there, for the owner's go or stop.
+the check can see (it fails every sky made 5% too strong). The owner accepted it, left stage 5 (the learned
+detector) out, and gave the go for stage 6, the freeze, which is in hand on branch `stage6`.
 
 ## Setting up
 

@@ -1631,3 +1631,13 @@ Stage 4b ends here, for his go or stop.
 and Planck's realizations 60 to 299 spent), `README.md`, the pod job's mends (`cloud/`, `scripts/fetch_sims.sh`,
 `cmb_analysis/blocks.py`). The strength-to-find of every pair is on the local disk
 (`data/derived/working/pod/s4b-run/`, 2 GB).
+
+**The owner's answer, 2026-11-30:** "4b stands, merge, go for stage 6 with your recommendations". So:
+
+1. **Stage 4b stands.**
+2. `stage4b` is merged into `main`.
+3. **Stage 5, the learned detector, is left out,** as recommended (D10, and above).
+4. **Stage 6, the freeze, goes ahead as recommended above:** the bank of six, its sizes and shapes, and the checks
+   that go to stage 7 written down; the thresholds, the false-alarm rate and the found-rates set on fresh skies of
+   ours made the long way; what is known about the real sky stated before stage 7. Its pod is priced in its plan,
+   and asked for before it is launched.
