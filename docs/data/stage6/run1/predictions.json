@@ -1,0 +1,41 @@
+{
+ "registered": true,
+ "of": "run1",
+ "bars": {
+  "F1": [
+   29,
+   71
+  ],
+  "F2": [
+   0.94,
+   1.06
+  ]
+ },
+ "predictions": {
+  "F1": {
+   "held": true,
+   "of": 1000,
+   "reached": 40,
+   "band": [
+    29,
+    71
+   ]
+  },
+  "F2": {
+   "held": true,
+   "kinds": 88,
+   "least": 0.9758791126975419,
+   "most": 1.0422339173361241,
+   "outside": []
+  },
+  "F3": {
+   "held": true,
+   "pairs": 200,
+   "not_found_just_under": 200,
+   "found_just_over": 200
+  }
+ },
+ "what goes forward": {
+  "the frozen numbers are this run's": true
+ }
+}
