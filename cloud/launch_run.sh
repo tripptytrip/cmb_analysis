@@ -24,6 +24,8 @@ EXTRA=${EXTRA:-}
 PULL_WAIT=${PULL_WAIT:-3600}
 VCPU=${VCPU:-4}
 FLAVOR=${FLAVOR:-cpu5c}
+DISK=${DISK:-20}         # the pod's disk, GB
+PUSH=${PUSH:-}           # files to put on the pod before its job starts: "LOCAL=PATH_IN_THE_REPOSITORY_THERE ..."
 SLOWEST=${SLOWEST:-0.6}  # the speed gate's seconds: this box takes about 0.24
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 cd "$REPO" || exit 1
@@ -40,8 +42,8 @@ try() {
     return 1
 }
 
-say "launch $TAG for $NAME: ${COMMAND[*]}; ${HOURS} h cap, at most \$${MAX_RATE}/h, $FLAVOR with $VCPU vCPU"
-out=$("$PY" cloud/cpu_pod.py launch --tag "$TAG" --flavor "$FLAVOR" --vcpu "$VCPU" --hours "$HOURS" --max-rate "$MAX_RATE" --yes 2>&1)
+say "launch $TAG for $NAME: ${COMMAND[*]}; ${HOURS} h cap, at most \$${MAX_RATE}/h, $FLAVOR with $VCPU vCPU and $DISK GB"
+out=$("$PY" cloud/cpu_pod.py launch --tag "$TAG" --flavor "$FLAVOR" --vcpu "$VCPU" --hours "$HOURS" --max-rate "$MAX_RATE" --disk "$DISK" --yes 2>&1)
 echo "$out"
 POD=$(echo "$out" | sed -n 's/^launched \([a-z0-9]*\) .*/\1/p')
 if [ -z "$POD" ]; then
@@ -81,6 +83,12 @@ try stage || fail "staging"
 # Staging prints the pod's tests' last line and does not fail on it: read it here, and run nothing on a pod whose tests did not pass.
 echo "$staged" | grep -E '^tests: ' | grep -q ' passed' || fail "the pod's tests did not pass"
 if echo "$staged" | grep -E '^tests: ' | grep -q -E 'failed|error'; then fail "the pod's tests failed"; fi
+for pair in $PUSH; do
+    there="/root/cmb_analysis/${pair#*=}"
+    try "${RP[@]}" ssh "$POD" -- mkdir -p "$(dirname "$there")" || fail "making room for ${pair%%=*}"
+    try "${RP[@]}" push "$POD" "${pair%%=*}" "$there" || fail "pushing ${pair%%=*}"
+    say "pushed ${pair%%=*}"
+done
 # Start the job detached on the pod; the local ssh is cut after 30 s (the job is setsid and nohup there, so it lives on).
 timeout 30 "${RP[@]}" ssh "$POD" -- "cd /root/cmb_analysis && nohup setsid bash /root/cmb/pod_job.sh /root/cmb_analysis/job $PULL_WAIT -- ${COMMAND[*]} > /dev/null 2>&1 < /dev/null &" > /dev/null 2>&1
 sleep 25

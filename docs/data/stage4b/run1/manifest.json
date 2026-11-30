@@ -1,0 +1,116 @@
+{
+ "commit": "79cbcc533daf573aa08d300d9ea5e0761d0ff4f4",
+ "dirty": false,
+ "settings": {
+  "settings": {
+   "fine": {
+    "source": "w512s",
+    "top": 1024,
+    "grid": 512
+   },
+   "low": {
+    "source": "w512s",
+    "top": 256,
+    "grid": 128
+   }
+  },
+  "sizes": {
+   "A": [
+    70001,
+    71000
+   ],
+   "B": [
+    71001,
+    73000
+   ],
+   "C": [
+    74001,
+    74300
+   ],
+   "places_seed": 74301,
+   "places": 100,
+   "planck": [
+    60,
+    299
+   ],
+   "routes": [
+    74401,
+    74600
+   ],
+   "long_places": 0,
+   "long_kinds": null,
+   "table": [
+    75001,
+    77000
+   ],
+   "table_kind": "long",
+   "stand_ins": 300,
+   "stand_in_seeds": {
+    "long way": 77001,
+    "long 5% stronger": 77301,
+    "long no pixel factor": 77601
+   },
+   "noise_only": [
+    77901,
+    78100
+   ],
+   "arrival": [
+    60,
+    69
+   ],
+   "calibration": "run1",
+   "reuse": true,
+   "check_c": false,
+   "checks": 100,
+   "checks_seed": 74302,
+   "real": true
+  },
+  "block": 50,
+  "workers": 7
+ },
+ "seeds": {
+  "A": [
+   70001,
+   71000
+  ],
+  "B": [
+   71001,
+   73000
+  ],
+  "C": [
+   74001,
+   74300
+  ],
+  "routes": [
+   74401,
+   74600
+  ],
+  "table": [
+   75001,
+   77000
+  ],
+  "noise_only": [
+   77901,
+   78100
+  ],
+  "places": 74301,
+  "planck": [
+   60,
+   299
+  ],
+  "stand_ins": {
+   "long way": 77001,
+   "long 5% stronger": 77301,
+   "long no pixel factor": 77601
+  }
+ },
+ "command": "/root/cmb_analysis/experiments/stage4b.py run",
+ "python": "3.12.3",
+ "numpy": "2.5.5",
+ "healpy": "1.20.1",
+ "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "wall_seconds": 19124.8,
+ "written": "2026-11-30T14:30:53Z",
+ "registered": false
+}

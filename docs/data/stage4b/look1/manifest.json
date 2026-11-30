@@ -1,0 +1,105 @@
+{
+ "commit": "9dabcb24285be19ecd27fe6e5e31a63d838ca691",
+ "dirty": false,
+ "settings": {
+  "settings": {
+   "fine": {
+    "source": "w512s",
+    "top": 1024,
+    "grid": 512
+   },
+   "low": {
+    "source": "w512s",
+    "top": 256,
+    "grid": 128
+   }
+  },
+  "sizes": {
+   "A": [
+    1,
+    400
+   ],
+   "B": [
+    1001,
+    2000
+   ],
+   "C": [
+    2001,
+    2300
+   ],
+   "places_seed": 21,
+   "places": 60,
+   "planck": [
+    0,
+    59
+   ],
+   "routes": [
+    3201,
+    3300
+   ],
+   "long_places": 10,
+   "long_kinds": null,
+   "table": [
+    4001,
+    6000
+   ],
+   "stand_ins": 100,
+   "noise_only": [
+    4001,
+    4200
+   ],
+   "arrival": [
+    0,
+    9
+   ],
+   "reuse": true
+  },
+  "block": 50,
+  "workers": 5
+ },
+ "seeds": {
+  "A": [
+   1,
+   400
+  ],
+  "B": [
+   1001,
+   2000
+  ],
+  "C": [
+   2001,
+   2300
+  ],
+  "routes": [
+   3201,
+   3300
+  ],
+  "table": [
+   4001,
+   6000
+  ],
+  "noise_only": [
+   4001,
+   4200
+  ],
+  "places": 21,
+  "planck": [
+   0,
+   59
+  ],
+  "stand_ins": {
+   "short way": 6001,
+   "5% stronger": 6101,
+   "no pixel factor": 6201
+  }
+ },
+ "command": "/root/cmb_analysis/experiments/stage4b.py look",
+ "python": "3.12.3",
+ "numpy": "2.5.5",
+ "healpy": "1.20.1",
+ "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "wall_seconds": 9620.6,
+ "written": "2026-11-29T17:11:20Z",
+ "registered": false
+}

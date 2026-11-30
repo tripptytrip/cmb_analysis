@@ -1,0 +1,112 @@
+{
+ "registered": false,
+ "of": "run1",
+ "bars": {
+  "P1": [
+   0.93,
+   1.06
+  ],
+  "P2": [
+   3,
+   21
+  ],
+  "P3": [
+   0.94,
+   1.06
+  ],
+  "P4": 1.14,
+  "P5_noise": [
+   0.85,
+   1.15
+  ],
+  "P5_wolf": 0.96,
+  "P5_teeth": 0.95,
+  "P6": [
+   5,
+   25
+  ]
+ },
+ "predictions": {
+  "P1": {
+   "held": true,
+   "kinds": 88,
+   "least": 0.9946422054740183,
+   "most": 1.0057005240899015,
+   "outside": []
+  },
+  "P2": {
+   "held": true,
+   "of": 240,
+   "reached": 15,
+   "band": [
+    3,
+    21
+   ]
+  },
+  "P3": {
+   "held": true,
+   "kinds": 88,
+   "least": 0.9996400980132368,
+   "most": 1.0029942632884312,
+   "outside": []
+  },
+  "P4": {
+   "held": true,
+   "kinds": 22,
+   "least": 0.972355786196981,
+   "most": 1.0693262271980803,
+   "outside": []
+  },
+  "P5": {
+   "held": true,
+   "a": {
+    "held": true,
+    "passes": true,
+    "outside": 0,
+    "beyond all": 0,
+    "noise, real over ours": 0.9781367836208549
+   },
+   "b": {
+    "held": true,
+    "pass": 298,
+    "of": 300
+   },
+   "c": {
+    "held": true,
+    "fail": {
+     "long 5% stronger": 1.0,
+     "long no pixel factor": 1.0
+    }
+   }
+  },
+  "P6": {
+   "held": true,
+   "of": 300,
+   "reached": 14,
+   "band": [
+    5,
+    25
+   ]
+  },
+  "P7": {
+   "held": true,
+   "planck": {
+    "pairs": 100,
+    "not_found_just_under": 100,
+    "found_just_over": 100
+   },
+   "ours": {
+    "pairs": 100,
+    "not_found_just_under": 100,
+    "found_just_over": 100
+   }
+  }
+ },
+ "what goes forward": {
+  "our skies calibrate the bank for realistic skies": true,
+  "the short way can stand for the bank": true,
+  "no filter is added for the theory's shapes": true,
+  "the real sky is like our skies at the finer map": true,
+  "the harness's own checks hold": true
+ }
+}

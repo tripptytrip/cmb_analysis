@@ -1,0 +1,33 @@
+{
+ "commit": "b58cb56ae12339cc1f361266573b82f01a27c33f",
+ "dirty": true,
+ "settings": {
+  "lmax": 4096
+ },
+ "seeds": null,
+ "command": "/home/michael/Documents/dev/cmb-collisions/experiments/stage4b.py inputs data/raw",
+ "python": "3.12.3",
+ "numpy": "2.5.5",
+ "healpy": "1.20.1",
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "wall_seconds": 24.3,
+ "written": "2026-11-29T13:00:06Z",
+ "noise_against_the_finer_table": [
+  0.9999980456612482,
+  1.034488386888927
+ ],
+ "noise_at": {
+  "1000": 8.268625962395145e-05,
+  "1535": 0.00010980871532510915,
+  "2000": 0.00013346974165447822,
+  "3000": 0.00014389866686727705,
+  "4000": 9.666310028679712e-05
+ },
+ "raw_files": [
+  "COM_CMB_IQU-smica_2048_R3.00_hm1.fits",
+  "COM_CMB_IQU-smica_2048_R3.00_hm2.fits",
+  "COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits",
+  "COM_Mask_CMB-HM-Misspix-Mask-Int_2048_R3.00.fits"
+ ]
+}
