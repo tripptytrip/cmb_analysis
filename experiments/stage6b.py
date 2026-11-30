@@ -106,17 +106,23 @@ def cmd_beams():
 # ---------------------------------------------------------------- bringing a map down
 
 def bring_down(m, keep_full, blur, nside_in, whole):
-    """A map brought to the finer map the long way, as the real sky is, with its own beam. A map that is not read
-    to 1024 keeps nothing above multipole 256."""
-    if hp.npix2nside(m.size) != 2048:
-        m = hp.ud_grade(m, 2048)                  # pixel copies: its own pixel window stays, and is divided out below
-    nside, _ = working.pair(FINE)
+    """A map brought to the finer map for comparing maps. First to one blur over the whole sky, through its own beam
+    and its own grid's pixels, so that the CMB (and a pattern in it) comes out the same in every map; then masked at
+    full resolution, as the real sky is; then down to the finer map's grid. (Dividing a beam out after masking, as
+    `harness.reduce_full` does for SMICA alone, magnifies what the mask's edge does to a pattern differently for each
+    beam: planting found it, D15.) Pixels without a value are set to nothing first. A map not read to 1024 keeps
+    nothing above multipole 256."""
+    nside, fwhm = working.pair(FINE)
     lmax = working.lmax_of(nside)
-    alm = working.waves(working.masked(m, keep_full), lmax)
-    factor = working.full_to_factor(FINE, blur, nside_in)
-    if not whole:
-        factor[LOW_TOP + 1:] = 0.0
-    return working.rebuild(alm, lmax, factor, nside)
+    top = lmax if whole else LOW_TOP
+    m = np.where(np.isfinite(m) & (np.abs(m) < 1e20), m, 0.0)
+    b = np.array(blur[: top + 1], dtype=np.float64)
+    b[:2] = 1.0
+    one_blur = hp.gauss_beam(np.radians(fwhm / 60.0), lmax=top) / (b * hp.pixwin(nside_in, lmax=top))
+    full = hp.alm2map(hp.almxfl(hp.map2alm(m, lmax=top, iter=3), one_blur), 2048, lmax=top)
+    factor = hp.pixwin(nside, lmax=lmax)
+    factor[top + 1:] = 0.0
+    return working.rebuild(working.waves(working.masked(full, keep_full), lmax), lmax, factor, nside)
 
 
 def read(name, keep_full):

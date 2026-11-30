@@ -91,3 +91,14 @@ band check becomes in the freeze.
 
 `docs/data/stage6/checks/`: for each check, member and radius, the factor k and the share of places passing; the
 mask check's share; the planting checks; the band check's look. The leftover maps stay on the local disk.
+
+## Before any leftover was computed (2026-11-30): the beams are matched before masking
+
+The first planting through each map's beam (section 5) found the cleaned maps right (at most 0.05% of a pattern's own
+score left in a difference) and the frequency maps wrong: up to 135% at 70 GHz and 41% at 100 GHz. Each map had been
+masked first and its beam divided out after, as SMICA alone is brought down for the search; dividing a beam out after
+masking magnifies what the mask's edge does to a pattern, differently for each beam, so a pattern (and the CMB) near
+the edge would not cancel. The run was stopped before any leftover was computed or written. **Mended:** each map is now
+brought to one blur over the whole sky first, through its own beam and grid, then masked at full resolution, then
+brought down (`experiments/stage6b.py`, `bring_down`). Everything in sections 3 to 5 is computed again with it.
+Nothing else changes.
