@@ -1680,3 +1680,7 @@ what is known about the real sky beforehand, so that it is not mistaken for a fi
 names, and the low spread stage 4b's check saw (D12). The owner's go on it ends stage 6.
 
 **Impact:** `docs/prereg/stage6a.md`, `experiments/stage6.py`, `cloud/s6_run_job.sh`; branch `stage6`.
+
+**The owner's answers, 2026-11-30** (three questions): stage 6a's pod, yes (8 vCPU, 64 GB, about $3.40, capped at 9
+hours, $4.68); stage 6b may set the checks' pass rules from the spread of the real maps' differences, which hold no
+CMB; and NILC, SEVEM and Commander may be fetched from the ESA archive, and WMAP's nine-year maps from NASA.
