@@ -1641,3 +1641,42 @@ and Planck's realizations 60 to 299 spent), `README.md`, the pod job's mends (`c
    that go to stage 7 written down; the thresholds, the false-alarm rate and the found-rates set on fresh skies of
    ours made the long way; what is known about the real sky stated before stage 7. Its pod is priced in its plan,
    and asked for before it is launched.
+
+## D13 — Stage 6 opens: the freeze, in three parts
+
+**Date:** 2026-11-30  
+**Why:** the owner's go for stage 6 (D12, his answer).
+
+The plan's stage 6 writes everything down before the real sky is read once: the methods, sizes, thresholds and
+checks, with the false-alarm rate and the found-rates measured on fresh skies (`docs/plan.md`: the stages, and
+"Checks on a real-sky candidate, fixed in advance"). After the owner's go on it, nothing changes. It comes in three
+parts.
+
+**6a. The frozen numbers** (`docs/prereg/stage6a.md`). The bank of six as D10 and D12 left it, with its spreads and
+thresholds set on fresh skies of ours made the long way, the real sky's way. Then the false-alarm rate and two
+found-rates, measured on fresh skies made the same way: the strength at which half of each kind's patterns are found,
+and the strength at which 95% are, on which a limit in stage 7 would rest. A registered run on a pod, with a small
+test first. No first look: stage 4b's run already put skies made the long way through the bank, and all that changes
+is the sky the calibration is made from. Nothing of the real sky is read.
+
+**6b. The checks on a candidate.** The plan fixes them in advance: the same place and strength in SMICA, NILC, SEVEM
+and Commander; present in both half-mission maps and absent from their difference; the same strength at 70, 100, 143
+and 217 GHz, and nothing unusual at 30 or 857 GHz; present in WMAP; not on a mask's edge or a point source; and the
+band check (whether a candidate shows in coarse, medium and fine detail in the proportions its shape predicts). Each
+check's pass rule is set on planted skies, by how often a true pattern passes it. A first look builds them, and a
+registered run sets their pass rules. Two things in it need the owner's word.
+
+1. **What the checks must allow for.** A true pattern is the same in every map, but each map carries its own noise
+   and leftover foregrounds, so a pattern's measured strength differs from map to map by those. Our skies carry one
+   map's noise only. The differences between the real maps (SMICA minus NILC, say, or a frequency map minus SMICA,
+   brought to one blur) hold no CMB, only those leftovers. Measuring their spread at each place and size is the most
+   direct way to set the pass rules. Rule 1 does not name it, so it needs his word. The other way is Planck's own
+   simulated noise for each pipeline and frequency (about 180 GB for each), which leaves the foregrounds to a model.
+2. **Fetching the maps the checks read:** NILC, SEVEM and Commander from the ESA archive (about 6 GB), and WMAP's
+   from NASA (under 1 GB). The frequency maps and SMICA's two halves are here already.
+
+**6c. The freeze.** One document, `docs/freeze.md`: everything stage 7 will do, step by step, with every number, and
+what is known about the real sky beforehand, so that it is not mistaken for a finding: the Cold Spot, which the plan
+names, and the low spread stage 4b's check saw (D12). The owner's go on it ends stage 6.
+
+**Impact:** `docs/prereg/stage6a.md`, `experiments/stage6.py`, `cloud/s6_run_job.sh`; branch `stage6`.
