@@ -7,8 +7,10 @@ decides only who does which block.
 
 If a process dies (killed for lack of memory, say), the work stops at once with an error. (Up to stage 4b's first
 start of its registered run the processes were a `multiprocessing.Pool`, which replaces a killed process and then
-waits for its lost block forever.)
+waits for its lost block forever.) At most twice as many blocks as processes are in flight at once, so that what
+finished blocks leave behind for the caller (results in memory, files on the disk) stays bounded.
 """
+import collections
 import concurrent.futures
 import multiprocessing
 
@@ -24,5 +26,16 @@ def in_blocks(function, items, size, workers=1):
         for block in blocks:
             yield function(block)
         return
-    with concurrent.futures.ProcessPoolExecutor(min(workers, len(blocks)), mp_context=multiprocessing.get_context("fork")) as pool:
-        yield from pool.map(function, blocks)
+    count = min(workers, len(blocks))
+    with concurrent.futures.ProcessPoolExecutor(count, mp_context=multiprocessing.get_context("fork")) as pool:
+        flying = collections.deque()
+        try:
+            for block in blocks:
+                if len(flying) == 2 * count:    # the oldest is given back before another block is sent
+                    yield flying.popleft().result()
+                flying.append(pool.submit(function, block))
+            while flying:
+                yield flying.popleft().result()
+        finally:
+            for future in flying:               # on an error, blocks not yet started are not started
+                future.cancel()

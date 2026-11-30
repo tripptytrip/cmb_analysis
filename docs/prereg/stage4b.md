@@ -178,3 +178,35 @@ progress lines and the calibration's checks (stage 4a's run's highest scores and
 The run is made again from the start, on the same seeds and the same Planck realizations, none of them looked at,
 with the same bars. It is still made once: this start gave nothing to look at.
 
+## The second start of the run (2026-11-29): stopped in its small test, without a result
+
+The run was started again at 23:35 UTC on an 8-core pod with 64 GB and an 80 GB disk. At about 00:10, while the
+small test was still running, the disk filled: Planck's files arrived on the two streams faster than the one
+process bringing them down took them, and it took them in order, from 60 to 299, so the second stream's files (180
+onward, about 50 realizations) waited on the disk. The small test stopped there ("no space left on device"), so the
+run was not started. On the full disk the job could not mark its end either, so the pod waited out its hour for the
+pull before it went: 95 minutes at $0.52 an hour, $0.83.
+
+**Nothing was produced.** The run did not start. Realizations 60 to 99 were brought down to the finer map, as the
+run does before it reads them, but nothing was read from them; the real sky's files were fetched (their sizes and
+SHA-256 are in the job's log) and not read. The memory stayed within the pod's (no process was killed).
+
+**Mended, before the run is made again:**
+
+- each stream has its own process bringing its files down, and fetches at most three realizations ahead of it
+  (`scripts/fetch_sims.sh`, `cloud/s4b_run_job.sh`); a stream simulated with a slow stand-in kept to three and did
+  not stall;
+- the small test's four realizations' files are deleted once it passes;
+- at most twice as many blocks of skies as processes are in flight at once, which bounds the run's files of sums of
+  squares (about 1.2 GB each) waiting on the disk (`cmb_analysis/blocks.py`, with a test); the blocks are joined in
+  order as before, so the answer does not change;
+- however the job ends, it deletes Planck's files, so that its end can be written; the puller also reads the job's
+  end from its record, and lets the pod of a failed job go at once (`cloud/pull_run.sh`); a failed run stops the
+  downloads at once;
+- the pod's log records its disk, and its memory apart from the file cache, once a minute.
+
+At most the run now needs about 57 GB of the 80: the real sky's files 3.6 GB, realizations 60 to 69 kept for the
+arrival checks 12.1, files in flight 9.7, the brought-down skies 12.3, the sums of squares 16.5, its arrays about 3.
+
+The run is made again from the start, on the same seeds and the same Planck realizations, none of them looked at,
+with the same bars. It is still made once: neither start gave anything to look at.

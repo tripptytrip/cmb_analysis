@@ -10,10 +10,10 @@
 #           data/derived/working/pod/NAME/ here
 #
 # Every PULL_EVERY seconds (default 180): pull OUTDIR into this repository, and the pod's job record into
-# ~/cmb-runs/. When the pod's job marks DONE: pull again, fetch EXTRA, check MUST, then write PULLED on the pod (its
-# job then deletes it). If a MUST file is missing, PULLED is not written, so the pod waits out its pull wait (or its
-# deadline) for the results to be fetched by hand. The pod's deadline and the sweeper cap everything if this box is
-# down. Log: ~/cmb-runs/pull-NAME-POD.log.
+# ~/cmb-runs/. When the pod's job has ended: pull again, fetch EXTRA, check MUST, then write PULLED on the pod (its
+# job then deletes it). If a MUST file is missing from a job that ended well, PULLED is not written, so the pod waits
+# out its pull wait (or its deadline) for the results to be fetched by hand; a job that failed lets its pod go at
+# once. The pod's deadline and the sweeper cap everything if this box is down. Log: ~/cmb-runs/pull-NAME-POD.log.
 set -u
 POD=$1
 NAME=$2
@@ -46,10 +46,17 @@ pod_alive() {
     return 1
 }
 
+# The job has ended when it has marked DONE, or when its record, as last pulled, says so: on a full disk the mark
+# cannot be written (stage 4b's second start).
+job_ended() {
+    "${RP[@]}" ssh "$POD" -- test -e /root/cmb_analysis/job/DONE 2> /dev/null && return 0
+    grep -q "job exit" "$OUT/$NAME-$POD-job/lifecycle.log" 2> /dev/null
+}
+
 log "pull start: pod $POD run $NAME, results in $OUTDIR, pulling every ${PULL_EVERY}s"
 while pod_alive; do
-    if "${RP[@]}" ssh "$POD" -- test -e /root/cmb_analysis/job/DONE 2> /dev/null; then
-        log "the pod's job is DONE; final pull"
+    if job_ended; then
+        log "the pod's job has ended; final pull"
         pull_all
         for f in $EXTRA; do
             fetched=0  # a refused call (the API's rate limit, or its answer a moment late) must not lose a file: look 1 lost one so
@@ -63,8 +70,15 @@ while pod_alive; do
         for f in $MUST; do
             [ -s "$OUTDIR/$f" ] || { log "MISSING $OUTDIR/$f"; missing=1; }
         done
-        [ "$(cat "$OUT/$NAME-$POD-job/job.exit" 2> /dev/null)" = 0 ] || log "the job's exit status was not 0: $(cat "$OUT/$NAME-$POD-job/job.exit" 2> /dev/null)"
-        if [ "$missing" = 0 ]; then
+        status=$(cat "$OUT/$NAME-$POD-job/job.exit" 2> /dev/null)
+        [ "$status" = 0 ] || log "the job's exit status was not 0: '$status'"
+        # A job that failed made no results to wait for: let the pod go at once (stage 4b's second start waited an hour).
+        # Failed means a status other than 0, or none written at all (a full disk), as the pod's record shows it.
+        failed=0
+        if [ -n "$status" ] && [ "$status" != 0 ]; then failed=1; fi
+        if [ -z "$status" ] && grep -q "job exit ;" "$OUT/$NAME-$POD-job/lifecycle.log" 2> /dev/null; then failed=1; fi
+        if [ "$missing" = 0 ] || [ "$failed" = 1 ]; then
+            [ "$missing" = 0 ] || log "the job failed, so its results will not come: letting the pod go"
             marked=0  # a refused call (the API's rate limit) must not pass for a written mark
             for _ in 1 2 3 4 5 6; do
                 if "${RP[@]}" ssh "$POD" -- touch /root/cmb_analysis/job/PULLED >> "$LOG" 2>&1; then marked=1; break; fi

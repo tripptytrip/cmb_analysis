@@ -1,4 +1,6 @@
 import os
+import pathlib
+import time
 
 import cmb_analysis  # noqa: F401
 import numpy as np
@@ -52,3 +54,21 @@ def test_a_process_that_dies_stops_the_work_instead_of_leaving_it_waiting():
     import pytest
     with pytest.raises(concurrent.futures.process.BrokenProcessPool):
         list(blocks.in_blocks(dies, list(range(1, 31)), 5, 3))
+
+
+def leaves_a_file(block):
+    path = pathlib.Path(os.environ["CMB_TEST_BLOCKS"]) / str(block[0])
+    path.write_text("left behind")
+    return path
+
+
+def test_what_finished_blocks_leave_behind_stays_bounded(tmp_path, monkeypatch):
+    # Stage 4b's run leaves each block's sums of squares in a file (about 1.2 GB) for the caller to join; a slow
+    # caller must not let the processes run on ahead and fill the disk.
+    monkeypatch.setenv("CMB_TEST_BLOCKS", str(tmp_path))
+    most = 0
+    for path in blocks.in_blocks(leaves_a_file, list(range(40)), 1, workers=2):
+        most = max(most, len(list(tmp_path.iterdir())))
+        time.sleep(0.02)
+        path.unlink()
+    assert most <= 4

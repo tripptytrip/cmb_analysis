@@ -45,9 +45,18 @@ fetch() {
     return 1
 }
 
+# On a pod, keep at most AHEAD realizations fetched beyond those already brought down (in AHEAD_OF), so that files
+# waiting to be brought down cannot fill the disk (stage 4b's second start filled 80 GB so).
+AHEAD=${AHEAD:-0}
+AHEAD_OF=${AHEAD_OF:-}
+brought_down() { [ -f "$AHEAD_OF/cmb_$(printf "%05d" "$1")_w512s.npy" ] && [ -f "$AHEAD_OF/noise_$(printf "%05d" "$1")_w512s.npy" ]; }
+
 say "fetch realizations $FIRST to $LAST into $OUT"
 failed=0
 for i in $(seq "$FIRST" "$LAST"); do
+    if [ "$AHEAD" -gt 0 ] && [ -n "$AHEAD_OF" ]; then
+        while [ $((i - AHEAD)) -ge "$FIRST" ] && ! brought_down $((i - AHEAD)); do sleep 10; done
+    fi
     n=$(printf "%05d" "$i")
     fetch "dx12_v3_smica_cmb_mc_${n}_raw.fits" || failed=$((failed + 1))
     fetch "dx12_v3_smica_noise_mc_${n}_raw.fits" || failed=$((failed + 1))
