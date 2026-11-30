@@ -210,3 +210,10 @@ arrival checks 12.1, files in flight 9.7, the brought-down skies 12.3, the sums 
 
 The run is made again from the start, on the same seeds and the same Planck realizations, none of them looked at,
 with the same bars. It is still made once: neither start gave anything to look at.
+
+## The third start of the run (2026-11-30): the run was made
+
+The run was started again at 08:41 UTC on the same kind of pod, from a clean tree at 79cbcc5. The small test passed
+at 09:12, and the run went on from it and ended at 14:30 with exit status 0. At most 27 GB of the 64 GB of memory
+and 38 GB of the 80 GB disk were in use. Its results were committed as they came out (62b2e3e) and judged from the
+result alone (cfa0c57): `docs/decisions.md` D12.

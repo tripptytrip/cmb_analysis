@@ -20,7 +20,7 @@ combination, and only then runs it once on the real sky, the Planck satellite's 
 - `scripts/`: fetching the Planck files, reducing them, and building the explorer page
 - `explorer/`: the source of the page for looking at the data
 
-**Status (2026-11-29):** the plan is agreed (D1). Stage 0 has passed (D2, D3): simulated empty skies agree with
+**Status (2026-11-30):** the plan is agreed (D1). Stage 0 has passed (D2, D3): simulated empty skies agree with
 the real sky on 28 statistics, as far as the check can see, which is about 5% in strength. The first run missed one
 of the check's own tests by one sky; the miss was diagnosed, the preregistration amended and the run repeated once
 on fresh seeds, and both runs are on record. The owner accepted it and gave the go for stage 1 (the harness, the
@@ -38,7 +38,11 @@ little over half the strength, at no cost to the other shapes. The registered te
 seven predictions hold on fresh seeds. The bank goes forward as six filters on one finer map, two of them reading
 to multipole 1024. The owner accepted it and gave the go for stage 4b: realistic skies at this setting (Planck's
 own simulated skies, skies masked at full resolution, and a likeness check of our finer skies against the real
-sky), in hand on branch `stage4b`.
+sky), on branch `stage4b`. A first look (D11, which claims nothing) found that Planck's skies behave like ours for
+the bank, and the registered test of that has passed (D12): on fresh seeds and 240 of Planck's simulated skies all
+seven predictions hold. Our skies calibrate the bank for realistic skies, the short way of masking them stands, no
+filter needs adding for the shapes the theory names, and the real sky is like our skies at the finer map as far as
+the check can see (it fails every sky made 5% too strong). Stage 4b ends there, for the owner's go or stop.
 
 ## Setting up
 

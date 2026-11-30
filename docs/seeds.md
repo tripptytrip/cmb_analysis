@@ -26,8 +26,22 @@ seeds nobody has seen. This table is the record.
 | 71,001 – 73,000 | stage 4a: set B, the thresholds | spent 2026-11-29 |
 | 73,001 – 73,500 | stage 4a: set C, planting and false alarms | spent 2026-11-29 |
 | 73,501 – 73,502 | stage 4a: the places of the planted patterns, and which pairs are checked by planting for real | spent 2026-11-29 |
+| 73,503 – 74,000 | not used | open |
+| 74,001 – 74,300 | stage 4b: our planting skies (`docs/prereg/stage4b.md` §4) | spent 2026-11-30 |
+| 74,301 – 74,302 | stage 4b: the places of the planted patterns, and which pairs are checked by planting for real | spent 2026-11-30 |
+| 74,303 – 74,400 | not used | open |
+| 74,401 – 74,600 | stage 4b: our skies made both ways, the short way and the long way, in pairs | spent 2026-11-30 |
+| 74,601 – 75,000 | not used | open |
+| 75,001 – 77,000 | stage 4b: the likeness table, made the long way | spent 2026-11-30 |
+| 77,001 – 77,900 | stage 4b: the likeness check's stand-ins, made the long way: as they are (77,001 to 77,300), 5% too strong (77,301 to 77,600), without the finer grid's pixel factor (77,601 to 77,900) | spent 2026-11-30 |
+| 77,901 – 78,100 | stage 4b: noise-only skies | spent 2026-11-30 |
 
 Registered ranges are added above as each preregistration claims them.
+
+*Added 2026-11-30, after stage 4b's registered run:* its ranges (74,001 to 78,100) should have been entered here when
+its preregistration claimed them on 2026-11-29; until now the preregistration's own table (§4) was their record.
+Nothing else ever used them. The run also set its thresholds with stage 4a's sets A and B again (70,001 to 73,000),
+as its preregistration says (§2); they were spent already.
 
 ## Planck's simulated skies
 
@@ -37,6 +51,6 @@ looked at is spent for registered use. A simulated sky is texture realization i 
 
 | realizations | used for | state |
 |---|---|---|
-| 0 – 59 | stage 4b's first look (`docs/prereg/stage4b-look.md`) | claimed 2026-11-29 |
-| 60 – 299 | kept for stage 4b's registered run | not looked at |
+| 0 – 59 | stage 4b's first look (`docs/prereg/stage4b-look.md`) | spent 2026-11-29 |
+| 60 – 299 | stage 4b's registered run (`docs/prereg/stage4b.md`) | spent 2026-11-30 |
 | 300 – 999 (texture only) | not fetched | open |

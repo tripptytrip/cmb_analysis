@@ -1461,3 +1461,173 @@ keeps: 3% above our noise skies'.
 `cloud/s4b_job.sh`, the full-resolution route in `cmb_analysis/`, `docs/seeds.md` (Planck's realizations 0 to 59
 spent).
 
+
+## D12 — Stage 4b passes: our skies calibrate the bank for realistic skies, and the real sky is like ours at the finer map
+
+**Date:** 2026-11-30  
+**Why:** the registered run of stage 4b (`docs/prereg/stage4b.md`).
+
+### The run
+
+- Made once, from a clean tree at 79cbcc5, with numerical warnings as errors, on seeds 74,001 to 78,100 and
+  Planck's realizations 60 to 299, none of them looked at, with the calibration of stage 4a's registered run.
+- **Two earlier starts gave no result**, and the preregistration's dated notes say why. The first (2026-11-29,
+  18:02 UTC, 32 GB) lost four processes for lack of memory, and its pool waited for them. The second (23:35, 64 GB)
+  filled its 80 GB disk with Planck's files while its small test ran, so the run never began. Neither read out
+  anything. The mends are in 7d8b4ac and 79cbcc5.
+- On an 8-core pod with 64 GB (an AMD EPYC 9575F, seven processes). Before the run the pod ran this project's
+  tests, the recorded-bits test among them. At most 27 GB of the memory and 38 GB of the disk were in use; no
+  process was killed.
+- **The order of events, read off the records.** The preregistration was pushed at 17:24 UTC on 2026-11-29
+  (d987767), its note on where the small test is made at 17:59 (230601b), the note on the first start at 23:32
+  (7d8b4ac), the note on the second at 01:26 on 2026-11-30 (79cbcc5). The third start's pod was launched at 08:41.
+  The small test of the run's new parts ran on it from 08:46 to 09:12 and passed. The run began at 09:12:34 and
+  ended at 14:30:53 (the pod's own record, `~/cmb-runs/s4b-run-rzpgjjle5fpa03-job/`). The results were home at
+  14:42, and the pod then deleted itself.
+- **What came in.** The real sky's five files, fetched on the pod, had exactly the sizes and SHA-256 of ours
+  (`data/SOURCES.tsv`). All 488 of Planck's files the pod used (realizations 0 to 3 for the small test, 60 to 299
+  for the run) had exactly those of the copies fetched on this machine for the look
+  (`docs/data/stage4b/run1/planck-sources.tsv`).
+- **Cost.** This start: about 362 minutes at $0.52 an hour, $3.14 (about $2.90 was estimated; the cap was $4.16).
+  With the two starts before it ($2.00 and $0.83) the run cost $5.97, and with the look's pod ($1.01) stage 4b's
+  pods cost $6.98.
+- The results were committed as they came out (62b2e3e) before anything else was touched. The predictions were
+  then judged from the result alone, by code committed before the run (`python -m experiments.stage4b judge
+  run1`, cfa0c57).
+
+### The predictions
+
+All seven hold. "Clear of the bar" is how far the run's value nearest the bar is from it, counted in the run's own
+uncertainty on that value (`docs/data/stage4b/run1/bars.json`, by the look's tool: at most 1.4% for these ratios).
+
+| | bar | the run | clear of the bar by | |
+|---|---|---|---|---|
+| **P1** Planck's skies over ours, the bank's half-found strength, 88 kinds | 0.93 to 1.06 | 0.995 to 1.006 | 8 uncertainties | **held** |
+| **P2** Planck's skies reaching the bank's thresholds, of 240 | 3 to 21 | 15 (12 expected) | | **held** |
+| **P3** our skies made the long way over the same made the short way, 88 kinds | 0.94 to 1.06 | 1.000 to 1.003 | 41 | **held** |
+| **P4** the bank over the theory's shapes' own matched filters, 22 kinds | at most 1.14 | 0.972 to 1.069 | 8 | **held** |
+| **P5 (a)** the real sky against 2,000 of our skies made the long way: statistics outside, beyond all | at most 1, none | none, none | | **held** |
+| the noise, real over ours | 0.85 to 1.15 | 0.978 | | |
+| **P5 (b)** long-way stand-ins drawn from the model that pass, of 300 | at least 96% | 298 (99.3%) | | **held** |
+| **P5 (c)** stand-ins made 5% too strong that fail, of 300 | at least 95% | 300 | | **held** |
+| stand-ins brought down without the finer grid's pixel factor that fail, of 300 | at least 95% | 300 | | |
+| **P6** our planting skies reaching the bank's thresholds, of 300 | 5 to 25 | 14 (15 expected) | | **held** |
+| **P7** checks by planting for real, 100 in Planck's skies and 100 in ours | all 200 | 200 | | **held** |
+
+### What goes forward
+
+1. **Our skies calibrate the bank for realistic skies** (P1, P2). In Planck's own simulated skies, which went
+   through Planck's processing, the bank finds what it finds in ours, to within 0.6%, at the false-alarm rate it
+   was set for.
+2. **The short way of masking our skies can stand for the bank** (P3): masked at full resolution and then
+   smoothed, as the real sky is, the same skies give the bank the same answer to 0.3%.
+3. **No filter is added for the theory's shapes** (P4): the bank needs at most 7% more than a filter told the
+   rounded ramp or the squared start.
+4. **The real sky is like our skies at the finer map** (P5), as far as the check can see: it fails every sky made
+   5% too strong, and passes 99% of skies drawn from the model.
+5. **The harness's own checks hold** (P6, P7).
+
+### What the bank of six can find
+
+The strength at which it finds half of the patterns that are not hidden, in µK, in our skies, at 1 false alarm in
+20 empty skies over the whole search. Each number is known to about 1%.
+
+| | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| sharp disk | 99 | 80 | 62 | 51 | 43 | 36 | 31 | 27 | 24 | 22 | 19 |
+| disk blurred by 0.25° | 144 | 115 | 88 | 74 | 62 | 52 | 45 | 38 | 34 | 31 | 27 |
+| 1° edge | 215 | 167 | 124 | 102 | 86 | 71 | 62 | 53 | 47 | 43 | 38 |
+| 3° edge | 377 | 240 | 161 | 132 | 109 | 90 | 80 | 68 | 61 | 56 | 50 |
+| ramp | 285 | 235 | 194 | 173 | 159 | 149 | 145 | 144 | 147 | 165 | 232 |
+| bump | 348 | 288 | 240 | 218 | 201 | 187 | 182 | 179 | 182 | 200 | 304 |
+| rounded ramp (theory) | 331 | 253 | 201 | 177 | 161 | 150 | 146 | 144 | 147 | 165 | 232 |
+| squared start (theory) | 356 | 279 | 227 | 204 | 185 | 172 | 165 | 163 | 162 | 168 | 206 |
+
+The six shapes' rows are stage 4a's (D10) to within 2 µK: the same bank, new seeds. The pattern the theory
+predicts, the rounded ramp, needs what the ramp needs from 10° up (to within 2 µK), and more below it (331 against
+285 at 2°), where a 1° rounding is a large part of the pattern.
+
+### The real sky at the finer map
+
+Its eight statistics among those of 2,000 of our skies made the long way. A statistic is outside if fewer than 3
+of our skies lie beyond it on either side; none is.
+
+| statistic | the real sky over our median | our skies below it, of 2,000 |
+|---|---|---|
+| strength, multipoles 250–399 | 0.996 | 496 |
+| 400–599 | 1.003 | 1,508 |
+| 600–799 | 0.996 | 296 |
+| 800–1023 | 0.998 | 584 |
+| spread of the pixels | 0.968 | 50 |
+| skewness | −0.0066 (ours −0.0005) | 786 |
+| kurtosis | −0.017 (ours −0.004) | 550 |
+| the edge statistic (spread near the mask's edge over spread in the clear) | 1.029 | 1,971 |
+
+The noise, the real half-mission half-difference deep inside its mask over our noise-only skies: 0.978.
+
+### Reported, deciding nothing
+
+- **The two statistics furthest out are one thing seen twice.** The edge statistic divides the spread near the mask's
+  edge by the spread in the clear, and the real sky's spread near the edge comes to about ours (0.968 × 1.029 ≈
+  0.996). What sits low is the spread of the pixels, which the clear sky makes: 3% under our median, with 50 of our
+  2,000 skies lower. How much the spread varies from sky to sky is set mostly by the largest scales, which have few
+  waves each. Planck's own isotropy papers report the sky's variance on large scales as low against the model, and
+  this is that side. The check passes as registered; this is something to state before stage 7, not a finding.
+- **Planck's skies in the long-way table:** 232 of 240 pass. The top band is 0.4% weaker in theirs than in our
+  long-way skies (on arrival their noise there is 3 to 4% under ours), which puts 11 of them outside in that band.
+  Our skies made the short way (the paired seeds): 0 of 200 pass, 2% and 6% strong in the two top bands, as the
+  look found. The same seeds made the long way: 197 of 200.
+- **False alarms by set:** our planting skies 14 of 300 (4.7%), Planck's 15 of 240 (6.2%), our skies made the long
+  way 13 of 200, made the short way 14 of 200. How far a Planck sky's highest score comes to the thresholds: the
+  median 0.997 of ours, give or take 0.005 (the look had 1.013, give or take 0.011).
+- **The fine disk filter's spread** in Planck's skies over ours: 0.986 to 0.988 in the clear and 0.958 to 0.980 near
+  the mask's edge; in our long-way skies the same. It is the long way of masking, as the look found, and the bank
+  does not feel it (P1, P3).
+- **The theory's shapes:** their own filters need 1.9 to 2.9 times the oracle, the bank 1.9 to 3.1.
+- **The noise:** the real sky's is 2% under ours (0.978); Planck's simulated noise is 2% over ours (1.024).
+- **On arrival** (realizations 60 to 69): the texture over the model with SMICA's blur 0.98 to 1.02 in every band
+  above multipole 30; their noise under the common mask over ours 0.96 to 1.00 from multipole 100 up and above ours
+  at the largest scales, as in the look.
+- **Time.** 319 minutes; the likeness table and its stand-ins took 151 of them (2,900 skies made the long way, about
+  22 seconds each on one of the pod's processes).
+
+### The result's labels
+
+`result.json` was written by the code the look used too, and two of its fields were never made to follow the run:
+`registered` reads false, and `what` reads "the first look of stage 4b … it claims nothing". Its calibration
+entries are named for "4a's look", though the run used 4a's registered run, as its settings (`calibration: run1`)
+and its log ("two of the calibration's (run1) skies worked out again give the same bits") show. `judge` copies
+`registered` from the result, so `predictions.json` says false too. These are labels, not measurements, and are
+left as they came out. The run is the registered run of `docs/prereg/stage4b.md`.
+
+### What this does not show
+
+- **The likeness check sees eight statistics,** at about 5% in strength. It says nothing about a single place on
+  the sky.
+- **Planck's simulated skies are as realistic as Planck's model** of the sky and the instrument: lensing, uneven
+  noise, SMICA's processing, its foregrounds. What that model leaves out (the plan's risk: faint point sources and
+  leftover Galaxy) this cannot test. The checks across maps and frequencies, for anything stage 7 finds, are for
+  that.
+- **The bank has not been put on the real sky.** Only the real sky's eight statistics and its noise were read.
+
+### For the owner
+
+Stage 4b ends here, for his go or stop.
+
+1. **Does stage 4b stand?**
+2. **Merging `stage4b` into `main`.**
+3. **Stage 5, the learned detector** (open since D10). Nothing here changes my recommendation to leave it out.
+4. **Stage 6, the freeze,** is next by the plan. I recommend:
+   - writing down the bank of six, its eleven sizes and shapes, and the checks that go to stage 7;
+   - setting the thresholds, and measuring the false-alarm rate and the found-rates, on fresh skies made the long
+     way, the real sky's way. The short way makes the fine disk filter a little cautious near the mask's edge (D11,
+     and again here). Planck's realizations are used up (their noise stops at 299), so these skies are ours. It
+     needs a pod, a few dollars, priced in its plan;
+   - stating, before stage 7, what is known about the real sky, so that it is not mistaken for a finding: the Cold
+     Spot, which the plan names, and the low spread this run saw.
+
+**Impact:** `docs/data/stage4b/run1/` (the result, the places, the manifest, the predictions judged, `bars.json`,
+`planck-sources.tsv`), `docs/prereg/stage4b.md` (dated notes on the three starts), `docs/seeds.md` (74,001 to 78,100
+and Planck's realizations 60 to 299 spent), `README.md`, the pod job's mends (`cloud/`, `scripts/fetch_sims.sh`,
+`cmb_analysis/blocks.py`). The strength-to-find of every pair is on the local disk
+(`data/derived/working/pod/s4b-run/`, 2 GB).
