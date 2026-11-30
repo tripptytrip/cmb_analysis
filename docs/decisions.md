@@ -1684,3 +1684,99 @@ names, and the low spread stage 4b's check saw (D12). The owner's go on it ends 
 **The owner's answers, 2026-11-30** (three questions): stage 6a's pod, yes (8 vCPU, 64 GB, about $3.40, capped at 9
 hours, $4.68); stage 6b may set the checks' pass rules from the spread of the real maps' differences, which hold no
 CMB; and NILC, SEVEM and Commander may be fetched from the ESA archive, and WMAP's nine-year maps from NASA.
+
+## D14 — Stage 6a passes: the frozen numbers
+
+**Date:** 2026-11-30  
+**Why:** the registered run of stage 6a (`docs/prereg/stage6a.md`).
+
+### The run
+
+- Made once, from a clean tree at c23fefb, with numerical warnings as errors, on seeds 80,001 to 84,002, none of
+  them looked at. Nothing of the real sky was fetched or read.
+- On an 8-core pod with 64 GB (an AMD EPYC 9575F, seven processes), after this project's tests, the recorded-bits
+  test among them, passed on it. At most 18 GB of the memory and 3 GB of the disk were in use; no process was killed.
+- **The order of events, read off the records.** The preregistration was pushed at 16:43 UTC (f797c8d), the owner's
+  answers on the pod and on 6b at 16:45 (c23fefb). The pod was launched at 16:45. The small test of every part ran on
+  it from 16:48 to 17:04 and passed. The run began at 17:04 and ended at 23:16 (the pod's own record,
+  `~/cmb-runs/s6a-run-lbln5lv9nautsu-job/`). The results were home at 23:19, and the pod then deleted itself.
+- **Cost.** About 394 minutes at $0.52 an hour: $3.41 (about $3.40 was estimated; the cap was $4.68).
+- The results were committed as they came out (6aa8033) before anything else was touched. The predictions were then
+  judged from the result alone, with stage 4b's result for F2 (`python -m experiments.stage6 judge run1`, 8d77fb4).
+
+### The predictions
+
+All three hold.
+
+| | bar | the run | |
+|---|---|---|---|
+| **F1** skies of set C reaching the bank's thresholds, of 1,000 | 29 to 71 | 40 | **held** |
+| **F2** the bank's half-found strength over stage 4b's, 88 kinds | 0.94 to 1.06 | 0.976 to 1.042 | **held** |
+| **F3** checks by planting for real | all 200 | 200 | **held** |
+
+### What goes forward: the frozen numbers
+
+1. **The spreads:** set A's, from 1,000 skies made the long way (80,001 to 81,000). They are kept on the local disk
+   (`data/derived/working/pod/s6a-run/A.npz`); the SHA-256 of the arrays as kept is
+   `b34873063a93790ceca8e165e3a469f2b26b98b8cb47989d56a048d4848d6d0a`. They can be made again bit for bit from c23fefb
+   and the seeds.
+2. **The thresholds:** set B's, from 2,000 skies made the long way (81,001 to 83,000), shared out by radius, the bank
+   raised by 1.168 (`docs/data/stage6/run1/result.json`, under `frozen`).
+3. **The false-alarm rate:** 40 of 1,000 fresh skies reach a threshold: 4.0%, give or take 0.6% (the binomial
+   spread), for a setting made for 5%. In stage 7 a candidate in the real sky is to be read against that: about 1
+   empty sky in 25 gives one.
+4. **The found-rates,** below, for all 88 kinds.
+
+### What the frozen bank can find
+
+In µK, at the frozen thresholds, over patterns not hidden (55 to 95 of the 100 places for each kind). No pattern of
+any kind is never found.
+
+**Half found** (the headline, as in every stage):
+
+| | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| sharp disk | 97 | 79 | 61 | 51 | 43 | 36 | 31 | 27 | 24 | 21 | 19 |
+| disk blurred by 0.25° | 143 | 115 | 88 | 74 | 62 | 51 | 45 | 39 | 34 | 30 | 28 |
+| 1° edge | 215 | 167 | 123 | 103 | 87 | 71 | 63 | 54 | 48 | 43 | 38 |
+| 3° edge | 375 | 240 | 161 | 131 | 111 | 91 | 81 | 70 | 63 | 56 | 50 |
+| ramp | 284 | 233 | 194 | 174 | 160 | 150 | 146 | 147 | 153 | 169 | 235 |
+| bump | 347 | 287 | 241 | 219 | 202 | 190 | 184 | 183 | 190 | 208 | 312 |
+| rounded ramp (theory) | 329 | 251 | 201 | 177 | 161 | 150 | 146 | 148 | 153 | 169 | 236 |
+| squared start (theory) | 355 | 277 | 227 | 204 | 186 | 174 | 166 | 166 | 168 | 175 | 212 |
+
+**95% found** (what a limit in stage 7 would rest on: a pattern of this shape and size this strong would have been
+found 95 times in 100):
+
+| | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| sharp disk | 123 | 102 | 78 | 65 | 56 | 45 | 41 | 35 | 30 | 27 | 24 |
+| disk blurred by 0.25° | 181 | 148 | 113 | 95 | 80 | 65 | 59 | 50 | 44 | 39 | 35 |
+| 1° edge | 281 | 220 | 163 | 137 | 115 | 94 | 86 | 72 | 63 | 57 | 51 |
+| 3° edge | 497 | 320 | 217 | 177 | 150 | 123 | 112 | 95 | 84 | 75 | 68 |
+| ramp | 369 | 307 | 261 | 235 | 217 | 206 | 203 | 208 | 216 | 239 | 332 |
+| bump | 451 | 377 | 322 | 296 | 276 | 263 | 257 | 259 | 271 | 300 | 450 |
+| rounded ramp (theory) | 428 | 332 | 269 | 239 | 220 | 207 | 204 | 208 | 216 | 239 | 332 |
+| squared start (theory) | 460 | 363 | 303 | 276 | 253 | 239 | 231 | 234 | 240 | 250 | 306 |
+
+### Reported, deciding nothing
+
+- **The thresholds** come out within 0.987 to 1.034 of stage 4a's (which stage 4b used), member by member and radius
+  by radius, and the bank's factor is the same (1.168 against 1.167).
+- **F2, kind by kind.** The sharp disk needs 0.976 to 1.001 of what it needed in stage 4b: a little less, as the long
+  way's calibration should make it near the mask's edge (D11). The large smooth patterns need a little more: the
+  ramp and the bump at 30° to 90°, 1.016 to 1.042. The two runs' places differ, and these kinds have the fewest
+  places not hidden; this run does not say which it is.
+- **Each filter alone** reaches its own thresholds in 41 to 61 of the 1,000 skies.
+- **Time.** 372 minutes: the spreads 68, the thresholds 125, the patterns 52, set C 80, the checks 46 (each check
+  makes its sky the long way, in one process).
+
+### The seed ledger
+
+Stage 6a's seeds were not entered in `docs/seeds.md` when its preregistration claimed them, the same slip as stage
+4b's (D12). They are entered now, after the run, with a dated note; the preregistration's own table was their record
+until then, and nothing else used them. From stage 6b on they are entered when they are claimed.
+
+**Impact:** `docs/data/stage6/run1/` (the result, the places, the manifest, the predictions judged), `docs/seeds.md`
+(80,001 to 84,002 spent), `README.md`. The frozen spreads, thresholds' highest scores and strengths-to-find are on
+the local disk (`data/derived/working/pod/s6a-run/`, 0.6 GB).

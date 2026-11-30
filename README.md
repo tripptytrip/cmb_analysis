@@ -43,7 +43,10 @@ the bank, and the registered test of that has passed (D12): on fresh seeds and 2
 seven predictions hold. Our skies calibrate the bank for realistic skies, the short way of masking them stands, no
 filter needs adding for the shapes the theory names, and the real sky is like our skies at the finer map as far as
 the check can see (it fails every sky made 5% too strong). The owner accepted it, left stage 5 (the learned
-detector) out, and gave the go for stage 6, the freeze, which is in hand on branch `stage6`.
+detector) out, and gave the go for stage 6, the freeze, which is in hand on branch `stage6` in three parts (D13).
+Its first part has passed (D14): the bank's spreads and thresholds are frozen on fresh skies made the way the real
+sky is processed, and on 1,000 more fresh skies the frozen bank gives a false alarm in 4.0% of them and finds every
+kind of pattern at the strengths D14 tabulates, half of them and 95% of them.
 
 ## Setting up
 

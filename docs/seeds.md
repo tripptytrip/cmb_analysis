@@ -35,6 +35,11 @@ seeds nobody has seen. This table is the record.
 | 75,001 – 77,000 | stage 4b: the likeness table, made the long way | spent 2026-11-30 |
 | 77,001 – 77,900 | stage 4b: the likeness check's stand-ins, made the long way: as they are (77,001 to 77,300), 5% too strong (77,301 to 77,600), without the finer grid's pixel factor (77,601 to 77,900) | spent 2026-11-30 |
 | 77,901 – 78,100 | stage 4b: noise-only skies | spent 2026-11-30 |
+| 78,101 – 80,000 | not used | open |
+| 80,001 – 81,000 | stage 6a: set A, the frozen spreads, made the long way (`docs/prereg/stage6a.md` §4) | spent 2026-11-30 |
+| 81,001 – 83,000 | stage 6a: set B, the frozen thresholds, made the long way | spent 2026-11-30 |
+| 83,001 – 84,000 | stage 6a: set C, planting and false alarms, made the long way | spent 2026-11-30 |
+| 84,001 – 84,002 | stage 6a: the places of the planted patterns, and which pairs are checked by planting for real | spent 2026-11-30 |
 
 Registered ranges are added above as each preregistration claims them.
 
@@ -42,6 +47,9 @@ Registered ranges are added above as each preregistration claims them.
 its preregistration claimed them on 2026-11-29; until now the preregistration's own table (§4) was their record.
 Nothing else ever used them. The run also set its thresholds with stage 4a's sets A and B again (70,001 to 73,000),
 as its preregistration says (§2); they were spent already.
+
+*Added 2026-11-30, after stage 6a's registered run:* its ranges (80,001 to 84,002) were likewise entered only after
+the run, the same slip (D14); its preregistration's own table (§4) was their record, and nothing else used them.
 
 ## Planck's simulated skies
 
