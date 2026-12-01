@@ -2030,3 +2030,47 @@ cell and radius, with where and of which sign; and how many of stage 6a's 1,000 
 reaches are kept in `docs/data/stage6/run1/places.npz`). The real sky is brought down exactly as stage 7 brought it
 down, after the same checks of its map and mask (`experiments/stage7_look.py`). It reads the real sky's scores a second
 time; nothing that follows from stage 7 depends on it.
+
+### What it found
+
+Made once from a clean tree at 79e8caf, in 25 seconds; committed before it was read (0280bb7,
+`docs/data/stage7/look/`). A reach of 1 would have been a hit.
+
+| member | the real sky's highest reach | where (radius, galactic l and b, score) | empty skies coming closer, of 1,000 | empty skies' reach: lowest, median |
+|---|---|---|---|---|
+| sharp disk, to 1024 | 0.835 | 90°, 154°, −22°, −5.41 | 1,000 | 0.850, 0.925 |
+| disk blurred by 0.25°, to 1024 | 0.835 | 45°, 254°, +20°, +5.46 | 1,000 | 0.837, 0.926 |
+| 1° edge, to 256 | 0.885 | 60°, 244°, −47°, +5.13 | 642 | 0.783, 0.902 |
+| 3° edge, to 256 | 0.948 | 60°, 244°, −46°, +5.13 | 163 | 0.753, 0.884 |
+| ramp, to 256 | 0.891 | 10°, 213°, −59°, −4.81 | 359 | 0.742, 0.870 |
+| bump, to 256 | 0.873 | 10°, 210°, −58°, −4.49 | 406 | 0.728, 0.857 |
+| **the bank** | **0.948** (the 3° edge) | | **171** | 0.814, 0.899 |
+
+- **The real sky came no closer than an ordinary empty sky.** The bank's nearest approach, 95% of a threshold, is
+  passed by 171 of the 1,000 empty skies.
+- **The Cold Spot is where the bump and the ramp came closest**: cold, at 10°, about 210° and −58°. It reaches 87 to
+  89% of their thresholds, and 36 to 41% of empty skies bring those members closer. For this bank, it is an ordinary
+  maximum. (Found after the fact, as the freeze said it might be; it claims nothing.)
+- **The two members reading to multipole 1024 came less close than any of the 1,000 empty skies**: 0.835 against a
+  lowest of 0.850 and 0.837, and a median of about 0.925. The real sky's fine detail, as these two filters see it, runs
+  about 10% below our skies' at its highest.
+
+### What could make the fine detail run low (none tested)
+
+1. **Our skies' fine noise a little too strong.** The real half-mission noise is 2.2% weaker than ours (D12). That
+   lowers the real sky's scores by about as much, not by 10%.
+2. **The real sky's low large-scale variance** (D12: its pixel spread at 50 of 2,000). It would lower the large-radius
+   scores; but the real sky's highest fine scores are at 45° and 90°, so its small-radius scores are lower still,
+   which this does not explain.
+3. **Fine-scale structure gentler than ours in its extremes**: the same spectrum (D12's bands agree to 0.4%) with
+   thinner tails, from how SMICA combines frequencies, or from how the real noise varies over the sky, which our skies
+   do not follow cell by cell.
+4. **Chance**, at about 1 in 1,000, is the least likely of these but is not ruled out by one sky.
+
+**For D18's limits** it would mean that, if the real sky's fine scores run low for any of these reasons, the limits
+for the sharp disk and the 0.25° blur are, if anything, cautious. Nothing is claimed from it.
+
+**A next look that would tell them apart** (only on the owner's word: it reads the real sky's scores a third time):
+the real sky's highest score at each radius for the two fine members, against the empty skies' at that radius (stage
+6a kept them, `tops`). A shortfall at every radius points to the noise or the tails (1, 3); one only at large radii
+points to the large-scale variance (2).
