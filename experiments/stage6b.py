@@ -4,6 +4,7 @@
     python -W error::RuntimeWarning -m experiments.stage6b leftovers A.npz checks 1 to 4: k for every check, member and
                                                                            radius, from the real maps' differences
     python -W error::RuntimeWarning -m experiments.stage6b mask            check 5: the share of random places passing
+    python -W error::RuntimeWarning -m experiments.stage6b passmaps A.npz  every check's verdict at every cell, for stage 7
     python -W error::RuntimeWarning -m experiments.stage6b planted A.npz   the rule's premise, checked by planting: a
                                                                            pattern through each map's own beam
 
@@ -13,6 +14,7 @@ holds no CMB a check could use; no candidate's score in SMICA, and no statistic 
 import cmb_analysis  # noqa: F401  (first: it pins the thread counts)
 
 import gzip
+import hashlib
 import io
 import json
 import sys
@@ -154,20 +156,92 @@ def scores(fine_map, M, names, sigma):
     return {name: M[name].maps(alm[stage4.tag_of(name)]) / sigma[name] for name in names}
 
 
+def local_ratio(dz_i, s, radius):
+    """At one radius: the leftovers' local spread at every cell, and each searched cell's leftover over it."""
+    fwhm = np.radians(max(LOCAL_DEG, radius))
+    num = hp.smoothing(np.where(s, dz_i ** 2, 0.0), fwhm=fwhm, iter=1)
+    den = hp.smoothing(s.astype(np.float64), fwhm=fwhm, iter=1)
+    local = np.sqrt(np.clip(num, 0.0, None) / np.clip(den, 1e-9, None))
+    return local, np.abs(dz_i[s]) / local[s]
+
+
 def k_of(dz, searched, nside):
     """For each radius: k (the share SHARE of searched cells lie within k local spreads), the median local spread,
     and the share of searched cells within 3 local spreads."""
     rows = []
     for i, radius in enumerate(shapes.RADII):
         s = searched[i]
-        fwhm = np.radians(max(LOCAL_DEG, radius))
-        num = hp.smoothing(np.where(s, dz[i] ** 2, 0.0), fwhm=fwhm, iter=1)
-        den = hp.smoothing(s.astype(np.float64), fwhm=fwhm, iter=1)
-        local = np.sqrt(np.clip(num, 0.0, None) / np.clip(den, 1e-9, None))
-        ratio = np.abs(dz[i][s]) / local[s]
+        local, ratio = local_ratio(dz[i], s, radius)
         rows.append({"k": float(np.quantile(ratio, SHARE, method="inverted_cdf")),
                      "median local spread": float(np.median(local[s])), "within 3": float(np.mean(ratio <= 3.0))})
     return rows
+
+
+def cmd_passmaps(spreads):
+    """For stage 7 (docs/freeze.md): every check's verdict at every searched cell, member and radius, from the same
+    leftovers and the same rule as `leftovers` (whose k each must equal, to the last bit), and the mask check's from
+    its rule as computed (mask.json). A candidate's checks are then read off these maps: they hold nothing of the
+    CMB, so they can be frozen before the real sky is read."""
+    started, state = time.time(), manifest.tree_state()
+    M, names, searched, sigma = setup(spreads)
+    keep_full = harness.full_mask(RAW / stage0.MASK)
+    keep_hm = keep_full & (stage0.column(RAW / stage0.MISSING, "TMASK") > 0.5)
+    before = json.loads((ROOT / "docs" / "data" / "stage6" / "checks" / "leftovers.json").read_text())["checks"]
+    rim_most = {row["radius"]: row["rim band masked, at most"]
+                for row in json.loads((ROOT / "docs" / "data" / "stage6" / "checks" / "mask.json").read_text())["rows"]}
+    brought, arrays, summary = {}, {}, {}
+
+    def down(name, whole):
+        if (name, whole) not in brought:
+            m, blur, nside_in = read(name, keep_full)
+            brought[(name, whole)] = bring_down(m, keep_hm if name in ("hm1", "hm2") else keep_full, blur, nside_in, whole)
+        return brought[(name, whole)]
+
+    for check, (a, b, whole) in CHECKS.items():
+        d = down(a, whole) - (down(b, whole) if b is not None else 0.0)
+        members = names if whole else [n for n in names if stage4.tag_of(n) == "low"]
+        dz = scores(d, M, members, sigma)
+        for name in members:
+            verdict = np.zeros(searched[name].shape, dtype=bool)
+            for i, radius in enumerate(shapes.RADII):
+                s = searched[name][i]
+                _, ratio = local_ratio(dz[name][i], s, radius)
+                k = float(np.quantile(ratio, SHARE, method="inverted_cdf"))
+                if k != before[check][name][i]["k"]:
+                    sys.exit(f"check {check}, {name}, {radius} degrees: k {k!r} is not the one computed before")
+                verdict[i, np.flatnonzero(s)] = ratio <= k
+            arrays[f"{check}|{name}"] = verdict
+            summary.setdefault(check, {})[name] = [float(verdict[i][searched[name][i]].mean()) for i in range(len(shapes.RADII))]
+        say(f"pass maps, check {check}: done")
+    area = lambda r: 1.0 - np.cos(np.radians(r))
+    for name in names:
+        nside = M[name].nside
+        cells = hp.vec2pix(256, *hp.pix2vec(nside, np.arange(hp.nside2npix(nside))))
+        verdict = np.zeros(searched[name].shape, dtype=bool)
+        for i, radius in enumerate(shapes.RADII):
+            clear = clear_share(keep_full, radius)[cells]
+            lo, hi = max(radius - RIM_DEG, 0.0), radius + RIM_DEG
+            c_lo = clear_share(keep_full, lo)[cells] if lo > 0 else np.ones(cells.size)
+            c_hi = clear_share(keep_full, hi)[cells]
+            rim = (area(hi) * (1.0 - c_hi) - area(lo) * (1.0 - c_lo)) / (area(hi) - area(lo))
+            verdict[i] = (clear >= CLEAR) & (rim <= rim_most[radius]) & searched[name][i]
+        arrays[f"5 mask|{name}"] = verdict
+        summary.setdefault("5 mask", {})[name] = [float(verdict[i][searched[name][i]].mean()) for i in range(len(shapes.RADII))]
+    say("pass maps, the mask: done")
+    keys = sorted(arrays)
+    h = hashlib.sha256()
+    for key in keys:
+        h.update(key.encode())
+        h.update(np.packbits(arrays[key]).tobytes())
+    OUT.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(OUT / "passmaps.npz", **{key: np.packbits(arrays[key], axis=-1) for key in keys},
+                        **{f"shape|{key}": np.array(arrays[key].shape) for key in keys})
+    out = {"what": "stage 6b: every check's verdict at every searched cell, member and radius, for stage 7",
+           "file": "data/derived/working/stage6/checks/passmaps.npz", "sha256 of the verdicts": h.hexdigest(),
+           "every k equals the one computed before": True, "read for members reading to 1024, where a check reads only to 256": LOW_STANDIN,
+           "share of searched cells passing": summary, "state": state, "seconds": round(time.time() - started, 1)}
+    (OUT / "passmaps.json").write_text(json.dumps(base.for_json(out), indent=1) + "\n")
+    say("written:", OUT / "passmaps.json")
 
 
 def cmd_leftovers(spreads):
@@ -337,6 +411,8 @@ if __name__ == "__main__":
         cmd_leftovers(Path(sys.argv[2]))
     elif command == "mask":
         cmd_mask()
+    elif command == "passmaps" and len(sys.argv) == 3:
+        cmd_passmaps(Path(sys.argv[2]))
     elif command == "planted" and len(sys.argv) == 3:
         cmd_planted(Path(sys.argv[2]))
     else:
