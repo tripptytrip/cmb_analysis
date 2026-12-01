@@ -2276,3 +2276,16 @@ Apache 2.0 (`LICENSE`), everything else under Creative Commons Attribution 4.0 (
 a Licence section in the README; the Planck and WMAP data are not in it.
 
 Next, by the owner's choice: Penrose's Hawking points.
+
+## D27 — The Hawking points plan, drafted for the owner's go
+
+**Date:** 2026-12-01  
+**Why:** the owner's choice of the next shape search (D26).
+
+`docs/plan-hawking.md`, a draft. The claim (An, Meissner, Nurowski & Penrose 2020): small discs of raised temperature,
+found with the slope of temperature against distance over annuli, at 99.98% for two annuli on Planck's 70 GHz map. The
+reply (Jow & Scott 2020): the same numbers at those annuli, but 87% once the many annuli tried are allowed for. What
+this project can add: both readings registered before the real sky is read, calibrated on realistic skies, with the
+strongest points checked against independent maps. What is already known of the real sky is written down first (D21's
+smooth member at 2° to 5°, ordinary). Stages H0 (build the statistic) and H1 (a look on simulated skies) recommended,
+then the preregistration for his go.
