@@ -1780,3 +1780,69 @@ until then, and nothing else used them. From stage 6b on they are entered when t
 **Impact:** `docs/data/stage6/run1/` (the result, the places, the manifest, the predictions judged), `docs/seeds.md`
 (80,001 to 84,002 spent), `README.md`. The frozen spreads, thresholds' highest scores and strengths-to-find are on
 the local disk (`data/derived/working/pod/s6a-run/`, 0.6 GB).
+
+## D15 — Stage 6b, checks 1 to 5: their pass rules, from the real maps' differences
+
+**Date:** 2026-12-01  
+**Why:** stage 6b (`docs/prereg/stage6b.md`; the owner's word on reading the maps' differences, D13).
+
+### What was done
+
+- Each map was brought to one blur over the whole sky through its own beam (each cleaned map's own table, Planck's
+  instrument model for the frequency maps, WMAP's beams), masked at full resolution, and brought down to the finer
+  map. Differences of maps were scored by the frozen bank (6a's spreads, read only after their SHA-256 matched), and
+  each check's factor k set by the rule: 99% of the searched cells lie within k local spreads. Nothing of SMICA alone
+  was scored. On this machine, under the governor, from a clean tree at 07c5eca; free. The outputs as they came out:
+  `docs/data/stage6/checks/` (f444a21).
+- **Two corrections before any pass rule was computed,** each a dated note in the plan:
+  1. Each map's beam had first been divided out after masking. Planting through each map's beam found up to 135% of a
+     pattern's own score left in a difference at 70 GHz and 41% at 100 GHz (the cleaned maps were right). Mended by
+     bringing every map to one blur before masking: what is left is now at most 1 part in 10 million.
+  2. The mask check's clause on holes failed nearly every true pattern: the common mask has 3,180 small holes, so one
+     lay within 1° of the rim of 76% of places at 2° and of all from 20° up. Amended (amendment 1) to the masked share
+     of the band within 1° of the rim, by the same 99% rule.
+
+### The pass rules
+
+How big the leftovers are, as the median local spread in the frozen spreads (the CMB's and the noise's own spread of
+each filter's output), for the members reading to 1024 and to 256; and k:
+
+| check | leftovers, members to 1024 | leftovers, members to 256 | k |
+|---|---|---|---|
+| 1 NILC minus SMICA | 0.05 to 0.12 | 0.01 to 0.03 | 1.4 to 2.7 |
+| 1 SEVEM minus SMICA | 0.06 to 0.14 | 0.02 to 0.06 | 1.4 to 2.8 |
+| 1 Commander minus SMICA | 0.05 to 0.14 | 0.02 to 0.03 | 1.6 to 2.9 |
+| 2 the two halves | 0.07 to 0.16 | 0.005 to 0.03 | 1.7 to 2.7 |
+| 3 70 GHz minus SMICA | 0.45 to 1.33 | 0.07 to 0.40 | 1.6 to 2.8 |
+| 3 100 GHz minus SMICA | 0.13 to 0.87 | 0.06 to 0.53 | 1.6 to 2.9 |
+| 3 143 GHz minus SMICA | 0.12 to 1.31 | 0.11 to 0.97 | 1.6 to 2.9 |
+| 3 217 GHz minus SMICA | 0.43 to 4.50 | 0.37 to 3.23 | 1.6 to 2.9 |
+| 3 30 GHz minus SMICA | not read | 0.32 to 2.25 | 1.6 to 2.9 |
+| 3 857 GHz, alone | (in its own units) | | 1.6 to 2.9 |
+| 4 WMAP V minus SMICA | not read | 0.04 to 0.09 | 1.7 to 2.7 |
+| 4 WMAP W minus SMICA | not read | 0.04 to 0.11 | 1.6 to 2.7 |
+
+**The mask (check 5):** of 10,000 random places, those not hidden and so passing, by radius 2° to 90°: 0.76, 0.76,
+0.75, 0.74, 0.72, 0.69, 0.66, 0.61, 0.65, 0.83, 0.99 (of those not hidden, 99% pass at every radius).
+
+### What it means for a candidate
+
+- **A true pattern passes each check 99 times in 100, so all ten at least 90 times in 100,** whatever their leftovers
+  have in common.
+- **Checks 1, 2 and 4 are sharp.** The cleaned maps agree with SMICA, and SMICA's halves with each other, to 1 to 16%
+  of the CMB's own spread; WMAP to 4 to 11% for the shapes read to multipole 256. A candidate that is in SMICA alone,
+  or in one half alone, fails once that part is more than about 0.4 of a spread, against thresholds of 3.9 to 6.6.
+- **Check 3 is sharp only where the foregrounds are faint:** at 70 to 143 GHz for the shapes read to 256 (0.06 to
+  0.97). For the fine filters, and at 217 and 30 GHz, the leftovers reach 1 to 4.5 spreads (dust, the infrared
+  background, synchrotron), so the check passes nearly anything there; it is kept, as the plan has it, and reported
+  for what it can see.
+- **None of these separates a pattern from a chance fluctuation of the CMB.** Both are in every map. They separate the
+  CMB, pattern or fluctuation, from what is not the CMB.
+
+### Still to come in 6b
+
+The band check (check 6) is looked at next, as the plan says (section 6): the argument that it cannot separate a
+pattern the bank found from a chance fluctuation, tested on building seeds. Then 6b ends for the owner.
+
+**Impact:** `docs/data/stage6/checks/`, `experiments/stage6b.py`, `docs/prereg/stage6b.md` (two dated notes),
+`scripts/download_planck.sh` (stage 6b's maps; every file's size and SHA-256 in `data/SOURCES.tsv`).
