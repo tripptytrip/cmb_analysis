@@ -1,6 +1,6 @@
 # The freeze
 
-**Frozen at commit** `PENDING` (the code, `experiments/` and `cmb_analysis/`, as stage 7 will run it).
+**Frozen at commit** `79605d29ebd8af441030d636641121afe32b8729` (the code, `experiments/` and `cmb_analysis/`, as stage 7 will run it).
 
 Everything stage 7 does with the real sky, written down before it is read once (`docs/plan.md`, stage 6; D13 to D16).
 After the owner's go on this document nothing changes: stage 7 refuses to run if any code has changed since the
@@ -48,7 +48,8 @@ own filters would (D12). Agreement between methods plays no part (D8).
 
 ## 4. The checks on a candidate (stage 6b, D15, D16)
 
-Each passes a true pattern 99 times in 100; all ten together at least 90 times in 100.
+There are thirteen verdicts: the twelve map comparisons below and the mask. Each passes a true pattern 99
+times in 100, so all thirteen together at least 87 times in 100.
 
 1. The same score in NILC, SEVEM and Commander as in SMICA.
 2. The same score in SMICA's two half-mission maps.
@@ -100,8 +101,13 @@ So that it is not mistaken for a finding:
 | `COM_CMB_IQU-smica_2048_R3.00_full.fits` | `60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac` |
 | `COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits` | `23f49a3479073408b83a7f1bb2cca490d9be7f934b2e0e891524b6a1d06a5fc4` |
 | the frozen spreads (as kept) | `b34873063a93790ceca8e165e3a469f2b26b98b8cb47989d56a048d4848d6d0a` |
-| the pass maps (the verdicts) | PASSMAPS |
+| the pass maps (the verdicts) | `9ba83bf75bbcbfe508fdc41679ba220f0c3824e5ab36d76d9f1cb132c609596d` |
 
 ## 8. Tested before the freeze
 
-PENDING
+The whole of stage 7 was run on a stand-in (`python -m experiments.stage7 test`, from a clean tree at 79605d2, in 160
+seconds): Planck's simulated sky 1 (spent in stage 4b's look), with a sharp disk of 10° planted at +55.9 µK, its
+95%-found strength, at galactic longitude 251.9° and latitude 39.5°. Every frozen input's SHA-256 was checked. It
+gave two hits, grouped into one candidate: the sharp disk's member, 10°, score +8.34 (27% over its threshold), at
+251.9°, 39.5°, passing all thirteen verdicts, its band strengths 51.8, 54.7 and 43.7 µK, each give or take about 11.
+The stand-in sky gave no other candidate. (`data/derived/working/stage7/test.json`.)

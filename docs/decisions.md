@@ -1900,3 +1900,38 @@ Stage 6b ends here, for his go or stop.
 1. **Checks 1 to 5 stand,** with their two corrections (D15).
 2. **The band check is reported for each candidate, deciding nothing** (as recommended above).
 3. **Stage 6c, the freeze, goes ahead as recommended:** one document, `docs/freeze.md`, with everything stage 7 does.
+
+## D17 — Stage 6c: the freeze, written down
+
+**Date:** 2026-12-01  
+**Why:** the owner's go for 6c (D16, his answer).
+
+- **`docs/freeze.md`:** everything stage 7 does with the real sky, once, step by step; frozen at commit 79605d2 (the
+  code); every input and frozen number with its SHA-256 (the real sky's map and the mask as `data/SOURCES.tsv` records
+  them, the frozen spreads, the pass maps); how a candidate is to be read (an empty sky gives one about 1 time in 25);
+  what is known beforehand (the Cold Spot; the low spread of D12); and the limits it states if a kind has no candidate.
+- **New since D16.** The **pass maps** (`experiments.stage6b passmaps`, a513295, from a clean tree at 4f3cc2b): every
+  check's verdict at every searched cell, member and radius, from the same leftovers and rule as D15, each factor k
+  coming out equal to the last bit, and each map check passing exactly 99% of the searched cells. **Stage 7's code**
+  (`experiments/stage7.py`), which checks every frozen input's SHA-256 before reading it, and refuses to run if the
+  tree is not clean, if any code has changed since the frozen commit, or if it has run before.
+- **Tested on a stand-in** (freeze, section 8): Planck's simulated sky 1, spent, with a sharp disk of 10° planted at
+  its 95%-found strength. Stage 7 found it as its one candidate, at the place it was planted, 27% over its threshold,
+  passing every check; the stand-in gave no other.
+- **A correction to D15.** It said a true pattern passes "all ten at least 90 times in 100". There are thirteen
+  verdicts (twelve map comparisons and the mask), so **at least 87 times in 100**; the plan counted nine score checks
+  where there are twelve (dated note in `docs/prereg/stage6b.md`).
+- **Cost of stage 6:** stage 6a's pod, $3.41; the rest on this machine, free. Stage 7 needs no pod (the test took 160
+  seconds).
+
+### For the owner
+
+Stage 6 ends here, for his go or stop.
+
+1. **The freeze** (`docs/freeze.md`). His go fixes it; after it nothing changes.
+2. **Merging `stage6` into `main`.**
+3. **Stage 7, the real sky, once.** On his go I run `python -m experiments.stage7 run` from a clean tree at the
+   frozen code, commit what comes out before reading it, and report it as it came out.
+
+**Impact:** `docs/freeze.md`, `experiments/stage7.py`, `experiments/stage6b.py` (the pass maps),
+`docs/data/stage6/checks/passmaps.json`, `docs/prereg/stage6b.md` (the correction), `README.md`.

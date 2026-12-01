@@ -117,3 +117,9 @@ set by how often a true pattern passes it, so the rule is unfit, and is changed 
 So among places not hidden, a true pattern passes 99 times in 100, as with the other checks; what fails is a rim
 running along more mask than nearly any place's. The outputs now also record the commit they came from, and checks 1
 to 5 are computed again from the amended code.
+
+## Correction (2026-12-01): the number of verdicts
+
+Section 3 counted nine score checks; there are twelve (the three cleaned maps, the halves, six frequencies, WMAP's two
+bands), and the mask makes thirteen. So a true pattern passes all of them at least 87 times in 100, not 91; D15's "all
+ten at least 90 times in 100" is corrected the same way in D17.

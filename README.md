@@ -50,7 +50,8 @@ kind of pattern at the strengths D14 tabulates, half of them and 95% of them. It
 on a candidate (D15, D16): the other cleaned maps, the two halves, the frequency maps, WMAP and the mask, each
 passing a true pattern 99 times in 100; the band check, looked at first, turned out unable to tell a pattern from
 a chance fluctuation, and is kept as a report on each candidate. The owner accepted it and gave the go for the
-third part, the freeze itself.
+third part, the freeze itself, which is written down (`docs/freeze.md`, D17): everything stage 7 does with the
+real sky, once, every number in it, tested on a stand-in. Stage 6 ends there, for the owner's go or stop.
 
 ## Setting up
 
