@@ -2371,3 +2371,9 @@ asks:
 5. **The sizes of the tests for H2**: how the statistics spread, and how many skies a registered test would need.
 
 Planck's own simulated skies (the realism check the owner allowed) are a second part, after this one.
+
+*Added 2026-12-01, before it ran (the first start was stopped within a minute, before anything was computed):* the
+reply's mask is the one "found in the file COM_CMB_IQU-smica_2048_R3.00_full.fits": SMICA's own (its TMASK column, 84%
+of the sky), not the common mask (78%) this project uses. So each seed now gives the slopes of three: the reply's kind
+of sky under SMICA's own mask (the reply's setting, for question 1), the same sky under the common mask, and ours under
+the common mask (questions 2 to 5). Only the TMASK column of the SMICA file is read.

@@ -5,9 +5,10 @@ nothing of the real sky (only the mask).
     python -W error::RuntimeWarning -m experiments.hawking1 look [--smoke]
 
 `slopes`: for each building seed 7,001 to 7,200, two skies at full resolution: the reply's kind (Gaussian, SMICA's blur
-and the full grid's pixels, no noise) and ours (the same sky with this project's noise). The slopes of each at all 52
-annuli about all 49,152 directions (`cmb_analysis/hawking.py`), with the common mask, are kept one file per seed, so a
-run that stops goes on where it stopped.
+and the full grid's pixels, no noise) and ours (the same sky with this project's noise). The slopes at all 52 annuli
+about all 49,152 directions (`cmb_analysis/hawking.py`) of three: the reply's kind under the reply's mask (SMICA's own,
+the TMASK column of the SMICA file, 84% of the sky), the reply's kind under the common mask (78%), and ours under the
+common mask. They are kept one file per seed, so a run that stops goes on where it stopped.
 
 `look`: the reply's tail statistics A+ and A- of every sky at every annulus and marginalised, with F made from the same
 skies (as the reply did) and from the other half; under five readings of the direction rule; with the reply's published
@@ -30,8 +31,9 @@ from experiments import stage0
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 SEEDS = (7_001, 7_200)
-BATCH = 6                                        # seeds per pass over the pixel geometry: twelve skies
-KINDS = ("reply's kind", "ours")
+BATCH = 5                                        # seeds per pass over the pixel geometry
+KINDS = {"reply's kind, SMICA's mask": ("clean", "smica"), "reply's kind, common mask": ("clean", "common"),
+         "ours, common mask": ("noisy", "common")}
 RULES = {"as written: disc at most 99% masked": 0.99, "disc at most 50% masked": 0.5, "disc at most 10% masked": 0.1,
          "disc at most 2% masked": 0.02, "the other reading: disc at most 1% masked": 0.01}
 PUBLISHED = {"marginalised A- at least 8.46": 0.13, "A- at (0.01, 0.02) at least 8.46": 0.0,
@@ -49,6 +51,16 @@ def say(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
+def masks():
+    """True where kept, RING order, at full resolution: the common mask, and SMICA's own (only its TMASK column is
+    read from the SMICA file)."""
+    from astropy.io import fits
+    with fits.open(RAW / stage0.SMICA, memmap=True) as h:
+        assert h[1].header["ORDERING"].strip() == "NESTED"
+        smica = hp.reorder(np.asarray(h[1].data["TMASK"], dtype=np.float64), n2r=True) > 0.5
+    return {"common": harness.full_mask(RAW / stage0.MASK), "smica": smica}
+
+
 def maps_of(seed):
     """The reply's kind of sky and ours, from one seed, in µK on the full grid."""
     clean = hp.alm2map(skies.full_waves(seed, noise=False), skies.FULL_NSIDE, lmax=skies.FULL_LMAX)
@@ -60,27 +72,32 @@ def cmd_slopes(smoke):
     cfg = settings(smoke)
     out = cfg["out"]
     (out / "slopes").mkdir(parents=True, exist_ok=True)
-    keep = harness.full_mask(RAW / stage0.MASK)
+    keeps = masks()
     dirs = np.arange(0, hp.nside2npix(hawking.DIRECTION_NSIDE), cfg["directions every"])
     if not (out / "directions.npz").exists():
-        np.savez(out / "directions.npz", dirs=dirs, masked_share=hawking.disc_masked_share(keep)[dirs])
+        np.savez(out / "directions.npz", dirs=dirs, **{f"masked share, {m}": hawking.disc_masked_share(k)[dirs] for m, k in keeps.items()})
     (out / "state.json").write_text(json.dumps({"state": manifest.tree_state(), "settings": {k: str(v) for k, v in cfg.items()}}) + "\n")
     todo = [s for s in range(cfg["seeds"][0], cfg["seeds"][1] + 1) if not (out / "slopes" / f"{s}.npz").exists()]
     say(f"{len(todo)} seeds to do, {dirs.size} directions")
     for b in range(0, len(todo), BATCH):
         started = time.time()
         batch = todo[b:b + BATCH]
-        maps = np.empty((keep.size, 2 * len(batch)))
+        n = len(batch)
+        maps = np.empty((keeps["common"].size, 2 * n))              # the clean skies, then the noisy ones
         for i, seed in enumerate(batch):
-            for j, m in enumerate(maps_of(seed)):
-                maps[:, 2 * i + j] = m - m[keep].mean()
-        a, kept = hawking.slopes(hawking.ring_sums(maps, keep, dirs, chunk=256))
+            clean, noisy = maps_of(seed)
+            maps[:, i], maps[:, n + i] = clean - clean[keeps["common"]].mean(), noisy - noisy[keeps["common"]].mean()
+        a = {}
+        for mask, cols in (("common", slice(0, 2 * n)), ("smica", slice(0, n))):
+            a[mask], kept = hawking.slopes(hawking.ring_sums(maps[:, cols], keeps[mask], dirs, chunk=256))
+            if not (out / f"kept {mask}.npy").exists():
+                np.save(out / f"kept {mask}.npy", kept.astype(np.float32))
         del maps
-        if not (out / "kept.npy").exists():
-            np.save(out / "kept.npy", kept.astype(np.float32))
         for i, seed in enumerate(batch):
             tmp = out / "slopes" / f"{seed}.tmp.npz"
-            np.savez(tmp, **{KINDS[0]: a[:, :, 2 * i].astype(np.float32), KINDS[1]: a[:, :, 2 * i + 1].astype(np.float32)})
+            np.savez(tmp, **{"reply's kind, SMICA's mask": a["smica"][:, :, i].astype(np.float32),
+                             "reply's kind, common mask": a["common"][:, :, i].astype(np.float32),
+                             "ours, common mask": a["common"][:, :, n + i].astype(np.float32)})
             tmp.rename(out / "slopes" / f"{seed}.npz")
         say(f"seeds {batch[0]} to {batch[-1]}: {time.time() - started:.0f} s")
     say("slopes: done")
@@ -127,15 +144,16 @@ def cmd_look(smoke):
     started, state = time.time(), manifest.tree_state()
     seeds = list(range(cfg["seeds"][0], cfg["seeds"][1] + 1))
     with np.load(out / "directions.npz") as z:
-        dirs, share = z["dirs"], z["masked_share"]
-    kept = np.load(out / "kept.npy")
+        dirs, shares = z["dirs"], {m: z[f"masked share, {m}"] for m in ("common", "smica")}
+    kepts = {m: np.load(out / f"kept {m}.npy") for m in ("common", "smica")}
     vec = np.array(hp.pix2vec(hawking.DIRECTION_NSIDE, dirs)).T
     scales = hawking.scale_radians()
     i12 = scales.index((0.01, 0.02))
     half = len(seeds) // 2
     result = {"what": "Hawking points H1's first part: a look on simulated skies; claims nothing (D29)",
               "seeds": cfg["seeds"], "annuli": scales, "published, the reply's simulated skies": PUBLISHED, "kinds": {}}
-    for kind in KINDS:
+    for kind, (_, mask) in KINDS.items():
+        share, kept = shares[mask], kepts[mask]
         a = np.empty((len(seeds), dirs.size, len(scales)), dtype=np.float32)
         for i, seed in enumerate(seeds):
             with np.load(out / "slopes" / f"{seed}.npz") as z:
