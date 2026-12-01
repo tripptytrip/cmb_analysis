@@ -2018,3 +2018,137 @@ check". So:
 2. `stage7` is merged into `main`.
 3. **Stage 8, the write-up,** goes ahead.
 4. **The look outside the freeze** (point 4 above) is made: how close the real sky came to the thresholds (D19).
+
+## D19 — A look after stage 7, outside the freeze: how close the real sky came
+
+**Date:** 2026-12-01  
+**Why:** the owner's word (D18, his answer, point 4).
+
+**Written before it is made.** It claims nothing and changes nothing in D18. For each member of the bank, and for the
+bank: the real sky's highest score over the threshold there (its reach; 1 would have been a hit), over every searched
+cell and radius, with where and of which sign; and how many of stage 6a's 1,000 fresh empty skies came closer (their
+reaches are kept in `docs/data/stage6/run1/places.npz`). The real sky is brought down exactly as stage 7 brought it
+down, after the same checks of its map and mask (`experiments/stage7_look.py`). It reads the real sky's scores a second
+time; nothing that follows from stage 7 depends on it.
+
+### What it found
+
+Made once from a clean tree at 79e8caf, in 25 seconds; committed before it was read (0280bb7,
+`docs/data/stage7/look/`). A reach of 1 would have been a hit.
+
+| member | the real sky's highest reach | where (radius, galactic l and b, score) | empty skies coming closer, of 1,000 | empty skies' reach: lowest, median |
+|---|---|---|---|---|
+| sharp disk, to 1024 | 0.835 | 90°, 154°, −22°, −5.41 | 1,000 | 0.850, 0.925 |
+| disk blurred by 0.25°, to 1024 | 0.835 | 45°, 254°, +20°, +5.46 | 1,000 | 0.837, 0.926 |
+| 1° edge, to 256 | 0.885 | 60°, 244°, −47°, +5.13 | 642 | 0.783, 0.902 |
+| 3° edge, to 256 | 0.948 | 60°, 244°, −46°, +5.13 | 163 | 0.753, 0.884 |
+| ramp, to 256 | 0.891 | 10°, 213°, −59°, −4.81 | 359 | 0.742, 0.870 |
+| bump, to 256 | 0.873 | 10°, 210°, −58°, −4.49 | 406 | 0.728, 0.857 |
+| **the bank** | **0.948** (the 3° edge) | | **171** | 0.814, 0.899 |
+
+- **The real sky came no closer than an ordinary empty sky.** The bank's nearest approach, 95% of a threshold, is
+  passed by 171 of the 1,000 empty skies.
+- **The Cold Spot is where the bump and the ramp came closest**: cold, at 10°, about 210° and −58°. It reaches 87 to
+  89% of their thresholds, and 36 to 41% of empty skies bring those members closer. For this bank, it is an ordinary
+  maximum. (Found after the fact, as the freeze said it might be; it claims nothing.)
+- **The two members reading to multipole 1024 came less close than any of the 1,000 empty skies**: 0.835 against a
+  lowest of 0.850 and 0.837, and a median of about 0.925. The real sky's fine detail, as these two filters see it, runs
+  about 10% below our skies' at its highest.
+
+### What could make the fine detail run low (none tested)
+
+1. **Our skies' fine noise a little too strong.** The real half-mission noise is 2.2% weaker than ours (D12). That
+   lowers the real sky's scores by about as much, not by 10%.
+2. **The real sky's low large-scale variance** (D12: its pixel spread at 50 of 2,000). It would lower the large-radius
+   scores; but the real sky's highest fine scores are at 45° and 90°, so its small-radius scores are lower still,
+   which this does not explain.
+3. **Fine-scale structure gentler than ours in its extremes**: the same spectrum (D12's bands agree to 0.4%) with
+   thinner tails, from how SMICA combines frequencies, or from how the real noise varies over the sky, which our skies
+   do not follow cell by cell.
+4. **Chance**, at about 1 in 1,000, is the least likely of these but is not ruled out by one sky.
+
+**For D18's limits** it would mean that, if the real sky's fine scores run low for any of these reasons, the limits
+for the sharp disk and the 0.25° blur are, if anything, cautious. Nothing is claimed from it.
+
+**A next look that would tell them apart** (only on the owner's word: it reads the real sky's scores a third time):
+the real sky's highest score at each radius for the two fine members, against the empty skies' at that radius (stage
+6a kept them, `tops`). A shortfall at every radius points to the noise or the tails (1, 3); one only at large radii
+points to the large-scale variance (2).
+
+## D20 — Stage 8: the account
+
+**Date:** 2026-12-01  
+**Why:** the owner's go for stage 8 (D18, his answer). With no candidate, stage 8 is the write-up.
+
+`docs/account.md` tells the search as one story: the question and the shapes, how the method was built without
+looking at the real sky, the freeze, the result and its limits, the look afterwards (D19), what went wrong on the way
+and was mended in the open, the cost ($12.59 in pods, everything else on this machine), and where everything is.
+Nothing in it is new: every number is from D1 to D19.
+
+### For the owner
+
+1. **Does the account stand as the write-up?**
+2. **Merging `stage8` into `main`,** which closes the search as planned.
+3. **Where else it goes.** The plan left the form to him. The microwave-background page of the lattice-lab site is
+   public, and this repository is private; putting the result there is his call, and I would follow that site's own
+   review steps (`site/REVIEW.md`).
+4. **The look D19 offers** (the real sky's highest fine-detail score at each radius, against the empty skies'): only on
+   his word, as it reads the real sky's scores a third time.
+
+## D21 — A second look after stage 7, outside the freeze: the real sky's scores radius by radius
+
+**Date:** 2026-12-01  
+**Why:** the owner's word, "one more look" (D20, point 4), to tell apart the reasons D19 gives for the fine detail
+running low.
+
+**Written before it is made.** It claims nothing and changes nothing in D18. For each member of the bank and each
+radius: (a) the real sky's highest score in size over the searched cells, placed among the highest of stage 6a's 1,000
+empty skies at that member and radius (kept as `tops`); (b) the root mean square of the real sky's scores over the
+searched cells, against the same for 20 empty skies of ours made the long way (building seeds 6,901 to 6,920; the
+frozen spreads make it 1 on average, and the 20 show how much it varies). (b) is added to what D19 offered, because (a)
+alone cannot tell D19's first reason from its third.
+
+**How it will be read.** For the two members reading to 1024: a shortfall in (a) at every radius, with (b) below the
+empty skies' too, points to the fine detail being weaker over the whole sky (D19's reason 1); with (b) as the empty
+skies', to its extremes being gentler (reason 3); a shortfall only at large radii, to the large-scale variance (reason
+2). The real sky is brought down as stage 7 brought it down, after the same checks (`experiments/stage7_look2.py`).
+
+### What it found
+
+Made once from a clean tree at 2f4fd6a; committed before it was read (cb7c2eb, `docs/data/stage7/look/radius.json`).
+
+**First, a correction to D19.** D19 set the real sky's reach for each member against the bank's thresholds, but stage
+6a kept the empty skies' reach for each member against that member's own threshold (as if it were used alone), which
+is 7 to 12% lower. The bank's row compared like with like and stands: 0.948, passed by 171 of 1,000 empty skies. The
+member rows did not. Set against the same thresholds as the empty skies' (from this look's highest scores, without
+reading the sky again):
+
+| member | the real sky's reach, to its own threshold | empty skies coming closer, of 1,000 | their median |
+|---|---|---|---|
+| sharp disk, to 1024 | 0.909 | 686 | 0.925 |
+| disk blurred by 0.25°, to 1024 | 0.908 | 696 | 0.926 |
+| 1° edge, to 256 | 0.945 | 211 | 0.902 |
+| 3° edge, to 256 | 0.996 | 48 | 0.884 |
+| ramp, to 256 | 0.927 | 188 | 0.870 |
+| bump, to 256 | 0.913 | 208 | 0.857 |
+
+**So the fine detail did not run low.** D19's finding was my mistake, and its four reasons and its remark on D18's
+limits are withdrawn. The Cold Spot's members come closer in 19 to 21% of empty skies, not 36 to 41%. D18 is untouched.
+
+**Radius by radius** (all 66 rows in the file):
+
+- **The two members reading to 1024 are ordinary at every radius:** their highest scores are passed by 88 to 910 of the
+  1,000 empty skies, and their root mean square is 0.987 to 1.001 against the empty skies' 0.998 to 1.001 (which vary
+  by at most 0.01). The fine detail is as our skies', its typical size perhaps half a percent less, as the real noise
+  being 2% weaker (D12) would make it.
+- **The smooth members are weak at the largest radii.** Root mean square at 30°, 45°, 60° and 90°: the ramp 0.87,
+  0.81, 0.70, 0.62, and the bump 0.87, 0.72, 0.56, 0.41, against the empty skies' 0.96 to 0.98 (which vary by 0.1 to
+  0.3 there). Their highest scores at 60° and 90° are passed by 948 to 983 of the 1,000. The real sky's largest scales
+  are weak: the side of D12's low spread, and of the low power at the largest scales that Planck's own papers report.
+- **The highest, at their radius:** the 1° and 3° edges at 60° (passed by 28 and 10 of 1,000), at the bank's nearest
+  approach (244°, −46°); the ramp and the bump at 10° (by 26 of 1,000), at the Cold Spot. Among 66 members and radii,
+  one or two this far out are what chance gives; this claims nothing.
+
+**The owner's answer, 2026-12-01** (on D20, after D21's correction): "yes, it stands, merge". So the account stands as
+the write-up, and `stage8` is merged into `main`: the search is closed as planned. Where else the account goes (D20,
+point 3) is still open.

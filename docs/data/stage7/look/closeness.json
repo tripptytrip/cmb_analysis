@@ -1,0 +1,76 @@
+{
+ "what": "a look after stage 7, outside the freeze: how close the real sky came to the frozen thresholds; it claims nothing",
+ "members": {
+  "M4 disk fine": {
+   "reach": 0.8352956676491508,
+   "radius": 90,
+   "score": -5.409950618033403,
+   "galactic l, b (degrees)": [
+    153.984375,
+    -22.42727276574091
+   ],
+   "empty skies coming closer, of 1,000": 1000
+  },
+  "M4 edge025 fine": {
+   "reach": 0.835299483669963,
+   "radius": 45,
+   "score": 5.464027499941671,
+   "galactic l, b (degrees)": [
+    253.4765625,
+    19.708783530475984
+   ],
+   "empty skies coming closer, of 1,000": 1000
+  },
+  "M4 edge1 low": {
+   "reach": 0.8852158887950559,
+   "radius": 60,
+   "score": 5.1329879045148665,
+   "galactic l, b (degrees)": [
+    244.00862068965517,
+    -46.5718474134496
+   ],
+   "empty skies coming closer, of 1,000": 642
+  },
+  "M4 edge3 low": {
+   "reach": 0.9480190443174481,
+   "radius": 60,
+   "score": 5.128722383257669,
+   "galactic l, b (degrees)": [
+    244.44915254237287,
+    -45.783967161775024
+   ],
+   "empty skies coming closer, of 1,000": 163
+  },
+  "M4 ramp low": {
+   "reach": 0.8910920647744901,
+   "radius": 10,
+   "score": -4.805925313012454,
+   "galactic l, b (degrees)": [
+    213.0722891566265,
+    -59.29895234914483
+   ],
+   "empty skies coming closer, of 1,000": 359
+  },
+  "M4 bump low": {
+   "reach": 0.8731091761951327,
+   "radius": 10,
+   "score": -4.485464939547544,
+   "galactic l, b (degrees)": [
+    209.48275862068962,
+    -57.78012842970898
+   ],
+   "empty skies coming closer, of 1,000": 406
+  }
+ },
+ "the bank": {
+  "reach": 0.9480190443174481,
+  "member": "M4 edge3 low",
+  "empty skies coming closer, of 1,000": 171,
+  "empty skies' median reach": 0.8989321854353962
+ },
+ "state": {
+  "commit": "79e8cafe5fdd3e6c95d503cdadf9ac8de5a82e60",
+  "dirty": false
+ },
+ "seconds": 25.0
+}
