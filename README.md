@@ -56,7 +56,8 @@ once (D18): **no candidate.** No member of the frozen bank reached its threshold
 these shapes and sizes, of either sign, at a place not hidden, is as strong as the strengths D18 tabulates (found
 95 times in 100): for the shape the theory predicts, about 200 to 430 µK depending on size; for a sharp-edged disk
 24 to 123 µK. The owner accepted it. A look afterwards (D19) found the real sky came no closer to a threshold
-than an ordinary empty sky. Stage 8 is the account of the whole search (`docs/account.md`, D20), for the owner's go.
+than an ordinary empty sky. Stage 8 is the account of the whole search (`docs/account.md`, D20); a second look corrected the first (D21). The
+owner accepted the account, and the search is closed as planned.
 
 ## Setting up
 

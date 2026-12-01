@@ -2148,3 +2148,7 @@ limits are withdrawn. The Cold Spot's members come closer in 19 to 21% of empty 
 - **The highest, at their radius:** the 1° and 3° edges at 60° (passed by 28 and 10 of 1,000), at the bank's nearest
   approach (244°, −46°); the ramp and the bump at 10° (by 26 of 1,000), at the Cold Spot. Among 66 members and radii,
   one or two this far out are what chance gives; this claims nothing.
+
+**The owner's answer, 2026-12-01** (on D20, after D21's correction): "yes, it stands, merge". So the account stands as
+the write-up, and `stage8` is merged into `main`: the search is closed as planned. Where else the account goes (D20,
+point 3) is still open.
