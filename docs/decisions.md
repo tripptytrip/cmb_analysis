@@ -2018,3 +2018,15 @@ check". So:
 2. `stage7` is merged into `main`.
 3. **Stage 8, the write-up,** goes ahead.
 4. **The look outside the freeze** (point 4 above) is made: how close the real sky came to the thresholds (D19).
+
+## D19 — A look after stage 7, outside the freeze: how close the real sky came
+
+**Date:** 2026-12-01  
+**Why:** the owner's word (D18, his answer, point 4).
+
+**Written before it is made.** It claims nothing and changes nothing in D18. For each member of the bank, and for the
+bank: the real sky's highest score over the threshold there (its reach; 1 would have been a hit), over every searched
+cell and radius, with where and of which sign; and how many of stage 6a's 1,000 fresh empty skies came closer (their
+reaches are kept in `docs/data/stage6/run1/places.npz`). The real sky is brought down exactly as stage 7 brought it
+down, after the same checks of its map and mask (`experiments/stage7_look.py`). It reads the real sky's scores a second
+time; nothing that follows from stage 7 depends on it.
