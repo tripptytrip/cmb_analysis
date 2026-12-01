@@ -2293,3 +2293,40 @@ then the preregistration for his go.
 **The owner's answer, 2026-12-01:** "agree on both". So H0 and H1 go ahead, on this machine; and for a realism check,
 about a hundred of Planck's simulated skies (realizations already spent, which a look may use) may be fetched again from
 ESA's archive when it is wanted.
+
+## D28 — Hawking points H0: the statistic built
+
+**Date:** 2026-12-01  
+**Why:** the owner's go for H0 and H1 (D27, his answer).
+
+**Written before it is built; it claims nothing, and reads nothing of the real sky (only the mask).**
+`cmb_analysis/hawking.py`: the statistic as the reply defines it (Jow & Scott 2020, eqs 1 to 4), which is the claim's
+(An et al. 2020, §5) with the look-elsewhere effect allowed for.
+
+- **The slope** around a direction over an annulus r1 ≤ x < r1 + ε: the least-squares slope of temperature against
+  angular distance x over the kept pixels whose centres lie in it (eq. 1). The reply's 52 annuli: r1 from 0 to 0.04 rad
+  in steps of 0.005 (its text prints the second value as 0.05, which gives 48 annuli; 0.005 gives its stated 52 and its
+  "twice as finely" as the claim), ε from 0.01 to 0.08 in steps of 0.01, r1 + ε ≤ 0.08.
+- **How the sums are made.** The plan said convolutions in harmonic space. Those are approximate at the annulus edges
+  and at the mask's. Instead: every edge is a multiple of 0.005 rad, so the sums are made once per direction over
+  sixteen rings 0.005 rad wide out to 0.08 rad, as sparse sums over the pixels, and every annulus is a run of
+  consecutive rings. That is exactly the pixel sums of the definition, with no approximation.
+- **The tail statistic** A+ and A− (eqs 2, 3; b = 10,000, an exponent), with F the distribution of simulated skies'
+  slopes at that annulus over all their directions, and **marginalised** as the largest over the 52 annuli (eq. 4).
+  If F is the true distribution each is π²/6 on average.
+
+**What the papers leave unstated, and the choices made here** (each to be fixed by H2's preregistration, after H1 has
+looked at it): F from a finite sample is (the number of reference slopes below the slope, or above it, + ½) / (their
+number + 1), never 0 or 1; N_dir is the number of directions where the slope is defined; the reply's rule "a disc of
+radius 0.42 radians … overlaps with the mask by more than 99%" is read as written (a direction is dropped when its
+disc is more than 99% masked; the disc's masked share measured on a grid of nside 256), and the other reading (dropped
+when more than 1% masked) is for H1 to look at; temperatures in µK. The normalisation a/σ changes neither A+ nor A−,
+and a constant offset changes no slope, so neither the units nor the map's average level matter to the test.
+
+**Checks.** Tests against brute-force pixel sums at every annulus, on a small map with a mask with holes; the tail
+terms against the formula written out; the π²/6 mean. **Published numbers to check against** are few: the reply gives
+no statistics of its simulated skies except that 13% of its 1,000 Gaussian skies have a marginalised A− at least 8.46
+(its F−(8.46) = 0.87), that none of them reach 8.46 at (0.01, 0.02) or 6.25 at (0.01, 0.03), and that the 30 most
+significant points' mean distance to their nearest neighbour is 0.20 rad with spread 0.03 over 100 Gaussian skies.
+Those are statements about simulated skies, which H1 can check. Its numbers for the real sky (the 8.46, the top points)
+would mean reading the real sky, which H0 and H1 do not; H2's preregistration can make reproducing them its first step.
