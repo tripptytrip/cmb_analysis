@@ -110,14 +110,15 @@ def nearest_neighbour_mean(vectors):
     return float(np.mean(np.arccos(np.clip(cos.max(axis=1), -1.0, 1.0))))
 
 
-def statistics(a, ref_rows, judged_rows):
-    """A+ and A- (skies, annuli) of the judged skies, with F made from the reference skies' slopes. `a` is (skies, D, S)."""
-    S = a.shape[2]
-    plus, minus = np.empty((len(judged_rows), S)), np.empty((len(judged_rows), S))
+def statistics(ref, judged, sel):
+    """A+ and A- (skies, annuli) of the judged skies, with F made from the reference skies' slopes, over the selected
+    directions. `ref` and `judged` are (skies, D, S)."""
+    S = ref.shape[2]
+    plus, minus = np.empty((judged.shape[0], S)), np.empty((judged.shape[0], S))
     for s in range(S):
-        reference = hawking.Reference([a[ref_rows, :, s].ravel()])
-        for i, row in enumerate(judged_rows):
-            lower, upper = reference.tails(0, a[row, :, s])
+        reference = hawking.Reference([ref[:, sel, s].ravel()])
+        for i in range(judged.shape[0]):
+            lower, upper = reference.tails(0, judged[i, sel, s])
             plus[i, s], minus[i, s] = hawking.tail_statistics(lower, upper)
     return plus, minus
 
@@ -152,23 +153,27 @@ def cmd_look(smoke):
     half = len(seeds) // 2
     result = {"what": "Hawking points H1's first part: a look on simulated skies; claims nothing (D29)",
               "seeds": cfg["seeds"], "annuli": scales, "published, the reply's simulated skies": PUBLISHED, "kinds": {}}
-    for kind, (_, mask) in KINDS.items():
-        share, kept = shares[mask], kepts[mask]
+
+    def load(kind):
         a = np.empty((len(seeds), dirs.size, len(scales)), dtype=np.float32)
         for i, seed in enumerate(seeds):
             with np.load(out / "slopes" / f"{seed}.npz") as z:
                 a[i] = z[kind]
+        return a
+
+    for kind, (_, mask) in KINDS.items():
+        share, kept = shares[mask], kepts[mask]
+        a = load(kind)
         sigma = [float(np.nanstd(a[:, :, s])) for s in range(len(scales))]
         result["kinds"][kind] = {"sigma by annulus, uK/rad": sigma, "rules": {}}
         for rule, most in RULES.items():
             sel = share <= most
-            b = a[:, sel, :]
             rows = list(range(len(seeds)))
-            plus, minus = statistics(b, rows, rows)
-            first = summary(*statistics(b, rows[half:], rows[:half]), scales)
-            second = summary(*statistics(b, rows[:half], rows[half:]), scales)
+            plus, minus = statistics(a, a, sel)
+            first = summary(*statistics(a[half:], a[:half], sel), scales)
+            second = summary(*statistics(a[:half], a[half:], sel), scales)
             # the 30 most significant points at (0.01, 0.02): most negative slopes, and largest in size
-            ahat = b[:, :, i12] / sigma[i12]
+            ahat = a[:, sel, i12] / sigma[i12]
             vs = vec[sel]
             nn_neg, nn_abs, cut_share = [], [], []
             for i in rows:
@@ -180,7 +185,7 @@ def cmd_look(smoke):
                 cut_share.append(float(np.mean(kept[sel][big, i12] < 1.0)))
             row = summary(plus, minus, scales)
             row.update({"directions": int(sel.sum()),
-                        "directions with a slope, by annulus": np.isfinite(b[0]).sum(axis=0).tolist(),
+                        "directions with a slope, by annulus": np.isfinite(a[0, sel]).sum(axis=0).tolist(),
                         "F from the other half: first half judged": first, "F from the other half: second half judged": second,
                         "top-30 nearest-neighbour distance, most negative: mean, spread": [float(np.mean(nn_neg)), float(np.std(nn_neg, ddof=1))],
                         "top-30 nearest-neighbour distance, largest in size: mean, spread": [float(np.mean(nn_abs)), float(np.std(nn_abs, ddof=1))],
@@ -194,6 +199,16 @@ def cmd_look(smoke):
                 f"mean A {row['mean A+ and A- over annuli and skies (pi^2/6 = 1.645)'][1]:.3f}; "
                 f"NN {row['top-30 nearest-neighbour distance, most negative: mean, spread'][0]:.3f}; cut {row['top-30 largest in size with the annulus cut by the mask: mean share']:.2f}")
         del a
+    # F made from the skies without noise, judging the same skies with this project's noise (both under the common mask):
+    # what calibrating on skies without noise does to a sky with noise
+    clean, noisy = load("reply's kind, common mask"), load("ours, common mask")
+    cross = result["F from the reply's kind, judging ours, common mask"] = {}
+    for rule, most in RULES.items():
+        row = cross[rule] = summary(*statistics(clean, noisy, shares["common"] <= most), scales)
+        say(f"cross | {rule}: marginalised A- >= 8.46 in {row['marginalised A- at least 8.46']:.3f}; "
+            f"median marginalised A- {row['marginalised A-: quantiles 0.5, 0.87, 0.95, 0.99'][0]:.2f}; "
+            f"mean A+ {row['mean A+ and A- over annuli and skies (pi^2/6 = 1.645)'][0]:.3f}, A- {row['mean A+ and A- over annuli and skies (pi^2/6 = 1.645)'][1]:.3f}")
+    del clean, noisy
     result.update({"state": state, "seconds": round(time.time() - started, 1)})
     (out / "look.json").write_text(json.dumps(result, indent=1) + "\n")
     say("written:", out / "look.json")

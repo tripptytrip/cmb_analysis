@@ -2382,3 +2382,7 @@ the common mask (questions 2 to 5). Only the TMASK column of the SMICA file is r
 noise) are being fetched again from ESA's archive to the external drive, on the owner's word (D27). They were spent by
 stage 4b's look (0 to 59) and registered run (60 to 99), so they may serve a look and nothing registered. Their SHA-256
 sums can be checked against those recorded when they were first fetched.
+
+*Added 2026-12-01, while the slopes are made and before the look:* one more question for the look. 6. **What
+calibrating on skies without noise does**, as the reply did before reading a sky with noise: F made from the reply's
+kind judging ours, both under the common mask.
