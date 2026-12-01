@@ -1,0 +1,8 @@
+15:26:11 M4 disk fine: reach 0.835 at 90 degrees, score -5.41, l, b 154.0, -22.4; 1000 of 1,000 empty skies came closer
+15:26:12 M4 edge025 fine: reach 0.835 at 45 degrees, score +5.46, l, b 253.5, 19.7; 1000 of 1,000 empty skies came closer
+15:26:12 M4 edge1 low: reach 0.885 at 60 degrees, score +5.13, l, b 244.0, -46.6; 642 of 1,000 empty skies came closer
+15:26:12 M4 edge3 low: reach 0.948 at 60 degrees, score +5.13, l, b 244.4, -45.8; 163 of 1,000 empty skies came closer
+15:26:12 M4 ramp low: reach 0.891 at 10 degrees, score -4.81, l, b 213.1, -59.3; 359 of 1,000 empty skies came closer
+15:26:12 M4 bump low: reach 0.873 at 10 degrees, score -4.49, l, b 209.5, -57.8; 406 of 1,000 empty skies came closer
+15:26:12 the bank: reach 0.948 (M4 edge3 low); 171 of 1,000 empty skies came closer
+15:26:12 written: /home/michael/Documents/dev/cmb-collisions/data/derived/working/stage7/closeness.json
