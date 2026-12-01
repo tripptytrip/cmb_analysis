@@ -2074,3 +2074,23 @@ for the sharp disk and the 0.25° blur are, if anything, cautious. Nothing is cl
 the real sky's highest score at each radius for the two fine members, against the empty skies' at that radius (stage
 6a kept them, `tops`). A shortfall at every radius points to the noise or the tails (1, 3); one only at large radii
 points to the large-scale variance (2).
+
+## D20 — Stage 8: the account
+
+**Date:** 2026-12-01  
+**Why:** the owner's go for stage 8 (D18, his answer). With no candidate, stage 8 is the write-up.
+
+`docs/account.md` tells the search as one story: the question and the shapes, how the method was built without
+looking at the real sky, the freeze, the result and its limits, the look afterwards (D19), what went wrong on the way
+and was mended in the open, the cost ($12.59 in pods, everything else on this machine), and where everything is.
+Nothing in it is new: every number is from D1 to D19.
+
+### For the owner
+
+1. **Does the account stand as the write-up?**
+2. **Merging `stage8` into `main`,** which closes the search as planned.
+3. **Where else it goes.** The plan left the form to him. The microwave-background page of the lattice-lab site is
+   public, and this repository is private; putting the result there is his call, and I would follow that site's own
+   review steps (`site/REVIEW.md`).
+4. **The look D19 offers** (the real sky's highest fine-detail score at each radius, against the empty skies'): only on
+   his word, as it reads the real sky's scores a third time.
