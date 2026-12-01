@@ -2377,3 +2377,8 @@ reply's mask is the one "found in the file COM_CMB_IQU-smica_2048_R3.00_full.fit
 of the sky), not the common mask (78%) this project uses. So each seed now gives the slopes of three: the reply's kind
 of sky under SMICA's own mask (the reply's setting, for question 1), the same sky under the common mask, and ours under
 the common mask (questions 2 to 5). Only the TMASK column of the SMICA file is read.
+
+*Added 2026-12-01, while the first part runs:* for the second part, Planck's simulated skies 0 to 99 (texture and
+noise) are being fetched again from ESA's archive to the external drive, on the owner's word (D27). They were spent by
+stage 4b's look (0 to 59) and registered run (60 to 99), so they may serve a look and nothing registered. Their SHA-256
+sums can be checked against those recorded when they were first fetched.
