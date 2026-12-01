@@ -2257,3 +2257,8 @@ Building polarised search banks (the rest of P1, and P2 to P6) could improve the
 disks up to 60°, and by at most a fifth at 90°, for work the size of the temperature search. **I recommend stopping the
 polarisation work here,** with this as its result: Planck's temperature map has the final word on these collisions, as
 the forecast said. The owner decides.
+
+**The owner's answer, 2026-12-01:** "Agree on all but it should be a public repo." So: **the polarisation work stops
+here, with D25 as its result** (Planck's temperature map has the final word on these collisions); `polarisation` is
+merged into `main`; the small-disk caveat goes onto the public page with the rest; and **this repository is made
+public.** Next, he would like to look at other shape searches.
