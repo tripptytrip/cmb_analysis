@@ -2187,3 +2187,18 @@ Next, as the owner set out: the public write-up, then tidying up, then polarisat
 - **Kept:** every result, the frozen spreads and pass maps, the brought-down Planck skies (14 GB), and the arrays of
   every registered run, so that each can be read again or made again bit for bit.
 - **Still the owner's:** whether this repository stays private.
+
+## D24 — The polarisation plan, drafted for the owner's go
+
+**Date:** 2026-12-01  
+**Why:** the owner's word, "move on to polarisation" (D22).
+
+`docs/plan-polarisation.md`, a draft. The theory: a collision's polarisation is E-mode only, radial around a cold disk
+and tangential around a hot one, largest near the edge, in proportion to the temperature amplitude (Czech et al. 2010).
+The forecast for Planck: adding polarisation improves detectability by about 30%, for the linear part of large
+collisions; polarisation alone beats temperature only there (Feeney et al. 2015). So the most this work can bring is
+about 30% lower limits for large collisions, for work the size of the temperature search. Two choices are the owner's:
+polarisation alone (never read, clean), or temperature with polarisation (the forecast's gain, but a second reading of
+the temperature map, as a new search frozen on its own). Recommended: stages P0 (the pattern, from transfer functions)
+and P1 (a look on simulated skies at what E and T+E banks add to D22's limits), both free and reading nothing of the
+real sky; then his decision, with stopping after P1 a reasonable end if the numbers say what the forecast says.
