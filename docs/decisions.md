@@ -2386,3 +2386,26 @@ sums can be checked against those recorded when they were first fetched.
 *Added 2026-12-01, while the slopes are made and before the look:* one more question for the look. 6. **What
 calibrating on skies without noise does**, as the reply did before reading a sky with noise: F made from the reply's
 kind judging ours, both under the common mask.
+
+## D30 — Hawking points H1, second part: Planck's own simulated skies
+
+**Date:** 2026-12-01  
+**Why:** the realism check the owner allowed (D27, his answer), after the first part (D29).
+
+**Written before it is made; it claims nothing, and reads nothing of the real sky (only the masks).**
+`experiments/hawking1b.py`. Planck's 2018 end-to-end simulations for SMICA, realizations 0 to 99, fetched again (the
+first two checked: the same SHA-256 as recorded when first fetched). They are spent (stage 4b), so they serve a look
+only. At full resolution: texture with noise, under the common mask and under SMICA's own; and the texture alone,
+under the common mask. Each is judged by F made from the first part's skies (D29), and the first part's skies by their
+own F beside them, under the same five readings of the direction rule:
+
+1. **Does a Planck sky look like ours to this statistic?** Texture with noise (common mask) by F from ours: the mean A+
+   and A− (π²/6 if alike), and the share of Planck's skies above ours' 95% and 99% of marginalised A−.
+2. **The texture's own part:** texture alone by F from the reply's kind (ours without noise).
+3. **What the reply's calibration does to a sky with Planck's noise:** texture with noise under SMICA's mask, by F
+   from the reply's kind under SMICA's mask: the share with a marginalised A− of at least 8.46 (13% if the calibration
+   held for such a sky).
+4. **Direction by direction**, the spread of the slopes at (0.01, 0.02) over Planck's skies against over ours: where
+   Planck's noise is uneven over the sky, it shows here.
+
+It runs after the first part's slopes, when all 100 realizations are fetched.

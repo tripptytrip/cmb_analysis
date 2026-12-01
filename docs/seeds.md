@@ -62,3 +62,6 @@ looked at is spent for registered use. A simulated sky is texture realization i 
 | 0 – 59 | stage 4b's first look (`docs/prereg/stage4b-look.md`) | spent 2026-11-29 |
 | 60 – 299 | stage 4b's registered run (`docs/prereg/stage4b.md`) | spent 2026-11-30 |
 | 300 – 999 (texture only) | not fetched | open |
+
+*Added 2026-12-01:* realizations 0 to 99, already spent, are used again by the Hawking points look (D30), as a look
+may use spent realizations.
