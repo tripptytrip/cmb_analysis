@@ -1,0 +1,752 @@
+{
+ "what": "a second look after stage 7, outside the freeze: the real sky's scores radius by radius; it claims nothing",
+ "empty skies for the root mean square": [
+  6901,
+  6920
+ ],
+ "members": {
+  "M4 disk fine": [
+   {
+    "radius": 2,
+    "real highest": 5.240453287841739,
+    "empty skies higher, of 1,000": 384,
+    "empty highest: median": 5.1607513427734375,
+    "real root mean square": 0.9996388641730816,
+    "empty root mean square: mean, spread over 20": [
+     1.0010963286534849,
+     0.0017719900672554338
+    ]
+   },
+   {
+    "radius": 3,
+    "real highest": 5.284700586930671,
+    "empty skies higher, of 1,000": 293,
+    "empty highest: median": 5.15040922164917,
+    "real root mean square": 1.0008270213945156,
+    "empty root mean square: mean, spread over 20": [
+     1.0008862015167928,
+     0.002295822911998494
+    ]
+   },
+   {
+    "radius": 5,
+    "real highest": 5.015766700802107,
+    "empty skies higher, of 1,000": 746,
+    "empty highest: median": 5.143420219421387,
+    "real root mean square": 0.9975109124693177,
+    "empty root mean square: mean, spread over 20": [
+     1.0008441959796295,
+     0.0029427316321333124
+    ]
+   },
+   {
+    "radius": 7,
+    "real highest": 5.001943278228737,
+    "empty skies higher, of 1,000": 779,
+    "empty highest: median": 5.161986351013184,
+    "real root mean square": 0.9987217476421149,
+    "empty root mean square: mean, spread over 20": [
+     1.000558551320586,
+     0.0032646827787315555
+    ]
+   },
+   {
+    "radius": 10,
+    "real highest": 4.920508920336523,
+    "empty skies higher, of 1,000": 890,
+    "empty highest: median": 5.134671688079834,
+    "real root mean square": 0.9984833494211642,
+    "empty root mean square: mean, spread over 20": [
+     1.0001212715348347,
+     0.004599361483967751
+    ]
+   },
+   {
+    "radius": 15,
+    "real highest": 5.120429840809305,
+    "empty skies higher, of 1,000": 509,
+    "empty highest: median": 5.125182151794434,
+    "real root mean square": 0.996726916705684,
+    "empty root mean square: mean, spread over 20": [
+     1.0005810166819837,
+     0.004516292912266356
+    ]
+   },
+   {
+    "radius": 20,
+    "real highest": 5.064977312998088,
+    "empty skies higher, of 1,000": 576,
+    "empty highest: median": 5.1020636558532715,
+    "real root mean square": 0.9957543394681828,
+    "empty root mean square: mean, spread over 20": [
+     0.9997706026761854,
+     0.004351239172283747
+    ]
+   },
+   {
+    "radius": 30,
+    "real highest": 4.871746913321491,
+    "empty skies higher, of 1,000": 910,
+    "empty highest: median": 5.122347831726074,
+    "real root mean square": 0.9979463090809485,
+    "empty root mean square: mean, spread over 20": [
+     0.9996366975305314,
+     0.004170368710364947
+    ]
+   },
+   {
+    "radius": 45,
+    "real highest": 5.316936964019084,
+    "empty skies higher, of 1,000": 275,
+    "empty highest: median": 5.165216445922852,
+    "real root mean square": 0.9958383380036636,
+    "empty root mean square: mean, spread over 20": [
+     1.0005171801646284,
+     0.004034684091489202
+    ]
+   },
+   {
+    "radius": 60,
+    "real highest": 5.102669414493768,
+    "empty skies higher, of 1,000": 642,
+    "empty highest: median": 5.179170608520508,
+    "real root mean square": 0.9985463154821334,
+    "empty root mean square: mean, spread over 20": [
+     1.0005407830034505,
+     0.003838894607360692
+    ]
+   },
+   {
+    "radius": 90,
+    "real highest": 5.409950618033403,
+    "empty skies higher, of 1,000": 88,
+    "empty highest: median": 5.043132781982422,
+    "real root mean square": 0.999020729889848,
+    "empty root mean square: mean, spread over 20": [
+     1.0009632536192303,
+     0.0041835717572597615
+    ]
+   }
+  ],
+  "M4 edge025 fine": [
+   {
+    "radius": 2,
+    "real highest": 4.997876887816533,
+    "empty skies higher, of 1,000": 688,
+    "empty highest: median": 5.100808143615723,
+    "real root mean square": 0.9985925863718234,
+    "empty root mean square: mean, spread over 20": [
+     1.0012860645991526,
+     0.0033733995538397427
+    ]
+   },
+   {
+    "radius": 3,
+    "real highest": 5.407941537372375,
+    "empty skies higher, of 1,000": 134,
+    "empty highest: median": 5.101398468017578,
+    "real root mean square": 1.0005981186870823,
+    "empty root mean square: mean, spread over 20": [
+     1.000651638593835,
+     0.004609251315296466
+    ]
+   },
+   {
+    "radius": 5,
+    "real highest": 5.121060853325415,
+    "empty skies higher, of 1,000": 449,
+    "empty highest: median": 5.093875408172607,
+    "real root mean square": 0.9923393872068642,
+    "empty root mean square: mean, spread over 20": [
+     1.0005662149816639,
+     0.006304839409288332
+    ]
+   },
+   {
+    "radius": 7,
+    "real highest": 4.893132487831218,
+    "empty skies higher, of 1,000": 823,
+    "empty highest: median": 5.080525875091553,
+    "real root mean square": 0.9949562899138376,
+    "empty root mean square: mean, spread over 20": [
+     1.0001776180354893,
+     0.006851458482702439
+    ]
+   },
+   {
+    "radius": 10,
+    "real highest": 5.327842834020384,
+    "empty skies higher, of 1,000": 163,
+    "empty highest: median": 5.06076717376709,
+    "real root mean square": 0.9962594460978067,
+    "empty root mean square: mean, spread over 20": [
+     0.9987321248127097,
+     0.010095242834354924
+    ]
+   },
+   {
+    "radius": 15,
+    "real highest": 4.851835299170881,
+    "empty skies higher, of 1,000": 833,
+    "empty highest: median": 5.04307746887207,
+    "real root mean square": 0.991494383088652,
+    "empty root mean square: mean, spread over 20": [
+     1.0000739688736378,
+     0.009703256090307505
+    ]
+   },
+   {
+    "radius": 20,
+    "real highest": 4.824836240365772,
+    "empty skies higher, of 1,000": 839,
+    "empty highest: median": 5.032471656799316,
+    "real root mean square": 0.989052947913405,
+    "empty root mean square: mean, spread over 20": [
+     0.9984711871080613,
+     0.008876297283801895
+    ]
+   },
+   {
+    "radius": 30,
+    "real highest": 5.27532738671011,
+    "empty skies higher, of 1,000": 190,
+    "empty highest: median": 5.030840873718262,
+    "real root mean square": 0.9946271716765958,
+    "empty root mean square: mean, spread over 20": [
+     0.9975617005207533,
+     0.008717758821393003
+    ]
+   },
+   {
+    "radius": 45,
+    "real highest": 5.464027499941671,
+    "empty skies higher, of 1,000": 119,
+    "empty highest: median": 5.090143203735352,
+    "real root mean square": 0.9869899866001948,
+    "empty root mean square: mean, spread over 20": [
+     0.999510139272887,
+     0.008854458046965465
+    ]
+   },
+   {
+    "radius": 60,
+    "real highest": 5.319514439704958,
+    "empty skies higher, of 1,000": 234,
+    "empty highest: median": 5.105325222015381,
+    "real root mean square": 0.9960539665646817,
+    "empty root mean square: mean, spread over 20": [
+     1.0002011715043393,
+     0.007646260996877877
+    ]
+   },
+   {
+    "radius": 90,
+    "real highest": 5.054512041429158,
+    "empty skies higher, of 1,000": 369,
+    "empty highest: median": 4.97787618637085,
+    "real root mean square": 0.9958335993475437,
+    "empty root mean square: mean, spread over 20": [
+     1.0008453425885995,
+     0.009189413497298715
+    ]
+   }
+  ],
+  "M4 edge1 low": [
+   {
+    "radius": 2,
+    "real highest": 4.020386730608634,
+    "empty skies higher, of 1,000": 962,
+    "empty highest: median": 4.420407295227051,
+    "real root mean square": 0.9963949906379679,
+    "empty root mean square: mean, spread over 20": [
+     1.001421571743006,
+     0.008398704773236228
+    ]
+   },
+   {
+    "radius": 3,
+    "real highest": 4.887666275328272,
+    "empty skies higher, of 1,000": 62,
+    "empty highest: median": 4.377819061279297,
+    "real root mean square": 0.99898305470644,
+    "empty root mean square: mean, spread over 20": [
+     0.9991029941789129,
+     0.012412814184429228
+    ]
+   },
+   {
+    "radius": 5,
+    "real highest": 4.701716193466316,
+    "empty skies higher, of 1,000": 119,
+    "empty highest: median": 4.350696563720703,
+    "real root mean square": 0.9788459513737953,
+    "empty root mean square: mean, spread over 20": [
+     0.9995209144041708,
+     0.015998449208885025
+    ]
+   },
+   {
+    "radius": 7,
+    "real highest": 4.066472193718902,
+    "empty skies higher, of 1,000": 877,
+    "empty highest: median": 4.344654083251953,
+    "real root mean square": 0.9828301913100452,
+    "empty root mean square: mean, spread over 20": [
+     0.998539623293812,
+     0.017348919242179614
+    ]
+   },
+   {
+    "radius": 10,
+    "real highest": 4.700684293945561,
+    "empty skies higher, of 1,000": 143,
+    "empty highest: median": 4.3415045738220215,
+    "real root mean square": 0.9864316516392384,
+    "empty root mean square: mean, spread over 20": [
+     0.9947841881905388,
+     0.02540476816833558
+    ]
+   },
+   {
+    "radius": 15,
+    "real highest": 4.52860969624508,
+    "empty skies higher, of 1,000": 233,
+    "empty highest: median": 4.297062397003174,
+    "real root mean square": 0.9752861144058685,
+    "empty root mean square: mean, spread over 20": [
+     0.9980838934935466,
+     0.024507579163555945
+    ]
+   },
+   {
+    "radius": 20,
+    "real highest": 3.939419886727172,
+    "empty skies higher, of 1,000": 924,
+    "empty highest: median": 4.289083480834961,
+    "real root mean square": 0.970596239529808,
+    "empty root mean square: mean, spread over 20": [
+     0.9940370164729282,
+     0.02200309063320178
+    ]
+   },
+   {
+    "radius": 30,
+    "real highest": 3.968026983130023,
+    "empty skies higher, of 1,000": 903,
+    "empty highest: median": 4.28955078125,
+    "real root mean square": 0.9829585390790635,
+    "empty root mean square: mean, spread over 20": [
+     0.9903917327790641,
+     0.022237637756692435
+    ]
+   },
+   {
+    "radius": 45,
+    "real highest": 4.218148188908975,
+    "empty skies higher, of 1,000": 686,
+    "empty highest: median": 4.3333587646484375,
+    "real root mean square": 0.9627190076447522,
+    "empty root mean square: mean, spread over 20": [
+     0.9963710825552694,
+     0.022527443376580372
+    ]
+   },
+   {
+    "radius": 60,
+    "real highest": 5.1329879045148665,
+    "empty skies higher, of 1,000": 28,
+    "empty highest: median": 4.384883880615234,
+    "real root mean square": 0.9870425562122067,
+    "empty root mean square: mean, spread over 20": [
+     0.9995576068005441,
+     0.019204337561648837
+    ]
+   },
+   {
+    "radius": 90,
+    "real highest": 4.058171952806868,
+    "empty skies higher, of 1,000": 716,
+    "empty highest: median": 4.217945098876953,
+    "real root mean square": 0.9882591987721544,
+    "empty root mean square: mean, spread over 20": [
+     0.9996622111427469,
+     0.02363411683445581
+    ]
+   }
+  ],
+  "M4 edge3 low": [
+   {
+    "radius": 2,
+    "real highest": 4.191502305823935,
+    "empty skies higher, of 1,000": 526,
+    "empty highest: median": 4.2103705406188965,
+    "real root mean square": 0.9961041292575017,
+    "empty root mean square: mean, spread over 20": [
+     0.9997118979916821,
+     0.01372826272932791
+    ]
+   },
+   {
+    "radius": 3,
+    "real highest": 4.462397471934994,
+    "empty skies higher, of 1,000": 158,
+    "empty highest: median": 4.115657806396484,
+    "real root mean square": 0.9931279996315762,
+    "empty root mean square: mean, spread over 20": [
+     0.9973423975667096,
+     0.01884443543365318
+    ]
+   },
+   {
+    "radius": 5,
+    "real highest": 4.619600139067268,
+    "empty skies higher, of 1,000": 51,
+    "empty highest: median": 3.992173433303833,
+    "real root mean square": 0.9664130767891858,
+    "empty root mean square: mean, spread over 20": [
+     0.9979779627005305,
+     0.02574792146785992
+    ]
+   },
+   {
+    "radius": 7,
+    "real highest": 4.067035816186955,
+    "empty skies higher, of 1,000": 389,
+    "empty highest: median": 3.973144769668579,
+    "real root mean square": 0.9718071266534665,
+    "empty root mean square: mean, spread over 20": [
+     0.9955714428679334,
+     0.02975744349070719
+    ]
+   },
+   {
+    "radius": 10,
+    "real highest": 4.180051368856311,
+    "empty skies higher, of 1,000": 288,
+    "empty highest: median": 3.9610962867736816,
+    "real root mean square": 0.9768976972592278,
+    "empty root mean square: mean, spread over 20": [
+     0.9906195081091843,
+     0.04302721944644546
+    ]
+   },
+   {
+    "radius": 15,
+    "real highest": 3.950828534440565,
+    "empty skies higher, of 1,000": 473,
+    "empty highest: median": 3.929316520690918,
+    "real root mean square": 0.9576719631794972,
+    "empty root mean square: mean, spread over 20": [
+     0.9943624467332585,
+     0.04376206057964271
+    ]
+   },
+   {
+    "radius": 20,
+    "real highest": 3.926717999825145,
+    "empty skies higher, of 1,000": 483,
+    "empty highest: median": 3.91398024559021,
+    "real root mean square": 0.9525104126732074,
+    "empty root mean square: mean, spread over 20": [
+     0.9867510201454006,
+     0.03969901917491826
+    ]
+   },
+   {
+    "radius": 30,
+    "real highest": 3.4703187348522646,
+    "empty skies higher, of 1,000": 940,
+    "empty highest: median": 3.893616199493408,
+    "real root mean square": 0.9680205617511791,
+    "empty root mean square: mean, spread over 20": [
+     0.9821447992081115,
+     0.041215979682459415
+    ]
+   },
+   {
+    "radius": 45,
+    "real highest": 3.5034054929692404,
+    "empty skies higher, of 1,000": 954,
+    "empty highest: median": 3.9615120887756348,
+    "real root mean square": 0.9365487376229621,
+    "empty root mean square: mean, spread over 20": [
+     0.9926720947612386,
+     0.041694327182056824
+    ]
+   },
+   {
+    "radius": 60,
+    "real highest": 5.128722383257669,
+    "empty skies higher, of 1,000": 10,
+    "empty highest: median": 3.998093605041504,
+    "real root mean square": 0.9694474902511571,
+    "empty root mean square: mean, spread over 20": [
+     0.9986760322420365,
+     0.03532092720736378
+    ]
+   },
+   {
+    "radius": 90,
+    "real highest": 3.722825747958989,
+    "empty skies higher, of 1,000": 630,
+    "empty highest: median": 3.8412861824035645,
+    "real root mean square": 0.9796262298461549,
+    "empty root mean square: mean, spread over 20": [
+     0.9993206950716619,
+     0.04390213424546509
+    ]
+   }
+  ],
+  "M4 ramp low": [
+   {
+    "radius": 2,
+    "real highest": 4.466521645831317,
+    "empty skies higher, of 1,000": 499,
+    "empty highest: median": 4.466093063354492,
+    "real root mean square": 0.9958792371547046,
+    "empty root mean square: mean, spread over 20": [
+     1.0013658642243581,
+     0.006045026292491722
+    ]
+   },
+   {
+    "radius": 3,
+    "real highest": 4.233919162580915,
+    "empty skies higher, of 1,000": 638,
+    "empty highest: median": 4.336225509643555,
+    "real root mean square": 0.9970191996752378,
+    "empty root mean square: mean, spread over 20": [
+     1.0011306985474995,
+     0.010132887567049517
+    ]
+   },
+   {
+    "radius": 5,
+    "real highest": 4.259261687303764,
+    "empty skies higher, of 1,000": 412,
+    "empty highest: median": 4.2051591873168945,
+    "real root mean square": 0.9906654163682715,
+    "empty root mean square: mean, spread over 20": [
+     0.996572441685152,
+     0.01961757096550483
+    ]
+   },
+   {
+    "radius": 7,
+    "real highest": 4.468793525672407,
+    "empty skies higher, of 1,000": 133,
+    "empty highest: median": 4.068560600280762,
+    "real root mean square": 0.9641597896636042,
+    "empty root mean square: mean, spread over 20": [
+     0.9979170720706293,
+     0.026474852614513315
+    ]
+   },
+   {
+    "radius": 10,
+    "real highest": 4.805925313012454,
+    "empty skies higher, of 1,000": 26,
+    "empty highest: median": 3.94089412689209,
+    "real root mean square": 0.9699952215997492,
+    "empty root mean square: mean, spread over 20": [
+     0.992225991915513,
+     0.037152067708552054
+    ]
+   },
+   {
+    "radius": 15,
+    "real highest": 3.7044286406917393,
+    "empty skies higher, of 1,000": 596,
+    "empty highest: median": 3.7832484245300293,
+    "real root mean square": 0.9555975449230217,
+    "empty root mean square: mean, spread over 20": [
+     0.9889457016572761,
+     0.06565081514810327
+    ]
+   },
+   {
+    "radius": 20,
+    "real highest": 4.327990118848035,
+    "empty skies higher, of 1,000": 56,
+    "empty highest: median": 3.6354308128356934,
+    "real root mean square": 0.9481840748851711,
+    "empty root mean square: mean, spread over 20": [
+     0.9834108537832629,
+     0.08398775759259239
+    ]
+   },
+   {
+    "radius": 30,
+    "real highest": 2.963572826155355,
+    "empty skies higher, of 1,000": 926,
+    "empty highest: median": 3.475836753845215,
+    "real root mean square": 0.8682211060777549,
+    "empty root mean square: mean, spread over 20": [
+     0.978455157714609,
+     0.10534773133433256
+    ]
+   },
+   {
+    "radius": 45,
+    "real highest": 2.89901758595281,
+    "empty skies higher, of 1,000": 818,
+    "empty highest: median": 3.256481647491455,
+    "real root mean square": 0.8100409583408402,
+    "empty root mean square: mean, spread over 20": [
+     0.9653256429786037,
+     0.11764833926138454
+    ]
+   },
+   {
+    "radius": 60,
+    "real highest": 2.614440768366985,
+    "empty skies higher, of 1,000": 948,
+    "empty highest: median": 3.2669572830200195,
+    "real root mean square": 0.6965951625362317,
+    "empty root mean square: mean, spread over 20": [
+     0.9783671428233225,
+     0.13701456036273757
+    ]
+   },
+   {
+    "radius": 90,
+    "real highest": 2.120592413590092,
+    "empty skies higher, of 1,000": 971,
+    "empty highest: median": 2.853147506713867,
+    "real root mean square": 0.6157463268378442,
+    "empty root mean square: mean, spread over 20": [
+     0.9734490118291085,
+     0.19781332599901408
+    ]
+   }
+  ],
+  "M4 bump low": [
+   {
+    "radius": 2,
+    "real highest": 4.325524345082629,
+    "empty skies higher, of 1,000": 647,
+    "empty highest: median": 4.417839050292969,
+    "real root mean square": 0.9963879429061913,
+    "empty root mean square: mean, spread over 20": [
+     1.0013485285063388,
+     0.0068529720813942045
+    ]
+   },
+   {
+    "radius": 3,
+    "real highest": 4.104938021113946,
+    "empty skies higher, of 1,000": 706,
+    "empty highest: median": 4.2542724609375,
+    "real root mean square": 0.9959078272173151,
+    "empty root mean square: mean, spread over 20": [
+     1.0005470114050705,
+     0.011843729358678978
+    ]
+   },
+   {
+    "radius": 5,
+    "real highest": 4.31910313049583,
+    "empty skies higher, of 1,000": 213,
+    "empty highest: median": 4.026660919189453,
+    "real root mean square": 0.98340020438949,
+    "empty root mean square: mean, spread over 20": [
+     0.9967193789835745,
+     0.02200754550005623
+    ]
+   },
+   {
+    "radius": 7,
+    "real highest": 4.189779130153354,
+    "empty skies higher, of 1,000": 172,
+    "empty highest: median": 3.8489928245544434,
+    "real root mean square": 0.9631254002116576,
+    "empty root mean square: mean, spread over 20": [
+     0.9957783390261531,
+     0.0305275813061461
+    ]
+   },
+   {
+    "radius": 10,
+    "real highest": 4.485464939547544,
+    "empty skies higher, of 1,000": 26,
+    "empty highest: median": 3.651556968688965,
+    "real root mean square": 0.9634293691505978,
+    "empty root mean square: mean, spread over 20": [
+     0.9905379330927607,
+     0.045995113396984706
+    ]
+   },
+   {
+    "radius": 15,
+    "real highest": 3.6287737906103774,
+    "empty skies higher, of 1,000": 322,
+    "empty highest: median": 3.448080062866211,
+    "real root mean square": 0.9564745628513349,
+    "empty root mean square: mean, spread over 20": [
+     0.9846189429216043,
+     0.07557963594617026
+    ]
+   },
+   {
+    "radius": 20,
+    "real highest": 3.439796925417038,
+    "empty skies higher, of 1,000": 307,
+    "empty highest: median": 3.2394955158233643,
+    "real root mean square": 0.9364610849966427,
+    "empty root mean square: mean, spread over 20": [
+     0.9788130126762548,
+     0.09666656289414009
+    ]
+   },
+   {
+    "radius": 30,
+    "real highest": 3.134654835413524,
+    "empty skies higher, of 1,000": 350,
+    "empty highest: median": 2.9747655391693115,
+    "real root mean square": 0.8684954070879948,
+    "empty root mean square: mean, spread over 20": [
+     0.9682055238216625,
+     0.1256245940583036
+    ]
+   },
+   {
+    "radius": 45,
+    "real highest": 2.374808930143943,
+    "empty skies higher, of 1,000": 724,
+    "empty highest: median": 2.6537728309631348,
+    "real root mean square": 0.7181205344219943,
+    "empty root mean square: mean, spread over 20": [
+     0.9591529923865604,
+     0.14409007226552598
+    ]
+   },
+   {
+    "radius": 60,
+    "real highest": 1.6983056082007433,
+    "empty skies higher, of 1,000": 948,
+    "empty highest: median": 2.432018756866455,
+    "real root mean square": 0.5638381600786121,
+    "empty root mean square: mean, spread over 20": [
+     0.9662080397606093,
+     0.1982668452126138
+    ]
+   },
+   {
+    "radius": 90,
+    "real highest": 1.098023575574503,
+    "empty skies higher, of 1,000": 983,
+    "empty highest: median": 2.1374707221984863,
+    "real root mean square": 0.40843554057805853,
+    "empty root mean square: mean, spread over 20": [
+     0.9682503220857853,
+     0.29927848582061667
+    ]
+   }
+  ]
+ },
+ "state": {
+  "commit": "2f4fd6a117c02acd9632486994760d94f3e5f0c8",
+  "dirty": false
+ },
+ "seconds": 331.1
+}
