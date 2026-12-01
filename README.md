@@ -46,7 +46,10 @@ the check can see (it fails every sky made 5% too strong). The owner accepted it
 detector) out, and gave the go for stage 6, the freeze, which is in hand on branch `stage6` in three parts (D13).
 Its first part has passed (D14): the bank's spreads and thresholds are frozen on fresh skies made the way the real
 sky is processed, and on 1,000 more fresh skies the frozen bank gives a false alarm in 4.0% of them and finds every
-kind of pattern at the strengths D14 tabulates, half of them and 95% of them.
+kind of pattern at the strengths D14 tabulates, half of them and 95% of them. Its second part has set the checks
+on a candidate (D15, D16): the other cleaned maps, the two halves, the frequency maps, WMAP and the mask, each
+passing a true pattern 99 times in 100; the band check, looked at first, turned out unable to tell a pattern from
+a chance fluctuation, and stage 6b ends there, for the owner's go or stop.
 
 ## Setting up
 

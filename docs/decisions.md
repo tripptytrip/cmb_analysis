@@ -1846,3 +1846,51 @@ pattern the bank found from a chance fluctuation, tested on building seeds. Then
 
 **Impact:** `docs/data/stage6/checks/`, `experiments/stage6b.py`, `docs/prereg/stage6b.md` (two dated notes),
 `scripts/download_planck.sh` (stage 6b's maps; every file's size and SHA-256 in `data/SOURCES.tsv`).
+
+## D16 — Stage 6b ends: the band check cannot tell a pattern from a fluctuation
+
+**Date:** 2026-12-01  
+**Why:** the band check's look (`docs/prereg/stage6b.md` §6), which claims nothing.
+
+### What was done
+
+For two members of the bank (the sharp disk read to 1024, the bump read to 256), each split into three bands holding a
+third of its pattern's information (as in stage 3): (a) 100 patterns planted at their half-found strength at random
+places not hidden, read at their own cell and radius; (b) 100 empty skies, read at the cell and radius where the
+member's score is highest, as a false alarm would be (their scores' median 5.7 for the disk and 4.6 for the bump,
+just under the thresholds). How far the three bands' strengths lie apart was measured in their own spreads. On
+building seeds (6,401 to 6,700), on this machine, from a clean tree at 40f0b48, in 27 minutes; free
+(`docs/data/stage6/checks/band-look.json`, 272d136).
+
+### What it found
+
+| member | how far apart the bands lie: planted, median | empty skies' best, median | empty skies' best beyond where 99% of the planted lie |
+|---|---|---|---|
+| sharp disk, to 1024 | 1.64 | 2.16 | 2 of 100 |
+| bump, to 256 | 1.09 | 1.07 | 4 of 100 |
+
+**The argument holds.** A chance fluctuation strong enough to be a candidate splits among the bands as a true pattern
+does. A band check set to pass 99 true patterns in 100 would turn away 2 to 4 fluctuations in 100, which is what 100
+skies can show by luck around 1. It cannot do the job the plan gave it ("the test that separates a pattern from a
+fluctuation"). What separates them is the false-alarm rate, set for the whole search, and nothing a check can add
+after the bank has found a candidate on the same map.
+
+This is the same fact stage 3 met from the other side (D8): methods reading different levels of detail of one map do
+not find more by agreeing.
+
+### For the owner
+
+Stage 6b ends here, for his go or stop.
+
+1. **Do checks 1 to 5 stand** (D15), with their two corrections (beams matched before masking; the mask check
+   amended)?
+2. **What the band check becomes.** I recommend that it is **reported for each candidate, deciding nothing**: its
+   strengths band by band are worth seeing for a candidate, but as a pass rule it would cost 1 true pattern in 100
+   and turn away almost nothing. The plan's other uses for it (against things that are not the CMB) are covered by
+   checks 1 to 3. The other choices: keep it as a check at 99% as the plan has it, or leave it out.
+3. **Next: 6c, the freeze** (D13): one document, `docs/freeze.md`, with everything stage 7 does, step by step, every
+   number in it (D14, D15 and this), and what is known about the real sky beforehand: the Cold Spot, which the plan
+   names, and the low spread stage 4b saw (D12). It reads nothing new and needs no pod. His go on it ends stage 6, and
+   stage 7 reads the real sky once.
+
+**Impact:** `docs/data/stage6/checks/band-look.json`, `experiments/stage6b_band.py`, `README.md`.
