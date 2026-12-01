@@ -1,0 +1,10 @@
+cmb_analysis
+Copyright 2026 PolyLabs Research
+
+The code is licensed under the Apache License, Version 2.0 (LICENSE). The documentation, the plan, the decisions log,
+the preregistrations, the freeze, the account, the results and records in docs/, and the explorer page's text are
+licensed under the Creative Commons Attribution 4.0 International licence (LICENSE-CC-BY-4.0). README.md, under
+"Licence", says which is which.
+
+The Planck data this project reads are ESA's (the Planck Legacy Archive) and WMAP's are NASA's (LAMBDA); they are not in
+this repository, and their own terms apply to them.

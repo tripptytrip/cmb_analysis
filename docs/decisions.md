@@ -2262,3 +2262,17 @@ the forecast said. The owner decides.
 here, with D25 as its result** (Planck's temperature map has the final word on these collisions); `polarisation` is
 merged into `main`; the small-disk caveat goes onto the public page with the rest; and **this repository is made
 public.** Next, he would like to look at other shape searches.
+
+## D26 — The repository made public, and licensed
+
+**Date:** 2026-12-01  
+**Why:** the owner's word: "it should be a public repo" (D25), and, asked, licences as lattice-lab's.
+
+Before it was made public the repository and its history were checked: no secret is tracked (the pod job reads the
+RunPod key from its environment), the key's value appears nowhere in the history, the commits' author is the one
+already public on lattice-lab, and the real sky's map was never committed. Local paths in some run logs name the
+machine's user; they stay, as in lattice-lab. Made public on 2026-12-01. Licensed as lattice-lab is: the code under
+Apache 2.0 (`LICENSE`), everything else under Creative Commons Attribution 4.0 (`LICENSE-CC-BY-4.0`), with `NOTICE` and
+a Licence section in the README; the Planck and WMAP data are not in it.
+
+Next, by the owner's choice: Penrose's Hawking points.

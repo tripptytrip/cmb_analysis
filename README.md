@@ -74,3 +74,15 @@ list with sizes and checksums. Here they sit on a second disk, linked as `data/`
 No method is tuned on the real sky (docs/plan.md, rule 1). The repository holds the real sky's mask and its measured
 statistics, never its map. The map is read only by the explorer, by the measurement of those statistics, by stage 0's
 likeness check, and at the last stage.
+
+## Licence
+
+Copyright 2026 PolyLabs Research.
+
+- **Code** is under the [Apache License 2.0](LICENSE): `cmb_analysis/`, `experiments/`, `scripts/`, `cloud/`, `tests/`
+  and the explorer page's source in `explorer/`.
+- **Everything else** is under [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0): the plan, the decisions log, the
+  preregistrations, the freeze, the account and every result and record in `docs/`. Credit "PolyLabs Research,
+  cmb_analysis" with a link to this repository.
+- **The Planck and WMAP data** the project reads are not in the repository (`data/` is kept on another disk); ESA's and
+  NASA's own terms apply to them.
