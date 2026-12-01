@@ -2152,3 +2152,19 @@ limits are withdrawn. The Cold Spot's members come closer in 19 to 21% of empty 
 **The owner's answer, 2026-12-01** (on D20, after D21's correction): "yes, it stands, merge". So the account stands as
 the write-up, and `stage8` is merged into `main`: the search is closed as planned. Where else the account goes (D20,
 point 3) is still open.
+
+## D22 — What the limits mean for the theory
+
+**Date:** 2026-12-01  
+**Why:** the owner's word: "do 2 then write it up for the public site, then tidy up then move on to polarisation".
+
+`docs/theory-limits.md`: the result in the theory's terms. The earlier searches' amplitude z0 is the fractional
+temperature at the disk's centre, so our ramp's strength is z0 times 2.7255 K. From stage 6a's fresh skies alone (no
+new reading of the real sky; `experiments/stage8_theory.py`, `docs/data/stage8/theory.json`), the chance the frozen bank
+gives a candidate for a collision of amplitude z0 at a random place, radii by the sine law: 0.07 at 4 × 10⁻⁵, 0.18 at
+5 × 10⁻⁵, 0.62 at 7.5 × 10⁻⁵, 0.84 at 10⁻⁴, 0.97 from 2 × 10⁻⁴. So the mean number of collisions at least that
+bright is under 43, 16, 4.8, 3.6 and 3.1 at 95%. WMAP's 2013 search gave under 4.0 for its own detectable ones; Planck's
+temperature map holds the same few, as forecast. In the theory's parameters, q γ √Ω_k (H_f/H_i)² ≲ 3.6 for the share q
+of collisions with |z0| ≥ 10⁻⁴; the amplitude is not predicted, so rare or faint collisions are untouched.
+
+Next, as the owner set out: the public write-up, then tidying up, then polarisation.
