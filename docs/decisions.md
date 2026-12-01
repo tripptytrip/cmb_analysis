@@ -2202,3 +2202,7 @@ polarisation alone (never read, clean), or temperature with polarisation (the fo
 the temperature map, as a new search frozen on its own). Recommended: stages P0 (the pattern, from transfer functions)
 and P1 (a look on simulated skies at what E and T+E banks add to D22's limits), both free and reading nothing of the
 real sky; then his decision, with stopping after P1 a reasonable end if the numbers say what the forecast says.
+
+**The owner's answer, 2026-12-01:** "both together", and "as recommended". So the polarisation work is **temperature
+and polarisation read together** (a new search, frozen on its own, its false-alarm rate set for the joint search, and
+reported as a second reading of the temperature map), and it begins with **P0 and P1**, then his decision.
