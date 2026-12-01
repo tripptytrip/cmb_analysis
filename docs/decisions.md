@@ -2330,3 +2330,21 @@ no statistics of its simulated skies except that 13% of its 1,000 Gaussian skies
 significant points' mean distance to their nearest neighbour is 0.20 rad with spread 0.03 over 100 Gaussian skies.
 Those are statements about simulated skies, which H1 can check. Its numbers for the real sky (the 8.46, the top points)
 would mean reading the real sky, which H0 and H1 do not; H2's preregistration can make reproducing them its first step.
+
+### What H0 built
+
+`cmb_analysis/hawking.py` and `tests/test_hawking.py` (9 tests; the whole suite, 116, passes). The slopes agree with
+brute-force pixel sums at all 52 annuli and six directions to 1 part in 10⁹ on a map with a band and 300 holes; a
+linear profile gives back its own slope at every annulus, and an offset changes nothing; many skies at once and any
+chunking give the same sums; the tail terms are the formula written out, and on an exactly uniform F both A+ and A−
+come to π²/6 within 0.002.
+
+**Speed**, at full resolution (nside 2048) with all 49,152 directions: about 28 s per sky for the statistic, eight
+skies at a time (the pixel geometry, 2.4 ms per direction, is most of it and is shared by the skies of a batch), plus
+7 s to make a sky. A thousand skies are about ten hours on one core, or under an hour on a pod.
+
+**The direction rule, measured on the common mask** (it reads only the mask): no disc of radius 0.42 rad about an
+nside-64 pixel centre is more than 88% masked, so the rule read as written drops none of the 49,152 directions. Read
+the other way (dropped when more than 1% masked) it keeps 6,998. Between those: 40,969 directions have discs at most
+50% masked, 24,057 at most 10%, 13,875 at most 2%. Since b/N_dir sets how much one direction weighs, the two readings
+are different tests; H1 looks at which reproduces the reply's 13%.
