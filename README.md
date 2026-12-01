@@ -20,7 +20,7 @@ combination, and only then runs it once on the real sky, the Planck satellite's 
 - `scripts/`: fetching the Planck files, reducing them, and building the explorer page
 - `explorer/`: the source of the page for looking at the data
 
-**Status (2026-11-30):** the plan is agreed (D1). Stage 0 has passed (D2, D3): simulated empty skies agree with
+**Status (2026-12-01):** the plan is agreed (D1). Stage 0 has passed (D2, D3): simulated empty skies agree with
 the real sky on 28 statistics, as far as the check can see, which is about 5% in strength. The first run missed one
 of the check's own tests by one sky; the miss was diagnosed, the preregistration amended and the run repeated once
 on fresh seeds, and both runs are on record. The owner accepted it and gave the go for stage 1 (the harness, the
@@ -51,7 +51,11 @@ on a candidate (D15, D16): the other cleaned maps, the two halves, the frequency
 passing a true pattern 99 times in 100; the band check, looked at first, turned out unable to tell a pattern from
 a chance fluctuation, and is kept as a report on each candidate. The owner accepted it and gave the go for the
 third part, the freeze itself, which is written down (`docs/freeze.md`, D17): everything stage 7 does with the
-real sky, once, every number in it, tested on a stand-in. Stage 6 ends there, for the owner's go or stop.
+real sky, once, every number in it, tested on a stand-in. The owner accepted it, and stage 7 read the real sky
+once (D18): **no candidate.** No member of the frozen bank reached its threshold anywhere. So no round pattern of
+these shapes and sizes, of either sign, at a place not hidden, is as strong as the strengths D18 tabulates (found
+95 times in 100): for the shape the theory predicts, about 200 to 430 µK depending on size; for a sharp-edged disk
+24 to 123 µK. Stage 7 ends there, for the owner's go or stop.
 
 ## Setting up
 

@@ -1941,3 +1941,80 @@ Stage 6 ends here, for his go or stop.
 1. **The freeze stands** (`docs/freeze.md`, frozen at 79605d2). Nothing in it changes from here.
 2. `stage6` is merged into `main`.
 3. **Stage 7 goes ahead:** the real sky, once, as the freeze says.
+
+## D18 — Stage 7: the real sky gives no candidate
+
+**Date:** 2026-12-01  
+**Why:** the owner's go for stage 7 (D17, his answer), and the freeze (`docs/freeze.md`).
+
+### The run
+
+- Made once, by `python -W error::RuntimeWarning -m experiments.stage7 run`, on this machine, from a clean tree on
+  branch `stage7` (at 24be14e, whose code is the frozen code of 79605d2), started at 14:41 UTC and done in 14
+  seconds of work. The real sky's map and the common mask were read only after their SHA-256 matched
+  `data/SOURCES.tsv`; the frozen spreads and the pass maps likewise.
+- What came out was committed before it was read (7c7aad2): `docs/data/stage7/run1/` (the result and the run's log).
+
+### What it found
+
+**No hits: no member of the frozen bank reached its threshold at any searched cell or radius, of either sign.** So
+there is no candidate, nothing to check, and no band strengths to report.
+
+On the false-alarm rate (D14), an empty sky gives no candidate about 96 times in 100; so this is what a sky with no
+pattern at the bank's reach most often looks like, and it is what the freeze then reads as limits.
+
+### The limits
+
+By the freeze (section 5): **no pattern of these shapes and sizes, of either sign, at a place not hidden, is as strong
+as this** (µK), since one would have given a candidate 95 times in 100, and none is there. They are D14's 95%-found
+strengths, now read against the real sky:
+
+| | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| sharp disk | 123 | 102 | 78 | 65 | 56 | 45 | 41 | 35 | 30 | 27 | 24 |
+| disk blurred by 0.25° | 181 | 148 | 113 | 95 | 80 | 65 | 59 | 50 | 44 | 39 | 35 |
+| 1° edge | 281 | 220 | 163 | 137 | 115 | 94 | 86 | 72 | 63 | 57 | 51 |
+| 3° edge | 497 | 320 | 217 | 177 | 150 | 123 | 112 | 95 | 84 | 75 | 68 |
+| ramp | 369 | 307 | 261 | 235 | 217 | 206 | 203 | 208 | 216 | 239 | 332 |
+| bump | 451 | 377 | 322 | 296 | 276 | 263 | 257 | 259 | 271 | 300 | 450 |
+| **rounded ramp (the theory's shape)** | 428 | 332 | 269 | 239 | 220 | 207 | 204 | 208 | 216 | 239 | 332 |
+| squared start (theory) | 460 | 363 | 303 | 276 | 253 | 239 | 231 | 234 | 240 | 250 | 306 |
+
+### What this shows, and what it does not
+
+- **It shows** that the real sky holds no round pattern of these shapes and sizes at these strengths, at places not
+  hidden by the mask, as far as one search can say at 95%. For the shape the theory predicts, the rounded ramp, that is
+  about 200 to 430 µK depending on size; for a sharp-edged disk, which the theory does not predict, 24 to 123 µK.
+- **The limits are for the population of places,** not for each place: averaged over places not hidden, and over
+  skies. Near the mask's edge a pattern needs more; behind the mask nothing can be said.
+- **The sizes are the eleven searched,** from 2° to 90°; between them the limits are not claimed, though the bank's
+  radii lie about 1.5 apart and its found rule allows a factor of 1.5.
+- **One pattern at a time.** Several patterns in one sky were never planted (the plan, what it does not cover).
+- **The Cold Spot was not flagged.** The bank's thresholds for blobs of its size lie well above its depth: the bump at
+  5° to 10° is found 95 times in 100 only at 276 to 322 µK.
+- **Nothing else was read.** How close the real sky came to a threshold is not part of the freeze, and was not looked
+  at.
+
+### For the owner
+
+Stage 7 ends here, for his go or stop.
+
+1. **Does stage 7 stand?**
+2. **Merging `stage7` into `main`.**
+3. **Stage 8.** The plan has it as the follow-up of anything that survives, and the write-up. Nothing survives, so it
+   is the write-up: what was searched for, how, how the method was tested and frozen, and the limits, as one account.
+   Where it goes is his to say: a document in the repository, the microwave-background page of the lattice-lab site,
+   or both.
+4. **Not in the freeze, so only on his word:** how close the real sky came to a threshold (the highest score over its
+   threshold, member by member). It would be a second reading of the real sky's scores. It changes nothing above, and
+   would be reported as a look.
+
+**Impact:** `docs/data/stage7/run1/`, `README.md`.
+
+**The owner's answer, 2026-12-01:** "it stands, merge, move onto stage 8, lets do your additional outside the freeze
+check". So:
+
+1. **Stage 7 stands:** the real sky gives no candidate, and D18's limits are the search's result.
+2. `stage7` is merged into `main`.
+3. **Stage 8, the write-up,** goes ahead.
+4. **The look outside the freeze** (point 4 above) is made: how close the real sky came to the thresholds (D19).
