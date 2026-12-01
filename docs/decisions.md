@@ -2010,3 +2010,11 @@ Stage 7 ends here, for his go or stop.
    would be reported as a look.
 
 **Impact:** `docs/data/stage7/run1/`, `README.md`.
+
+**The owner's answer, 2026-12-01:** "it stands, merge, move onto stage 8, lets do your additional outside the freeze
+check". So:
+
+1. **Stage 7 stands:** the real sky gives no candidate, and D18's limits are the search's result.
+2. `stage7` is merged into `main`.
+3. **Stage 8, the write-up,** goes ahead.
+4. **The look outside the freeze** (point 4 above) is made: how close the real sky came to the thresholds (D19).
