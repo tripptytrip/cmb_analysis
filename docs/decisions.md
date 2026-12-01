@@ -2094,3 +2094,21 @@ Nothing in it is new: every number is from D1 to D19.
    review steps (`site/REVIEW.md`).
 4. **The look D19 offers** (the real sky's highest fine-detail score at each radius, against the empty skies'): only on
    his word, as it reads the real sky's scores a third time.
+
+## D21 — A second look after stage 7, outside the freeze: the real sky's scores radius by radius
+
+**Date:** 2026-12-01  
+**Why:** the owner's word, "one more look" (D20, point 4), to tell apart the reasons D19 gives for the fine detail
+running low.
+
+**Written before it is made.** It claims nothing and changes nothing in D18. For each member of the bank and each
+radius: (a) the real sky's highest score in size over the searched cells, placed among the highest of stage 6a's 1,000
+empty skies at that member and radius (kept as `tops`); (b) the root mean square of the real sky's scores over the
+searched cells, against the same for 20 empty skies of ours made the long way (building seeds 6,901 to 6,920; the
+frozen spreads make it 1 on average, and the 20 show how much it varies). (b) is added to what D19 offered, because (a)
+alone cannot tell D19's first reason from its third.
+
+**How it will be read.** For the two members reading to 1024: a shortfall in (a) at every radius, with (b) below the
+empty skies' too, points to the fine detail being weaker over the whole sky (D19's reason 1); with (b) as the empty
+skies', to its extremes being gentler (reason 3); a shortfall only at large radii, to the large-scale variance (reason
+2). The real sky is brought down as stage 7 brought it down, after the same checks (`experiments/stage7_look2.py`).
