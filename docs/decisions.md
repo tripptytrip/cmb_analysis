@@ -2223,3 +2223,37 @@ E alone and both, at every radius, with SMICA's beams and the lensed sky's spect
 and E's noise measured from SMICA's half-mission difference in Q and U under the polarisation mask (no CMB; rule 1
 allows measuring the noise). The ratio of both to temperature alone is the most E could add to any search: a ceiling,
 since a search pays the same cost of looking everywhere for both.
+
+### What P0 and P1's first part found
+
+Made from a clean tree at b421b58 (`docs/data/polarisation/p0.json` and `p0.log`); the phase convention came out as
+i^ℓ, the distance to last scattering 13,870 Mpc, the polarisation mask with the half-missions' missing pixels keeps 75%
+of the sky.
+
+**The pattern in E is what the theory says, and small.** For every radius it is zero at the centre, largest just
+outside the edge (12.4° for a 10° disk, 89.5° for 90°), and tangential for a hot disk (radial for a cold one). For a
+central temperature of z0 = 10⁻⁴ (273 µK) it reaches only 0.05 µK at 10°, 0.18 µK at 30° and 0.53 µK at 90°.
+
+**The most E could add (the ceiling), as the known-pattern signal-to-noise of temperature and E together over
+temperature alone:** 1.02 to 1.03 for disks of 2° to 7°, 1.04 to 1.07 from 10° to 60°, and 1.21 at 90°. E alone
+reaches as far as temperature only at 90° (5.10 against 4.94). This is the forecast's "about 30% for collisions
+covering half the sky" (Feeney et al. 2015), and little anywhere else. A search pays the same cost of looking
+everywhere for both, so it would gain less than this.
+
+**A check made after the first result** (`experiments/polar0_check.py`): the same on a wavenumber grid three times
+denser. The temperature pattern moves by 0.2 to 3.4% and E at 60° by 0.1%; E at 10° and 2° moves by 11 and 31%, but E
+there is too weak for that to move the ceiling by half a percent.
+
+**And a caveat to D22.** The temperature pattern of a physical collision is the ramp only for large disks. Its fine
+detail (multipoles 21 to 400) keeps 96% of the ramp's power at 60°, 48% at 10° and 1% at 2°: a small disk is only a
+few Mpc deep along the line of sight, less than the last-scattering shell is thick, which washes its edge out; at 10°
+the edge is rounded over about a degree, as `docs/theory-edge.md` had it. So **below about 10° the limits of D18 hold
+for the ramp as a template, not one-for-one for physical collisions,** which would need more strength there; the bounds
+on the number of collisions (D22) barely move, since the theory makes disks under 10° rare (1.5% of them).
+
+### What this means for the polarisation work
+
+Building polarised search banks (the rest of P1, and P2 to P6) could improve the limits by at most a few percent for
+disks up to 60°, and by at most a fifth at 90°, for work the size of the temperature search. **I recommend stopping the
+polarisation work here,** with this as its result: Planck's temperature map has the final word on these collisions, as
+the forecast said. The owner decides.
