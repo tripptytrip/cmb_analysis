@@ -2348,3 +2348,26 @@ nside-64 pixel centre is more than 88% masked, so the rule read as written drops
 the other way (dropped when more than 1% masked) it keeps 6,998. Between those: 40,969 directions have discs at most
 50% masked, 24,057 at most 10%, 13,875 at most 2%. Since b/N_dir sets how much one direction weighs, the two readings
 are different tests; H1 looks at which reproduces the reply's 13%.
+
+## D29 — Hawking points H1, first part: a look on simulated skies
+
+**Date:** 2026-12-01  
+**Why:** the owner's go for H1 (D27, his answer), after H0 (D28).
+
+**Written before it is made; it claims nothing, and reads nothing of the real sky (only the mask).**
+`experiments/hawking1.py`, on building seeds 7,001 to 7,200, at full resolution with the common mask. Each seed gives
+two skies: the reply's kind (Gaussian, SMICA's blur and the full grid's pixels, no noise) and ours (the same sky with
+this project's noise). The slopes of every sky at all 52 annuli about all 49,152 directions are kept; the look then
+asks:
+
+1. **Which reading of the direction rule reproduces the reply's published numbers for its simulated skies:** 13% of
+   them with a marginalised A− of at least 8.46, none of 1,000 above 8.46 at (0.01, 0.02) or 6.25 at (0.01, 0.03), and
+   a mean nearest-neighbour distance of 0.20 rad (spread 0.03) among the 30 most significant points. With F made from
+   the same skies, as the reply did. Readings: the rule as written (no direction dropped), the other reading (6,998
+   kept), and three between (discs at most 50%, 10% and 2% masked).
+2. **What noise does**, the same skies with ours.
+3. **How much it matters that F is made from the same skies** it judges: F from one half, the statistics of the other.
+4. **Where the extreme slopes are**: how many of each sky's most significant points have annuli the mask cuts.
+5. **The sizes of the tests for H2**: how the statistics spread, and how many skies a registered test would need.
+
+Planck's own simulated skies (the realism check the owner allowed) are a second part, after this one.
