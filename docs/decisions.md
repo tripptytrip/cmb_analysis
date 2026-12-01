@@ -2168,3 +2168,22 @@ temperature map holds the same few, as forecast. In the theory's parameters, q �
 of collisions with |z0| ≥ 10⁻⁴; the amplitude is not predicted, so rare or faint collisions are untouched.
 
 Next, as the owner set out: the public write-up, then tidying up, then polarisation.
+
+## D23 — The public write-up, and tidying up
+
+**Date:** 2026-12-01  
+**Why:** the owner's word (D22): the public write-up, then tidying up.
+
+- **The public site.** The Microwave background page of polylabs-research.net is brought from stage 2 to the closed
+  search (no candidate, the limits chart, stages 3 to 7, the theory's terms, the looks afterwards and their
+  correction), by the site's own review rules: every number cited to its record line, nothing linked into this private
+  repository. It is a pull request to the lattice-lab repository (#11); merging and deploying are the owner's.
+- **Planck's simulated skies deleted.** The 600 files of realizations 0 to 299 (362 GB) on the external drive were used
+  by stage 4b only and are needed by nothing now. Their list, with every file's SHA-256, is kept beside where they were
+  (`/media/michael/expansion/cmb-collisions-sims/raw/SOURCES.tsv`), and the 488 the registered run used are also listed
+  in `docs/data/stage4b/run1/planck-sources.tsv`; any of them can be fetched again from ESA's archive and checked.
+- **The small tests' cached arrays deleted** (10.5 GB under `data/derived/working/stage4b/`, copies from six commits of
+  development); the small tests' own results, of a few kilobytes, are kept. Old failed launch units cleared.
+- **Kept:** every result, the frozen spreads and pass maps, the brought-down Planck skies (14 GB), and the arrays of
+  every registered run, so that each can be read again or made again bit for bit.
+- **Still the owner's:** whether this repository stays private.
