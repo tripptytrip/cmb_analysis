@@ -1,0 +1,11 @@
+boost 1.0 q points 2096 spacing near 0.05: 0.00012720816192418605
+  2 deg: T/ramp power at 21-400: 0.012; |E| sum 2.506e-05
+  10 deg: T/ramp power at 21-400: 0.479; |E| sum 4.450e-04
+  60 deg: T/ramp power at 21-400: 0.962; |E| sum 6.306e-03
+boost 3.0 q points 6284 spacing near 0.05: 4.240272064139072e-05
+  2 deg: T/ramp power at 21-400: 0.012; |E| sum 2.404e-05
+  10 deg: T/ramp power at 21-400: 0.479; |E| sum 4.419e-04
+  60 deg: T/ramp power at 21-400: 0.957; |E| sum 6.312e-03
+2 T change rms/rms 0.0338135887626959 E change 0.31315560956432875
+10 T change rms/rms 0.01461060613981724 E change 0.11083970092849635
+60 T change rms/rms 0.001883114746943187 E change 0.0013299558907737552

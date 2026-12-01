@@ -1,0 +1,196 @@
+{
+ "what": "polarisation P0 and P1's first part: the pattern a collision makes in E, and the most E could add; claims nothing",
+ "phase convention (+1: i^l, -1: (-i)^l)": 1,
+ "distance to last scattering, Mpc": 13869.621677076564,
+ "polarisation mask's kept share, with the half-missions' missing pixels": 0.7499086459477743,
+ "E noise, uK^2, multipoles 0 to 1500 (every 100th)": [
+  0.0,
+  0.0002464006961882728,
+  0.00023172747742520965,
+  0.00028200305286466465,
+  0.0002528019294323299,
+  0.00026272794940147376,
+  0.0002766370425236963,
+  0.00026761978140700835,
+  0.00027766072687467687,
+  0.00028784427825678723,
+  0.00031216916175021836,
+  0.00033731897441166347,
+  0.00033275456294391934,
+  0.00037346598093987074,
+  0.000392104536735138,
+  0.0004078361332915002
+ ],
+ "rows": [
+  {
+   "radius": 2,
+   "temperature over the ramp, multipoles 2 to 20 (fit)": -0.0009924699945103382,
+   "temperature against the ramp, multipoles 21 to 200 (rms of the difference over the ramp's)": 0.9912396706043243,
+   "Q along the radius: at the centre, uK": 1.9195611855474966e-06,
+   "its largest, uK": -0.0008310917483411689,
+   "where, degrees": 3.933333333333334,
+   "signal-to-noise, z0 = 1e-4": {
+    "the ramp alone": 5.887414297777289,
+    "temperature": 0.6220844862499203,
+    "E alone": 0.026897324710017323,
+    "temperature and E": 0.6361494029732306
+   },
+   "temperature and E over temperature": 1.0226093352819279
+  },
+  {
+   "radius": 3,
+   "temperature over the ramp, multipoles 2 to 20 (fit)": -0.001973222508233705,
+   "temperature against the ramp, multipoles 21 to 200 (rms of the difference over the ramp's)": 0.9851846939032232,
+   "Q along the radius: at the centre, uK": -1.8625444874270686e-06,
+   "its largest, uK": -0.004070112863033413,
+   "where, degrees": 5.95,
+   "signal-to-noise, z0 = 1e-4": {
+    "the ramp alone": 6.736622346210563,
+    "temperature": 1.3135447474055504,
+    "E alone": 0.05855856842144007,
+    "temperature and E": 1.3438112789814718
+   },
+   "temperature and E over temperature": 1.023041873248477
+  },
+  {
+   "radius": 5,
+   "temperature over the ramp, multipoles 2 to 20 (fit)": -0.0038680073992657686,
+   "temperature against the ramp, multipoles 21 to 200 (rms of the difference over the ramp's)": 0.9974738424749007,
+   "Q along the radius: at the centre, uK": -1.247851955849639e-05,
+   "its largest, uK": -0.020422889066273434,
+   "where, degrees": 8.875,
+   "signal-to-noise, z0 = 1e-4": {
+    "the ramp alone": 7.736623581372164,
+    "temperature": 3.036056064429577,
+    "E alone": 0.14835375081951546,
+    "temperature and E": 3.1109662685621706
+   },
+   "temperature and E over temperature": 1.0246735246460832
+  },
+  {
+   "radius": 7,
+   "temperature over the ramp, multipoles 2 to 20 (fit)": -0.004957432260568685,
+   "temperature against the ramp, multipoles 21 to 200 (rms of the difference over the ramp's)": 1.086157594764992,
+   "Q along the radius: at the centre, uK": -1.271639769037019e-05,
+   "its largest, uK": -0.03404788369916244,
+   "where, degrees": 10.072222222222223,
+   "signal-to-noise, z0 = 1e-4": {
+    "the ramp alone": 8.275750696992569,
+    "temperature": 4.706923300780576,
+    "E alone": 0.25972293127214585,
+    "temperature and E": 4.837430851942259
+   },
+   "temperature and E over temperature": 1.0277267214318195
+  },
+  {
+   "radius": 10,
+   "temperature over the ramp, multipoles 2 to 20 (fit)": -0.005149904448758734,
+   "temperature against the ramp, multipoles 21 to 200 (rms of the difference over the ramp's)": 1.470793565262103,
+   "Q along the radius: at the centre, uK": -7.05155381364007e-06,
+   "its largest, uK": -0.05311481489897858,
+   "where, degrees": 12.36111111111111,
+   "signal-to-noise, z0 = 1e-4": {
+    "the ramp alone": 8.693584778493069,
+    "temperature": 6.48095900306183,
+    "E alone": 0.44670384074625985,
+    "temperature and E": 6.70565329102409
+   },
+   "temperature and E over temperature": 1.034669913489054
+  },
+  {
+   "radius": 15,
+   "temperature over the ramp, multipoles 2 to 20 (fit)": -0.004194478959360412,
+   "temperature against the ramp, multipoles 21 to 200 (rms of the difference over the ramp's)": 1.2534238752355844,
+   "Q along the radius: at the centre, uK": -3.275373020397448e-05,
+   "its largest, uK": -0.08055254708703596,
+   "where, degrees": 16.625,
+   "signal-to-noise, z0 = 1e-4": {
+    "the ramp alone": 8.93631158178022,
+    "temperature": 7.803441387644596,
+    "E alone": 0.8037912605165448,
+    "temperature and E": 8.181763788459637
+   },
+   "temperature and E over temperature": 1.048481481697812
+  },
+  {
+   "radius": 20,
+   "temperature over the ramp, multipoles 2 to 20 (fit)": -0.0033027220019993804,
+   "temperature against the ramp, multipoles 21 to 200 (rms of the difference over the ramp's)": 1.6390750643787417,
+   "Q along the radius: at the centre, uK": 1.9067583240666706e-05,
+   "its largest, uK": -0.1091405608867614,
+   "where, degrees": 21.277777777777775,
+   "signal-to-noise, z0 = 1e-4": {
+    "the ramp alone": 8.9488953823281,
+    "temperature": 8.461376554878012,
+    "E alone": 1.1513052004896758,
+    "temperature and E": 8.980348623348078
+   },
+   "temperature and E over temperature": 1.061334236232623
+  },
+  {
+   "radius": 30,
+   "temperature over the ramp, multipoles 2 to 20 (fit)": -0.002033844155263825,
+   "temperature against the ramp, multipoles 21 to 200 (rms of the difference over the ramp's)": 1.4564370994647418,
+   "Q along the radius: at the centre, uK": -7.406077952610268e-05,
+   "its largest, uK": -0.17534525209470558,
+   "where, degrees": 30.833333333333336,
+   "signal-to-noise, z0 = 1e-4": {
+    "the ramp alone": 8.728241957849109,
+    "temperature": 8.687196216139526,
+    "E alone": 1.8586758767726441,
+    "temperature and E": 9.260097484831162
+   },
+   "temperature and E over temperature": 1.0659477758344251
+  },
+  {
+   "radius": 45,
+   "temperature over the ramp, multipoles 2 to 20 (fit)": -0.0011103429775200378,
+   "temperature against the ramp, multipoles 21 to 200 (rms of the difference over the ramp's)": 1.0631132458852888,
+   "Q along the radius: at the centre, uK": -0.00029531950003406477,
+   "its largest, uK": -0.3077823719883638,
+   "where, degrees": 45.625,
+   "signal-to-noise, z0 = 1e-4": {
+    "the ramp alone": 8.14820148767908,
+    "temperature": 8.165375243071198,
+    "E alone": 2.9810095354795862,
+    "temperature and E": 8.590025194502262
+   },
+   "temperature and E over temperature": 1.0520061771553493
+  },
+  {
+   "radius": 60,
+   "temperature over the ramp, multipoles 2 to 20 (fit)": -0.0006825607798962949,
+   "temperature against the ramp, multipoles 21 to 200 (rms of the difference over the ramp's)": 0.7582948097830363,
+   "Q along the radius: at the centre, uK": -0.00027450427944411223,
+   "its largest, uK": -0.4336212815416306,
+   "where, degrees": 60.666666666666664,
+   "signal-to-noise, z0 = 1e-4": {
+    "the ramp alone": 7.329423146335166,
+    "temperature": 7.230358624948983,
+    "E alone": 4.100637264887879,
+    "temperature and E": 7.563326324482272
+   },
+   "temperature and E over temperature": 1.0460513394708189
+  },
+  {
+   "radius": 90,
+   "temperature over the ramp, multipoles 2 to 20 (fit)": -0.00043215416376422237,
+   "temperature against the ramp, multipoles 21 to 200 (rms of the difference over the ramp's)": 0.6243087395251938,
+   "Q along the radius: at the centre, uK": -2.8801113099290442e-05,
+   "its largest, uK": -0.5321022667164195,
+   "where, degrees": 89.5,
+   "signal-to-noise, z0 = 1e-4": {
+    "the ramp alone": 5.010052917432381,
+    "temperature": 4.9435984072014065,
+    "E alone": 5.101597042828628,
+    "temperature and E": 5.992788977808584
+   },
+   "temperature and E over temperature": 1.2122321605004984
+  }
+ ],
+ "state": {
+  "commit": "b421b5842349a6453ea1d00b74cbd923307e9e76",
+  "dirty": false
+ },
+ "seconds": 107.1
+}

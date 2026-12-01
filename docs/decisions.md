@@ -2187,3 +2187,78 @@ Next, as the owner set out: the public write-up, then tidying up, then polarisat
 - **Kept:** every result, the frozen spreads and pass maps, the brought-down Planck skies (14 GB), and the arrays of
   every registered run, so that each can be read again or made again bit for bit.
 - **Still the owner's:** whether this repository stays private.
+
+## D24 — The polarisation plan, drafted for the owner's go
+
+**Date:** 2026-12-01  
+**Why:** the owner's word, "move on to polarisation" (D22).
+
+`docs/plan-polarisation.md`, a draft. The theory: a collision's polarisation is E-mode only, radial around a cold disk
+and tangential around a hot one, largest near the edge, in proportion to the temperature amplitude (Czech et al. 2010).
+The forecast for Planck: adding polarisation improves detectability by about 30%, for the linear part of large
+collisions; polarisation alone beats temperature only there (Feeney et al. 2015). So the most this work can bring is
+about 30% lower limits for large collisions, for work the size of the temperature search. Two choices are the owner's:
+polarisation alone (never read, clean), or temperature with polarisation (the forecast's gain, but a second reading of
+the temperature map, as a new search frozen on its own). Recommended: stages P0 (the pattern, from transfer functions)
+and P1 (a look on simulated skies at what E and T+E banks add to D22's limits), both free and reading nothing of the
+real sky; then his decision, with stopping after P1 a reasonable end if the numbers say what the forecast says.
+
+**The owner's answer, 2026-12-01:** "both together", and "as recommended". So the polarisation work is **temperature
+and polarisation read together** (a new search, frozen on its own, its false-alarm rate set for the joint search, and
+reported as a second reading of the temperature map), and it begins with **P0 and P1**, then his decision.
+
+## D25 — Polarisation P0 and P1's first part: the pattern, and the most E could add
+
+**Date:** 2026-12-01  
+**Why:** the owner's go for P0 and P1 (D24, his answer).
+
+**Written before it is made; it claims nothing.** `experiments/polar0.py`, with CAMB 1.6.1 (an optional dependency,
+`pip install -e .[polarisation]`), Planck 2018's best-fit cosmology. P0: a collision's linear curvature disturbance
+beyond the plane at D cos θc, put through CAMB's transfer functions (E's with the factor √((ℓ+2)!/(ℓ−2)!), which CAMB
+leaves out: checked, CAMB's own TT and EE come back exactly), the phase convention and scale set by asking the
+temperature at multipoles 2 to 20 to be the ramp of central amplitude z0; E follows, per unit z0, and its profile on
+the sky (it should be zero at the centre, largest near the edge, along the radius for a cold disk). P1's first part:
+for a pattern of known shape at a known place, the best possible signal-to-noise on a whole sky for temperature alone,
+E alone and both, at every radius, with SMICA's beams and the lensed sky's spectra, the temperature noise of stage 0,
+and E's noise measured from SMICA's half-mission difference in Q and U under the polarisation mask (no CMB; rule 1
+allows measuring the noise). The ratio of both to temperature alone is the most E could add to any search: a ceiling,
+since a search pays the same cost of looking everywhere for both.
+
+### What P0 and P1's first part found
+
+Made from a clean tree at b421b58 (`docs/data/polarisation/p0.json` and `p0.log`); the phase convention came out as
+i^ℓ, the distance to last scattering 13,870 Mpc, the polarisation mask with the half-missions' missing pixels keeps 75%
+of the sky.
+
+**The pattern in E is what the theory says, and small.** For every radius it is zero at the centre, largest just
+outside the edge (12.4° for a 10° disk, 89.5° for 90°), and tangential for a hot disk (radial for a cold one). For a
+central temperature of z0 = 10⁻⁴ (273 µK) it reaches only 0.05 µK at 10°, 0.18 µK at 30° and 0.53 µK at 90°.
+
+**The most E could add (the ceiling), as the known-pattern signal-to-noise of temperature and E together over
+temperature alone:** 1.02 to 1.03 for disks of 2° to 7°, 1.04 to 1.07 from 10° to 60°, and 1.21 at 90°. E alone
+reaches as far as temperature only at 90° (5.10 against 4.94). This is the forecast's "about 30% for collisions
+covering half the sky" (Feeney et al. 2015), and little anywhere else. A search pays the same cost of looking
+everywhere for both, so it would gain less than this.
+
+**A check made after the first result** (`experiments/polar0_check.py`): the same on a wavenumber grid three times
+denser. The temperature pattern moves by 0.2 to 3.4% and E at 60° by 0.1%; E at 10° and 2° moves by 11 and 31%, but E
+there is too weak for that to move the ceiling by half a percent.
+
+**And a caveat to D22.** The temperature pattern of a physical collision is the ramp only for large disks. Its fine
+detail (multipoles 21 to 400) keeps 96% of the ramp's power at 60°, 48% at 10° and 1% at 2°: a small disk is only a
+few Mpc deep along the line of sight, less than the last-scattering shell is thick, which washes its edge out; at 10°
+the edge is rounded over about a degree, as `docs/theory-edge.md` had it. So **below about 10° the limits of D18 hold
+for the ramp as a template, not one-for-one for physical collisions,** which would need more strength there; the bounds
+on the number of collisions (D22) barely move, since the theory makes disks under 10° rare (1.5% of them).
+
+### What this means for the polarisation work
+
+Building polarised search banks (the rest of P1, and P2 to P6) could improve the limits by at most a few percent for
+disks up to 60°, and by at most a fifth at 90°, for work the size of the temperature search. **I recommend stopping the
+polarisation work here,** with this as its result: Planck's temperature map has the final word on these collisions, as
+the forecast said. The owner decides.
+
+**The owner's answer, 2026-12-01:** "Agree on all but it should be a public repo." So: **the polarisation work stops
+here, with D25 as its result** (Planck's temperature map has the final word on these collisions); `polarisation` is
+merged into `main`; the small-disk caveat goes onto the public page with the rest; and **this repository is made
+public.** Next, he would like to look at other shape searches.
