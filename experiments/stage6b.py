@@ -31,7 +31,9 @@ from experiments import stage4b as base
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
-OUT = ROOT / "docs" / "data" / "stage6" / "checks"
+# Written on the local disk first (so that one command's output does not make the next one's tree unclean), and
+# copied into docs/data/stage6/checks/ to be committed once all have run.
+OUT = ROOT / "data" / "derived" / "working" / "stage6" / "checks"
 BEAMS = ROOT / "data" / "derived" / "beams_6b.npz"
 FROZEN = ROOT / "docs" / "data" / "stage6" / "run1" / "result.json"       # stage 6a's result: the frozen spreads' SHA-256
 FINE, BANK_OF = base.FINE, base.BANK_OF
@@ -169,7 +171,7 @@ def k_of(dz, searched, nside):
 
 
 def cmd_leftovers(spreads):
-    started = time.time()
+    started, state = time.time(), manifest.tree_state()
     M, names, searched, sigma = setup(spreads)
     keep_full = harness.full_mask(RAW / stage0.MASK)
     keep_hm = keep_full & (stage0.column(RAW / stage0.MISSING, "TMASK") > 0.5)
@@ -195,7 +197,7 @@ def cmd_leftovers(spreads):
     OUT.mkdir(parents=True, exist_ok=True)
     out = {"what": "stage 6b, checks 1 to 4: the factor k each check allows, from the real maps' differences",
            "rule": {"share": SHARE, "local Gaussian, degrees": LOCAL_DEG, "maps read to 256 only": LOW_TOP},
-           "radii": list(shapes.RADII), "spreads": str(spreads), "checks": result, "state": manifest.tree_state(),
+           "radii": list(shapes.RADII), "spreads": str(spreads), "checks": result, "state": state,
            "seconds": round(time.time() - started, 1)}
     (OUT / "leftovers.json").write_text(json.dumps(base.for_json(out), indent=1) + "\n")
     say("written:", OUT / "leftovers.json")
@@ -249,7 +251,7 @@ def clear_share(keep_full, radius, nside=256):
 def cmd_mask(places=10_000, seed=6_301):
     """Check 5, as amended (docs/prereg/stage6b.md): the candidate's disk not hidden (at least 70% clear), and the
     masked share of the band within 1 degree of its rim no more than 99% of the not-hidden places show."""
-    started = time.time()
+    started, state = time.time(), manifest.tree_state()
     keep_full = harness.full_mask(RAW / stage0.MASK)
     _, _, regions = holes(keep_full)
     vec, _ = harness.places(seed, places)
@@ -271,7 +273,7 @@ def cmd_mask(places=10_000, seed=6_301):
     OUT.mkdir(parents=True, exist_ok=True)
     out = {"what": "stage 6b, check 5 as amended: the mask's rule and the share of random places that pass", "places": places,
            "seed": seed, "rule": {"rim band, degrees either side": RIM_DEG, "clear at least": CLEAR, "share": SHARE},
-           "masked regions": regions, "rows": rows, "state": manifest.tree_state(), "seconds": round(time.time() - started, 1)}
+           "masked regions": regions, "rows": rows, "state": state, "seconds": round(time.time() - started, 1)}
     (OUT / "mask.json").write_text(json.dumps(base.for_json(out), indent=1) + "\n")
     say("written:", OUT / "mask.json")
 
@@ -296,7 +298,7 @@ def cmd_planted(spreads, seed=6_302):
     out. For each map a check compares, three patterns (a sharp disk of 5 degrees, a 1 degree edge of 10, a bump of
     20) at random places are made through that map's beam and through SMICA's, both brought down, and scored: how
     much of the pattern's own score is left in their difference."""
-    started = time.time()
+    started, state = time.time(), manifest.tree_state()
     M, names, searched, sigma = setup(spreads)
     keep_full = harness.full_mask(RAW / stage0.MASK)
     with np.load(BEAMS) as z:
@@ -321,7 +323,7 @@ def cmd_planted(spreads, seed=6_302):
         say(f"planted, check {check}: the most of a pattern's own score left in the difference: {worst:.2e}")
     OUT.mkdir(parents=True, exist_ok=True)
     out = {"what": "stage 6b: a pattern through each map's beam and through SMICA's, brought down: what is left in the difference",
-           "kinds": kinds, "seed": seed, "worst share of the pattern's score left": rows, "state": manifest.tree_state(),
+           "kinds": kinds, "seed": seed, "worst share of the pattern's score left": rows, "state": state,
            "seconds": round(time.time() - started, 1)}
     (OUT / "planted.json").write_text(json.dumps(base.for_json(out), indent=1) + "\n")
     say("written:", OUT / "planted.json")
