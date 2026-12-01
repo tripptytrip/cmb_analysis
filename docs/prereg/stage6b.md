@@ -102,3 +102,18 @@ the edge would not cancel. The run was stopped before any leftover was computed 
 brought to one blur over the whole sky first, through its own beam and grid, then masked at full resolution, then
 brought down (`experiments/stage6b.py`, `bring_down`). Everything in sections 3 to 5 is computed again with it.
 Nothing else changes.
+
+## Amendment 1 (2026-12-01): the mask check's rule, which failed true patterns
+
+The mask check as written in section 3 was computed (on the mask alone, which holds nothing of the sky) and failed
+true patterns almost always: the common mask has 3,180 small holes (masked point sources), so a hole lies within 1°
+of the rim of 76% of random places at 2° and of nearly all from 15° up. The plan asks for each check's pass rule to be
+set by how often a true pattern passes it, so the rule is unfit, and is changed before it is used:
+
+- the candidate's disk is not hidden (at least 70% clear), as before; and
+- **the masked share of the band within 1° of its rim is no more than 99% of the not-hidden places show,** radius by
+  radius, over the same 10,000 random places.
+
+So among places not hidden, a true pattern passes 99 times in 100, as with the other checks; what fails is a rim
+running along more mask than nearly any place's. The outputs now also record the commit they came from, and checks 1
+to 5 are computed again from the amended code.

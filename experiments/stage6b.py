@@ -25,7 +25,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
-from cmb_analysis import harness, points, shapes, working
+from cmb_analysis import harness, manifest, points, shapes, working
 from experiments import stage0, stage4, stage6
 from experiments import stage4b as base
 
@@ -195,7 +195,8 @@ def cmd_leftovers(spreads):
     OUT.mkdir(parents=True, exist_ok=True)
     out = {"what": "stage 6b, checks 1 to 4: the factor k each check allows, from the real maps' differences",
            "rule": {"share": SHARE, "local Gaussian, degrees": LOCAL_DEG, "maps read to 256 only": LOW_TOP},
-           "radii": list(shapes.RADII), "spreads": str(spreads), "checks": result, "seconds": round(time.time() - started, 1)}
+           "radii": list(shapes.RADII), "spreads": str(spreads), "checks": result, "state": manifest.tree_state(),
+           "seconds": round(time.time() - started, 1)}
     (OUT / "leftovers.json").write_text(json.dumps(base.for_json(out), indent=1) + "\n")
     say("written:", OUT / "leftovers.json")
 
@@ -246,23 +247,31 @@ def clear_share(keep_full, radius, nside=256):
 
 
 def cmd_mask(places=10_000, seed=6_301):
+    """Check 5, as amended (docs/prereg/stage6b.md): the candidate's disk not hidden (at least 70% clear), and the
+    masked share of the band within 1 degree of its rim no more than 99% of the not-hidden places show."""
     started = time.time()
     keep_full = harness.full_mask(RAW / stage0.MASK)
-    centres, sizes, regions = holes(keep_full)
+    _, _, regions = holes(keep_full)
     vec, _ = harness.places(seed, places)
+    pix = hp.vec2pix(256, *vec.T)
+    area = lambda r: 1.0 - np.cos(np.radians(r))              # a disk's area over 2 pi
     rows = []
     for radius in shapes.RADII:
-        share = clear_share(keep_full, radius)
-        clear = share[hp.vec2pix(256, *vec.T)] >= CLEAR
-        theta = np.degrees(np.arccos(np.clip(vec @ centres.T, -1.0, 1.0))) if len(centres) else np.zeros((places, 0))
-        near = (np.abs(theta - radius) <= RIM_DEG + sizes[None, :]).any(axis=1)
-        rows.append({"radius": radius, "clear": float(np.mean(clear)), "no hole near the rim": float(np.mean(~near)),
-                     "pass": float(np.mean(clear & ~near))})
+        clear = clear_share(keep_full, radius)[pix]
+        lo, hi = max(radius - RIM_DEG, 0.0), radius + RIM_DEG
+        c_lo = clear_share(keep_full, lo)[pix] if lo > 0 else np.ones(places)
+        c_hi = clear_share(keep_full, hi)[pix]
+        rim_masked = (area(hi) * (1.0 - c_hi) - area(lo) * (1.0 - c_lo)) / (area(hi) - area(lo))
+        shown = clear >= CLEAR
+        most = float(np.quantile(rim_masked[shown], SHARE, method="inverted_cdf"))
+        ok = shown & (rim_masked <= most)
+        rows.append({"radius": radius, "not hidden": float(np.mean(shown)), "rim band masked, at most": most,
+                     "pass, of those not hidden": float(np.mean(ok[shown])), "pass": float(np.mean(ok))})
         say(f"mask, {radius} degrees: {rows[-1]}")
     OUT.mkdir(parents=True, exist_ok=True)
-    out = {"what": "stage 6b, check 5: the share of random places that pass the mask check", "places": places, "seed": seed,
-           "rule": {"hole at most, square degrees": HOLE_DEG2, "within of the rim, degrees": RIM_DEG, "clear at least": CLEAR},
-           "masked regions": regions, "holes": int(len(centres)), "rows": rows, "seconds": round(time.time() - started, 1)}
+    out = {"what": "stage 6b, check 5 as amended: the mask's rule and the share of random places that pass", "places": places,
+           "seed": seed, "rule": {"rim band, degrees either side": RIM_DEG, "clear at least": CLEAR, "share": SHARE},
+           "masked regions": regions, "rows": rows, "state": manifest.tree_state(), "seconds": round(time.time() - started, 1)}
     (OUT / "mask.json").write_text(json.dumps(base.for_json(out), indent=1) + "\n")
     say("written:", OUT / "mask.json")
 
@@ -312,7 +321,8 @@ def cmd_planted(spreads, seed=6_302):
         say(f"planted, check {check}: the most of a pattern's own score left in the difference: {worst:.2e}")
     OUT.mkdir(parents=True, exist_ok=True)
     out = {"what": "stage 6b: a pattern through each map's beam and through SMICA's, brought down: what is left in the difference",
-           "kinds": kinds, "seed": seed, "worst share of the pattern's score left": rows, "seconds": round(time.time() - started, 1)}
+           "kinds": kinds, "seed": seed, "worst share of the pattern's score left": rows, "state": manifest.tree_state(),
+           "seconds": round(time.time() - started, 1)}
     (OUT / "planted.json").write_text(json.dumps(base.for_json(out), indent=1) + "\n")
     say("written:", OUT / "planted.json")
 
