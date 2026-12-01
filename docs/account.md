@@ -71,14 +71,17 @@ would need to be stronger, and behind it nothing can be said. They hold at the e
 pattern in a sky. They say how strong a mark could be and still have escaped, not whether a collision happened: the
 theory does not fix the strength.
 
-## Afterwards: how close the real sky came (a look, D19)
+## Afterwards: how close the real sky came (two looks, D19 and D21)
 
-Outside the freeze, and claiming nothing: the bank's nearest approach to a threshold in the real sky was 95% of one,
-which 171 of 1,000 empty skies pass. The Cold Spot, known since 2004, is where the bump's and the ramp's filters came
-nearest (87 to 89% of their thresholds), an ordinary maximum for this bank. One thing was not ordinary: the two filters
-reading fine detail came less close than in any of the 1,000 empty skies (83.5% against a lowest of 84 to 85%). Four
-possible reasons are written down there, none tested; one more look at the real sky's scores, radius by radius, would
-tell them apart.
+Outside the freeze, and claiming nothing. The bank's nearest approach to a threshold in the real sky was 95% of one,
+which 171 of 1,000 empty skies pass: an ordinary sky. Filter by filter and radius by radius the real sky is ordinary too
+(D21): its fine detail is as our skies', at every radius. The Cold Spot, known since 2004, is where the bump's and the
+ramp's filters came nearest, an ordinary maximum for this bank; the 3° edge came nearest at 60°. What does stand out is
+the largest scales: the smooth filters at 30° to 90° see a real sky well below our skies' typical strength, the side of
+the low spread stage 4b saw (D12) and of the low power at the largest scales Planck's own papers report.
+
+*Corrected 2026-12-01:* D19 first read the fine detail as running low; that came from setting the real sky against the
+bank's thresholds and the empty skies against each filter's own, and D21 corrected it.
 
 ## What went wrong on the way, and was mended in the open
 
@@ -92,6 +95,8 @@ tell them apart.
   check's first rule failed true patterns and was amended before use; the number of verdicts was miscounted and
   corrected (D15, D17).
 - The seeds of two registered runs were entered in the ledger only after their runs (D12, D14).
+- The first look after stage 7 compared the real sky and the empty skies against different thresholds, filter by
+  filter, and read a shortfall into it; the second look found and corrected it (D19, D21).
 
 ## Cost
 

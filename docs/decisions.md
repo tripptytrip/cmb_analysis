@@ -2112,3 +2112,39 @@ alone cannot tell D19's first reason from its third.
 empty skies' too, points to the fine detail being weaker over the whole sky (D19's reason 1); with (b) as the empty
 skies', to its extremes being gentler (reason 3); a shortfall only at large radii, to the large-scale variance (reason
 2). The real sky is brought down as stage 7 brought it down, after the same checks (`experiments/stage7_look2.py`).
+
+### What it found
+
+Made once from a clean tree at 2f4fd6a; committed before it was read (cb7c2eb, `docs/data/stage7/look/radius.json`).
+
+**First, a correction to D19.** D19 set the real sky's reach for each member against the bank's thresholds, but stage
+6a kept the empty skies' reach for each member against that member's own threshold (as if it were used alone), which
+is 7 to 12% lower. The bank's row compared like with like and stands: 0.948, passed by 171 of 1,000 empty skies. The
+member rows did not. Set against the same thresholds as the empty skies' (from this look's highest scores, without
+reading the sky again):
+
+| member | the real sky's reach, to its own threshold | empty skies coming closer, of 1,000 | their median |
+|---|---|---|---|
+| sharp disk, to 1024 | 0.909 | 686 | 0.925 |
+| disk blurred by 0.25°, to 1024 | 0.908 | 696 | 0.926 |
+| 1° edge, to 256 | 0.945 | 211 | 0.902 |
+| 3° edge, to 256 | 0.996 | 48 | 0.884 |
+| ramp, to 256 | 0.927 | 188 | 0.870 |
+| bump, to 256 | 0.913 | 208 | 0.857 |
+
+**So the fine detail did not run low.** D19's finding was my mistake, and its four reasons and its remark on D18's
+limits are withdrawn. The Cold Spot's members come closer in 19 to 21% of empty skies, not 36 to 41%. D18 is untouched.
+
+**Radius by radius** (all 66 rows in the file):
+
+- **The two members reading to 1024 are ordinary at every radius:** their highest scores are passed by 88 to 910 of the
+  1,000 empty skies, and their root mean square is 0.987 to 1.001 against the empty skies' 0.998 to 1.001 (which vary
+  by at most 0.01). The fine detail is as our skies', its typical size perhaps half a percent less, as the real noise
+  being 2% weaker (D12) would make it.
+- **The smooth members are weak at the largest radii.** Root mean square at 30°, 45°, 60° and 90°: the ramp 0.87,
+  0.81, 0.70, 0.62, and the bump 0.87, 0.72, 0.56, 0.41, against the empty skies' 0.96 to 0.98 (which vary by 0.1 to
+  0.3 there). Their highest scores at 60° and 90° are passed by 948 to 983 of the 1,000. The real sky's largest scales
+  are weak: the side of D12's low spread, and of the low power at the largest scales that Planck's own papers report.
+- **The highest, at their radius:** the 1° and 3° edges at 60° (passed by 28 and 10 of 1,000), at the bank's nearest
+  approach (244°, −46°); the ramp and the bump at 10° (by 26 of 1,000), at the Cold Spot. Among 66 members and radii,
+  one or two this far out are what chance gives; this claims nothing.
