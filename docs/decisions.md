@@ -2206,3 +2206,20 @@ real sky; then his decision, with stopping after P1 a reasonable end if the numb
 **The owner's answer, 2026-12-01:** "both together", and "as recommended". So the polarisation work is **temperature
 and polarisation read together** (a new search, frozen on its own, its false-alarm rate set for the joint search, and
 reported as a second reading of the temperature map), and it begins with **P0 and P1**, then his decision.
+
+## D25 — Polarisation P0 and P1's first part: the pattern, and the most E could add
+
+**Date:** 2026-12-01  
+**Why:** the owner's go for P0 and P1 (D24, his answer).
+
+**Written before it is made; it claims nothing.** `experiments/polar0.py`, with CAMB 1.6.1 (an optional dependency,
+`pip install -e .[polarisation]`), Planck 2018's best-fit cosmology. P0: a collision's linear curvature disturbance
+beyond the plane at D cos θc, put through CAMB's transfer functions (E's with the factor √((ℓ+2)!/(ℓ−2)!), which CAMB
+leaves out: checked, CAMB's own TT and EE come back exactly), the phase convention and scale set by asking the
+temperature at multipoles 2 to 20 to be the ramp of central amplitude z0; E follows, per unit z0, and its profile on
+the sky (it should be zero at the centre, largest near the edge, along the radius for a cold disk). P1's first part:
+for a pattern of known shape at a known place, the best possible signal-to-noise on a whole sky for temperature alone,
+E alone and both, at every radius, with SMICA's beams and the lensed sky's spectra, the temperature noise of stage 0,
+and E's noise measured from SMICA's half-mission difference in Q and U under the polarisation mask (no CMB; rule 1
+allows measuring the noise). The ratio of both to temperature alone is the most E could add to any search: a ceiling,
+since a search pays the same cost of looking everywhere for both.
