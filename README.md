@@ -49,7 +49,8 @@ sky is processed, and on 1,000 more fresh skies the frozen bank gives a false al
 kind of pattern at the strengths D14 tabulates, half of them and 95% of them. Its second part has set the checks
 on a candidate (D15, D16): the other cleaned maps, the two halves, the frequency maps, WMAP and the mask, each
 passing a true pattern 99 times in 100; the band check, looked at first, turned out unable to tell a pattern from
-a chance fluctuation, and stage 6b ends there, for the owner's go or stop.
+a chance fluctuation, and is kept as a report on each candidate. The owner accepted it and gave the go for the
+third part, the freeze itself.
 
 ## Setting up
 

@@ -1894,3 +1894,9 @@ Stage 6b ends here, for his go or stop.
    stage 7 reads the real sky once.
 
 **Impact:** `docs/data/stage6/checks/band-look.json`, `experiments/stage6b_band.py`, `README.md`.
+
+**The owner's answer, 2026-12-01:** "6b stands, go with your recommendations for 6c". So:
+
+1. **Checks 1 to 5 stand,** with their two corrections (D15).
+2. **The band check is reported for each candidate, deciding nothing** (as recommended above).
+3. **Stage 6c, the freeze, goes ahead as recommended:** one document, `docs/freeze.md`, with everything stage 7 does.
