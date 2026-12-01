@@ -1641,3 +1641,303 @@ and Planck's realizations 60 to 299 spent), `README.md`, the pod job's mends (`c
    that go to stage 7 written down; the thresholds, the false-alarm rate and the found-rates set on fresh skies of
    ours made the long way; what is known about the real sky stated before stage 7. Its pod is priced in its plan,
    and asked for before it is launched.
+
+## D13 — Stage 6 opens: the freeze, in three parts
+
+**Date:** 2026-11-30  
+**Why:** the owner's go for stage 6 (D12, his answer).
+
+The plan's stage 6 writes everything down before the real sky is read once: the methods, sizes, thresholds and
+checks, with the false-alarm rate and the found-rates measured on fresh skies (`docs/plan.md`: the stages, and
+"Checks on a real-sky candidate, fixed in advance"). After the owner's go on it, nothing changes. It comes in three
+parts.
+
+**6a. The frozen numbers** (`docs/prereg/stage6a.md`). The bank of six as D10 and D12 left it, with its spreads and
+thresholds set on fresh skies of ours made the long way, the real sky's way. Then the false-alarm rate and two
+found-rates, measured on fresh skies made the same way: the strength at which half of each kind's patterns are found,
+and the strength at which 95% are, on which a limit in stage 7 would rest. A registered run on a pod, with a small
+test first. No first look: stage 4b's run already put skies made the long way through the bank, and all that changes
+is the sky the calibration is made from. Nothing of the real sky is read.
+
+**6b. The checks on a candidate.** The plan fixes them in advance: the same place and strength in SMICA, NILC, SEVEM
+and Commander; present in both half-mission maps and absent from their difference; the same strength at 70, 100, 143
+and 217 GHz, and nothing unusual at 30 or 857 GHz; present in WMAP; not on a mask's edge or a point source; and the
+band check (whether a candidate shows in coarse, medium and fine detail in the proportions its shape predicts). Each
+check's pass rule is set on planted skies, by how often a true pattern passes it. A first look builds them, and a
+registered run sets their pass rules. Two things in it need the owner's word.
+
+1. **What the checks must allow for.** A true pattern is the same in every map, but each map carries its own noise
+   and leftover foregrounds, so a pattern's measured strength differs from map to map by those. Our skies carry one
+   map's noise only. The differences between the real maps (SMICA minus NILC, say, or a frequency map minus SMICA,
+   brought to one blur) hold no CMB, only those leftovers. Measuring their spread at each place and size is the most
+   direct way to set the pass rules. Rule 1 does not name it, so it needs his word. The other way is Planck's own
+   simulated noise for each pipeline and frequency (about 180 GB for each), which leaves the foregrounds to a model.
+2. **Fetching the maps the checks read:** NILC, SEVEM and Commander from the ESA archive (about 6 GB), and WMAP's
+   from NASA (under 1 GB). The frequency maps and SMICA's two halves are here already.
+
+**6c. The freeze.** One document, `docs/freeze.md`: everything stage 7 will do, step by step, with every number, and
+what is known about the real sky beforehand, so that it is not mistaken for a finding: the Cold Spot, which the plan
+names, and the low spread stage 4b's check saw (D12). The owner's go on it ends stage 6.
+
+**Impact:** `docs/prereg/stage6a.md`, `experiments/stage6.py`, `cloud/s6_run_job.sh`; branch `stage6`.
+
+**The owner's answers, 2026-11-30** (three questions): stage 6a's pod, yes (8 vCPU, 64 GB, about $3.40, capped at 9
+hours, $4.68); stage 6b may set the checks' pass rules from the spread of the real maps' differences, which hold no
+CMB; and NILC, SEVEM and Commander may be fetched from the ESA archive, and WMAP's nine-year maps from NASA.
+
+## D14 — Stage 6a passes: the frozen numbers
+
+**Date:** 2026-11-30  
+**Why:** the registered run of stage 6a (`docs/prereg/stage6a.md`).
+
+### The run
+
+- Made once, from a clean tree at c23fefb, with numerical warnings as errors, on seeds 80,001 to 84,002, none of
+  them looked at. Nothing of the real sky was fetched or read.
+- On an 8-core pod with 64 GB (an AMD EPYC 9575F, seven processes), after this project's tests, the recorded-bits
+  test among them, passed on it. At most 18 GB of the memory and 3 GB of the disk were in use; no process was killed.
+- **The order of events, read off the records.** The preregistration was pushed at 16:43 UTC (f797c8d), the owner's
+  answers on the pod and on 6b at 16:45 (c23fefb). The pod was launched at 16:45. The small test of every part ran on
+  it from 16:48 to 17:04 and passed. The run began at 17:04 and ended at 23:16 (the pod's own record,
+  `~/cmb-runs/s6a-run-lbln5lv9nautsu-job/`). The results were home at 23:19, and the pod then deleted itself.
+- **Cost.** About 394 minutes at $0.52 an hour: $3.41 (about $3.40 was estimated; the cap was $4.68).
+- The results were committed as they came out (6aa8033) before anything else was touched. The predictions were then
+  judged from the result alone, with stage 4b's result for F2 (`python -m experiments.stage6 judge run1`, 8d77fb4).
+
+### The predictions
+
+All three hold.
+
+| | bar | the run | |
+|---|---|---|---|
+| **F1** skies of set C reaching the bank's thresholds, of 1,000 | 29 to 71 | 40 | **held** |
+| **F2** the bank's half-found strength over stage 4b's, 88 kinds | 0.94 to 1.06 | 0.976 to 1.042 | **held** |
+| **F3** checks by planting for real | all 200 | 200 | **held** |
+
+### What goes forward: the frozen numbers
+
+1. **The spreads:** set A's, from 1,000 skies made the long way (80,001 to 81,000). They are kept on the local disk
+   (`data/derived/working/pod/s6a-run/A.npz`); the SHA-256 of the arrays as kept is
+   `b34873063a93790ceca8e165e3a469f2b26b98b8cb47989d56a048d4848d6d0a`. They can be made again bit for bit from c23fefb
+   and the seeds.
+2. **The thresholds:** set B's, from 2,000 skies made the long way (81,001 to 83,000), shared out by radius, the bank
+   raised by 1.168 (`docs/data/stage6/run1/result.json`, under `frozen`).
+3. **The false-alarm rate:** 40 of 1,000 fresh skies reach a threshold: 4.0%, give or take 0.6% (the binomial
+   spread), for a setting made for 5%. In stage 7 a candidate in the real sky is to be read against that: about 1
+   empty sky in 25 gives one.
+4. **The found-rates,** below, for all 88 kinds.
+
+### What the frozen bank can find
+
+In µK, at the frozen thresholds, over patterns not hidden (55 to 95 of the 100 places for each kind). No pattern of
+any kind is never found.
+
+**Half found** (the headline, as in every stage):
+
+| | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| sharp disk | 97 | 79 | 61 | 51 | 43 | 36 | 31 | 27 | 24 | 21 | 19 |
+| disk blurred by 0.25° | 143 | 115 | 88 | 74 | 62 | 51 | 45 | 39 | 34 | 30 | 28 |
+| 1° edge | 215 | 167 | 123 | 103 | 87 | 71 | 63 | 54 | 48 | 43 | 38 |
+| 3° edge | 375 | 240 | 161 | 131 | 111 | 91 | 81 | 70 | 63 | 56 | 50 |
+| ramp | 284 | 233 | 194 | 174 | 160 | 150 | 146 | 147 | 153 | 169 | 235 |
+| bump | 347 | 287 | 241 | 219 | 202 | 190 | 184 | 183 | 190 | 208 | 312 |
+| rounded ramp (theory) | 329 | 251 | 201 | 177 | 161 | 150 | 146 | 148 | 153 | 169 | 236 |
+| squared start (theory) | 355 | 277 | 227 | 204 | 186 | 174 | 166 | 166 | 168 | 175 | 212 |
+
+**95% found** (what a limit in stage 7 would rest on: a pattern of this shape and size this strong would have been
+found 95 times in 100):
+
+| | 2° | 3° | 5° | 7° | 10° | 15° | 20° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| sharp disk | 123 | 102 | 78 | 65 | 56 | 45 | 41 | 35 | 30 | 27 | 24 |
+| disk blurred by 0.25° | 181 | 148 | 113 | 95 | 80 | 65 | 59 | 50 | 44 | 39 | 35 |
+| 1° edge | 281 | 220 | 163 | 137 | 115 | 94 | 86 | 72 | 63 | 57 | 51 |
+| 3° edge | 497 | 320 | 217 | 177 | 150 | 123 | 112 | 95 | 84 | 75 | 68 |
+| ramp | 369 | 307 | 261 | 235 | 217 | 206 | 203 | 208 | 216 | 239 | 332 |
+| bump | 451 | 377 | 322 | 296 | 276 | 263 | 257 | 259 | 271 | 300 | 450 |
+| rounded ramp (theory) | 428 | 332 | 269 | 239 | 220 | 207 | 204 | 208 | 216 | 239 | 332 |
+| squared start (theory) | 460 | 363 | 303 | 276 | 253 | 239 | 231 | 234 | 240 | 250 | 306 |
+
+### Reported, deciding nothing
+
+- **The thresholds** come out within 0.987 to 1.034 of stage 4a's (which stage 4b used), member by member and radius
+  by radius, and the bank's factor is the same (1.168 against 1.167).
+- **F2, kind by kind.** The sharp disk needs 0.976 to 1.001 of what it needed in stage 4b: a little less, as the long
+  way's calibration should make it near the mask's edge (D11). The large smooth patterns need a little more: the
+  ramp and the bump at 30° to 90°, 1.016 to 1.042. The two runs' places differ, and these kinds have the fewest
+  places not hidden; this run does not say which it is.
+- **Each filter alone** reaches its own thresholds in 41 to 61 of the 1,000 skies.
+- **Time.** 372 minutes: the spreads 68, the thresholds 125, the patterns 52, set C 80, the checks 46 (each check
+  makes its sky the long way, in one process).
+
+### The seed ledger
+
+Stage 6a's seeds were not entered in `docs/seeds.md` when its preregistration claimed them, the same slip as stage
+4b's (D12). They are entered now, after the run, with a dated note; the preregistration's own table was their record
+until then, and nothing else used them. From stage 6b on they are entered when they are claimed.
+
+**Impact:** `docs/data/stage6/run1/` (the result, the places, the manifest, the predictions judged), `docs/seeds.md`
+(80,001 to 84,002 spent), `README.md`. The frozen spreads, thresholds' highest scores and strengths-to-find are on
+the local disk (`data/derived/working/pod/s6a-run/`, 0.6 GB).
+
+## D15 — Stage 6b, checks 1 to 5: their pass rules, from the real maps' differences
+
+**Date:** 2026-12-01  
+**Why:** stage 6b (`docs/prereg/stage6b.md`; the owner's word on reading the maps' differences, D13).
+
+### What was done
+
+- Each map was brought to one blur over the whole sky through its own beam (each cleaned map's own table, Planck's
+  instrument model for the frequency maps, WMAP's beams), masked at full resolution, and brought down to the finer
+  map. Differences of maps were scored by the frozen bank (6a's spreads, read only after their SHA-256 matched), and
+  each check's factor k set by the rule: 99% of the searched cells lie within k local spreads. Nothing of SMICA alone
+  was scored. On this machine, under the governor, from a clean tree at 07c5eca; free. The outputs as they came out:
+  `docs/data/stage6/checks/` (f444a21).
+- **Two corrections before any pass rule was computed,** each a dated note in the plan:
+  1. Each map's beam had first been divided out after masking. Planting through each map's beam found up to 135% of a
+     pattern's own score left in a difference at 70 GHz and 41% at 100 GHz (the cleaned maps were right). Mended by
+     bringing every map to one blur before masking: what is left is now at most 1 part in 10 million.
+  2. The mask check's clause on holes failed nearly every true pattern: the common mask has 3,180 small holes, so one
+     lay within 1° of the rim of 76% of places at 2° and of all from 20° up. Amended (amendment 1) to the masked share
+     of the band within 1° of the rim, by the same 99% rule.
+
+### The pass rules
+
+How big the leftovers are, as the median local spread in the frozen spreads (the CMB's and the noise's own spread of
+each filter's output), for the members reading to 1024 and to 256; and k:
+
+| check | leftovers, members to 1024 | leftovers, members to 256 | k |
+|---|---|---|---|
+| 1 NILC minus SMICA | 0.05 to 0.12 | 0.01 to 0.03 | 1.4 to 2.7 |
+| 1 SEVEM minus SMICA | 0.06 to 0.14 | 0.02 to 0.06 | 1.4 to 2.8 |
+| 1 Commander minus SMICA | 0.05 to 0.14 | 0.02 to 0.03 | 1.6 to 2.9 |
+| 2 the two halves | 0.07 to 0.16 | 0.005 to 0.03 | 1.7 to 2.7 |
+| 3 70 GHz minus SMICA | 0.45 to 1.33 | 0.07 to 0.40 | 1.6 to 2.8 |
+| 3 100 GHz minus SMICA | 0.13 to 0.87 | 0.06 to 0.53 | 1.6 to 2.9 |
+| 3 143 GHz minus SMICA | 0.12 to 1.31 | 0.11 to 0.97 | 1.6 to 2.9 |
+| 3 217 GHz minus SMICA | 0.43 to 4.50 | 0.37 to 3.23 | 1.6 to 2.9 |
+| 3 30 GHz minus SMICA | not read | 0.32 to 2.25 | 1.6 to 2.9 |
+| 3 857 GHz, alone | (in its own units) | | 1.6 to 2.9 |
+| 4 WMAP V minus SMICA | not read | 0.04 to 0.09 | 1.7 to 2.7 |
+| 4 WMAP W minus SMICA | not read | 0.04 to 0.11 | 1.6 to 2.7 |
+
+**The mask (check 5):** of 10,000 random places, those not hidden and so passing, by radius 2° to 90°: 0.76, 0.76,
+0.75, 0.74, 0.72, 0.69, 0.66, 0.61, 0.65, 0.83, 0.99 (of those not hidden, 99% pass at every radius).
+
+### What it means for a candidate
+
+- **A true pattern passes each check 99 times in 100, so all ten at least 90 times in 100,** whatever their leftovers
+  have in common.
+- **Checks 1, 2 and 4 are sharp.** The cleaned maps agree with SMICA, and SMICA's halves with each other, to 1 to 16%
+  of the CMB's own spread; WMAP to 4 to 11% for the shapes read to multipole 256. A candidate that is in SMICA alone,
+  or in one half alone, fails once that part is more than about 0.4 of a spread, against thresholds of 3.9 to 6.6.
+- **Check 3 is sharp only where the foregrounds are faint:** at 70 to 143 GHz for the shapes read to 256 (0.06 to
+  0.97). For the fine filters, and at 217 and 30 GHz, the leftovers reach 1 to 4.5 spreads (dust, the infrared
+  background, synchrotron), so the check passes nearly anything there; it is kept, as the plan has it, and reported
+  for what it can see.
+- **None of these separates a pattern from a chance fluctuation of the CMB.** Both are in every map. They separate the
+  CMB, pattern or fluctuation, from what is not the CMB.
+
+### Still to come in 6b
+
+The band check (check 6) is looked at next, as the plan says (section 6): the argument that it cannot separate a
+pattern the bank found from a chance fluctuation, tested on building seeds. Then 6b ends for the owner.
+
+**Impact:** `docs/data/stage6/checks/`, `experiments/stage6b.py`, `docs/prereg/stage6b.md` (two dated notes),
+`scripts/download_planck.sh` (stage 6b's maps; every file's size and SHA-256 in `data/SOURCES.tsv`).
+
+## D16 — Stage 6b ends: the band check cannot tell a pattern from a fluctuation
+
+**Date:** 2026-12-01  
+**Why:** the band check's look (`docs/prereg/stage6b.md` §6), which claims nothing.
+
+### What was done
+
+For two members of the bank (the sharp disk read to 1024, the bump read to 256), each split into three bands holding a
+third of its pattern's information (as in stage 3): (a) 100 patterns planted at their half-found strength at random
+places not hidden, read at their own cell and radius; (b) 100 empty skies, read at the cell and radius where the
+member's score is highest, as a false alarm would be (their scores' median 5.7 for the disk and 4.6 for the bump,
+just under the thresholds). How far the three bands' strengths lie apart was measured in their own spreads. On
+building seeds (6,401 to 6,700), on this machine, from a clean tree at 40f0b48, in 27 minutes; free
+(`docs/data/stage6/checks/band-look.json`, 272d136).
+
+### What it found
+
+| member | how far apart the bands lie: planted, median | empty skies' best, median | empty skies' best beyond where 99% of the planted lie |
+|---|---|---|---|
+| sharp disk, to 1024 | 1.64 | 2.16 | 2 of 100 |
+| bump, to 256 | 1.09 | 1.07 | 4 of 100 |
+
+**The argument holds.** A chance fluctuation strong enough to be a candidate splits among the bands as a true pattern
+does. A band check set to pass 99 true patterns in 100 would turn away 2 to 4 fluctuations in 100, which is what 100
+skies can show by luck around 1. It cannot do the job the plan gave it ("the test that separates a pattern from a
+fluctuation"). What separates them is the false-alarm rate, set for the whole search, and nothing a check can add
+after the bank has found a candidate on the same map.
+
+This is the same fact stage 3 met from the other side (D8): methods reading different levels of detail of one map do
+not find more by agreeing.
+
+### For the owner
+
+Stage 6b ends here, for his go or stop.
+
+1. **Do checks 1 to 5 stand** (D15), with their two corrections (beams matched before masking; the mask check
+   amended)?
+2. **What the band check becomes.** I recommend that it is **reported for each candidate, deciding nothing**: its
+   strengths band by band are worth seeing for a candidate, but as a pass rule it would cost 1 true pattern in 100
+   and turn away almost nothing. The plan's other uses for it (against things that are not the CMB) are covered by
+   checks 1 to 3. The other choices: keep it as a check at 99% as the plan has it, or leave it out.
+3. **Next: 6c, the freeze** (D13): one document, `docs/freeze.md`, with everything stage 7 does, step by step, every
+   number in it (D14, D15 and this), and what is known about the real sky beforehand: the Cold Spot, which the plan
+   names, and the low spread stage 4b saw (D12). It reads nothing new and needs no pod. His go on it ends stage 6, and
+   stage 7 reads the real sky once.
+
+**Impact:** `docs/data/stage6/checks/band-look.json`, `experiments/stage6b_band.py`, `README.md`.
+
+**The owner's answer, 2026-12-01:** "6b stands, go with your recommendations for 6c". So:
+
+1. **Checks 1 to 5 stand,** with their two corrections (D15).
+2. **The band check is reported for each candidate, deciding nothing** (as recommended above).
+3. **Stage 6c, the freeze, goes ahead as recommended:** one document, `docs/freeze.md`, with everything stage 7 does.
+
+## D17 — Stage 6c: the freeze, written down
+
+**Date:** 2026-12-01  
+**Why:** the owner's go for 6c (D16, his answer).
+
+- **`docs/freeze.md`:** everything stage 7 does with the real sky, once, step by step; frozen at commit 79605d2 (the
+  code); every input and frozen number with its SHA-256 (the real sky's map and the mask as `data/SOURCES.tsv` records
+  them, the frozen spreads, the pass maps); how a candidate is to be read (an empty sky gives one about 1 time in 25);
+  what is known beforehand (the Cold Spot; the low spread of D12); and the limits it states if a kind has no candidate.
+- **New since D16.** The **pass maps** (`experiments.stage6b passmaps`, a513295, from a clean tree at 4f3cc2b): every
+  check's verdict at every searched cell, member and radius, from the same leftovers and rule as D15, each factor k
+  coming out equal to the last bit, and each map check passing exactly 99% of the searched cells. **Stage 7's code**
+  (`experiments/stage7.py`), which checks every frozen input's SHA-256 before reading it, and refuses to run if the
+  tree is not clean, if any code has changed since the frozen commit, or if it has run before.
+- **Tested on a stand-in** (freeze, section 8): Planck's simulated sky 1, spent, with a sharp disk of 10° planted at
+  its 95%-found strength. Stage 7 found it as its one candidate, at the place it was planted, 27% over its threshold,
+  passing every check; the stand-in gave no other.
+- **A correction to D15.** It said a true pattern passes "all ten at least 90 times in 100". There are thirteen
+  verdicts (twelve map comparisons and the mask), so **at least 87 times in 100**; the plan counted nine score checks
+  where there are twelve (dated note in `docs/prereg/stage6b.md`).
+- **Cost of stage 6:** stage 6a's pod, $3.41; the rest on this machine, free. Stage 7 needs no pod (the test took 160
+  seconds).
+
+### For the owner
+
+Stage 6 ends here, for his go or stop.
+
+1. **The freeze** (`docs/freeze.md`). His go fixes it; after it nothing changes.
+2. **Merging `stage6` into `main`.**
+3. **Stage 7, the real sky, once.** On his go I run `python -m experiments.stage7 run` from a clean tree at the
+   frozen code, commit what comes out before reading it, and report it as it came out.
+
+**Impact:** `docs/freeze.md`, `experiments/stage7.py`, `experiments/stage6b.py` (the pass maps),
+`docs/data/stage6/checks/passmaps.json`, `docs/prereg/stage6b.md` (the correction), `README.md`.
+
+**The owner's answer, 2026-12-01:** "go on freeze, merge into main, go for stage 7". So:
+
+1. **The freeze stands** (`docs/freeze.md`, frozen at 79605d2). Nothing in it changes from here.
+2. `stage6` is merged into `main`.
+3. **Stage 7 goes ahead:** the real sky, once, as the freeze says.

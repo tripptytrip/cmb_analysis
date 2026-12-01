@@ -1,0 +1,95 @@
+{
+ "what": "stage 6b, check 5 as amended: the mask's rule and the share of random places that pass",
+ "places": 10000,
+ "seed": 6301,
+ "rule": {
+  "rim band, degrees either side": 1.0,
+  "clear at least": 0.7,
+  "share": 0.99
+ },
+ "masked regions": 3307,
+ "rows": [
+  {
+   "radius": 2,
+   "not hidden": 0.7701,
+   "rim band masked, at most": 0.33930367313474774,
+   "pass, of those not hidden": 0.9900012985326581,
+   "pass": 0.7624
+  },
+  {
+   "radius": 3,
+   "not hidden": 0.7662,
+   "rim band masked, at most": 0.36081301234680113,
+   "pass, of those not hidden": 0.9900809188201514,
+   "pass": 0.7586
+  },
+  {
+   "radius": 5,
+   "not hidden": 0.759,
+   "rim band masked, at most": 0.3851525676658679,
+   "pass, of those not hidden": 0.9901185770750988,
+   "pass": 0.7515
+  },
+  {
+   "radius": 7,
+   "not hidden": 0.7476,
+   "rim band masked, at most": 0.3937070444100041,
+   "pass, of those not hidden": 0.9901016586409845,
+   "pass": 0.7402
+  },
+  {
+   "radius": 10,
+   "not hidden": 0.7297,
+   "rim band masked, at most": 0.40293139168994746,
+   "pass, of those not hidden": 0.9901329313416473,
+   "pass": 0.7225
+  },
+  {
+   "radius": 15,
+   "not hidden": 0.698,
+   "rim band masked, at most": 0.4276343458864189,
+   "pass, of those not hidden": 0.9901146131805157,
+   "pass": 0.6911
+  },
+  {
+   "radius": 20,
+   "not hidden": 0.6671,
+   "rim band masked, at most": 0.428129996087,
+   "pass, of those not hidden": 0.9901064308199671,
+   "pass": 0.6605
+  },
+  {
+   "radius": 30,
+   "not hidden": 0.6168,
+   "rim band masked, at most": 0.43602105754854636,
+   "pass, of those not hidden": 0.9901102464332037,
+   "pass": 0.6107
+  },
+  {
+   "radius": 45,
+   "not hidden": 0.6524,
+   "rim band masked, at most": 0.43350285911964836,
+   "pass, of those not hidden": 0.9900367872470877,
+   "pass": 0.6459
+  },
+  {
+   "radius": 60,
+   "not hidden": 0.8407,
+   "rim band masked, at most": 0.4406562857724897,
+   "pass, of those not hidden": 0.9900083263946711,
+   "pass": 0.8323
+  },
+  {
+   "radius": 90,
+   "not hidden": 1.0,
+   "rim band masked, at most": 0.8502035447110978,
+   "pass, of those not hidden": 0.99,
+   "pass": 0.99
+  }
+ ],
+ "state": {
+  "commit": "07c5eca12243fe48f8ceb91d2fa61b18b61009b0",
+  "dirty": false
+ },
+ "seconds": 29.2
+}

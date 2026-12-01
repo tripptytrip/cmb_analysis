@@ -1,0 +1,35 @@
+{
+ "what": "stage 6b: a pattern through each map's beam and through SMICA's, brought down: what is left in the difference",
+ "kinds": [
+  [
+   "disk",
+   5
+  ],
+  [
+   "edge1",
+   10
+  ],
+  [
+   "bump",
+   20
+  ]
+ ],
+ "seed": 6302,
+ "worst share of the pattern's score left": {
+  "1 nilc": 7.734480042061341e-15,
+  "1 sevem": 1.0365168036228339e-14,
+  "1 commander": 1.5105792453027124e-14,
+  "3 070": 1.4355502517308288e-08,
+  "3 100": 8.05284904511786e-12,
+  "3 143": 3.1104599066496036e-12,
+  "3 217": 1.0323614187300483e-13,
+  "3 030": 1.7192880872201223e-08,
+  "4 wmapV": 1.1035393531546912e-07,
+  "4 wmapW": 1.1205652343246204e-07
+ },
+ "state": {
+  "commit": "07c5eca12243fe48f8ceb91d2fa61b18b61009b0",
+  "dirty": false
+ },
+ "seconds": 913.6
+}
