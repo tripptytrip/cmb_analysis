@@ -1935,3 +1935,9 @@ Stage 6 ends here, for his go or stop.
 
 **Impact:** `docs/freeze.md`, `experiments/stage7.py`, `experiments/stage6b.py` (the pass maps),
 `docs/data/stage6/checks/passmaps.json`, `docs/prereg/stage6b.md` (the correction), `README.md`.
+
+**The owner's answer, 2026-12-01:** "go on freeze, merge into main, go for stage 7". So:
+
+1. **The freeze stands** (`docs/freeze.md`, frozen at 79605d2). Nothing in it changes from here.
+2. `stage6` is merged into `main`.
+3. **Stage 7 goes ahead:** the real sky, once, as the freeze says.
