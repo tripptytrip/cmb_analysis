@@ -1,0 +1,12 @@
+ 2 deg: Q(centre) +0.000 uK, largest -0.001 uK at 3.9 deg; S/N T 0.62 (ramp 5.89), E 0.03, T+E 0.64, gain 1.023
+ 3 deg: Q(centre) -0.000 uK, largest -0.004 uK at 6.0 deg; S/N T 1.31 (ramp 6.74), E 0.06, T+E 1.34, gain 1.023
+ 5 deg: Q(centre) -0.000 uK, largest -0.020 uK at 8.9 deg; S/N T 3.04 (ramp 7.74), E 0.15, T+E 3.11, gain 1.025
+ 7 deg: Q(centre) -0.000 uK, largest -0.034 uK at 10.1 deg; S/N T 4.71 (ramp 8.28), E 0.26, T+E 4.84, gain 1.028
+10 deg: Q(centre) -0.000 uK, largest -0.053 uK at 12.4 deg; S/N T 6.48 (ramp 8.69), E 0.45, T+E 6.71, gain 1.035
+15 deg: Q(centre) -0.000 uK, largest -0.081 uK at 16.6 deg; S/N T 7.80 (ramp 8.94), E 0.80, T+E 8.18, gain 1.048
+20 deg: Q(centre) +0.000 uK, largest -0.109 uK at 21.3 deg; S/N T 8.46 (ramp 8.95), E 1.15, T+E 8.98, gain 1.061
+30 deg: Q(centre) -0.000 uK, largest -0.175 uK at 30.8 deg; S/N T 8.69 (ramp 8.73), E 1.86, T+E 9.26, gain 1.066
+45 deg: Q(centre) -0.000 uK, largest -0.308 uK at 45.6 deg; S/N T 8.17 (ramp 8.15), E 2.98, T+E 8.59, gain 1.052
+60 deg: Q(centre) -0.000 uK, largest -0.434 uK at 60.7 deg; S/N T 7.23 (ramp 7.33), E 4.10, T+E 7.56, gain 1.046
+90 deg: Q(centre) -0.000 uK, largest -0.532 uK at 89.5 deg; S/N T 4.94 (ramp 5.01), E 5.10, T+E 5.99, gain 1.212
+written: /home/michael/Documents/dev/cmb-collisions/data/derived/working/polar0/polar0.json
