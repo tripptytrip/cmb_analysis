@@ -2289,3 +2289,7 @@ this project can add: both readings registered before the real sky is read, cali
 strongest points checked against independent maps. What is already known of the real sky is written down first (D21's
 smooth member at 2° to 5°, ordinary). Stages H0 (build the statistic) and H1 (a look on simulated skies) recommended,
 then the preregistration for his go.
+
+**The owner's answer, 2026-12-01:** "agree on both". So H0 and H1 go ahead, on this machine; and for a realism check,
+about a hundred of Planck's simulated skies (realizations already spent, which a look may use) may be fetched again from
+ESA's archive when it is wanted.
