@@ -2409,3 +2409,58 @@ own F beside them, under the same five readings of the direction rule:
    Planck's noise is uneven over the sky, it shows here.
 
 It runs after the first part's slopes, when all 100 realizations are fetched.
+
+### What the first part found (added 2026-12-02)
+
+The look was made from a clean tree at dea6699 (`docs/data/hawking/h1/look.json` and `look.log`; the slopes' log and
+record beside them). The slopes' record names 17d9f25, not f9a8f2d where the run was started: the governor held the
+process at its start while that commit was made, and it changed only the look, so the slopes' code is the same at
+both. 200 skies of each kind, on building seeds; it claims nothing.
+
+**The statistic behaves as it should:** the mean of A+ and A− is 1.644 in every kind and every reading (π²/6 = 1.645).
+
+**1. No reading of the direction rule reproduces all the reply's published numbers.** In the reply's own setting
+(SMICA's mask, skies without noise), with F made from the same skies, as the reply did:
+
+| reading of the rule | directions | marginalised A− ≥ 8.46 | its 87% quantile | A−(0.01, 0.02) ≥ 8.46 | A−(0.01, 0.03) ≥ 6.25 | top-30 nearest neighbour, rad |
+|---|---|---|---|---|---|---|
+| as written (disc ≤ 99% masked) | 49,152 | 0 of 200 | 3.21 | 0 | 0 | 0.19 ± 0.02 |
+| disc ≤ 50% masked | 46,675 | 0 | 3.26 | 0 | 0 | 0.19 ± 0.02 |
+| disc ≤ 10% masked | 26,999 | 0 | 3.84 | 0 | 0 | 0.23 ± 0.03 |
+| disc ≤ 2% masked | 18,705 | 3.0% | 6.47 | 0 | 0.5% | 0.23 ± 0.03 |
+| the other reading (≤ 1%) | 15,906 | 3.0% | 7.04 | 0 | 0 | 0.21 ± 0.03 |
+| **the reply, 1,000 skies** | not stated | **13%** | **8.46** | **0** | **0** | **0.20 ± 0.03** |
+
+The tail of the marginalised statistic grows as the number of directions falls, since each direction weighs b/N_dir:
+under the common mask its 87% quantile goes from 3.2 at 49,152 directions to 7.4 at 13,875 and 11.1 at 6,998, where
+a third of the skies reach 8.46. On that trend the reply's 13% would need about 9,000 to 12,000 directions, fewer than
+any reading keeps under SMICA's mask, and there the claim's two annuli alone pass 8.46 and 6.25 in 1.5% and 5% of
+skies, where the reply found none of 1,000. The readings that match the reply's annulus-by-annulus numbers and its
+clustering (all but the last row's tail) put its 13% at 0 to 3%. So the reply did something its paper does not say:
+another set of directions, or another estimate of F. Its numbers for the real sky (A− = 8.46, a PTE of 13%) belong to
+that pipeline and cannot be carried to another reading of it. Finding the reply's code may settle which.
+
+**2. Noise changes nothing**, judged fairly: ours with noise, by its own F, matches the reply's kind under the common
+mask at every reading (87% quantiles within 0.1).
+
+**3. Making F from the same skies it judges changes nothing beyond sampling:** F from the other half gives 87%
+quantiles within 0.6 of the whole's, either way round.
+
+**4. Calibrating on skies without noise biases the rule as written (question 6).** Our skies with noise judged by the
+reply's kind's F: under the rule as written the mean of A rises from 1.645 to 1.89 and the 87% quantile of the
+marginalised A− from 3.2 to 3.6; from the 10% reading on there is no bias (mean 1.63 to 1.65). Annuli the mask cuts
+hold few pixels, and there noise counts.
+
+**5. Under the rule as written the statistic is a test of the mask's edges.** All 30 of each sky's most significant
+points have annuli the mask cuts, at both masks, where 28% (SMICA's mask) and 70% (common mask) of all directions'
+annuli at (0.01, 0.02) are cut. Under the other reading of SMICA's mask, 6% of the top points, against 5% of all. The
+spread of the slopes shows it too: σ at (0.01, 0.02) over all directions is 79,000 µK/rad under SMICA's mask, from
+slivers of sky its holes leave, against 6,000 under the common mask.
+
+**6. For H2.** H2 has to state its own direction rule, make its null with exactly that rule, and read the real sky
+with it; the published 8.46 and 13% cannot serve as a check of this implementation. A rule that keeps cut annuli out
+makes the test about the sky rather than the mask, and with it noise matters little. Two hundred skies resolve the
+marginalised statistic's tail to about one sky in a hundred; a registered PTE wants a thousand or more for the null,
+with F made from a separate set.
+
+The second part (D30, Planck's skies) is running: realizations 0 to 14 done at 08:56.
