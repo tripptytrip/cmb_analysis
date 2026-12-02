@@ -2464,3 +2464,8 @@ marginalised statistic's tail to about one sky in a hundred; a registered PTE wa
 with F made from a separate set.
 
 The second part (D30, Planck's skies) is running: realizations 0 to 14 done at 08:56.
+
+*Corrected 2026-12-02, minutes after it was written:* in point 1, "there the claim's two annuli alone pass 8.46 and
+6.25 in 1.5% and 5% of skies" is the common mask's other reading, at 6,998 directions; at 13,875 directions it is 0 and
+1%. Between those, where the trend would put the reply's 13%, the claim's two annuli pass in up to 1.5% and 5% of
+skies, which for 1,000 skies is up to 15 and 50, where the reply found none.
