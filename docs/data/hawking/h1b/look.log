@@ -1,0 +1,19 @@
+17:11:10 texture and noise, common by F from ours, common mask | as written: disc at most 99% masked: mean A+ 1.677 (own 1.644), A- 1.639 (own 1.644); marginalised A- >= 8.46 in 0.000 (own 0.000); above own 95%, 99%: 0.100, 0.000
+17:29:56 texture and noise, common by F from ours, common mask | disc at most 50% masked: mean A+ 1.613 (own 1.644), A- 1.620 (own 1.644); marginalised A- >= 8.46 in 0.000 (own 0.000); above own 95%, 99%: 0.090, 0.030
+17:31:57 texture and noise, common by F from ours, common mask | disc at most 10% masked: mean A+ 1.543 (own 1.644), A- 1.702 (own 1.644); marginalised A- >= 8.46 in 0.010 (own 0.005); above own 95%, 99%: 0.150, 0.040
+17:33:00 texture and noise, common by F from ours, common mask | disc at most 2% masked: mean A+ 1.550 (own 1.644), A- 1.651 (own 1.644); marginalised A- >= 8.46 in 0.120 (own 0.065); above own 95%, 99%: 0.110, 0.030
+17:33:30 texture and noise, common by F from ours, common mask | the other reading: disc at most 1% masked: mean A+ 1.551 (own 1.642), A- 1.631 (own 1.642); marginalised A- >= 8.46 in 0.220 (own 0.315); above own 95%, 99%: 0.090, 0.030
+17:33:30 texture and noise, common: spread ratio at (0.01, 0.02), quantiles [0.809, 0.888, 0.994, 1.111, 1.213]
+17:37:53 texture alone, common by F from reply's kind, common mask | as written: disc at most 99% masked: mean A+ 1.666 (own 1.644), A- 1.613 (own 1.644); marginalised A- >= 8.46 in 0.000 (own 0.000); above own 95%, 99%: 0.050, 0.000
+17:41:37 texture alone, common by F from reply's kind, common mask | disc at most 50% masked: mean A+ 1.655 (own 1.644), A- 1.633 (own 1.644); marginalised A- >= 8.46 in 0.000 (own 0.000); above own 95%, 99%: 0.100, 0.000
+17:44:38 texture alone, common by F from reply's kind, common mask | disc at most 10% masked: mean A+ 1.545 (own 1.644), A- 1.710 (own 1.644); marginalised A- >= 8.46 in 0.010 (own 0.005); above own 95%, 99%: 0.130, 0.030
+17:46:26 texture alone, common by F from reply's kind, common mask | disc at most 2% masked: mean A+ 1.545 (own 1.644), A- 1.654 (own 1.644); marginalised A- >= 8.46 in 0.140 (own 0.075); above own 95%, 99%: 0.110, 0.040
+17:47:09 texture alone, common by F from reply's kind, common mask | the other reading: disc at most 1% masked: mean A+ 1.551 (own 1.642), A- 1.628 (own 1.642); marginalised A- >= 8.46 in 0.240 (own 0.325); above own 95%, 99%: 0.090, 0.020
+17:47:10 texture alone, common: spread ratio at (0.01, 0.02), quantiles [0.809, 0.888, 0.994, 1.111, 1.212]
+17:59:14 texture and noise, smica by F from reply's kind, SMICA's mask | as written: disc at most 99% masked: mean A+ 1.838 (own 1.644), A- 1.781 (own 1.644); marginalised A- >= 8.46 in 0.000 (own 0.000); above own 95%, 99%: 0.240, 0.090
+18:12:46 texture and noise, smica by F from reply's kind, SMICA's mask | disc at most 50% masked: mean A+ 1.835 (own 1.644), A- 1.731 (own 1.644); marginalised A- >= 8.46 in 0.000 (own 0.000); above own 95%, 99%: 0.210, 0.040
+18:14:54 texture and noise, smica by F from reply's kind, SMICA's mask | disc at most 10% masked: mean A+ 1.665 (own 1.644), A- 1.605 (own 1.644); marginalised A- >= 8.46 in 0.000 (own 0.000); above own 95%, 99%: 0.100, 0.010
+18:19:10 texture and noise, smica by F from reply's kind, SMICA's mask | disc at most 2% masked: mean A+ 1.570 (own 1.644), A- 1.633 (own 1.644); marginalised A- >= 8.46 in 0.060 (own 0.030); above own 95%, 99%: 0.080, 0.020
+18:23:22 texture and noise, smica by F from reply's kind, SMICA's mask | the other reading: disc at most 1% masked: mean A+ 1.578 (own 1.644), A- 1.674 (own 1.644); marginalised A- >= 8.46 in 0.080 (own 0.030); above own 95%, 99%: 0.090, 0.030
+18:23:22 texture and noise, smica: spread ratio at (0.01, 0.02), quantiles [0.811, 0.889, 0.994, 1.11, 1.212]
+18:23:22 written: /home/michael/Documents/dev/cmb-collisions/data/derived/working/hawking1b/look.json
