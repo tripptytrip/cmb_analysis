@@ -2497,3 +2497,17 @@ and the texture); under the other reading, 9%, and 8% reach 8.46 against the rep
 statistic than it is: a value at ours' 95% point is at about Planck's 85 to 90%. For H2 the null should be Planck's
 own skies, and fresh ones: texture realizations 300 to 999 are unspent. It also means the reply's 13%, made on
 Gaussian skies, would if anything grow with Planck's: the claim does not gain from more realistic skies.
+
+## D31 — Hawking points H2: the preregistration, drafted for the owner's go
+
+**Date:** 2026-12-02  
+**Why:** the owner's word after H1 ("Yes draft"), on the recommendation that followed D30.
+
+`docs/prereg/hawking-h2.md`, a draft; nothing is fetched or run until he agrees it. Two steps, each ending with his go:
+H2a builds the null from Planck's 700 unspent texture realizations (300 to 999) with this project's noise (seeds
+85,001 to 85,700), and checks it (N1: the mean of A± between 1.60 and 1.69); H2b reads the real sky once with the
+frozen code. SMICA 2018 at full resolution, the common mask, the 22,002 directions whose 0.08 rad disc is at least 99%
+kept, annuli at least 90% kept. The primary test is the marginalised A− (the reply's reading); the claim's statistic
+(the larger A− at its two annuli) is judged beside it by the same bands: an excess at p ≤ 0.003, a hint up to 0.05,
+none above. The top points, their checks in the other maps, and the reply's setting repeated are reported, deciding
+nothing. The seeds and realizations are entered in the ledger as claimed by the draft, unused.
