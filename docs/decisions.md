@@ -2469,3 +2469,31 @@ The second part (D30, Planck's skies) is running: realizations 0 to 14 done at 0
 6.25 in 1.5% and 5% of skies" is the common mask's other reading, at 6,998 directions; at 13,875 directions it is 0 and
 1%. Between those, where the trend would put the reply's 13%, the claim's two annuli pass in up to 1.5% and 5% of
 skies, which for 1,000 skies is up to 15 and 50, where the reply found none.
+
+### What the second part found (added 2026-12-02)
+
+Made from a clean tree at 706a27c (`docs/data/hawking/h1b/look.json` and `look.log`; the slopes at dea6699, their log
+and record beside them). All 100 realizations' 200 files had the SHA-256 recorded when first fetched. 100 of Planck's
+skies, judged by F from the first part's 200; a look, it claims nothing.
+
+**1. Planck's skies have a heavier tail than ours.** Texture with noise under the common mask, judged by F from ours:
+the share of Planck's skies above ours' own 95% quantile of the marginalised A− is 9 to 15% under every reading of the
+rule (5% if alike), and above ours' 99% quantile 0 to 4% (1% if alike). In the quantiles: under the other reading,
+Planck's 95% and 99% are 15.6 and 25.7 against ours' 12.7 and 19.2; under discs at most 10% masked, 7.2 and 8.2
+against 5.8 and 7.6. The medians agree (within 0.5), and so does the spread of the slopes direction by direction (the
+ratio Planck's over ours at (0.01, 0.02) has median 0.994, and 80% of directions lie within 0.89 to 1.11, as sampling
+100 and 200 skies would give). So it is the far tail that differs, not the size of the slopes. With 100 skies, about
+10 above a quantile that should hold 5 is unlikely by chance but not beyond doubt; the readings share the same skies.
+
+**2. It is the texture, not the noise.** Planck's texture alone, judged by F from ours without noise: 5 to 13% above
+ours' 95% quantile, the same pattern. Planck's texture is lensed and made through the mission's processing; ours is
+a Gaussian sky with the lensed spectrum. Which of those differences makes the tail heavier, this look cannot say.
+
+**3. The reply's calibration, on a sky with Planck's noise.** Under SMICA's mask, by F from the reply's kind: as
+written, 24% of Planck's skies lie above the reply's kind's 95% quantile (both the noise at cut annuli, as D29 found,
+and the texture); under the other reading, 9%, and 8% reach 8.46 against the reply's kind's 3%.
+
+**4. What it means.** A null made of Gaussian skies, ours or the reply's, makes a sky look more unusual for this
+statistic than it is: a value at ours' 95% point is at about Planck's 85 to 90%. For H2 the null should be Planck's
+own skies, and fresh ones: texture realizations 300 to 999 are unspent. It also means the reply's 13%, made on
+Gaussian skies, would if anything grow with Planck's: the claim does not gain from more realistic skies.
