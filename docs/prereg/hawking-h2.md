@@ -4,6 +4,9 @@
 his go:** nothing is fetched or run until he agrees it. Every number below is set by a stated rule before any of it is
 made, and nothing of the real sky has been read with this statistic.
 
+**Agreed:** 2026-12-03, by the owner: "Agree on the directions rule and let's go 0.05". The decision has one threshold,
+at 0.05 (§7), where the draft had two.
+
 ## 1. What H2 decides
 
 The claim (An, Meissner, Nurowski & Penrose 2020) is that the real sky holds more small discs with a hot centre,
@@ -95,14 +98,14 @@ If N1 does not hold, nothing is frozen: what came out is reported and the stage 
 
 ## 7. The decision (H2b)
 
-From the marginalised A−'s probability p:
+From the marginalised A−'s probability p, with one threshold (the owner's choice, 2026-12-03):
 
-- **p ≤ 0.003** (about the conventional 3σ, 0.0027): **this test finds an excess** of hot-centred annuli on the real sky. The checks
-  (§8) then say whether it is the microwave background.
-- **0.003 < p ≤ 0.05:** a hint this test cannot confirm.
-- **p > 0.05:** **this test finds no excess.**
+- **p ≤ 0.05: this test finds an excess** of hot-centred annuli on the real sky. The checks (§8) then say whether it
+  is the microwave background.
+- **p > 0.05: this test finds no excess.**
 
-**The claim's reading** is judged by the same bands from the claim's statistic's p. It is reported beside the primary
+The p itself is reported, beside the conventional 3σ (0.0027) for comparison. **The claim's reading** is judged by the
+same threshold from the claim's statistic's p. It is reported beside the primary
 test and does not replace it: the claim chose its two annuli on this same sky (in another map of it), so no later test
 at those annuli escapes that choice; only the marginalised test does.
 

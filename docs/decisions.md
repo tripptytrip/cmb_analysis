@@ -2511,3 +2511,9 @@ kept, annuli at least 90% kept. The primary test is the marginalised A− (the r
 (the larger A− at its two annuli) is judged beside it by the same bands: an excess at p ≤ 0.003, a hint up to 0.05,
 none above. The top points, their checks in the other maps, and the reply's setting repeated are reported, deciding
 nothing. The seeds and realizations are entered in the ledger as claimed by the draft, unused.
+
+**The owner's answer, 2026-12-03:** "Agree on the directions rule and let's go 0.05". So the preregistration is agreed,
+with one threshold at 0.05 where the draft had two (§7, edited to say so, with the date): p ≤ 0.05, this test finds an
+excess; above, none; the p itself is reported beside the conventional 3σ. H2a goes ahead: Planck's texture
+realizations 300 to 999 are fetched (`scripts/fetch_sims.sh` gains a texture-only option), and the null's code is
+built and given its small test before the null is made.

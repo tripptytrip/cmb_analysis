@@ -2,6 +2,7 @@
 # Fetch Planck's 2018 end-to-end simulations for SMICA (stage 4b): texture and noise realizations FIRST to LAST.
 #
 #   scripts/fetch_sims.sh OUTDIR FIRST LAST
+#   TEXTURE_ONLY=1 scripts/fetch_sims.sh OUTDIR FIRST LAST     (texture realizations alone: the noise stops at 299)
 #
 # One file at a time from the ESA archive, in the order texture i, noise i, texture i+1, ... Each file is fetched to
 # NAME.part and kept only if it has the exact size every one of these files has (two header blocks and the table,
@@ -59,6 +60,6 @@ for i in $(seq "$FIRST" "$LAST"); do
     fi
     n=$(printf "%05d" "$i")
     fetch "dx12_v3_smica_cmb_mc_${n}_raw.fits" || failed=$((failed + 1))
-    fetch "dx12_v3_smica_noise_mc_${n}_raw.fits" || failed=$((failed + 1))
+    [ "${TEXTURE_ONLY:-0}" = 1 ] || fetch "dx12_v3_smica_noise_mc_${n}_raw.fits" || failed=$((failed + 1))
 done
 say "finished: $failed file(s) not fetched"
