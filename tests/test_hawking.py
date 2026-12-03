@@ -139,3 +139,15 @@ def test_sky_statistics_are_eqs_2_and_3_written_out():
         assert np.isclose(plus[s], -b / v.size * np.sum(np.log(-np.expm1(b * np.log1p(-G)))), rtol=1e-12)
         assert np.isclose(minus[s], -b / v.size * np.sum(np.log(-np.expm1(b * np.log1p(-F)))), rtol=1e-12)
     assert np.array_equal(hawking.marginalised(np.array([[1.0, 3.0], [2.0, 0.5]])), [3.0, 2.0])
+
+
+def test_leaving_a_sky_out_is_the_reference_made_without_it():
+    gen = np.random.default_rng(10)
+    skies = gen.standard_normal((6, 400))
+    skies[2, 7] = np.nan
+    whole = hawking.Reference([skies.ravel()])
+    for k in range(6):
+        without = hawking.Reference([np.delete(skies, k, axis=0).ravel()])
+        got, want = whole.tails_leaving_out(0, skies[k]), without.tails(0, skies[k])
+        for g, w in zip(got, want):
+            assert np.array_equal(np.isnan(g), np.isnan(w)) and np.allclose(g[np.isfinite(g)], w[np.isfinite(w)], rtol=0, atol=1e-15)

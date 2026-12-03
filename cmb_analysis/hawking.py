@@ -195,6 +195,21 @@ class Reference:
         upper = np.where(good, (above + 0.5) / (r.size + 1.0), np.nan)
         return lower, upper
 
+    def tails_leaving_out(self, s, a):
+        """The tail shares of the slopes `a` of a sky that is itself among the reference skies, with F made from the
+        others: its own slopes taken out of the counts and of their number, exactly."""
+        r = self.sorted[s]
+        a = np.asarray(a, dtype=np.float64)
+        good = np.isfinite(a)
+        own = np.sort(a[good])
+        v = np.where(good, a, 0.0)
+        below = np.searchsorted(r, v, side="left") - np.searchsorted(own, v, side="left")
+        above = (r.size - np.searchsorted(r, v, side="right")) - (own.size - np.searchsorted(own, v, side="right"))
+        size = r.size - own.size
+        lower = np.where(good, (below + 0.5) / (size + 1.0), np.nan)
+        upper = np.where(good, (above + 0.5) / (size + 1.0), np.nan)
+        return lower, upper
+
     def spread(self, s):
         """σ at annulus s: the standard deviation of the reference slopes."""
         return float(np.std(self.sorted[s]))
