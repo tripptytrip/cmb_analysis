@@ -2517,3 +2517,10 @@ with one threshold at 0.05 where the draft had two (§7, edited to say so, with 
 excess; above, none; the p itself is reported beside the conventional 3σ. H2a goes ahead: Planck's texture
 realizations 300 to 999 are fetched (`scripts/fetch_sims.sh` gains a texture-only option), and the null's code is
 built and given its small test before the null is made.
+
+*H2a under way, 2026-12-03.* Planck's texture realizations 300 to 999 are being fetched (about 1.8 minutes each, so
+about 21 hours), and the null is made as they arrive (`experiments/hawking2.py`, unit with the governor), from a clean
+tree at d8cfcdc. It was started once before, at 696bc1f, and stopped within two minutes, before any direction or null
+sky was made, because I edited the script while its first step ran; the read's code (H2b) was then finished, given its
+small test on stand-ins that read nothing real, and committed, and the null started again. The rule gave exactly the
+22,002 directions the preregistration states.
