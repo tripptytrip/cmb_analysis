@@ -1,0 +1,51 @@
+{
+ "what": "R3 (D33): everything at a 14' Gaussian: 200 of the H2 null skies (each by F from the other 199), SMICA and the 70 GHz map; a look. The null models neither the 70 GHz map's extra noise nor its foregrounds",
+ "null": {
+  "skies": 200,
+  "mean A+ and A-": [
+   1.6457461996509644,
+   1.6449687145102951
+  ],
+  "marginalised A-: quantiles 0.5, 0.95, 0.99": [
+   4.493485425977383,
+   6.940641165960758,
+   9.828930628312758
+  ]
+ },
+ "maps": {
+  "SMICA at 14'": {
+   "marginalised A-": 10.92684866198981,
+   "p": 0.004975124378109453,
+   "the claim's statistic": 9.522729785609306,
+   "its p": 0.004975124378109453,
+   "marginalised A+": 6.324988023503313,
+   "p of A+": 0.11442786069651742,
+   "annulus giving the marginalised A-": [
+    0.005,
+    0.03
+   ]
+  },
+  "70 GHz at 14'": {
+   "marginalised A-": 11.438871546656337,
+   "p": 0.004975124378109453,
+   "the claim's statistic": 9.719149519396662,
+   "its p": 0.004975124378109453,
+   "marginalised A+": 6.491815940764841,
+   "p of A+": 0.09950248756218906,
+   "annulus giving the marginalised A-": [
+    0.005,
+    0.03
+   ]
+  }
+ },
+ "inputs": {
+  "COM_CMB_IQU-smica_2048_R3.00_full.fits": "60952c645eb33d151905ddf5837477e15ca02a3261feca4ceca3c3feece4f9ac",
+  "COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits": "23f49a3479073408b83a7f1bb2cca490d9be7f934b2e0e891524b6a1d06a5fc4",
+  "LFI_SkyMap_070_1024_R3.00_full.fits": "3007ac0d5d482bd975c56188acb6fe752453e7db5d5487db358ccf8cb350a770"
+ },
+ "state": {
+  "commit": "126febaa8fff0ab9b0297829721ba649514f41fd",
+  "dirty": true
+ },
+ "seconds": 16580.0
+}
