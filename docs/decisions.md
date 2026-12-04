@@ -2540,3 +2540,6 @@ string in `null.json` predates amendment 1 and says 700; its numbers are the 699
 
 **The freeze** (`docs/freeze-hawking.md`): the code at 84bf1a7 and the null's digest, and everything the read does,
 written down. The stage stops here for the owner's go before the real sky is read.
+
+**The owner's answer, 2026-12-04:** "Yes". So H2b goes ahead: the real sky is read once by the frozen code
+(`docs/freeze-hawking.md`), and its result committed as it comes out, before anything else.
