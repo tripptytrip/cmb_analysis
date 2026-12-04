@@ -140,3 +140,13 @@ owner with it. The real sky is read once.
 `docs/data/hawking/h2/`: H2a's null (the A± of every null sky at every annulus, the null's spread at each annulus, the
 check N1 judged, a manifest, and the fetched files' SHA-256); H2b's result as it came out. The null skies' slopes (about
 3 GB) stay on the local disk, and can be made again, bit for bit, from the code, Planck's files and the seeds.
+
+## Amendment 1 (2026-12-04, before the null was checked or anything of the real sky read)
+
+**Realization 970 cannot be had.** ESA's archive refuses `dx12_v3_smica_cmb_mc_00970_raw.fits` (HTTP 401) every time,
+while its neighbours come whole; ten tries over two passes. No unspent realization can stand in for it (300 to 999 are
+all this test's, 0 to 299 spent). So the null is **the 699 others**: each judged by F from the other 698, the real sky
+by F from all 699, and p = (1 + the number of null skies at least the real sky's) / 700, whose floor is 0.0014 as
+before. Seed 85,671, which would have been 970's noise, is not used. Nothing else changes. The 670 null skies made
+before this (realizations 300 to 969, at 7727abd) are kept: the code that makes a null sky is unchanged; only the list
+of realizations is.

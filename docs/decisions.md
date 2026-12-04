@@ -2524,3 +2524,9 @@ tree at d8cfcdc. It was started once before, at 696bc1f, and stopped within two 
 sky was made, because I edited the script while its first step ran; the read's code (H2b) was then finished, given its
 small test on stand-ins that read nothing real, and committed, and the null started again. The rule gave exactly the
 22,002 directions the preregistration states.
+
+*Amendment 1 to H2's preregistration, 2026-12-04, before the null was checked:* ESA's archive refuses realization 970
+(HTTP 401, every try, while its neighbours come whole), and no unspent realization can stand in, so the null is the
+699 others, with p's denominator 700 (`docs/prereg/hawking-h2.md`, amendment 1). The null stopped while waiting for it,
+the script was made to skip it, and the null started again for the last 29. The other 699 files are complete, with
+their SHA-256 recorded.

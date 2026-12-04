@@ -49,6 +49,7 @@ RAW = ROOT / "data" / "raw"
 SIMS = Path(os.environ.get("CMB_SIMS", "/media/michael/expansion/cmb-collisions-sims/raw"))
 DOCS = ROOT / "docs" / "data" / "hawking" / "h2"
 REALIZATIONS = (300, 999)
+UNAVAILABLE = {970}                              # ESA's archive refuses this one (401); amendment 1 of the preregistration
 NOISE_SEED_OFFSET = 84_701                       # realization r's noise: seed 84,701 + r (85,001 to 85,700)
 DIRECTIONS = 22_002                              # §3: what the rule gives on the common mask
 DISC_KEPT = 0.99                                 # the 0.08 rad disc at least this much kept
@@ -83,6 +84,12 @@ def settings(smoke):
                 "out": ROOT / "data" / "derived" / "working" / "hawking2-smoke"}
     return {"realizations": REALIZATIONS, "seed offset": NOISE_SEED_OFFSET, "directions every": 1,
             "out": ROOT / "data" / "derived" / "working" / "hawking2"}
+
+
+def realizations(cfg):
+    """The null's realizations, in order: those in the range that the archive gives."""
+    first, last = cfg["realizations"]
+    return [r for r in range(first, last + 1) if r not in UNAVAILABLE]
 
 
 def say(*a):
@@ -137,7 +144,7 @@ def cmd_null(smoke):
     keep = common_mask()
     dirs = np.load(out / "directions.npy")
     (out / "null-state.json").write_text(json.dumps({"state": manifest.tree_state(), "settings": {k: str(v) for k, v in cfg.items()}}) + "\n")
-    todo = [r for r in range(cfg["realizations"][0], cfg["realizations"][1] + 1) if not (out / "null" / f"{r}.npy").exists()]
+    todo = [r for r in realizations(cfg) if not (out / "null" / f"{r}.npy").exists()]
     say(f"{len(todo)} null skies to make, {dirs.size} directions")
     for b in range(0, len(todo), BATCH):
         batch = todo[b:b + BATCH]
@@ -158,7 +165,7 @@ def cmd_null(smoke):
 
 def load_null(cfg):
     out = cfg["out"]
-    reals = list(range(cfg["realizations"][0], cfg["realizations"][1] + 1))
+    reals = realizations(cfg)
     first = np.load(out / "null" / f"{reals[0]}.npy")
     a = np.empty((len(reals), *first.shape), dtype=np.float32)
     digest = hashlib.sha256()
