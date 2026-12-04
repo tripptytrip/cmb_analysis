@@ -2645,3 +2645,48 @@ rested on the same 0 to 99. So: H1's 200 Gaussian skies with this project's nois
 same 22,002 directions, judged by F from the H2 null: the share above the H2 null's 95% and 99% points, and the mean A±.
 If they sit like the null, D30's difference was those 100 realizations, not Gaussian against Planck. From slopes
 already made; nothing new is read.
+
+### What the looks found, R3 still running (added 2026-12-04)
+
+As they came out, in `docs/data/hawking/looks/`. The real sky's slopes made again give back D32's marginalised A−
+exactly (11.335075776).
+
+**R1. The excess is not two spots.** Taking the k strongest spots away from the real sky and from every null sky alike:
+
+| spots taken away | the real sky's marginalised A− | p, every sky alike | p, the real sky alone (the reply's way) |
+|---|---|---|---|
+| 0 | 11.34 | 0.0057 | 0.0057 |
+| 1: l, b = 137.8°, 78.3° | 9.25 | 0.0029 | 0.014 |
+| 2: and 0.7°, −37.2° | 7.61 | 0.0043 | 0.033 |
+| 3: and 3.2°, −79.8° | 7.08 | 0.0029 | 0.056 |
+| 5: and 132.2°, −22.7°; 263.0°, 16.3° | 5.34 | 0.0071 | 0.24 |
+
+Rank by rank, the real sky's strongest hot-centred spots are each a little stronger than a sky of the null has. Taking
+them from the real sky alone makes it look ordinary by the fifth; that is the unfair comparison, and why the reply
+found much of the signal in its top points.
+
+**R4. In the bulk the real sky is like the null.** At every annulus the spread of its slopes is within about 1% of
+the null's median, and its skewness and kurtosis lie within the null's range. At three small annuli the spread is a
+little wider than most null skies' ((0.01, 0.02): 1.3% wider, 0.3% of null skies wider still; (0.03, 0.01), 1.4%;
+(0, 0.03), 4.6%). A wider spread would raise both tails; A+ is ordinary there.
+
+**R2. Noise is not it.** Planck's texture realizations 0 to 99 with Planck's own noise and with this project's give the
+same: mean A+ 1.613, A− 1.714 and 1.718; 11% and 3% above the H2 null's 95% and 99% points; the real sky's p against
+each set of 100, 0.020. Those realizations sit a little heavier than the H2 null (300 to 999), whose own blocks of 100
+range from 2 to 8% above its 95% point, mean A− 1.61 to 1.69.
+
+**R2b. Gaussian skies** (H1's 200 with this project's noise) judged by the H2 null's F: 8.5% and 2.5% above its 95%
+and 99% points, mean A+ 1.71, A− 1.69; the real sky's p against them, 0.015.
+
+**So far:** against every null tried the real sky's p is below 0.05: 0.0057 against the registered null, 0.020 against
+Planck's 0 to 99, 0.015 against Gaussian skies; Planck's 0 to 99, judged exactly as the real sky is, pooled with the
+registered null, 4 of 799 at least as high (p about 0.006). The registered null gives the smallest p. The strength is
+about 2 to 2.5σ, depending on the null; the excess itself holds in every one.
+
+*A correction to D30, 2026-12-04 (from R2b):* D30 read a difference between two kinds of sky as one kind's heavier
+tail. Judged by an F made from another kind, any sky looks heavier: Gaussian skies judged by F from Planck's 300 to 999
+also sit above the 95% point 8.5% of the time, and Planck's 0 to 99 sit heavier than their 300 to 999 (11%). D30
+showed that the kinds differ, not that Planck's are heavier, and its point 4, that a Gaussian null makes a sky look
+more unusual than it is, is not established: against Gaussian skies the real sky's p (0.015) is larger than against
+the registered null (0.0057). H2's choice of Planck's skies stands on their being made as the real sky is, not on
+D30's reading.
