@@ -2610,3 +2610,31 @@ at without moving this result, which stands as registered.
 *Clarified the same day:* in the last paragraph, "the null's hot and cold tails are both checked only through A+" means
 that the real sky's ordinary A+ is the only sign this run gives that the null's tails are right, and it speaks for the
 cold side only; nothing in it checks the null's hot side independently of the result.
+
+## D33 — Hawking points: robustness looks after H2b
+
+**Date:** 2026-12-04  
+**Why:** the owner's word after D32: "Continue with the robustness checks".
+
+**Written before they are made. They are looks, outside the registration, and claim nothing; D32's result stands as
+registered whatever they show.** They read the real sky again, by the owner's word, as D19 and D21 did after stage 7.
+`experiments/hawking_looks.py`; outputs in `docs/data/hawking/looks/`.
+
+- **R1. Without the strongest spots.** In the real sky and in each of the 699 null skies alike (a fair removal: taking
+  spots from the real sky alone would lower its statistic by construction), the k strongest spots are taken away, one
+  at a time: the direction with the most negative normalised slope at any annulus, and every direction within 0.08 rad
+  of it (the reach of the annuli). For k = 0 (which must give back D32's 11.34 and p = 0.0057), 1, 2, 3 and 5: the
+  marginalised A− and its p against the null treated the same way. The reply found about a third of the signal in the
+  top points; this asks whether anything is left without them.
+- **R2. Planck's own noise.** Planck's texture realizations 0 to 99 (spent; on disk since H1) twice: with Planck's own
+  noise realizations 0 to 99, and with this project's noise (building seeds 7,301 to 7,400). Both sets, and the real
+  sky, judged by F from the H2 null. If skies with Planck's noise reach higher marginalised A− than skies with ours, the
+  H2 null is too light and D32's p too small; the share of each set above the H2 null's 95% and 99% points says.
+- **R3. The claim's resolution, and its map.** Everything brought to a Gaussian of 14′ over the whole sky before
+  masking (the 70 GHz beam is about 13′): 200 of the H2 null skies (realizations 300 to 499, their own noise), SMICA,
+  and Planck's 70 GHz map, the claim's. Each null sky judged by F from the other 199, the two real maps by F from all
+  200. Does the excess hold at the claim's resolution, and does the claim's map show it too? (The 70 GHz map has more
+  noise and foreground than SMICA, which this null does not model; that is said with its number.)
+- **R4. The null in the bulk.** Annulus by annulus, the real sky's spread, skewness and excess kurtosis of its slopes
+  over the 22,002 directions, each placed among the 699 null skies' own. If the real sky's slopes are broader, or
+  skewed towards hot centres in the bulk and not only in the tail, the null is unlike it there.
