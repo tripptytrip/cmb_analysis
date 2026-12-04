@@ -2638,3 +2638,10 @@ registered whatever they show.** They read the real sky again, by the owner's wo
 - **R4. The null in the bulk.** Annulus by annulus, the real sky's spread, skewness and excess kurtosis of its slopes
   over the 22,002 directions, each placed among the 699 null skies' own. If the real sky's slopes are broader, or
   skewed towards hot centres in the bulk and not only in the tail, the null is unlike it there.
+
+*Added 2026-12-04, while R3 runs, before it is made:* **R2b.** R2 found Planck's realizations 0 to 99 a little heavier
+than the H2 null (300 to 999), in both its sets alike; D30's finding that Planck's skies are heavier than Gaussian ones
+rested on the same 0 to 99. So: H1's 200 Gaussian skies with this project's noise ("ours, common mask", D29), at the
+same 22,002 directions, judged by F from the H2 null: the share above the H2 null's 95% and 99% points, and the mean A±.
+If they sit like the null, D30's difference was those 100 realizations, not Gaussian against Planck. From slopes
+already made; nothing new is read.
