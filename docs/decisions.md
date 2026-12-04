@@ -2606,3 +2606,7 @@ papers and others); a null still not realistic enough at these scales (Planck's 
 the mission's processing; anything the real sky has at half a degree to two degrees that they lack would show here,
 and the null's hot and cold tails are both checked only through A+); or something physical. Each of those can be looked
 at without moving this result, which stands as registered.
+
+*Clarified the same day:* in the last paragraph, "the null's hot and cold tails are both checked only through A+" means
+that the real sky's ordinary A+ is the only sign this run gives that the null's tails are right, and it speaks for the
+cold side only; nothing in it checks the null's hot side independently of the result.
