@@ -2289,3 +2289,426 @@ this project can add: both readings registered before the real sky is read, cali
 strongest points checked against independent maps. What is already known of the real sky is written down first (D21's
 smooth member at 2° to 5°, ordinary). Stages H0 (build the statistic) and H1 (a look on simulated skies) recommended,
 then the preregistration for his go.
+
+**The owner's answer, 2026-12-01:** "agree on both". So H0 and H1 go ahead, on this machine; and for a realism check,
+about a hundred of Planck's simulated skies (realizations already spent, which a look may use) may be fetched again from
+ESA's archive when it is wanted.
+
+## D28 — Hawking points H0: the statistic built
+
+**Date:** 2026-12-01  
+**Why:** the owner's go for H0 and H1 (D27, his answer).
+
+**Written before it is built; it claims nothing, and reads nothing of the real sky (only the mask).**
+`cmb_analysis/hawking.py`: the statistic as the reply defines it (Jow & Scott 2020, eqs 1 to 4), which is the claim's
+(An et al. 2020, §5) with the look-elsewhere effect allowed for.
+
+- **The slope** around a direction over an annulus r1 ≤ x < r1 + ε: the least-squares slope of temperature against
+  angular distance x over the kept pixels whose centres lie in it (eq. 1). The reply's 52 annuli: r1 from 0 to 0.04 rad
+  in steps of 0.005 (its text prints the second value as 0.05, which gives 48 annuli; 0.005 gives its stated 52 and its
+  "twice as finely" as the claim), ε from 0.01 to 0.08 in steps of 0.01, r1 + ε ≤ 0.08.
+- **How the sums are made.** The plan said convolutions in harmonic space. Those are approximate at the annulus edges
+  and at the mask's. Instead: every edge is a multiple of 0.005 rad, so the sums are made once per direction over
+  sixteen rings 0.005 rad wide out to 0.08 rad, as sparse sums over the pixels, and every annulus is a run of
+  consecutive rings. That is exactly the pixel sums of the definition, with no approximation.
+- **The tail statistic** A+ and A− (eqs 2, 3; b = 10,000, an exponent), with F the distribution of simulated skies'
+  slopes at that annulus over all their directions, and **marginalised** as the largest over the 52 annuli (eq. 4).
+  If F is the true distribution each is π²/6 on average.
+
+**What the papers leave unstated, and the choices made here** (each to be fixed by H2's preregistration, after H1 has
+looked at it): F from a finite sample is (the number of reference slopes below the slope, or above it, + ½) / (their
+number + 1), never 0 or 1; N_dir is the number of directions where the slope is defined; the reply's rule "a disc of
+radius 0.42 radians … overlaps with the mask by more than 99%" is read as written (a direction is dropped when its
+disc is more than 99% masked; the disc's masked share measured on a grid of nside 256), and the other reading (dropped
+when more than 1% masked) is for H1 to look at; temperatures in µK. The normalisation a/σ changes neither A+ nor A−,
+and a constant offset changes no slope, so neither the units nor the map's average level matter to the test.
+
+**Checks.** Tests against brute-force pixel sums at every annulus, on a small map with a mask with holes; the tail
+terms against the formula written out; the π²/6 mean. **Published numbers to check against** are few: the reply gives
+no statistics of its simulated skies except that 13% of its 1,000 Gaussian skies have a marginalised A− at least 8.46
+(its F−(8.46) = 0.87), that none of them reach 8.46 at (0.01, 0.02) or 6.25 at (0.01, 0.03), and that the 30 most
+significant points' mean distance to their nearest neighbour is 0.20 rad with spread 0.03 over 100 Gaussian skies.
+Those are statements about simulated skies, which H1 can check. Its numbers for the real sky (the 8.46, the top points)
+would mean reading the real sky, which H0 and H1 do not; H2's preregistration can make reproducing them its first step.
+
+### What H0 built
+
+`cmb_analysis/hawking.py` and `tests/test_hawking.py` (9 tests; the whole suite, 116, passes). The slopes agree with
+brute-force pixel sums at all 52 annuli and six directions to 1 part in 10⁹ on a map with a band and 300 holes; a
+linear profile gives back its own slope at every annulus, and an offset changes nothing; many skies at once and any
+chunking give the same sums; the tail terms are the formula written out, and on an exactly uniform F both A+ and A−
+come to π²/6 within 0.002.
+
+**Speed**, at full resolution (nside 2048) with all 49,152 directions: about 28 s per sky for the statistic, eight
+skies at a time (the pixel geometry, 2.4 ms per direction, is most of it and is shared by the skies of a batch), plus
+7 s to make a sky. A thousand skies are about ten hours on one core, or under an hour on a pod.
+
+**The direction rule, measured on the common mask** (it reads only the mask): no disc of radius 0.42 rad about an
+nside-64 pixel centre is more than 88% masked, so the rule read as written drops none of the 49,152 directions. Read
+the other way (dropped when more than 1% masked) it keeps 6,998. Between those: 40,969 directions have discs at most
+50% masked, 24,057 at most 10%, 13,875 at most 2%. Since b/N_dir sets how much one direction weighs, the two readings
+are different tests; H1 looks at which reproduces the reply's 13%.
+
+## D29 — Hawking points H1, first part: a look on simulated skies
+
+**Date:** 2026-12-01  
+**Why:** the owner's go for H1 (D27, his answer), after H0 (D28).
+
+**Written before it is made; it claims nothing, and reads nothing of the real sky (only the mask).**
+`experiments/hawking1.py`, on building seeds 7,001 to 7,200, at full resolution with the common mask. Each seed gives
+two skies: the reply's kind (Gaussian, SMICA's blur and the full grid's pixels, no noise) and ours (the same sky with
+this project's noise). The slopes of every sky at all 52 annuli about all 49,152 directions are kept; the look then
+asks:
+
+1. **Which reading of the direction rule reproduces the reply's published numbers for its simulated skies:** 13% of
+   them with a marginalised A− of at least 8.46, none of 1,000 above 8.46 at (0.01, 0.02) or 6.25 at (0.01, 0.03), and
+   a mean nearest-neighbour distance of 0.20 rad (spread 0.03) among the 30 most significant points. With F made from
+   the same skies, as the reply did. Readings: the rule as written (no direction dropped), the other reading (6,998
+   kept), and three between (discs at most 50%, 10% and 2% masked).
+2. **What noise does**, the same skies with ours.
+3. **How much it matters that F is made from the same skies** it judges: F from one half, the statistics of the other.
+4. **Where the extreme slopes are**: how many of each sky's most significant points have annuli the mask cuts.
+5. **The sizes of the tests for H2**: how the statistics spread, and how many skies a registered test would need.
+
+Planck's own simulated skies (the realism check the owner allowed) are a second part, after this one.
+
+*Added 2026-12-01, before it ran (the first start was stopped within a minute, before anything was computed):* the
+reply's mask is the one "found in the file COM_CMB_IQU-smica_2048_R3.00_full.fits": SMICA's own (its TMASK column, 84%
+of the sky), not the common mask (78%) this project uses. So each seed now gives the slopes of three: the reply's kind
+of sky under SMICA's own mask (the reply's setting, for question 1), the same sky under the common mask, and ours under
+the common mask (questions 2 to 5). Only the TMASK column of the SMICA file is read.
+
+*Added 2026-12-01, while the first part runs:* for the second part, Planck's simulated skies 0 to 99 (texture and
+noise) are being fetched again from ESA's archive to the external drive, on the owner's word (D27). They were spent by
+stage 4b's look (0 to 59) and registered run (60 to 99), so they may serve a look and nothing registered. Their SHA-256
+sums can be checked against those recorded when they were first fetched.
+
+*Added 2026-12-01, while the slopes are made and before the look:* one more question for the look. 6. **What
+calibrating on skies without noise does**, as the reply did before reading a sky with noise: F made from the reply's
+kind judging ours, both under the common mask.
+
+## D30 — Hawking points H1, second part: Planck's own simulated skies
+
+**Date:** 2026-12-01  
+**Why:** the realism check the owner allowed (D27, his answer), after the first part (D29).
+
+**Written before it is made; it claims nothing, and reads nothing of the real sky (only the masks).**
+`experiments/hawking1b.py`. Planck's 2018 end-to-end simulations for SMICA, realizations 0 to 99, fetched again (the
+first two checked: the same SHA-256 as recorded when first fetched). They are spent (stage 4b), so they serve a look
+only. At full resolution: texture with noise, under the common mask and under SMICA's own; and the texture alone,
+under the common mask. Each is judged by F made from the first part's skies (D29), and the first part's skies by their
+own F beside them, under the same five readings of the direction rule:
+
+1. **Does a Planck sky look like ours to this statistic?** Texture with noise (common mask) by F from ours: the mean A+
+   and A− (π²/6 if alike), and the share of Planck's skies above ours' 95% and 99% of marginalised A−.
+2. **The texture's own part:** texture alone by F from the reply's kind (ours without noise).
+3. **What the reply's calibration does to a sky with Planck's noise:** texture with noise under SMICA's mask, by F
+   from the reply's kind under SMICA's mask: the share with a marginalised A− of at least 8.46 (13% if the calibration
+   held for such a sky).
+4. **Direction by direction**, the spread of the slopes at (0.01, 0.02) over Planck's skies against over ours: where
+   Planck's noise is uneven over the sky, it shows here.
+
+It runs after the first part's slopes, when all 100 realizations are fetched.
+
+### What the first part found (added 2026-12-02)
+
+The look was made from a clean tree at dea6699 (`docs/data/hawking/h1/look.json` and `look.log`; the slopes' log and
+record beside them). The slopes' record names 17d9f25, not f9a8f2d where the run was started: the governor held the
+process at its start while that commit was made, and it changed only the look, so the slopes' code is the same at
+both. 200 skies of each kind, on building seeds; it claims nothing.
+
+**The statistic behaves as it should:** the mean of A+ and A− is 1.644 in every kind and every reading (π²/6 = 1.645).
+
+**1. No reading of the direction rule reproduces all the reply's published numbers.** In the reply's own setting
+(SMICA's mask, skies without noise), with F made from the same skies, as the reply did:
+
+| reading of the rule | directions | marginalised A− ≥ 8.46 | its 87% quantile | A−(0.01, 0.02) ≥ 8.46 | A−(0.01, 0.03) ≥ 6.25 | top-30 nearest neighbour, rad |
+|---|---|---|---|---|---|---|
+| as written (disc ≤ 99% masked) | 49,152 | 0 of 200 | 3.21 | 0 | 0 | 0.19 ± 0.02 |
+| disc ≤ 50% masked | 46,675 | 0 | 3.26 | 0 | 0 | 0.19 ± 0.02 |
+| disc ≤ 10% masked | 26,999 | 0 | 3.84 | 0 | 0 | 0.23 ± 0.03 |
+| disc ≤ 2% masked | 18,705 | 3.0% | 6.47 | 0 | 0.5% | 0.23 ± 0.03 |
+| the other reading (≤ 1%) | 15,906 | 3.0% | 7.04 | 0 | 0 | 0.21 ± 0.03 |
+| **the reply, 1,000 skies** | not stated | **13%** | **8.46** | **0** | **0** | **0.20 ± 0.03** |
+
+The tail of the marginalised statistic grows as the number of directions falls, since each direction weighs b/N_dir:
+under the common mask its 87% quantile goes from 3.2 at 49,152 directions to 7.4 at 13,875 and 11.1 at 6,998, where
+a third of the skies reach 8.46. On that trend the reply's 13% would need about 9,000 to 12,000 directions, fewer than
+any reading keeps under SMICA's mask, and there the claim's two annuli alone pass 8.46 and 6.25 in 1.5% and 5% of
+skies, where the reply found none of 1,000. The readings that match the reply's annulus-by-annulus numbers and its
+clustering (all but the last row's tail) put its 13% at 0 to 3%. So the reply did something its paper does not say:
+another set of directions, or another estimate of F. Its numbers for the real sky (A− = 8.46, a PTE of 13%) belong to
+that pipeline and cannot be carried to another reading of it. Finding the reply's code may settle which.
+
+**2. Noise changes nothing**, judged fairly: ours with noise, by its own F, matches the reply's kind under the common
+mask at every reading (87% quantiles within 0.1).
+
+**3. Making F from the same skies it judges changes nothing beyond sampling:** F from the other half gives 87%
+quantiles within 0.6 of the whole's, either way round.
+
+**4. Calibrating on skies without noise biases the rule as written (question 6).** Our skies with noise judged by the
+reply's kind's F: under the rule as written the mean of A rises from 1.645 to 1.89 and the 87% quantile of the
+marginalised A− from 3.2 to 3.6; from the 10% reading on there is no bias (mean 1.63 to 1.65). Annuli the mask cuts
+hold few pixels, and there noise counts.
+
+**5. Under the rule as written the statistic is a test of the mask's edges.** All 30 of each sky's most significant
+points have annuli the mask cuts, at both masks, where 28% (SMICA's mask) and 70% (common mask) of all directions'
+annuli at (0.01, 0.02) are cut. Under the other reading of SMICA's mask, 6% of the top points, against 5% of all. The
+spread of the slopes shows it too: σ at (0.01, 0.02) over all directions is 79,000 µK/rad under SMICA's mask, from
+slivers of sky its holes leave, against 6,000 under the common mask.
+
+**6. For H2.** H2 has to state its own direction rule, make its null with exactly that rule, and read the real sky
+with it; the published 8.46 and 13% cannot serve as a check of this implementation. A rule that keeps cut annuli out
+makes the test about the sky rather than the mask, and with it noise matters little. Two hundred skies resolve the
+marginalised statistic's tail to about one sky in a hundred; a registered PTE wants a thousand or more for the null,
+with F made from a separate set.
+
+The second part (D30, Planck's skies) is running: realizations 0 to 14 done at 08:56.
+
+*Corrected 2026-12-02, minutes after it was written:* in point 1, "there the claim's two annuli alone pass 8.46 and
+6.25 in 1.5% and 5% of skies" is the common mask's other reading, at 6,998 directions; at 13,875 directions it is 0 and
+1%. Between those, where the trend would put the reply's 13%, the claim's two annuli pass in up to 1.5% and 5% of
+skies, which for 1,000 skies is up to 15 and 50, where the reply found none.
+
+### What the second part found (added 2026-12-02)
+
+Made from a clean tree at 706a27c (`docs/data/hawking/h1b/look.json` and `look.log`; the slopes at dea6699, their log
+and record beside them). All 100 realizations' 200 files had the SHA-256 recorded when first fetched. 100 of Planck's
+skies, judged by F from the first part's 200; a look, it claims nothing.
+
+**1. Planck's skies have a heavier tail than ours.** Texture with noise under the common mask, judged by F from ours:
+the share of Planck's skies above ours' own 95% quantile of the marginalised A− is 9 to 15% under every reading of the
+rule (5% if alike), and above ours' 99% quantile 0 to 4% (1% if alike). In the quantiles: under the other reading,
+Planck's 95% and 99% are 15.6 and 25.7 against ours' 12.7 and 19.2; under discs at most 10% masked, 7.2 and 8.2
+against 5.8 and 7.6. The medians agree (within 0.5), and so does the spread of the slopes direction by direction (the
+ratio Planck's over ours at (0.01, 0.02) has median 0.994, and 80% of directions lie within 0.89 to 1.11, as sampling
+100 and 200 skies would give). So it is the far tail that differs, not the size of the slopes. With 100 skies, about
+10 above a quantile that should hold 5 is unlikely by chance but not beyond doubt; the readings share the same skies.
+
+**2. It is the texture, not the noise.** Planck's texture alone, judged by F from ours without noise: 5 to 13% above
+ours' 95% quantile, the same pattern. Planck's texture is lensed and made through the mission's processing; ours is
+a Gaussian sky with the lensed spectrum. Which of those differences makes the tail heavier, this look cannot say.
+
+**3. The reply's calibration, on a sky with Planck's noise.** Under SMICA's mask, by F from the reply's kind: as
+written, 24% of Planck's skies lie above the reply's kind's 95% quantile (both the noise at cut annuli, as D29 found,
+and the texture); under the other reading, 9%, and 8% reach 8.46 against the reply's kind's 3%.
+
+**4. What it means.** A null made of Gaussian skies, ours or the reply's, makes a sky look more unusual for this
+statistic than it is: a value at ours' 95% point is at about Planck's 85 to 90%. For H2 the null should be Planck's
+own skies, and fresh ones: texture realizations 300 to 999 are unspent. It also means the reply's 13%, made on
+Gaussian skies, would if anything grow with Planck's: the claim does not gain from more realistic skies.
+
+## D31 — Hawking points H2: the preregistration, drafted for the owner's go
+
+**Date:** 2026-12-02  
+**Why:** the owner's word after H1 ("Yes draft"), on the recommendation that followed D30.
+
+`docs/prereg/hawking-h2.md`, a draft; nothing is fetched or run until he agrees it. Two steps, each ending with his go:
+H2a builds the null from Planck's 700 unspent texture realizations (300 to 999) with this project's noise (seeds
+85,001 to 85,700), and checks it (N1: the mean of A± between 1.60 and 1.69); H2b reads the real sky once with the
+frozen code. SMICA 2018 at full resolution, the common mask, the 22,002 directions whose 0.08 rad disc is at least 99%
+kept, annuli at least 90% kept. The primary test is the marginalised A− (the reply's reading); the claim's statistic
+(the larger A− at its two annuli) is judged beside it by the same bands: an excess at p ≤ 0.003, a hint up to 0.05,
+none above. The top points, their checks in the other maps, and the reply's setting repeated are reported, deciding
+nothing. The seeds and realizations are entered in the ledger as claimed by the draft, unused.
+
+**The owner's answer, 2026-12-03:** "Agree on the directions rule and let's go 0.05". So the preregistration is agreed,
+with one threshold at 0.05 where the draft had two (§7, edited to say so, with the date): p ≤ 0.05, this test finds an
+excess; above, none; the p itself is reported beside the conventional 3σ. H2a goes ahead: Planck's texture
+realizations 300 to 999 are fetched (`scripts/fetch_sims.sh` gains a texture-only option), and the null's code is
+built and given its small test before the null is made.
+
+*H2a under way, 2026-12-03.* Planck's texture realizations 300 to 999 are being fetched (about 1.8 minutes each, so
+about 21 hours), and the null is made as they arrive (`experiments/hawking2.py`, unit with the governor), from a clean
+tree at d8cfcdc. It was started once before, at 696bc1f, and stopped within two minutes, before any direction or null
+sky was made, because I edited the script while its first step ran; the read's code (H2b) was then finished, given its
+small test on stand-ins that read nothing real, and committed, and the null started again. The rule gave exactly the
+22,002 directions the preregistration states.
+
+*Amendment 1 to H2's preregistration, 2026-12-04, before the null was checked:* ESA's archive refuses realization 970
+(HTTP 401, every try, while its neighbours come whole), and no unspent realization can stand in, so the null is the
+699 others, with p's denominator 700 (`docs/prereg/hawking-h2.md`, amendment 1). The null stopped while waiting for it,
+the script was made to skip it, and the null started again for the last 29. The other 699 files are complete, with
+their SHA-256 recorded.
+
+### What H2a found (added 2026-12-04)
+
+The null is made and checked (`docs/data/hawking/h2/`, as it came out): 699 of Planck's skies, each judged by F from
+the other 698. **N1 holds:** the mean of A+ is 1.6450 and of A− 1.6451, against 1.60 to 1.69. The null's marginalised
+A− has median 4.36 and 95% point 7.13: the real sky would need more than that for p ≤ 0.05. The null's description
+string in `null.json` predates amendment 1 and says 700; its numbers are the 699's.
+
+**The freeze** (`docs/freeze-hawking.md`): the code at 84bf1a7 and the null's digest, and everything the read does,
+written down. The stage stops here for the owner's go before the real sky is read.
+
+**The owner's answer, 2026-12-04:** "Yes". So H2b goes ahead: the real sky is read once by the frozen code
+(`docs/freeze-hawking.md`), and its result committed as it comes out, before anything else.
+
+## D32 — Hawking points H2b: the real sky, read once
+
+**Date:** 2026-12-04  
+**Why:** the owner's go (D31, his answer).
+
+Read once by the frozen code at 84bf1a7 from a clean tree at 4178aaf (`docs/data/hawking/h2/result.json` and
+`read.log`, committed as they came out at 83dc527), with every map's SHA-256 matching `data/SOURCES.tsv` and the null's
+digest matching the freeze.
+
+**A correction to the result's record, made before anything else was written about it.** In `result.json` the block
+"the decision" has the key "its p" twice, one for each statistic, so the second (the claim's statistic's, 0.0014)
+overwrote the first. The marginalised A−'s p is 0.0057: the log written by the same run says so (`read.log`), and
+recounting from the committed files gives the same: 3 of the 699 null skies have a marginalised A− of at least the real
+sky's 11.335 (`null-statistics.npz`), so p = 4/700. The code is left as it was frozen; this note is the record.
+
+### What it found
+
+**The primary test: this test finds an excess of hot-centred annuli on the real sky.** The marginalised A− is 11.34;
+3 of 699 of Planck's skies reach it (the null's largest are 10.26, 10.86, 13.04, 14.83 and 16.43); p = 0.0057, below the
+agreed 0.05. That is about 2.5σ one-sided, short of the conventional 3σ (0.0027).
+
+**The claim's reading: an excess, with its caveat.** The larger A− at the claim's two annuli is 8.32 (8.32 at
+(0.01, 0.02), 7.67 at (0.01, 0.03)); none of the 699 skies reach it (their largest 8.12), so p = 0.0014, the floor. The
+claim chose these annuli on this sky, so this repeats its test on a better null rather than escaping its choice.
+
+**Reported, deciding nothing:**
+
+- **Hot centres only.** The marginalised A+ (cold centres) is 6.42, p = 0.097: nothing unusual. So the excess is not a
+  heavier tail in general, which a null too light in both tails would give; it is on the side the claim says.
+- **Where it is.** The annuli beyond the null are the small ones, outer edges at 0.04 rad (2.3°) or less: (0.005, 0.03)
+  11.34, (0.01, 0.02) 8.32, (0.01, 0.03) 7.67, (0, 0.04) 7.60, each p = 0.0014; (0.015, 0.01) and (0.015, 0.02) p 0.009
+  and 0.013. Every annulus reaching 0.05 rad or more is ordinary in A−.
+- **The points are the papers' points.** The most significant are at (θ, φ) = (0.204, 2.405), l, b = 137.8°, 78.3°
+  (normalised slope −5.36 at (0.01, 0.03), −4.76 at (0.005, 0.03)), and (2.219, 0.012), l, b = 0.7°, −37.2° (−4.77 at
+  (0.01, 0.02)): the two both papers name. Next: l, b = 132.2°, −22.7°, 3.2°, −79.8°, 244.7°, 25.3°. At (0.01, 0.03)
+  no null sky's lowest normalised slope is as low as the real sky's −5.36; at (0.005, 0.03) and (0.01, 0.02), 2.0% and
+  2.3% are lower.
+- **The checks say the two named points are the microwave background.** At both, the slope in NILC, SEVEM and
+  Commander, in each half of the mission, and at 70, 143 and 217 GHz agrees with SMICA's to within 1.9 spreads of that
+  map's difference, mostly within 1. Two of the lesser points do not agree everywhere: l, b = 106.2°, −31.4° (fifth
+  at (0.01, 0.02)) differs at all three frequencies by 2.0 to 3.2 spreads and in NILC by 2.8, a sign of something other
+  than the background there; l, b = 132.2°, −22.7° differs between the halves (second half −2.8).
+- **The reply's setting, repeated** (SMICA's mask, F from H1's 200 skies of its kind): under its other reading,
+  A−(0.01, 0.02) is 8.44 against the reply's 8.46, its two strongest points the same two; but A−(0.01, 0.03) is 9.86
+  against its 6.25. As written (every direction) it gives 1.22 and 2.53, and its strongest points are elsewhere. So the
+  reply's pipeline was close to the other reading, at least at (0.01, 0.02); the rest stays unexplained. (The normalised
+  slopes in this part, −0.18 and −0.16, are over a spread inflated by the slivers of SMICA's mask (D29) and mean
+  nothing.)
+
+### What it means, and what it does not
+
+By the rule agreed before the sky was read, this test finds an excess of small, hot-centred discs, at p = 0.0057, on
+Planck's own simulated skies as the null, allowing for all 52 annuli. That is stronger than the reply's 87%, and
+weaker than the claim's 99.98%, which did not allow for the annuli tried. The excess is carried by the very points
+both papers found, and those points are the microwave background by every independent map.
+
+It does not say why. As the preregistration put it, an excess says the sky is unusual for this statistic, not that
+Hawking points exist. What remains open: chance at about 1 in 175 (the sky has been searched for many things, by these
+papers and others); a null still not realistic enough at these scales (Planck's skies are a lensed Gaussian sky through
+the mission's processing; anything the real sky has at half a degree to two degrees that they lack would show here,
+and the null's hot and cold tails are both checked only through A+); or something physical. Each of those can be looked
+at without moving this result, which stands as registered.
+
+*Clarified the same day:* in the last paragraph, "the null's hot and cold tails are both checked only through A+" means
+that the real sky's ordinary A+ is the only sign this run gives that the null's tails are right, and it speaks for the
+cold side only; nothing in it checks the null's hot side independently of the result.
+
+## D33 — Hawking points: robustness looks after H2b
+
+**Date:** 2026-12-04  
+**Why:** the owner's word after D32: "Continue with the robustness checks".
+
+**Written before they are made. They are looks, outside the registration, and claim nothing; D32's result stands as
+registered whatever they show.** They read the real sky again, by the owner's word, as D19 and D21 did after stage 7.
+`experiments/hawking_looks.py`; outputs in `docs/data/hawking/looks/`.
+
+- **R1. Without the strongest spots.** In the real sky and in each of the 699 null skies alike (a fair removal: taking
+  spots from the real sky alone would lower its statistic by construction), the k strongest spots are taken away, one
+  at a time: the direction with the most negative normalised slope at any annulus, and every direction within 0.08 rad
+  of it (the reach of the annuli). For k = 0 (which must give back D32's 11.34 and p = 0.0057), 1, 2, 3 and 5: the
+  marginalised A− and its p against the null treated the same way. The reply found about a third of the signal in the
+  top points; this asks whether anything is left without them.
+- **R2. Planck's own noise.** Planck's texture realizations 0 to 99 (spent; on disk since H1) twice: with Planck's own
+  noise realizations 0 to 99, and with this project's noise (building seeds 7,301 to 7,400). Both sets, and the real
+  sky, judged by F from the H2 null. If skies with Planck's noise reach higher marginalised A− than skies with ours, the
+  H2 null is too light and D32's p too small; the share of each set above the H2 null's 95% and 99% points says.
+- **R3. The claim's resolution, and its map.** Everything brought to a Gaussian of 14′ over the whole sky before
+  masking (the 70 GHz beam is about 13′): 200 of the H2 null skies (realizations 300 to 499, their own noise), SMICA,
+  and Planck's 70 GHz map, the claim's. Each null sky judged by F from the other 199, the two real maps by F from all
+  200. Does the excess hold at the claim's resolution, and does the claim's map show it too? (The 70 GHz map has more
+  noise and foreground than SMICA, which this null does not model; that is said with its number.)
+- **R4. The null in the bulk.** Annulus by annulus, the real sky's spread, skewness and excess kurtosis of its slopes
+  over the 22,002 directions, each placed among the 699 null skies' own. If the real sky's slopes are broader, or
+  skewed towards hot centres in the bulk and not only in the tail, the null is unlike it there.
+
+*Added 2026-12-04, while R3 runs, before it is made:* **R2b.** R2 found Planck's realizations 0 to 99 a little heavier
+than the H2 null (300 to 999), in both its sets alike; D30's finding that Planck's skies are heavier than Gaussian ones
+rested on the same 0 to 99. So: H1's 200 Gaussian skies with this project's noise ("ours, common mask", D29), at the
+same 22,002 directions, judged by F from the H2 null: the share above the H2 null's 95% and 99% points, and the mean A±.
+If they sit like the null, D30's difference was those 100 realizations, not Gaussian against Planck. From slopes
+already made; nothing new is read.
+
+### What the looks found, R3 still running (added 2026-12-04)
+
+As they came out, in `docs/data/hawking/looks/`. The real sky's slopes made again give back D32's marginalised A−
+exactly (11.335075776).
+
+**R1. The excess is not two spots.** Taking the k strongest spots away from the real sky and from every null sky alike:
+
+| spots taken away | the real sky's marginalised A− | p, every sky alike | p, the real sky alone (the reply's way) |
+|---|---|---|---|
+| 0 | 11.34 | 0.0057 | 0.0057 |
+| 1: l, b = 137.8°, 78.3° | 9.25 | 0.0029 | 0.014 |
+| 2: and 0.7°, −37.2° | 7.61 | 0.0043 | 0.033 |
+| 3: and 3.2°, −79.8° | 7.08 | 0.0029 | 0.056 |
+| 5: and 132.2°, −22.7°; 263.0°, 16.3° | 5.34 | 0.0071 | 0.24 |
+
+Rank by rank, the real sky's strongest hot-centred spots are each a little stronger than a sky of the null has. Taking
+them from the real sky alone makes it look ordinary by the fifth; that is the unfair comparison, and why the reply
+found much of the signal in its top points.
+
+**R4. In the bulk the real sky is like the null.** At every annulus the spread of its slopes is within about 1% of
+the null's median, and its skewness and kurtosis lie within the null's range. At three small annuli the spread is a
+little wider than most null skies' ((0.01, 0.02): 1.3% wider, 0.3% of null skies wider still; (0.03, 0.01), 1.4%;
+(0, 0.03), 4.6%). A wider spread would raise both tails; A+ is ordinary there.
+
+**R2. Noise is not it.** Planck's texture realizations 0 to 99 with Planck's own noise and with this project's give the
+same: mean A+ 1.613, A− 1.714 and 1.718; 11% and 3% above the H2 null's 95% and 99% points; the real sky's p against
+each set of 100, 0.020. Those realizations sit a little heavier than the H2 null (300 to 999), whose own blocks of 100
+range from 2 to 8% above its 95% point, mean A− 1.61 to 1.69.
+
+**R2b. Gaussian skies** (H1's 200 with this project's noise) judged by the H2 null's F: 8.5% and 2.5% above its 95%
+and 99% points, mean A+ 1.71, A− 1.69; the real sky's p against them, 0.015.
+
+**So far:** against every null tried the real sky's p is below 0.05: 0.0057 against the registered null, 0.020 against
+Planck's 0 to 99, 0.015 against Gaussian skies; Planck's 0 to 99, judged exactly as the real sky is, pooled with the
+registered null, 4 of 799 at least as high (p about 0.006). The registered null gives the smallest p. The strength is
+about 2 to 2.5σ, depending on the null; the excess itself holds in every one.
+
+*A correction to D30, 2026-12-04 (from R2b):* D30 read a difference between two kinds of sky as one kind's heavier
+tail. Judged by an F made from another kind, any sky looks heavier: Gaussian skies judged by F from Planck's 300 to 999
+also sit above the 95% point 8.5% of the time, and Planck's 0 to 99 sit heavier than their 300 to 999 (11%). D30
+showed that the kinds differ, not that Planck's are heavier, and its point 4, that a Gaussian null makes a sky look
+more unusual than it is, is not established: against Gaussian skies the real sky's p (0.015) is larger than against
+the registered null (0.0057). H2's choice of Planck's skies stands on their being made as the real sky is, not on
+D30's reading.
+
+**R3. At the claim's resolution, and in the claim's map, the excess is there** (added 2026-12-04; `r3-blur.json`,
+committed as it came out). Everything brought to a 14′ Gaussian; 200 of the H2 null skies at 14′, each judged by F from
+the other 199 (their mean A+ and A− 1.646 and 1.645; marginalised A− 95% and 99% points 6.94 and 9.83):
+
+| map at 14′ | marginalised A− | p | the claim's statistic | p | marginalised A+ | p |
+|---|---|---|---|---|---|---|
+| SMICA | 10.93 | 0.005 | 9.52 | 0.005 | 6.32 | 0.11 |
+| Planck's 70 GHz map (the claim's) | 11.44 | 0.005 | 9.72 | 0.005 | 6.49 | 0.10 |
+
+0.005 is the floor with 200 skies: none of them reach either map's values. Both at (0.005, 0.03), as at full
+resolution. The cold side is ordinary in both. The 70 GHz map has more noise and foreground than SMICA, which this null
+does not model; that its numbers are a little higher, not lower, says the excess is not SMICA's. The look's record
+shows the tree as not clean: the looks' own earlier outputs lay uncommitted in `docs/data/hawking/looks/` when R3
+began; the code was 126feba's, unchanged since.
+
+### The looks together
+
+Against every null tried, the real sky's excess of hot-centred annuli holds below 0.05: 0.0057 against the registered
+null, 0.015 against Gaussian skies, 0.020 against Planck's 0 to 99, and beyond all 200 skies at 14′, in SMICA and in
+the claim's 70 GHz map alike. It is not carried by two spots (R1), not made by the noise (R2), not a broader sky in the
+bulk (R4), and not on the cold side. Its strength depends on the null, about 2 to 2.5σ. None of this says what makes it.

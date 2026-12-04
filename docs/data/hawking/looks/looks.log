@@ -1,0 +1,98 @@
+12:46:32 looks start at 126feba
+12:46:32 == real
+12:48:12 the real sky's marginalised A- again: 11.335075776 (D32: 11.335075776)
+12:48:12 written: /home/michael/Documents/dev/cmb-collisions/docs/data/hawking/looks/real-check.json
+12:48:12 == drop
+12:55:51 k=0: real marginalised A- 11.34, p 0.0057 (null untouched: 0.0057); null 95% 7.13; spots []
+12:55:51 k=1: real marginalised A- 9.25, p 0.0029 (null untouched: 0.0143); null 95% 6.01; spots [[137.81, 78.28]]
+12:55:51 k=2: real marginalised A- 7.61, p 0.0043 (null untouched: 0.0329); null 95% 5.28; spots [[137.81, 78.28], [0.7, -37.17]]
+12:55:51 k=3: real marginalised A- 7.08, p 0.0029 (null untouched: 0.0557); null 95% 5.00; spots [[137.81, 78.28], [0.7, -37.17], [3.21, -79.75]]
+12:55:51 k=5: real marginalised A- 5.34, p 0.0071 (null untouched: 0.2429); null 95% 4.17; spots [[137.81, 78.28], [0.7, -37.17], [3.21, -79.75], [132.19, -22.67], [262.97, 16.33]]
+12:55:51 written: /home/michael/Documents/dev/cmb-collisions/docs/data/hawking/looks/r1-spots.json
+12:55:51 == bulk
+13:01:58 (0.0, 0.01)    spread     8723 vs     8775 (0.910 of null wider); skew +0.004 vs +0.001 (0.562 as hot); kurt -0.028 vs +0.001 (0.795 as heavy)
+13:01:58 (0.0, 0.02)    spread     5073 vs     5099 (0.851 of null wider); skew +0.018 vs -0.001 (0.863 as hot); kurt +0.046 vs +0.002 (0.093 as heavy)
+13:01:58 (0.0, 0.03)    spread     2910 vs     2881 (0.046 of null wider); skew -0.014 vs -0.001 (0.206 as hot); kurt +0.010 vs +0.001 (0.391 as heavy)
+13:01:58 (0.0, 0.04)    spread     1873 vs     1867 (0.336 of null wider); skew +0.010 vs -0.001 (0.697 as hot); kurt +0.021 vs -0.000 (0.289 as heavy)
+13:01:58 (0.005, 0.01)  spread     6994 vs     7035 (0.857 of null wider); skew +0.027 vs -0.000 (0.956 as hot); kurt +0.052 vs +0.002 (0.067 as heavy)
+13:01:58 (0.005, 0.02)  spread     3790 vs     3769 (0.146 of null wider); skew -0.008 vs -0.001 (0.320 as hot); kurt -0.010 vs +0.001 (0.629 as heavy)
+13:01:58 (0.005, 0.03)  spread     2327 vs     2307 (0.064 of null wider); skew -0.008 vs +0.000 (0.333 as hot); kurt +0.057 vs -0.003 (0.052 as heavy)
+13:01:58 (0.01, 0.01)   spread     5134 vs     5115 (0.219 of null wider); skew -0.003 vs -0.001 (0.436 as hot); kurt +0.014 vs +0.002 (0.351 as heavy)
+13:01:58 (0.01, 0.02)   spread     3121 vs     3081 (0.003 of null wider); skew -0.009 vs -0.000 (0.290 as hot); kurt +0.015 vs -0.004 (0.303 as heavy)
+13:01:58 (0.01, 0.03)   spread     1987 vs     1988 (0.546 of null wider); skew +0.012 vs -0.000 (0.777 as hot); kurt -0.005 vs -0.001 (0.564 as heavy)
+13:01:58 (0.015, 0.01)  spread     4402 vs     4371 (0.077 of null wider); skew -0.010 vs -0.000 (0.269 as hot); kurt +0.019 vs -0.001 (0.268 as heavy)
+13:01:58 (0.015, 0.02)  spread     2713 vs     2721 (0.721 of null wider); skew +0.024 vs -0.001 (0.934 as hot); kurt +0.005 vs +0.001 (0.472 as heavy)
+13:01:58 (0.02, 0.01)   spread     3886 vs     3887 (0.514 of null wider); skew +0.024 vs -0.001 (0.944 as hot); kurt -0.002 vs +0.002 (0.545 as heavy)
+13:01:58 (0.02, 0.02)   spread     2454 vs     2463 (0.750 of null wider); skew +0.007 vs -0.002 (0.697 as hot); kurt -0.025 vs -0.002 (0.754 as heavy)
+13:01:58 (0.025, 0.01)  spread     3516 vs     3535 (0.835 of null wider); skew -0.005 vs -0.001 (0.399 as hot); kurt +0.047 vs -0.001 (0.097 as heavy)
+13:01:58 (0.03, 0.01)   spread     3300 vs     3263 (0.014 of null wider); skew -0.015 vs -0.001 (0.156 as hot); kurt +0.022 vs -0.001 (0.245 as heavy)
+13:01:58 written: /home/michael/Documents/dev/cmb-collisions/docs/data/hawking/looks/r4-bulk.json
+13:01:58 == noise
+13:05:38 R2 realizations 0 to 4: 219 s
+13:09:04 R2 realizations 5 to 9: 205 s
+13:14:08 R2 realizations 10 to 14: 304 s
+13:17:28 R2 realizations 15 to 19: 201 s
+13:20:49 R2 realizations 20 to 24: 201 s
+13:24:11 R2 realizations 25 to 29: 202 s
+13:27:32 R2 realizations 30 to 34: 201 s
+13:30:53 R2 realizations 35 to 39: 201 s
+13:34:26 R2 realizations 40 to 44: 212 s
+13:37:45 R2 realizations 45 to 49: 200 s
+13:41:07 R2 realizations 50 to 54: 202 s
+13:44:27 R2 realizations 55 to 59: 200 s
+13:48:05 R2 realizations 60 to 64: 218 s
+13:51:25 R2 realizations 65 to 69: 200 s
+13:55:06 R2 realizations 70 to 74: 222 s
+13:59:16 R2 realizations 75 to 79: 250 s
+14:02:36 R2 realizations 80 to 84: 200 s
+14:06:09 R2 realizations 85 to 89: 213 s
+14:09:31 R2 realizations 90 to 94: 201 s
+14:12:52 R2 realizations 95 to 99: 202 s
+14:20:36 Planck's noise: mean A+ 1.613, A- 1.714; above the null's 95%/99%: [0.11, 0.03]; quantiles [4.9, 7.68, 10.3]; real p 0.020
+14:20:36 this project's noise: mean A+ 1.613, A- 1.718; above the null's 95%/99%: [0.11, 0.03]; quantiles [4.72, 7.83, 10.83]; real p 0.020
+14:20:36 written: /home/michael/Documents/dev/cmb-collisions/docs/data/hawking/looks/r2-noise.json
+14:20:37 == blur
+14:25:03 R3 realizations 300 to 304: 265 s
+14:30:48 R3 realizations 305 to 309: 345 s
+14:34:42 R3 realizations 310 to 314: 234 s
+14:38:36 R3 realizations 315 to 319: 233 s
+14:42:38 R3 realizations 320 to 324: 242 s
+14:46:46 R3 realizations 325 to 329: 248 s
+14:53:45 R3 realizations 330 to 334: 418 s
+15:15:38 R3 realizations 335 to 339: 1313 s
+15:32:58 R3 realizations 340 to 344: 1040 s
+15:37:35 R3 realizations 345 to 349: 277 s
+15:43:02 R3 realizations 350 to 354: 326 s
+15:47:20 R3 realizations 355 to 359: 258 s
+15:55:16 R3 realizations 360 to 364: 477 s
+15:59:25 R3 realizations 365 to 369: 248 s
+16:03:13 R3 realizations 370 to 374: 228 s
+16:43:06 R3 realizations 375 to 379: 2393 s
+16:47:05 R3 realizations 380 to 384: 239 s
+16:51:34 R3 realizations 385 to 389: 269 s
+16:56:07 R3 realizations 390 to 394: 273 s
+17:00:21 R3 realizations 395 to 399: 254 s
+17:05:07 R3 realizations 400 to 404: 286 s
+17:09:11 R3 realizations 405 to 409: 244 s
+17:13:01 R3 realizations 410 to 414: 231 s
+17:17:01 R3 realizations 415 to 419: 240 s
+17:20:51 R3 realizations 420 to 424: 230 s
+17:24:44 R3 realizations 425 to 429: 232 s
+17:28:54 R3 realizations 430 to 434: 251 s
+17:32:49 R3 realizations 435 to 439: 235 s
+17:37:00 R3 realizations 440 to 444: 251 s
+17:40:57 R3 realizations 445 to 449: 237 s
+17:44:56 R3 realizations 450 to 454: 239 s
+17:49:18 R3 realizations 455 to 459: 262 s
+17:59:15 R3 realizations 460 to 464: 597 s
+18:06:25 R3 realizations 465 to 469: 430 s
+18:17:59 R3 realizations 470 to 474: 694 s
+18:28:51 R3 realizations 475 to 479: 652 s
+18:39:40 R3 realizations 480 to 484: 649 s
+18:44:25 R3 realizations 485 to 489: 285 s
+18:48:13 R3 realizations 490 to 494: 228 s
+18:52:08 R3 realizations 495 to 499: 235 s
+18:56:57 SMICA at 14': marginalised A- 10.93 p 0.0050; claim's 9.52 p 0.0050; A+ 6.32 p 0.1144
+18:56:57 70 GHz at 14': marginalised A- 11.44 p 0.0050; claim's 9.72 p 0.0050; A+ 6.49 p 0.0995
+18:56:57 written: /home/michael/Documents/dev/cmb-collisions/docs/data/hawking/looks/r3-blur.json
+18:56:58 looks done

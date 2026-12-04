@@ -40,6 +40,7 @@ seeds nobody has seen. This table is the record.
 | 81,001 – 83,000 | stage 6a: set B, the frozen thresholds, made the long way | spent 2026-11-30 |
 | 83,001 – 84,000 | stage 6a: set C, planting and false alarms, made the long way | spent 2026-11-30 |
 | 84,001 – 84,002 | stage 6a: the places of the planted patterns, and which pairs are checked by planting for real | spent 2026-11-30 |
+| 85,001 – 85,700 | Hawking points H2: the noise added to Planck's texture realizations 300 to 999, realization r with seed 84,701 + r (`docs/prereg/hawking-h2.md` §4); claimed by the draft 2026-12-02; 85,671 (realization 970, which the archive refuses) not used, amendment 1 | in use |
 
 Registered ranges are added above as each preregistration claims them.
 
@@ -61,4 +62,7 @@ looked at is spent for registered use. A simulated sky is texture realization i 
 |---|---|---|
 | 0 – 59 | stage 4b's first look (`docs/prereg/stage4b-look.md`) | spent 2026-11-29 |
 | 60 – 299 | stage 4b's registered run (`docs/prereg/stage4b.md`) | spent 2026-11-30 |
-| 300 – 999 (texture only) | not fetched | open |
+| 300 – 999 (texture only) | Hawking points H2's null (`docs/prereg/hawking-h2.md` §4), fetched 2026-12-03; 970 refused by the archive (HTTP 401), so 699 (amendment 1) | in use |
+
+*Added 2026-12-01:* realizations 0 to 99, already spent, are used again by the Hawking points look (D30), as a look
+may use spent realizations.

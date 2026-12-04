@@ -1,0 +1,1102 @@
+{
+ "what": "R4 (D33): the real sky's slopes in the bulk, annulus by annulus, among the 699 null skies'; a look",
+ "rows": [
+  {
+   "annulus": [
+    0.0,
+    0.01
+   ],
+   "spread: real, null median, share of null at least the real": [
+    8723.064675091879,
+    8774.849528925944,
+    0.9098712446351931
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.003971043321264384,
+    0.0014575842571490887,
+    0.5622317596566524
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.028042066495375106,
+    0.0006202469765672625,
+    0.7954220314735336
+   ]
+  },
+  {
+   "annulus": [
+    0.0,
+    0.02
+   ],
+   "spread: real, null median, share of null at least the real": [
+    5072.641586360552,
+    5099.369542982318,
+    0.8512160228898427
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.017777086552658947,
+    -0.000907780954740842,
+    0.8626609442060086
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.04613034476327327,
+    0.0015607960230670237,
+    0.09298998569384835
+   ]
+  },
+  {
+   "annulus": [
+    0.0,
+    0.03
+   ],
+   "spread: real, null median, share of null at least the real": [
+    2909.5624849014293,
+    2880.988992389647,
+    0.045779685264663805
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    -0.013920933307090494,
+    -0.0006895172546125096,
+    0.20600858369098712
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.009805815580016475,
+    0.0008981385868267466,
+    0.3905579399141631
+   ]
+  },
+  {
+   "annulus": [
+    0.0,
+    0.04
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1872.552777648478,
+    1867.129310562839,
+    0.3361945636623748
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.009671486884002004,
+    -0.0012098821150619528,
+    0.6967095851216023
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.020584550298841542,
+    -0.0002500613685034736,
+    0.28898426323319026
+   ]
+  },
+  {
+   "annulus": [
+    0.0,
+    0.05
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1338.6962590913952,
+    1344.1766666866295,
+    0.7010014306151645
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.030310865962629687,
+    -0.0009756532634354083,
+    0.9213161659513591
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.041488675319469426,
+    -0.0029539069556729913,
+    0.8326180257510729
+   ]
+  },
+  {
+   "annulus": [
+    0.0,
+    0.06
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1029.1710539616893,
+    1037.511258256608,
+    0.7696709585121603
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.03606796352110014,
+    -0.0004220297642415882,
+    0.9241773962804005
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.06290799127259783,
+    -0.0029391667285025846,
+    0.882689556509299
+   ]
+  },
+  {
+   "annulus": [
+    0.0,
+    0.07
+   ],
+   "spread: real, null median, share of null at least the real": [
+    833.2864873926234,
+    839.4077897959015,
+    0.7110157367668097
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.040798936112614356,
+    -0.0010252271579849778,
+    0.8984263233190272
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.05481530136427404,
+    -0.0034542260371406286,
+    0.8183118741058655
+   ]
+  },
+  {
+   "annulus": [
+    0.0,
+    0.08
+   ],
+   "spread: real, null median, share of null at least the real": [
+    697.0658150524241,
+    702.3346933892666,
+    0.6752503576537912
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.051229293716043595,
+    -0.0003443302153627451,
+    0.9127324749642346
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.02001333813568973,
+    -0.0050547437706076614,
+    0.597997138769671
+   ]
+  },
+  {
+   "annulus": [
+    0.005,
+    0.01
+   ],
+   "spread: real, null median, share of null at least the real": [
+    6993.929620553295,
+    7034.974384135715,
+    0.8569384835479256
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.02669366831280725,
+    -0.00019519558295350584,
+    0.9556509298998569
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.05241330366823238,
+    0.002112902656110638,
+    0.06723891273247497
+   ]
+  },
+  {
+   "annulus": [
+    0.005,
+    0.02
+   ],
+   "spread: real, null median, share of null at least the real": [
+    3790.349140644662,
+    3768.7107676273454,
+    0.1459227467811159
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    -0.007652319660069752,
+    -0.0008941480896555091,
+    0.32045779685264664
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.010062897218702904,
+    0.0007725651754362239,
+    0.6294706723891274
+   ]
+  },
+  {
+   "annulus": [
+    0.005,
+    0.03
+   ],
+   "spread: real, null median, share of null at least the real": [
+    2327.4380594444647,
+    2306.7407380275617,
+    0.06437768240343347
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    -0.007514932773080221,
+    0.0004296108218862655,
+    0.3333333333333333
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.05742349338791808,
+    -0.003209903789086699,
+    0.05150214592274678
+   ]
+  },
+  {
+   "annulus": [
+    0.005,
+    0.04
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1578.3468641578152,
+    1580.3572854423664,
+    0.5765379113018598
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.019703150555686135,
+    -0.0006565131769933791,
+    0.8497854077253219
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.011653238087435458,
+    -0.0023290420181534266,
+    0.5937052932761088
+   ]
+  },
+  {
+   "annulus": [
+    0.005,
+    0.05
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1172.6231293746466,
+    1179.987047022253,
+    0.7339055793991416
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.03138582371400111,
+    -0.001085780377300234,
+    0.9141630901287554
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.062352362643684156,
+    -0.0020258120846379235,
+    0.9184549356223176
+   ]
+  },
+  {
+   "annulus": [
+    0.005,
+    0.06
+   ],
+   "spread: real, null median, share of null at least the real": [
+    925.9322297516788,
+    932.8878892626914,
+    0.7238912732474965
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.040435607663387226,
+    -0.001852812320563467,
+    0.9198855507868383
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.05871707254092051,
+    -0.0014999061533584879,
+    0.8512160228898427
+   ]
+  },
+  {
+   "annulus": [
+    0.005,
+    0.07
+   ],
+   "spread: real, null median, share of null at least the real": [
+    761.853715075808,
+    767.858109892485,
+    0.6895565092989986
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.04560477421535387,
+    -0.0006377729671529874,
+    0.9070100143061517
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.04745715716032439,
+    -0.0019145939935190093,
+    0.7739628040057225
+   ]
+  },
+  {
+   "annulus": [
+    0.01,
+    0.01
+   ],
+   "spread: real, null median, share of null at least the real": [
+    5133.95598589053,
+    5115.207272380512,
+    0.21888412017167383
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    -0.0030670016919013684,
+    -0.0007812863762231136,
+    0.4363376251788269
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.014097705833343799,
+    0.002025697093701151,
+    0.35050071530758226
+   ]
+  },
+  {
+   "annulus": [
+    0.01,
+    0.02
+   ],
+   "spread: real, null median, share of null at least the real": [
+    3121.348488221879,
+    3081.0668914695157,
+    0.002861230329041488
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    -0.008790496279032034,
+    -0.0004020837545673247,
+    0.290414878397711
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.014835407524474764,
+    -0.0036527320874708558,
+    0.3032904148783977
+   ]
+  },
+  {
+   "annulus": [
+    0.01,
+    0.03
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1986.6852741382475,
+    1988.141168807648,
+    0.5464949928469242
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.012151939512409143,
+    -7.093345498251785e-05,
+    0.776824034334764
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.005016710367014454,
+    -0.0005016704388181026,
+    0.5636623748211731
+   ]
+  },
+  {
+   "annulus": [
+    0.01,
+    0.04
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1396.522832290985,
+    1402.6480695723797,
+    0.7224606580829757
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.02709021852412508,
+    -0.0008635464798293253,
+    0.9127324749642346
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.05367060223449327,
+    -2.574300334412527e-05,
+    0.9184549356223176
+   ]
+  },
+  {
+   "annulus": [
+    0.01,
+    0.05
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1060.7412528873842,
+    1067.6589033260086,
+    0.7381974248927039
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.033524258287136725,
+    -0.0008478666893080342,
+    0.9284692417739628
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.04227852539093613,
+    -0.0021521098955474827,
+    0.8111587982832618
+   ]
+  },
+  {
+   "annulus": [
+    0.01,
+    0.06
+   ],
+   "spread: real, null median, share of null at least the real": [
+    851.3088197184061,
+    856.8563054485627,
+    0.6881258941344778
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.03886347504430488,
+    -0.0007862536838838364,
+    0.894134477825465
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.048840229245635136,
+    -0.002825663986923299,
+    0.7925608011444921
+   ]
+  },
+  {
+   "annulus": [
+    0.01,
+    0.07
+   ],
+   "spread: real, null median, share of null at least the real": [
+    708.0137716900838,
+    712.9871566782242,
+    0.6738197424892703
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.0481107386997863,
+    -0.0010729579140777322,
+    0.9127324749642346
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.01796192071588365,
+    -0.0023204037960318225,
+    0.5894134477825465
+   ]
+  },
+  {
+   "annulus": [
+    0.015,
+    0.01
+   ],
+   "spread: real, null median, share of null at least the real": [
+    4402.081860640206,
+    4371.489473917847,
+    0.07725321888412018
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    -0.009982014674438,
+    -0.0002121102642414118,
+    0.26895565092989987
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.019232962334174708,
+    -0.0012348889084790038,
+    0.2675250357653791
+   ]
+  },
+  {
+   "annulus": [
+    0.015,
+    0.02
+   ],
+   "spread: real, null median, share of null at least the real": [
+    2712.9267203553018,
+    2721.206021982883,
+    0.721030042918455
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.023600196610587706,
+    -0.000721703408467166,
+    0.9341917024320457
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.004848834080440234,
+    0.0013818157958112032,
+    0.4721030042918455
+   ]
+  },
+  {
+   "annulus": [
+    0.015,
+    0.03
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1779.9990165767342,
+    1788.5983822684582,
+    0.8011444921316166
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.011895900211194563,
+    -0.0010493210064987967,
+    0.7839771101573677
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.03944736737365373,
+    -0.0009726931669549188,
+    0.8655221745350501
+   ]
+  },
+  {
+   "annulus": [
+    0.015,
+    0.04
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1274.2485906221877,
+    1279.9687462417178,
+    0.7153075822603719
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.021949711583608575,
+    -0.00040377710373719626,
+    0.8683834048640916
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.0422614947395763,
+    0.0005060351515950856,
+    0.844062947067239
+   ]
+  },
+  {
+   "annulus": [
+    0.015,
+    0.05
+   ],
+   "spread: real, null median, share of null at least the real": [
+    981.216649978635,
+    985.9510655126143,
+    0.6680972818311874
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.030790818787909836,
+    -0.0011802193686256085,
+    0.8798283261802575
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.01915322533036168,
+    -2.6699365752502757e-05,
+    0.65379113018598
+   ]
+  },
+  {
+   "annulus": [
+    0.015,
+    0.06
+   ],
+   "spread: real, null median, share of null at least the real": [
+    793.8916693737852,
+    798.2660729820759,
+    0.65379113018598
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.03783707902722458,
+    -0.002587259125456251,
+    0.8869814020028612
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.02446469882195279,
+    -0.00011003300040313135,
+    0.6580829756795422
+   ]
+  },
+  {
+   "annulus": [
+    0.02,
+    0.01
+   ],
+   "spread: real, null median, share of null at least the real": [
+    3886.097354002096,
+    3886.8119687001245,
+    0.5135908440629471
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.023723840440706256,
+    -0.0007384524458729011,
+    0.944206008583691
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.0016679763351810095,
+    0.0021927627679927397,
+    0.5450643776824035
+   ]
+  },
+  {
+   "annulus": [
+    0.02,
+    0.02
+   ],
+   "spread: real, null median, share of null at least the real": [
+    2454.0166082182923,
+    2462.868768768347,
+    0.7496423462088698
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.00656477417897354,
+    -0.0019320356403400476,
+    0.6967095851216023
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.02533077630315894,
+    -0.0016531227554348327,
+    0.753934191702432
+   ]
+  },
+  {
+   "annulus": [
+    0.02,
+    0.03
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1639.698456651215,
+    1639.346612363126,
+    0.48497854077253216
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.02160704074330476,
+    -9.667987209898903e-05,
+    0.899856938483548
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.04112693500317954,
+    1.9705679605408477e-05,
+    0.8869814020028612
+   ]
+  },
+  {
+   "annulus": [
+    0.02,
+    0.04
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1182.6659879923666,
+    1185.0204252733042,
+    0.597997138769671
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.015908632129919623,
+    -0.0013835725957484263,
+    0.7668097281831188
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.015599865348099762,
+    -0.0006180736812395615,
+    0.6452074391988555
+   ]
+  },
+  {
+   "annulus": [
+    0.02,
+    0.05
+   ],
+   "spread: real, null median, share of null at least the real": [
+    918.8682891422567,
+    920.6730353363795,
+    0.5650929899856938
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.02477827585083354,
+    -0.0016735828527229943,
+    0.8369098712446352
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.018316823353170086,
+    -0.0025415299500570754,
+    0.6266094420600858
+   ]
+  },
+  {
+   "annulus": [
+    0.02,
+    0.06
+   ],
+   "spread: real, null median, share of null at least the real": [
+    746.9253140540277,
+    751.065767164986,
+    0.642346208869814
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.036500747096952925,
+    0.0004101879095913657,
+    0.8755364806866953
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.012056269880866832,
+    -0.0022671943277527973,
+    0.5679542203147353
+   ]
+  },
+  {
+   "annulus": [
+    0.025,
+    0.01
+   ],
+   "spread: real, null median, share of null at least the real": [
+    3515.5004897144495,
+    3534.684500245568,
+    0.8354792560801144
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    -0.005178572204947609,
+    -0.0012605884634914815,
+    0.39914163090128757
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.047328539892208976,
+    -0.0007113754957659424,
+    0.09728183118741059
+   ]
+  },
+  {
+   "annulus": [
+    0.025,
+    0.02
+   ],
+   "spread: real, null median, share of null at least the real": [
+    2278.8820199815445,
+    2267.7146751443333,
+    0.16738197424892703
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.0042718603314768145,
+    0.00029582449612744314,
+    0.6180257510729614
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.00036701956983486994,
+    -0.0005093222161312028,
+    0.49642346208869814
+   ]
+  },
+  {
+   "annulus": [
+    0.025,
+    0.03
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1523.1899841114298,
+    1522.857336532537,
+    0.48783977110157367
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.014221621219530163,
+    0.0004370731309790369,
+    0.7939914163090128
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.012863299165693398,
+    -0.0008469098147414478,
+    0.642346208869814
+   ]
+  },
+  {
+   "annulus": [
+    0.025,
+    0.04
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1109.8368811826158,
+    1109.4283626510264,
+    0.4864091559370529
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.01946565590812639,
+    -0.0011422895612403896,
+    0.8168812589413448
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.005295604048198399,
+    -0.0035174226034366818,
+    0.5050071530758226
+   ]
+  },
+  {
+   "annulus": [
+    0.025,
+    0.05
+   ],
+   "spread: real, null median, share of null at least the real": [
+    864.6325861329027,
+    866.95197870641,
+    0.6065808297567954
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.028332190269862993,
+    -0.0005592211632296786,
+    0.8655221745350501
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.027434136930713393,
+    -0.0024318791751749558,
+    0.6995708154506438
+   ]
+  },
+  {
+   "annulus": [
+    0.03,
+    0.01
+   ],
+   "spread: real, null median, share of null at least the real": [
+    3299.94258405856,
+    3262.5014462298236,
+    0.01430615164520744
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    -0.015304471815537917,
+    -0.0005811235002413039,
+    0.15593705293276108
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.02232198611943703,
+    -0.0009440833584255515,
+    0.2446351931330472
+   ]
+  },
+  {
+   "annulus": [
+    0.03,
+    0.02
+   ],
+   "spread: real, null median, share of null at least the real": [
+    2113.1120174966063,
+    2112.6142555772317,
+    0.47639484978540775
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.02099818027939499,
+    0.0007902622967959888,
+    0.9012875536480687
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.004645095871933069,
+    -0.000550160646893616,
+    0.4406294706723891
+   ]
+  },
+  {
+   "annulus": [
+    0.03,
+    0.03
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1428.912031196887,
+    1428.847839099283,
+    0.49356223175965663
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.019161806880492592,
+    -0.0009701904590704372,
+    0.8597997138769671
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.004054744648021025,
+    -0.0006481484037341723,
+    0.5393419170243204
+   ]
+  },
+  {
+   "annulus": [
+    0.03,
+    0.04
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1046.3436976947698,
+    1046.9939335621982,
+    0.5393419170243204
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.018621652855895024,
+    -0.000773219261679733,
+    0.8311874105865522
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.025660111124188312,
+    -0.005855699346846599,
+    0.7281831187410587
+   ]
+  },
+  {
+   "annulus": [
+    0.03,
+    0.05
+   ],
+   "spread: real, null median, share of null at least the real": [
+    817.8460783062422,
+    822.6894454323726,
+    0.6924177396280401
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.019950172112141677,
+    0.001768068750286,
+    0.7682403433476395
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.008293852399812618,
+    -0.0025462945335283926,
+    0.5679542203147353
+   ]
+  },
+  {
+   "annulus": [
+    0.035,
+    0.01
+   ],
+   "spread: real, null median, share of null at least the real": [
+    3042.4537246106024,
+    3048.1063920113265,
+    0.6409155937052933
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.006769967386804702,
+    0.001521933862256183,
+    0.6452074391988555
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.02376600367825077,
+    -9.740487975307133e-06,
+    0.2632331902718169
+   ]
+  },
+  {
+   "annulus": [
+    0.035,
+    0.02
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1984.300201310331,
+    1986.3329648320496,
+    0.5665236051502146
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.020011514513838726,
+    -0.0009626159837036216,
+    0.9027181688125894
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.03816318604887314,
+    -0.0021583461975329676,
+    0.12446351931330472
+   ]
+  },
+  {
+   "annulus": [
+    0.035,
+    0.03
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1353.939236423097,
+    1351.2118450201872,
+    0.3977110157367668
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.01797645466793328,
+    -0.000728580300097919,
+    0.871244635193133
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.005459227309086323,
+    -0.0014767349926851914,
+    0.402002861230329
+   ]
+  },
+  {
+   "annulus": [
+    0.035,
+    0.04
+   ],
+   "spread: real, null median, share of null at least the real": [
+    990.6938973655347,
+    994.7529689222446,
+    0.670958512160229
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.018835028374936134,
+    0.00021606879092360274,
+    0.8082975679542204
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.019129861893431688,
+    -0.001099709274253513,
+    0.6909871244635193
+   ]
+  },
+  {
+   "annulus": [
+    0.04,
+    0.01
+   ],
+   "spread: real, null median, share of null at least the real": [
+    2870.291662725935,
+    2868.258234396966,
+    0.44778254649499283
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.017701386820122827,
+    -0.0009694134418364183,
+    0.876967095851216
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.0298864211698322,
+    -0.002221165747695153,
+    0.15450643776824036
+   ]
+  },
+  {
+   "annulus": [
+    0.04,
+    0.02
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1885.5859153326624,
+    1881.6403807169104,
+    0.35050071530758226
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.01779146703824653,
+    -0.0014393785270680078,
+    0.8884120171673819
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.0329504640396161,
+    -0.0013520467201151298,
+    0.1530758226037196
+   ]
+  },
+  {
+   "annulus": [
+    0.04,
+    0.03
+   ],
+   "spread: real, null median, share of null at least the real": [
+    1281.8593969084325,
+    1284.728771569945,
+    0.6323319027181689
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.01251145212391017,
+    0.00037424549634371547,
+    0.7625178826895566
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    -0.009309863686735476,
+    -0.0006371567759018149,
+    0.6108726752503576
+   ]
+  },
+  {
+   "annulus": [
+    0.04,
+    0.04
+   ],
+   "spread: real, null median, share of null at least the real": [
+    945.7410459366188,
+    949.1865466099039,
+    0.6680972818311874
+   ],
+   "skewness: real, null median, share of null at most the real (more hot-centred)": [
+    0.01179113007965751,
+    0.0011710399265823423,
+    0.6809728183118741
+   ],
+   "excess kurtosis: real, null median, share of null at least the real": [
+    0.03751138639956464,
+    -0.0010265050728972547,
+    0.1688125894134478
+   ]
+  }
+ ],
+ "state": {
+  "commit": "126febaa8fff0ab9b0297829721ba649514f41fd",
+  "dirty": true
+ },
+ "seconds": 366.0
+}

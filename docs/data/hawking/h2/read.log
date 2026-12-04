@@ -1,0 +1,7 @@
+12:08:16 marginalised A- 11.335, p 0.0057: this test finds an excess; the claim's statistic 8.322, p 0.0014: this test finds an excess
+12:08:16 at (0.005, 0.03): lowest normalised slopes -4.76 at l,b [137.81, 78.28], -4.58 at l,b [132.19, -22.67], -4.53 at l,b [0.7, -37.17], -4.23 at l,b [244.69, 25.28], -4.23 at l,b [281.25, -81.22]
+12:08:16 at (0.01, 0.02): lowest normalised slopes -4.77 at l,b [0.7, -37.17], -4.28 at l,b [132.19, -22.67], -4.24 at l,b [137.81, 78.28], -4.04 at l,b [159.17, 49.7], -4.01 at l,b [106.17, -31.39]
+12:08:16 at (0.01, 0.03): lowest normalised slopes -5.36 at l,b [137.81, 78.28], -4.66 at l,b [3.21, -79.75], -4.18 at l,b [0.7, -37.17], -3.90 at l,b [244.69, 25.28], -3.77 at l,b [245.39, 25.94]
+12:22:39 reply's setting, as written: every direction: A-(0.01,0.02) 1.22, A-(0.01,0.03) 2.53, marginalised 4.03; points -4.43 at [0.4634, 4.9524], -3.65 at [1.6961, 4.3565]
+12:22:49 reply's setting, the other reading: disc at most 1% masked: A-(0.01,0.02) 8.44, A-(0.01,0.03) 9.86, marginalised 9.86; points -0.18 at [2.2195, 0.0123], -0.16 at [0.2045, 2.4053]
+12:22:49 written: /home/michael/Documents/dev/cmb-collisions/docs/data/hawking/h2/result.json
