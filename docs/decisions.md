@@ -2712,3 +2712,31 @@ Against every null tried, the real sky's excess of hot-centred annuli holds belo
 null, 0.015 against Gaussian skies, 0.020 against Planck's 0 to 99, and beyond all 200 skies at 14′, in SMICA and in
 the claim's 70 GHz map alike. It is not carried by two spots (R1), not made by the noise (R2), not a broader sky in the
 bulk (R4), and not on the cold side. Its strength depends on the null, about 2 to 2.5σ. None of this says what makes it.
+
+## D34 — Hawking points H3: the profile of the strongest discs
+
+**Date:** 2026-12-04  
+**Why:** the owner's answer after D33, "All three": H3, the write-up, and the merge (`hawking` merged into main at
+c988108).
+
+**Written before it is made. A look, outside any registration; it claims nothing, and D32 stands whatever it shows.**
+It reads the real sky again, by the owner's word. `experiments/hawking3.py`.
+
+The claim describes Hawking points only as discs whose temperature rises towards the centre, never more than 0.08 rad
+across; it gives no profile to test. So the question is put against the null: **are the real sky's strongest
+hot-centred spots ordinary hot spots of the microwave background that happen to be a little strong, or do they have a
+shape of their own?**
+
+- **The spots:** in each sky, the ten strongest, chosen as in R1 (D33): the direction with the most negative
+  normalised slope at any annulus, then every direction within 0.08 rad of it set aside, and so on.
+- **The profile:** around each spot, the mean temperature of the kept pixels in rings 0.0025 rad wide out to 0.1 rad,
+  less the mean of the ring from 0.08 to 0.1 rad (its local background).
+- **The null:** 200 of the H2 null skies (realizations 300 to 499, with their own noise, as in R3), their spots chosen
+  from their slopes already made, their maps made again.
+- **Reported:** for each rank, the real spot's profile beside the null's at that rank (median and 5% to 95%); for each
+  spot, its central excess (within 0.005 rad), the radius where it falls to half of that, and where it meets its
+  background; and its shape (the profile over its central excess) against the null spots of nearly the same strength
+  (within 0.25 of its strongest normalised slope), pooled over the 200 skies' ten each, with how many there are.
+
+If the real spots' shapes lie within the matched null spots', the excess is in how many strong hot spots the sky has,
+not in a kind of spot the background does not make.
