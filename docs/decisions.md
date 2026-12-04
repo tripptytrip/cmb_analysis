@@ -2690,3 +2690,25 @@ showed that the kinds differ, not that Planck's are heavier, and its point 4, th
 more unusual than it is, is not established: against Gaussian skies the real sky's p (0.015) is larger than against
 the registered null (0.0057). H2's choice of Planck's skies stands on their being made as the real sky is, not on
 D30's reading.
+
+**R3. At the claim's resolution, and in the claim's map, the excess is there** (added 2026-12-04; `r3-blur.json`,
+committed as it came out). Everything brought to a 14′ Gaussian; 200 of the H2 null skies at 14′, each judged by F from
+the other 199 (their mean A+ and A− 1.646 and 1.645; marginalised A− 95% and 99% points 6.94 and 9.83):
+
+| map at 14′ | marginalised A− | p | the claim's statistic | p | marginalised A+ | p |
+|---|---|---|---|---|---|---|
+| SMICA | 10.93 | 0.005 | 9.52 | 0.005 | 6.32 | 0.11 |
+| Planck's 70 GHz map (the claim's) | 11.44 | 0.005 | 9.72 | 0.005 | 6.49 | 0.10 |
+
+0.005 is the floor with 200 skies: none of them reach either map's values. Both at (0.005, 0.03), as at full
+resolution. The cold side is ordinary in both. The 70 GHz map has more noise and foreground than SMICA, which this null
+does not model; that its numbers are a little higher, not lower, says the excess is not SMICA's. The look's record
+shows the tree as not clean: the looks' own earlier outputs lay uncommitted in `docs/data/hawking/looks/` when R3
+began; the code was 126feba's, unchanged since.
+
+### The looks together
+
+Against every null tried, the real sky's excess of hot-centred annuli holds below 0.05: 0.0057 against the registered
+null, 0.015 against Gaussian skies, 0.020 against Planck's 0 to 99, and beyond all 200 skies at 14′, in SMICA and in
+the claim's 70 GHz map alike. It is not carried by two spots (R1), not made by the noise (R2), not a broader sky in the
+bulk (R4), and not on the cold side. Its strength depends on the null, about 2 to 2.5σ. None of this says what makes it.
