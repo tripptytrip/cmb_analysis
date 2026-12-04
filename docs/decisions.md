@@ -2530,3 +2530,13 @@ small test on stand-ins that read nothing real, and committed, and the null star
 699 others, with p's denominator 700 (`docs/prereg/hawking-h2.md`, amendment 1). The null stopped while waiting for it,
 the script was made to skip it, and the null started again for the last 29. The other 699 files are complete, with
 their SHA-256 recorded.
+
+### What H2a found (added 2026-12-04)
+
+The null is made and checked (`docs/data/hawking/h2/`, as it came out): 699 of Planck's skies, each judged by F from
+the other 698. **N1 holds:** the mean of A+ is 1.6450 and of A− 1.6451, against 1.60 to 1.69. The null's marginalised
+A− has median 4.36 and 95% point 7.13: the real sky would need more than that for p ≤ 0.05. The null's description
+string in `null.json` predates amendment 1 and says 700; its numbers are the 699's.
+
+**The freeze** (`docs/freeze-hawking.md`): the code at 84bf1a7 and the null's digest, and everything the read does,
+written down. The stage stops here for the owner's go before the real sky is read.
