@@ -1,0 +1,18 @@
+{
+ "what": "R2b (D33): H1's 200 Gaussian skies with this project's noise (building seeds 7,001 to 7,200), at the 22,002 directions, judged by F from the H2 null; a look on simulated skies only",
+ "share above the H2 null's 95% and 99% points of the marginalised A-": [
+  0.085,
+  0.025
+ ],
+ "mean A+ and A-": [
+  1.7129903407049138,
+  1.6894840616785285
+ ],
+ "marginalised A-: quantiles 0.5, 0.95, 0.99": [
+  4.44498289985745,
+  7.903061114772695,
+  9.665620774863758
+ ],
+ "real sky's p against these 200": 0.014925373134328358,
+ "note": "H1's slopes kept every annulus with a slope; H2 drops annuli under 90% kept, 0.02% of pairs at these directions; H1 took away the mean, H2 the monopole and dipole"
+}

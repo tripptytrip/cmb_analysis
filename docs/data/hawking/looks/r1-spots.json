@@ -1,0 +1,232 @@
+{
+ "what": "R1 (D33): the marginalised A- without the k strongest spots, in the real sky and in every null sky alike; a look",
+ "spot": "the direction with the most negative normalised slope at any annulus, and every direction within 0.08 rad",
+ "rows": [
+  {
+   "spots taken away": 0,
+   "the real sky's marginalised A-": 11.335075776031735,
+   "p, the null treated the same way": 0.005714285714285714,
+   "p, the null untouched (as the reply did; unfair)": 0.005714285714285714,
+   "the null's marginalised A-: quantiles 0.5, 0.95, 0.99": [
+    4.364515296156039,
+    7.133718902150054,
+    9.440896958094504
+   ],
+   "annulus giving the real sky's": [
+    0.005,
+    0.03
+   ],
+   "the real sky's spots, strongest first": [],
+   "directions left in the real sky": 22002
+  },
+  {
+   "spots taken away": 1,
+   "the real sky's marginalised A-": 9.247148110881112,
+   "p, the null treated the same way": 0.002857142857142857,
+   "p, the null untouched (as the reply did; unfair)": 0.014285714285714285,
+   "the null's marginalised A-: quantiles 0.5, 0.95, 0.99": [
+    3.853837241702322,
+    6.01093029634174,
+    7.848656349840047
+   ],
+   "annulus giving the real sky's": [
+    0.005,
+    0.03
+   ],
+   "the real sky's spots, strongest first": [
+    {
+     "pixel": 504,
+     "theta, phi": [
+      0.2045,
+      2.4053
+     ],
+     "l, b (deg)": [
+      137.81,
+      78.28
+     ],
+     "strongest normalised slope": -5.36331057438579
+    }
+   ],
+   "directions left in the real sky": 21921
+  },
+  {
+   "spots taken away": 2,
+   "the real sky's marginalised A-": 7.608441064332659,
+   "p, the null treated the same way": 0.004285714285714286,
+   "p, the null untouched (as the reply did; unfair)": 0.032857142857142856,
+   "the null's marginalised A-: quantiles 0.5, 0.95, 0.99": [
+    3.5307100343892595,
+    5.280577477003121,
+    6.338186444392419
+   ],
+   "annulus giving the real sky's": [
+    0.005,
+    0.03
+   ],
+   "the real sky's spots, strongest first": [
+    {
+     "pixel": 504,
+     "theta, phi": [
+      0.2045,
+      2.4053
+     ],
+     "l, b (deg)": [
+      137.81,
+      78.28
+     ],
+     "strongest normalised slope": -5.36331057438579
+    },
+    {
+     "pixel": 39296,
+     "theta, phi": [
+      2.2195,
+      0.0123
+     ],
+     "l, b (deg)": [
+      0.7,
+      -37.17
+     ],
+     "strongest normalised slope": -4.765823141320035
+    }
+   ],
+   "directions left in the real sky": 21845
+  },
+  {
+   "spots taken away": 3,
+   "the real sky's marginalised A-": 7.083121712931518,
+   "p, the null treated the same way": 0.002857142857142857,
+   "p, the null untouched (as the reply did; unfair)": 0.055714285714285716,
+   "the null's marginalised A-: quantiles 0.5, 0.95, 0.99": [
+    3.2901409658699685,
+    4.9979983064154245,
+    5.965695993011649
+   ],
+   "annulus giving the real sky's": [
+    0.005,
+    0.03
+   ],
+   "the real sky's spots, strongest first": [
+    {
+     "pixel": 504,
+     "theta, phi": [
+      0.2045,
+      2.4053
+     ],
+     "l, b (deg)": [
+      137.81,
+      78.28
+     ],
+     "strongest normalised slope": -5.36331057438579
+    },
+    {
+     "pixel": 39296,
+     "theta, phi": [
+      2.2195,
+      0.0123
+     ],
+     "l, b (deg)": [
+      0.7,
+      -37.17
+     ],
+     "strongest normalised slope": -4.765823141320035
+    },
+    {
+     "pixel": 48732,
+     "theta, phi": [
+      2.9627,
+      0.0561
+     ],
+     "l, b (deg)": [
+      3.21,
+      -79.75
+     ],
+     "strongest normalised slope": -4.6615400758962755
+    }
+   ],
+   "directions left in the real sky": 21763
+  },
+  {
+   "spots taken away": 5,
+   "the real sky's marginalised A-": 5.340374772442594,
+   "p, the null treated the same way": 0.007142857142857143,
+   "p, the null untouched (as the reply did; unfair)": 0.24285714285714285,
+   "the null's marginalised A-: quantiles 0.5, 0.95, 0.99": [
+    2.867515496575282,
+    4.165797842430261,
+    5.112818270043675
+   ],
+   "annulus giving the real sky's": [
+    0.005,
+    0.03
+   ],
+   "the real sky's spots, strongest first": [
+    {
+     "pixel": 504,
+     "theta, phi": [
+      0.2045,
+      2.4053
+     ],
+     "l, b (deg)": [
+      137.81,
+      78.28
+     ],
+     "strongest normalised slope": -5.36331057438579
+    },
+    {
+     "pixel": 39296,
+     "theta, phi": [
+      2.2195,
+      0.0123
+     ],
+     "l, b (deg)": [
+      0.7,
+      -37.17
+     ],
+     "strongest normalised slope": -4.765823141320035
+    },
+    {
+     "pixel": 48732,
+     "theta, phi": [
+      2.9627,
+      0.0561
+     ],
+     "l, b (deg)": [
+      3.21,
+      -79.75
+     ],
+     "strongest normalised slope": -4.6615400758962755
+    },
+    {
+     "pixel": 34014,
+     "theta, phi": [
+      1.9665,
+      2.3071
+     ],
+     "l, b (deg)": [
+      132.19,
+      -22.67
+     ],
+     "strongest normalised slope": -4.576048395133077
+    },
+    {
+     "pixel": 17723,
+     "theta, phi": [
+      1.2857,
+      4.5897
+     ],
+     "l, b (deg)": [
+      262.97,
+      16.33
+     ],
+     "strongest normalised slope": -4.317256403482451
+    }
+   ],
+   "directions left in the real sky": 21623
+  }
+ ],
+ "state": {
+  "commit": "126febaa8fff0ab9b0297829721ba649514f41fd",
+  "dirty": true
+ },
+ "seconds": 459.0
+}
