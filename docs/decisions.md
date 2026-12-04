@@ -2543,3 +2543,66 @@ written down. The stage stops here for the owner's go before the real sky is rea
 
 **The owner's answer, 2026-12-04:** "Yes". So H2b goes ahead: the real sky is read once by the frozen code
 (`docs/freeze-hawking.md`), and its result committed as it comes out, before anything else.
+
+## D32 — Hawking points H2b: the real sky, read once
+
+**Date:** 2026-12-04  
+**Why:** the owner's go (D31, his answer).
+
+Read once by the frozen code at 84bf1a7 from a clean tree at 4178aaf (`docs/data/hawking/h2/result.json` and
+`read.log`, committed as they came out at 83dc527), with every map's SHA-256 matching `data/SOURCES.tsv` and the null's
+digest matching the freeze.
+
+**A correction to the result's record, made before anything else was written about it.** In `result.json` the block
+"the decision" has the key "its p" twice, one for each statistic, so the second (the claim's statistic's, 0.0014)
+overwrote the first. The marginalised A−'s p is 0.0057: the log written by the same run says so (`read.log`), and
+recounting from the committed files gives the same: 3 of the 699 null skies have a marginalised A− of at least the real
+sky's 11.335 (`null-statistics.npz`), so p = 4/700. The code is left as it was frozen; this note is the record.
+
+### What it found
+
+**The primary test: this test finds an excess of hot-centred annuli on the real sky.** The marginalised A− is 11.34;
+3 of 699 of Planck's skies reach it (the null's largest are 10.26, 10.86, 13.04, 14.83 and 16.43); p = 0.0057, below the
+agreed 0.05. That is about 2.5σ one-sided, short of the conventional 3σ (0.0027).
+
+**The claim's reading: an excess, with its caveat.** The larger A− at the claim's two annuli is 8.32 (8.32 at
+(0.01, 0.02), 7.67 at (0.01, 0.03)); none of the 699 skies reach it (their largest 8.12), so p = 0.0014, the floor. The
+claim chose these annuli on this sky, so this repeats its test on a better null rather than escaping its choice.
+
+**Reported, deciding nothing:**
+
+- **Hot centres only.** The marginalised A+ (cold centres) is 6.42, p = 0.097: nothing unusual. So the excess is not a
+  heavier tail in general, which a null too light in both tails would give; it is on the side the claim says.
+- **Where it is.** The annuli beyond the null are the small ones, outer edges at 0.04 rad (2.3°) or less: (0.005, 0.03)
+  11.34, (0.01, 0.02) 8.32, (0.01, 0.03) 7.67, (0, 0.04) 7.60, each p = 0.0014; (0.015, 0.01) and (0.015, 0.02) p 0.009
+  and 0.013. Every annulus reaching 0.05 rad or more is ordinary in A−.
+- **The points are the papers' points.** The most significant are at (θ, φ) = (0.204, 2.405), l, b = 137.8°, 78.3°
+  (normalised slope −5.36 at (0.01, 0.03), −4.76 at (0.005, 0.03)), and (2.219, 0.012), l, b = 0.7°, −37.2° (−4.77 at
+  (0.01, 0.02)): the two both papers name. Next: l, b = 132.2°, −22.7°, 3.2°, −79.8°, 244.7°, 25.3°. At (0.01, 0.03)
+  no null sky's lowest normalised slope is as low as the real sky's −5.36; at (0.005, 0.03) and (0.01, 0.02), 2.0% and
+  2.3% are lower.
+- **The checks say the two named points are the microwave background.** At both, the slope in NILC, SEVEM and
+  Commander, in each half of the mission, and at 70, 143 and 217 GHz agrees with SMICA's to within 1.9 spreads of that
+  map's difference, mostly within 1. Two of the lesser points do not agree everywhere: l, b = 106.2°, −31.4° (fifth
+  at (0.01, 0.02)) differs at all three frequencies by 2.0 to 3.2 spreads and in NILC by 2.8, a sign of something other
+  than the background there; l, b = 132.2°, −22.7° differs between the halves (second half −2.8).
+- **The reply's setting, repeated** (SMICA's mask, F from H1's 200 skies of its kind): under its other reading,
+  A−(0.01, 0.02) is 8.44 against the reply's 8.46, its two strongest points the same two; but A−(0.01, 0.03) is 9.86
+  against its 6.25. As written (every direction) it gives 1.22 and 2.53, and its strongest points are elsewhere. So the
+  reply's pipeline was close to the other reading, at least at (0.01, 0.02); the rest stays unexplained. (The normalised
+  slopes in this part, −0.18 and −0.16, are over a spread inflated by the slivers of SMICA's mask (D29) and mean
+  nothing.)
+
+### What it means, and what it does not
+
+By the rule agreed before the sky was read, this test finds an excess of small, hot-centred discs, at p = 0.0057, on
+Planck's own simulated skies as the null, allowing for all 52 annuli. That is stronger than the reply's 87%, and
+weaker than the claim's 99.98%, which did not allow for the annuli tried. The excess is carried by the very points
+both papers found, and those points are the microwave background by every independent map.
+
+It does not say why. As the preregistration put it, an excess says the sky is unusual for this statistic, not that
+Hawking points exist. What remains open: chance at about 1 in 175 (the sky has been searched for many things, by these
+papers and others); a null still not realistic enough at these scales (Planck's skies are a lensed Gaussian sky through
+the mission's processing; anything the real sky has at half a degree to two degrees that they lack would show here,
+and the null's hot and cold tails are both checked only through A+); or something physical. Each of those can be looked
+at without moving this result, which stands as registered.
