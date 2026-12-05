@@ -2901,3 +2901,28 @@ Planck realizations fetched again for S1.
 **The owner's answer, 2026-12-05:** "Agree, look at s2". So the plan is agreed with S2 in: S0 is built first; S1's
 preregistration comes to him for its go; S2, a look, can run once S0 stands, since it compares the generator's skies
 with more lensing and without, from the same seeds, against the real sky's number already read.
+
+## D40 — S0: the generator of lensed skies, written before it is built
+
+**Date:** 2026-12-05  
+**Why:** the plan agreed (D39).
+
+**Written before it is built; it claims nothing.** `cmb_analysis/lensed.py`, with lenspyx 2.0.52 and ducc0 0.42.0
+(a new optional group, `skies`, with CAMB 1.6.1), always on one thread so that a seed gives the same bits.
+
+- **Spectra** from CAMB for two cosmologies: FFP10's (the NPIPE paper's table 6: h = 0.6701904, ω_b = 0.02216571,
+  ω_c = 0.1202944, τ = 0.06018107, A_s = 2.119631 × 10⁻⁹, n_s = 0.9636852; scalar only) and this project's model
+  (Planck 2018's best fit, as `experiments/polar0.py` already sets it). Unlensed TT, EE, TE, the lensing potential and
+  its correlation with T and E, to multipole 5,120.
+- **The sky.** T, E and the potential drawn together, correlated, from a new named stream ("lensed sky"); the
+  potential's deflection made and the sky lensed onto a Gauss–Legendre grid, where its waves to multipole 4,096 are
+  read exactly; then SMICA's blur and the full grid's pixels applied, and the map made at Nside 2048, as this project's
+  other full-resolution skies are. A lensing amplitude can scale the potential (for S2: the potential times √A_L).
+- **The noise,** in two kinds: even, as before (the measured spectrum, stream "noise by multipole"); and uneven, the
+  same field multiplied by a map of how the real noise's strength varies over the sky, measured from SMICA's
+  half-mission difference (its square, smoothed with a 2° beam, kept at Nside 256), normalised so the noise's average
+  strength is unchanged. Polarisation noise is not built in S0.
+- **Tests.** The same seed gives the same bits; at a small size, the mean spectrum of many skies comes back to CAMB's
+  lensed spectrum, and differs from the unlensed one where lensing should move it (peaks lowered, troughs raised);
+  scaling the potential by zero gives the unlensed sky; the uneven noise's strength map comes back. And one
+  full-size sky is timed.
