@@ -2984,3 +2984,6 @@ standard errors or 2%); the spread, skewness and kurtosis at three blurs; the Ha
 1.60 to 1.69, which this project's Gaussian skies fail, and the share above H's 95% point in 1% to 10%); and the noise's
 strength over the sky (correlated by 0.9, the ratio's 10% and 90% points within 0.9 to 1.1). If all hold, the generator's
 skies stand in for Planck's in registered tests. The seeds are entered in the ledger as claimed by the draft.
+
+**The owner's answer, 2026-12-05:** "agree S1, go ahead". So S1 is agreed as drafted. Planck's realizations 0 to 199
+are fetched again now; S1's skies are made once S2 has finished, so that the two do not share the machine.
