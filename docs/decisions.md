@@ -2847,3 +2847,12 @@ merged and deployed, and `hawking-pol` merged (D36).
 - **Kept:** every result; the H2 null's slopes (3 GB, their digest frozen in `docs/freeze-hawking.md`); H1's slopes,
   which the read's report of the reply's setting used (their digest is in H2b's result); the looks' and H3's arrays;
   and everything D23 kept.
+
+## D38 — Hawking points: the account, and fresh simulated skies
+
+**Date:** 2026-12-05  
+**Why:** the owner's answer, "yes, do 1 and 2": close the Hawking points work with an account, and find out what
+Planck's fourth release offers, since every one of Planck's 2018 simulated skies is now spent.
+
+- **The account** (`docs/account-hawking.md`): the work as one story, from the question to what Planck's data can and
+  cannot settle, with what went wrong on the way. It changes no result.
