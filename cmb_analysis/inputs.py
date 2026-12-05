@@ -46,6 +46,14 @@ def noise_strength(name="base"):
 
 
 @lru_cache(maxsize=None)
+def noise_unevenness():
+    """How the full map's noise strength varies over the sky, relative to its average over the common mask's kept
+    sky (Nside 256, RING): measured from SMICA's half-mission difference by `experiments/fresh_skies.py unevenness`
+    (D40)."""
+    return np.load(HERE / "noise_unevenness_256.npy").astype(np.float64)
+
+
+@lru_cache(maxsize=None)
 def masks():
     """Working masks. For each working map: `share` (unmasked share of each pixel's sky, 0 to 1) and `keep`.
 

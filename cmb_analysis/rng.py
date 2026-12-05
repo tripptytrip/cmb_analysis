@@ -16,6 +16,7 @@ STREAMS = {
     "resampling": "which skies and places are drawn again, to say how uncertain a number is",
     "sky by multipole": "the background's waves in a finer empty sky, drawn multipole by multipole",
     "noise by multipole": "the instrument noise in a finer empty sky, drawn multipole by multipole",
+    "lensed sky": "the unlensed sky (T and E) and the lensing potential of a lensed sky, drawn together (D40)",
 }
 
 

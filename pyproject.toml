@@ -23,6 +23,8 @@ dependencies = [
 dev = ["pytest>=8,<9"]
 # The polarisation work (docs/plan-polarisation.md): CAMB, for the transfer functions of temperature and E.
 polarisation = ["camb==1.6.1"]
+# Fresh lensed skies (docs/plan-fresh-skies.md): lenspyx lenses them, CAMB gives their spectra.
+skies = ["lenspyx==2.0.52", "ducc0==0.42.0", "camb==1.6.1"]
 
 [project.urls]
 Repository = "https://github.com/tripptytrip/cmb_analysis"

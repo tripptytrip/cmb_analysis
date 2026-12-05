@@ -2926,3 +2926,22 @@ with more lensing and without, from the same seeds, against the real sky's numbe
   lensed spectrum, and differs from the unlensed one where lensing should move it (peaks lowered, troughs raised);
   scaling the potential by zero gives the unlensed sky; the uneven noise's strength map comes back. And one
   full-size sky is timed.
+
+### What S0 built (added 2026-12-05)
+
+`cmb_analysis/lensed.py`, `experiments/fresh_skies.py`, `tests/test_lensed.py` (5 tests; the whole suite, 122, passes),
+and the noise's unevenness map, `cmb_analysis/inputs/noise_unevenness_256.npy`.
+
+- **The tests hold.** A seed gives the same bits; a vanishing potential gives back the unlensed sky to 1 part in 10⁶;
+  the drawn T, E and potential have CAMB's spectra (each multipole by its number of modes, within 3%) and TE's
+  correlation; over 24 skies at a small size, lensed minus unlensed from the same seeds agrees with CAMB's in sign and
+  to within 35% in every band from multipole 250 to 600 where lensing moves the spectrum by 0.3% or more, and the
+  lensed spectrum with CAMB's to within 2%; uneven noise is the even noise times the unevenness. (A first form of the
+  correlation test summed each spectrum unweighted, so the few lowest multipoles ruled it, and failed one sky by 5% at
+  the potential; it was the test, not the draw, and it now weighs each multipole by its modes.)
+- **The noise's unevenness.** Over the kept sky its strength runs from 0.30 to 2.07 of the average (1% to 99%: 0.42 to
+  1.36), deepest at the ecliptic poles (0.34 and 0.36), where Planck looked most often. A first map read too low (under
+  0.2) in the half-missions' holes, where the difference holds nothing; there the strength is now taken from a 6°
+  smoothing instead.
+- **Speed.** One full-size sky (lensed to multipole 5,120, blurred, with uneven noise) takes about 30 s on one core and
+  4.4 GB at most. Three hundred skies are about two and a half hours.
