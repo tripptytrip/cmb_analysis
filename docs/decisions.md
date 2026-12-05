@@ -2829,3 +2829,21 @@ the method's check on a made-up sky in `test.json`). **The look has too little p
 - So the polarisation neither confirms that the strongest spots are ordinary spots from last scattering nor says they
   are not: with SMICA's polarisation noise, an amplitude of 1 and one of 0 cannot be told apart, for one spot or for ten.
   A polarisation map several times quieter would be needed. This look closes without a reading.
+
+## D37 — Tidying up after the Hawking points work
+
+**Date:** 2026-12-05  
+**Why:** the owner's word: "merge and deploy, merge hawking-pol, then tidy up". The site's caveat (lattice-lab #16) is
+merged and deployed, and `hawking-pol` merged (D36).
+
+- **Planck's simulated skies deleted.** The 899 files on the external drive (506 GB): realizations 0 to 99, texture and
+  noise, used by H1's second part and the looks; and texture realizations 300 to 999 but 970, the H2 null. Their list,
+  with every file's SHA-256, stays beside where they were (`/media/michael/expansion/cmb-collisions-sims/raw/SOURCES.tsv`),
+  and the 699 the registered null used are listed in `docs/data/hawking/h2/planck-sources.tsv`; any of them can be
+  fetched again from ESA's archive and checked.
+- **The small tests' folders deleted** (`hawking1-smoke`, `hawking1b-smoke`, `hawking2-smoke`).
+- **The merged branches `hawking`, `hawking-h3` and `hawking-pol` deleted,** here and on GitHub; their commits are on
+  main. The older stage branches are kept, as before.
+- **Kept:** every result; the H2 null's slopes (3 GB, their digest frozen in `docs/freeze-hawking.md`); H1's slopes,
+  which the read's report of the reply's setting used (their digest is in H2b's result); the looks' and H3's arrays;
+  and everything D23 kept.
