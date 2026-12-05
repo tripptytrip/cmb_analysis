@@ -2712,3 +2712,58 @@ Against every null tried, the real sky's excess of hot-centred annuli holds belo
 null, 0.015 against Gaussian skies, 0.020 against Planck's 0 to 99, and beyond all 200 skies at 14′, in SMICA and in
 the claim's 70 GHz map alike. It is not carried by two spots (R1), not made by the noise (R2), not a broader sky in the
 bulk (R4), and not on the cold side. Its strength depends on the null, about 2 to 2.5σ. None of this says what makes it.
+
+## D34 — Hawking points H3: the profile of the strongest discs
+
+**Date:** 2026-12-04  
+**Why:** the owner's answer after D33, "All three": H3, the write-up, and the merge (`hawking` merged into main at
+c988108).
+
+**Written before it is made. A look, outside any registration; it claims nothing, and D32 stands whatever it shows.**
+It reads the real sky again, by the owner's word. `experiments/hawking3.py`.
+
+The claim describes Hawking points only as discs whose temperature rises towards the centre, never more than 0.08 rad
+across; it gives no profile to test. So the question is put against the null: **are the real sky's strongest
+hot-centred spots ordinary hot spots of the microwave background that happen to be a little strong, or do they have a
+shape of their own?**
+
+- **The spots:** in each sky, the ten strongest, chosen as in R1 (D33): the direction with the most negative
+  normalised slope at any annulus, then every direction within 0.08 rad of it set aside, and so on.
+- **The profile:** around each spot, the mean temperature of the kept pixels in rings 0.0025 rad wide out to 0.1 rad,
+  less the mean of the ring from 0.08 to 0.1 rad (its local background).
+- **The null:** 200 of the H2 null skies (realizations 300 to 499, with their own noise, as in R3), their spots chosen
+  from their slopes already made, their maps made again.
+- **Reported:** for each rank, the real spot's profile beside the null's at that rank (median and 5% to 95%); for each
+  spot, its central excess (within 0.005 rad), the radius where it falls to half of that, and where it meets its
+  background; and its shape (the profile over its central excess) against the null spots of nearly the same strength
+  (within 0.25 of its strongest normalised slope), pooled over the 200 skies' ten each, with how many there are.
+
+If the real spots' shapes lie within the matched null spots', the excess is in how many strong hot spots the sky has,
+not in a kind of spot the background does not make.
+
+### What H3 found (added 2026-12-05)
+
+Made from a clean tree at 5b6c12d (`docs/data/hawking/h3/profiles.json` and `h3.log`, committed as they came out).
+200 null skies; a look, it claims nothing.
+
+**The real sky's strongest spots are ordinary hot spots of the background, only a little stronger.**
+
+- **Stronger at every rank.** The real sky's spots at ranks 1 to 10 have strongest normalised slopes −5.36, −4.77,
+  −4.66, −4.58, −4.32, −4.29, −4.28, −4.24, −4.23 and −4.22, each beyond the null's median at that rank (−4.75, −4.55,
+  −4.43, −4.36, −4.30, −4.25, −4.21, −4.18, −4.16, −4.13). The share of null skies stronger at the same rank is 1%, 10%,
+  6% and 4% for the first four, and 10% to 46% for the rest: R1's finding, spot by spot.
+- **Shaped like the null's spots of the same strength.** Each profile, over its own central excess, against the null
+  spots within 0.25 of its strength (22 for the strongest, 315 to 1,621 for the others): the share of those further from
+  their median shape than the real spot is 0.45, 0.39, 0.46, 0.89, 0.59, 0.07, 0.24, 0.80, 0.80 and 0.50. None is
+  outside.
+- **Sized like them.** The four strongest meet their background at 0.029 rad (1.6°) each, against the null's medians of
+  0.025 to 0.029 at those ranks (5% to 95%: about 0.001 to 0.07); half of their central excess is reached at 0.019 to
+  0.026 rad, the null's medians 0.011 to 0.014 within a 5% to 95% range of about 0.001 to 0.05. So they are discs about
+  3.3° across, within the claim's "never more than 0.08 rad", as ordinary hot spots at these ranks are.
+- **Central temperatures ordinary:** 102, 88, 80 and 202 µK for the four strongest, against the null's medians of 82
+  to 117 µK at those ranks. Two of the ten (ranks 5 and 6) have no hot centre (−125 and 7 µK): their negative slope lies
+  in a ring off the centre, as in some of the null's spots too.
+
+So the excess D32 found is in how strong the sky's strongest hot spots are, rank after rank, not in a kind of spot the
+simulations do not make. That is what a little more power in such spots, or chance, would give; whether Hawking points
+would look any different from ordinary hot spots, the claim does not say.
