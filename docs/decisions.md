@@ -2856,3 +2856,30 @@ Planck's fourth release offers, since every one of Planck's 2018 simulated skies
 
 - **The account** (`docs/account-hawking.md`): the work as one story, from the question to what Planck's data can and
   cannot settle, with what went wrong on the way. It changes no result.
+
+### What Planck's fourth release offers (added 2026-12-05)
+
+Read from the NPIPE paper (Planck intermediate results LVII, arXiv 2007.04997, §5 and §4.1), the Planck Legacy
+Archive's wiki (its "Simulation data" page, the 2020 NPIPE section, read raw), NERSC's public PR4 portal
+(`portal.nersc.gov/cfs/cmb/planck2020/`) and the CMB-S4 data portal's PR4 page. ESA's archive itself was down for
+maintenance all afternoon (every request, even for a 2018 file known to exist, answered 503), so nothing was fetched
+from it and its listings could not be checked.
+
+- **Maps, public.** PR4's frequency maps, all nine frequencies (Nside 1024 for 30 to 70 GHz, 2048 above), with
+  half-ring and year or A/B splits, are on NERSC's public portal (1.9 GB each at 100 to 353 GHz) and the CMB-S4 mirror.
+  Cleaned CMB maps exist only from SEVEM and Commander; there is no SMICA or NILC map for PR4. There are no half-mission
+  maps ("not feasible", §4.1.5).
+- **Simulated skies.** 600 end-to-end realizations, CMB, foregrounds (one realization) and noise through the NPIPE
+  processing; the whole set only at NERSC, for users with an account there. 100 of them (0200 to 0299) are on ESA's
+  archive, with "matching SEVEM-processed CMB and noise maps" and simulated Commander CMB maps (the wiki; not yet
+  checked against the archive's listing, which was down).
+- **Their CMB is not new.** "The CMB realizations are the FFP10 simulations used in PR3" (§5); "the simulated CMB is the
+  same as used in PR3 simulations" (the wiki). Neither says which FFP10 realization each uses, but it does not matter
+  here: this project has looked at every one of FFP10's 1,000 texture realizations (0 to 299 in stage 4b, 300 to 999
+  but 970 in H2; 970 the archive would not give), so every PR4 simulated sky shares its CMB with a spent one. PR4 brings
+  fresh noise and processing, not fresh skies.
+
+**So** Planck offers no fresh realistic skies for a registered test. They have to be made: lensed CMB realizations from
+this project's own seeds (an unlensed sky lensed by a simulated lensing potential, as FFP10's were made), with SMICA's
+blur and the measured noise, checked against FFP10's spent realizations before any registered use. That is the next
+step to put to the owner.
