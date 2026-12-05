@@ -2971,3 +2971,16 @@ Hawking excess (D32) could be the lensing anomaly seen another way.
 
 If the skies with A_L = 1.18 reach the real sky's value about as often as the real sky's p suggests is rare (D32: 3 of
 699), more lensing is no answer; if they reach it often, it may be.
+
+## D42 — S1: the preregistration, drafted for the owner's go
+
+**Date:** 2026-12-05  
+**Why:** the plan (D39): S1's preregistration comes to the owner for its go after S0 (D40).
+
+`docs/prereg/s1.md`, a draft; nothing is fetched or run until he agrees it. 200 of the generator's skies (FFP10's
+cosmology; seeds 86,001 to 86,200, each with uneven and with even noise) against 200 of Planck's (realizations 0 to 199,
+spent, fetched again) and the H2 null's slopes. Four predictions: the spectrum in six bands (within 3.3 combined
+standard errors or 2%); the spread, skewness and kurtosis at three blurs; the Hawking statistic by H's F (mean A± in
+1.60 to 1.69, which this project's Gaussian skies fail, and the share above H's 95% point in 1% to 10%); and the noise's
+strength over the sky (correlated by 0.9, the ratio's 10% and 90% points within 0.9 to 1.1). If all hold, the generator's
+skies stand in for Planck's in registered tests. The seeds are entered in the ledger as claimed by the draft.
