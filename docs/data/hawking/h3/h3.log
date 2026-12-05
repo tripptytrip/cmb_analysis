@@ -1,0 +1,25 @@
+22:56:30 H3 starts at 5b6c12d
+22:57:14 the real sky's spots: -5.36, -4.77, -4.66, -4.58, -4.32, -4.29, -4.28, -4.24, -4.23, -4.22
+22:57:29 null sky 300 done
+23:02:34 null sky 320 done
+23:08:08 null sky 340 done
+23:14:32 null sky 360 done
+23:19:46 null sky 380 done
+23:24:54 null sky 400 done
+23:29:57 null sky 420 done
+23:35:26 null sky 440 done
+23:41:40 null sky 460 done
+23:52:45 null sky 480 done
+00:03:46 profiles: done
+00:03:48 rank 1: l,b [137.81, 78.28] strength -5.36 (null median -4.75, 0.01 stronger); centre 102 uK (null [-42.0, 117.0, 296.0]); half 0.02375, zero 0.02875; matched 22, shape further: 0.45454545454545453
+00:03:48 rank 2: l,b [0.7, -37.17] strength -4.77 (null median -4.55, 0.10 stronger); centre 88 uK (null [-54.0, 108.0, 319.0]); half 0.02625, zero 0.02875; matched 315, shape further: 0.39365079365079364
+00:03:48 rank 3: l,b [3.21, -79.75] strength -4.66 (null median -4.43, 0.06 stronger); centre 80 uK (null [-67.0, 82.0, 297.0]); half 0.02625, zero 0.02875; matched 509, shape further: 0.4636542239685658
+00:03:48 rank 4: l,b [132.19, -22.67] strength -4.58 (null median -4.36, 0.04 stronger); centre 202 uK (null [-49.0, 100.0, 309.0]); half 0.01875, zero 0.02875; matched 734, shape further: 0.8937329700272479
+00:03:48 rank 5: l,b [262.97, 16.33] strength -4.32 (null median -4.30, 0.46 stronger); centre -125 uK (null [-93.0, 115.0, 328.0]); half 0.00125, zero 0.00125; matched 1621, shape further: 0.5922270203578038
+00:03:48 rank 6: l,b [272.81, 16.33] strength -4.29 (null median -4.25, 0.36 stronger); centre 7 uK (null [-74.0, 94.0, 280.0]); half 0.00125, zero 0.00125; matched 1619, shape further: 0.06856084002470661
+00:03:48 rank 7: l,b [81.0, 56.64] strength -4.28 (null median -4.21, 0.21 stronger); centre 46 uK (null [-76.0, 78.0, 282.0]); half 0.043750000000000004, zero 0.04875; matched 1610, shape further: 0.24099378881987576
+00:03:48 rank 8: l,b [281.25, -81.22] strength -4.24 (null median -4.18, 0.25 stronger); centre 211 uK (null [-81.0, 73.0, 295.0]); half 0.01375, zero 0.02125; matched 1578, shape further: 0.8048162230671736
+00:03:48 rank 9: l,b [244.69, 25.28] strength -4.23 (null median -4.16, 0.16 stronger); centre 167 uK (null [-80.0, 64.0, 289.0]); half 0.01875, zero 0.02625; matched 1565, shape further: 0.8012779552715655
+00:03:48 rank 10: l,b [222.19, 78.28] strength -4.22 (null median -4.13, 0.10 stronger); centre 110 uK (null [-65.0, 90.0, 280.0]); half 0.01375, zero 0.01625; matched 1540, shape further: 0.5
+00:03:48 written: /home/michael/Documents/dev/cmb-collisions/docs/data/hawking/h3/profiles.json
+00:03:48 H3 done
