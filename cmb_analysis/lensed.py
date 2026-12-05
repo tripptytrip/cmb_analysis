@@ -75,9 +75,13 @@ def draw(seed, cosmology="project", lmax=LMAX_UNL):
 def lensed_waves(seed, cosmology="project", lensing=1.0, pol=False, lmax_out=LMAX_OUT, lmax_unl=LMAX_UNL):
     """The lensed sky's waves to lmax_out, before any blur: T alone, or (T, E, B) with `pol`. `lensing` scales the
     potential's power (A_L); 0 gives the unlensed sky."""
+    return lens(*draw(seed, cosmology, lmax_unl), lensing=lensing, pol=pol, lmax_out=lmax_out, lmax_unl=lmax_unl)
+
+
+def lens(t, e, p, lensing=1.0, pol=False, lmax_out=LMAX_OUT, lmax_unl=LMAX_UNL):
+    """`lensed_waves` from waves already drawn, so that one draw can be lensed by more than one amplitude."""
     import lenspyx
     from lenspyx.remapping.utils_geom import Geom
-    t, e, p = draw(seed, cosmology, lmax_unl)
     keep = hp.Alm.getidx(lmax_unl, *hp.Alm.getlm(lmax_out))
     if lensing == 0:
         return (t[keep], e[keep], np.zeros_like(e[keep])) if pol else t[keep]

@@ -2945,3 +2945,29 @@ and the noise's unevenness map, `cmb_analysis/inputs/noise_unevenness_256.npy`.
   smoothing instead.
 - **Speed.** One full-size sky (lensed to multipole 5,120, blurred, with uneven noise) takes about 30 s on one core and
   4.4 GB at most. Three hundred skies are about two and a half hours.
+
+## D41 — S2: does more lensing make the small hot spots stronger? (a look)
+
+**Date:** 2026-12-05  
+**Why:** the owner's answer to D39: "look at s2".
+
+**Written before it is made. A look; it claims nothing, and D32 stands whatever it shows.** It reads nothing new of the
+real sky: it compares with the real sky's slopes already made (D33's looks).
+
+Planck's 2018 analysis found the real sky's spectra smoother than its model's lensing predicts, a lensing amplitude
+A_L = 1.180 ± 0.065 (TT, TE, EE + low-ℓ E; 2.8σ from one); the fourth release's reanalysis (Tristram et al. 2024) found
+1.036 ± 0.051. Planck's FFP10 skies, the H2 null, have A_L = 1. If more lensing makes small hot spots stronger, the
+Hawking excess (D32) could be the lensing anomaly seen another way.
+
+- **The skies:** 200 of the generator's (S0), building seeds 7,401 to 7,600, this project's cosmology, even noise; each
+  seed's unlensed sky, potential and noise drawn once and lensed twice, with A_L = 1 and with A_L = 1.18 (the
+  potential times √1.18), so that the two differ by lensing alone.
+- **The statistic as H2 made it:** the common mask, the 22,002 directions, annuli at least 90% kept, the monopole and
+  dipole taken away.
+- **Judged** by F made from the A_L = 1 skies (each of those by F from the other 199); the A_L = 1.18 skies and the real
+  sky by F from all 200.
+- **Reported:** the mean A± of each set; the marginalised A− of each, its quantiles, and per seed the change from
+  A_L = 1 to 1.18; the share of each set at least the real sky's marginalised A− under this F; the same for A+.
+
+If the skies with A_L = 1.18 reach the real sky's value about as often as the real sky's p suggests is rare (D32: 3 of
+699), more lensing is no answer; if they reach it often, it may be.
