@@ -2987,3 +2987,20 @@ skies stand in for Planck's in registered tests. The seeds are entered in the le
 
 **The owner's answer, 2026-12-05:** "agree S1, go ahead". So S1 is agreed as drafted. Planck's realizations 0 to 199
 are fetched again now; S1's skies are made once S2 has finished, so that the two do not share the machine.
+
+### What S2 found (added 2026-12-05)
+
+Made from a clean tree at 272c038 (`docs/data/fresh-skies/s2.json`, `s2.log`, committed as they came out). 200 of the
+generator's skies, each lensed twice from the same draw; a look, it claims nothing.
+
+**More lensing does not make the small hot spots stronger; it makes them a little weaker.** Judged by F from the
+A_L = 1 skies, the mean A+ and A− are 1.646 and 1.646 at A_L = 1 and 1.637 and 1.640 at A_L = 1.18. The marginalised A−
+falls from A_L = 1 to 1.18 in 173 of the 200 seeds, by 0.08 on average (spread 0.12); its median goes from 4.43 to 4.34
+and its 95% point from 7.10 to 7.04. No annulus's mean A− rises by more than 0.003. So the lensing anomaly is no
+explanation of the Hawking excess: more lensing smooths the small hot spots rather than sharpening them.
+
+**And the real sky stays unusual against these skies too.** Under the same F, the real sky's marginalised A− is 10.88,
+reached by 1 of the 200 skies at A_L = 1 and 1 of the 200 at A_L = 1.18 (p about 0.01 either way, with 200 skies). Its
+A+, 6.46, is reached by 10.5% and 9.0%: ordinary. This is a fourth kind of null for the real sky's excess, beside
+Planck's skies (D32, D33), this project's Gaussian skies (D33) and Planck's realizations 0 to 99 (D33): lensed skies
+from this project's own seeds, in its own cosmology. The excess holds against it at about the same strength.
