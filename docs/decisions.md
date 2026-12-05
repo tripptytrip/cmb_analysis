@@ -2781,3 +2781,51 @@ another sky can. So D32's p = 0.0057 is a fair answer to "is this sky unusual fo
 probability of the excess arising by chance among all the statistics that could have been tried. That leans the
 reading towards chance, beside the other two (something the simulations lack, something physical), and should be said
 with the number wherever it is quoted. It changes no result.
+
+## D36 — Hawking points: polarisation around the strongest spots
+
+**Date:** 2026-12-05  
+**Why:** the owner's answer, "go with your recommendations": after D35, the polarisation of the strongest spots.
+
+**Written before it is made. A look, outside any registration; it claims nothing.** It reads the real sky's
+polarisation, by the owner's word. `experiments/hawking_pol.py`.
+
+**The question.** A hot spot of the microwave background made at last scattering carries a known pattern in
+polarisation: rings of radial and tangential polarisation about it, whose strength follows the hot spot's. Something
+that raised the temperature later, or a foreground, would not. H3 found the real sky's strongest spots ordinary in
+temperature, only stronger. **Do they carry the polarisation an ordinary spot of that strength carries?**
+
+- **The spots:** H3's (D34): the real sky's ten strongest, and the ten strongest in each of 200 null skies
+  (realizations 300 to 499).
+- **The profile:** about each spot, the mean radial polarisation Q_r (the Stokes Q measured against the line from the
+  spot's centre) in rings 0.0025 rad wide out to 0.1 rad, over the pixels the polarisation common mask keeps; and U_r,
+  the part at 45°, which a pattern of this kind does not have.
+- **The skies:** the real sky's SMICA Q and U. Each null sky's Q and U are its own texture realization's, with
+  Planck's noise realization r − 300 for r up to 399 and r − 400 above (realizations 0 to 99, spent; each noise
+  realization serves two null skies). This project has no noise of its own in polarisation.
+- **Reported:** for each real spot, its amplitude on the template made from the null spots of nearly the same strength
+  (within 0.25, as in H3): the profile projected on their mean profile out to 0.06 rad, each null spot projected on the
+  mean of the others, and the share of them below the real one. For the four and the ten strongest together, the mean
+  amplitude against the same mean drawn from matched null spots. An ordinary spot gives about 1; a spot whose
+  temperature is not from last scattering, about 0.
+
+The method is checked first on a made-up sky: a symmetric pattern in temperature and E polarisation placed at a known
+direction, whose radial profile must come back and whose U_r must be nothing.
+
+### What it found (added 2026-12-05)
+
+Made from a clean tree at dcd2351 (`docs/data/hawking/pol/profiles.json` and `pol.log`, committed as they came out;
+the method's check on a made-up sky in `test.json`). **The look has too little power to answer its question.**
+
+- **The signal is far below the noise.** The mean radial polarisation of the null spots matched to each real spot
+  peaks at 0.1 to 0.9 µK (0.1 µK where over 1,500 spots are matched; more for the strongest, where only 22 are and the
+  mean is noisier), while a single spot's profile scatters by about 1.3 µK per ring. So a single matched null spot's
+  amplitude on its template spreads from about −15 to +15 at 5% to 95% (−4.3 to +3.3 for the strongest), where an
+  ordinary spot should give 1 and a spot with no polarisation 0.
+- **The real spots lie within the matched null spots' spread,** every one: shares at or below them 0.64, 0.65, 0.83,
+  0.76, 0.22, 0.97, 0.03, 0.98, 0.21 and 0.32 for ranks 1 to 10. Together, the four strongest have a mean amplitude of
+  3.93 and the ten 2.18, above 90% and 75% of means drawn from matched null spots, whose 5% to 95% spans −4.2 to 4.9.
+  Their U_r is noise (0.7 to 1.7 µK per ring, the null's median 1.0).
+- So the polarisation neither confirms that the strongest spots are ordinary spots from last scattering nor says they
+  are not: with SMICA's polarisation noise, an amplitude of 1 and one of 0 cannot be told apart, for one spot or for ten.
+  A polarisation map several times quieter would be needed. This look closes without a reading.

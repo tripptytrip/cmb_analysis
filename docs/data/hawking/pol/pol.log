@@ -1,0 +1,27 @@
+11:25:49 polarisation look starts at dcd2351
+11:48:51 the real sky's spots: done
+11:48:58 null sky 300 done
+11:52:58 null sky 320 done
+11:56:28 null sky 340 done
+12:00:52 null sky 360 done
+12:04:04 null sky 380 done
+12:07:12 null sky 400 done
+12:10:41 null sky 420 done
+12:13:53 null sky 440 done
+12:19:44 null sky 460 done
+12:23:29 null sky 480 done
+12:26:36 profiles: done
+12:26:38 rank 1: l,b [137.81, 78.28] strength -5.36: amplitude +1.16 (matched 22: [-4.3, -0.03, 3.34]; 0.64 at or below); U_r rms 0.83 uK
+12:26:38 rank 2: l,b [0.7, -37.17] strength -4.77: amplitude +2.20 (matched 315: [-5.28, 0.3, 6.51]; 0.65 at or below); U_r rms 1.34 uK
+12:26:38 rank 3: l,b [3.21, -79.75] strength -4.66: amplitude +5.52 (matched 509: [-8.37, 0.32, 8.98]; 0.83 at or below); U_r rms 0.69 uK
+12:26:38 rank 4: l,b [132.19, -22.67] strength -4.58: amplitude +6.86 (matched 734: [-13.98, 0.68, 14.58]; 0.76 at or below); U_r rms 1.70 uK
+12:26:38 rank 5: l,b [262.97, 16.33] strength -4.32: amplitude -7.71 (matched 1621: [-16.95, 1.01, 17.29]; 0.22 at or below); U_r rms 1.03 uK
+12:26:38 rank 6: l,b [272.81, 16.33] strength -4.29: amplitude +18.63 (matched 1619: [-15.42, 0.73, 16.16]; 0.97 at or below); U_r rms 0.92 uK
+12:26:38 rank 7: l,b [81.0, 56.64] strength -4.28: amplitude -17.32 (matched 1610: [-15.68, 0.63, 16.18]; 0.03 at or below); U_r rms 0.75 uK
+12:26:38 rank 8: l,b [281.25, -81.22] strength -4.24: amplitude +25.27 (matched 1578: [-18.53, 0.74, 18.44]; 0.98 at or below); U_r rms 1.00 uK
+12:26:38 rank 9: l,b [244.69, 25.28] strength -4.23: amplitude -8.20 (matched 1565: [-18.06, 0.96, 17.97]; 0.21 at or below); U_r rms 1.15 uK
+12:26:38 rank 10: l,b [222.19, 78.28] strength -4.22: amplitude -4.57 (matched 1540: [-17.52, 0.84, 17.26]; 0.32 at or below); U_r rms 1.02 uK
+12:26:38 the 4 strongest: mean amplitude +3.93; matched draws [-4.16, 0.38, 4.91]; 0.900 at or below
+12:26:38 the 10 strongest: mean amplitude +2.18; matched draws [-4.29, 0.34, 4.88]; 0.750 at or below
+12:26:38 written: /home/michael/Documents/dev/cmb-collisions/docs/data/hawking/pol/profiles.json
+12:26:38 done
