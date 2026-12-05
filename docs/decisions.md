@@ -2767,3 +2767,17 @@ Made from a clean tree at 5b6c12d (`docs/data/hawking/h3/profiles.json` and `h3.
 So the excess D32 found is in how strong the sky's strongest hot spots are, rank after rank, not in a kind of spot the
 simulations do not make. That is what a little more power in such spots, or chance, would give; whether Hawking points
 would look any different from ordinary hot spots, the claim does not say.
+
+## D35 — Hawking points: a caveat the record should have said plainly
+
+**Date:** 2026-12-05  
+**Why:** the summary after H3 (the owner's answer: "go with your recommendations").
+
+The test in D32 was preregistered: every choice of this project's was fixed before the real sky was read. But the
+statistic itself was not this project's choice. The claim built it (the slope over annuli, and the tail measure the
+reply then used) from people who had already looked at this sky, in WMAP's maps and Planck's, and its two annuli were
+chosen on it. No later test of the same statistic on the same sky can undo that choice; only another statistic or
+another sky can. So D32's p = 0.0057 is a fair answer to "is this sky unusual for this statistic", but it is not the
+probability of the excess arising by chance among all the statistics that could have been tried. That leans the
+reading towards chance, beside the other two (something the simulations lack, something physical), and should be said
+with the number wherever it is quoted. It changes no result.
