@@ -2883,3 +2883,17 @@ from it and its listings could not be checked.
 this project's own seeds (an unlensed sky lensed by a simulated lensing potential, as FFP10's were made), with SMICA's
 blur and the measured noise, checked against FFP10's spent realizations before any registered use. That is the next
 step to put to the owner.
+
+## D39 — Fresh realistic skies, then Penrose's low-variance rings: the plan, drafted for the owner's go
+
+**Date:** 2026-12-05  
+**Why:** the owner's answer after D38: "yes, draft the plan".
+
+`docs/plan-fresh-skies.md`, a draft; nothing is built until he agrees it. Planck's simulated skies are all spent here
+and its fourth release reuses them (D38), and this project's Gaussian skies are not realistic enough for statistics that
+read the shape of small spots (D30, D33). So: S0 builds a generator of lensed skies (an unlensed sky lensed by a
+simulated lensing potential, with lenspyx, from this project's seeds; temperature and E) with noise that varies over
+the sky as the real map's does; S1 tests, registered, that its skies are like Planck's (spectrum, one-point statistics,
+stage 0's likeness check, the Hawking statistic's null, the noise); S2, optional, looks at whether more lensing gives
+the Hawking excess; then a plan of its own for Penrose's low-variance rings. All on this machine; about 100 spent
+Planck realizations fetched again for S1.
