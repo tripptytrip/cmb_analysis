@@ -1,0 +1,73 @@
+14:20:56 S2 starts at a2c5304
+14:21:09 200 seeds to do
+14:25:29 seeds 7401 to 7403: 260 s
+14:29:41 seeds 7404 to 7406: 251 s
+14:33:52 seeds 7407 to 7409: 251 s
+14:38:01 seeds 7410 to 7412: 249 s
+14:48:09 seeds 7413 to 7415: 608 s
+14:53:11 seeds 7416 to 7418: 302 s
+15:00:27 seeds 7419 to 7421: 436 s
+15:05:03 seeds 7422 to 7424: 276 s
+15:11:28 seeds 7425 to 7427: 385 s
+15:17:27 seeds 7428 to 7430: 360 s
+15:28:36 seeds 7431 to 7433: 669 s
+15:33:09 seeds 7434 to 7436: 273 s
+15:37:40 seeds 7437 to 7439: 271 s
+15:41:47 seeds 7440 to 7442: 247 s
+15:46:00 seeds 7443 to 7445: 254 s
+15:50:22 seeds 7446 to 7448: 261 s
+15:54:42 seeds 7449 to 7451: 260 s
+15:59:01 seeds 7452 to 7454: 259 s
+16:03:20 seeds 7455 to 7457: 259 s
+16:07:40 seeds 7458 to 7460: 260 s
+16:12:00 seeds 7461 to 7463: 259 s
+16:16:40 seeds 7464 to 7466: 281 s
+16:21:59 seeds 7467 to 7469: 319 s
+16:26:11 seeds 7470 to 7472: 251 s
+16:30:45 seeds 7473 to 7475: 274 s
+16:34:55 seeds 7476 to 7478: 250 s
+16:39:15 seeds 7479 to 7481: 261 s
+16:43:51 seeds 7482 to 7484: 276 s
+16:48:29 seeds 7485 to 7487: 278 s
+16:52:51 seeds 7488 to 7490: 262 s
+16:58:11 seeds 7491 to 7493: 320 s
+17:02:46 seeds 7494 to 7496: 275 s
+17:09:52 seeds 7497 to 7499: 426 s
+17:21:16 seeds 7500 to 7502: 684 s
+17:28:24 seeds 7503 to 7505: 428 s
+17:32:33 seeds 7506 to 7508: 249 s
+17:37:06 seeds 7509 to 7511: 274 s
+17:41:52 seeds 7512 to 7514: 286 s
+17:47:38 seeds 7515 to 7517: 345 s
+17:52:26 seeds 7518 to 7520: 288 s
+17:56:37 seeds 7521 to 7523: 251 s
+18:01:00 seeds 7524 to 7526: 264 s
+18:05:47 seeds 7527 to 7529: 286 s
+18:10:08 seeds 7530 to 7532: 261 s
+18:14:16 seeds 7533 to 7535: 249 s
+18:21:04 seeds 7536 to 7538: 408 s
+18:26:45 seeds 7539 to 7541: 341 s
+18:32:03 seeds 7542 to 7544: 318 s
+18:36:13 seeds 7545 to 7547: 250 s
+18:41:01 seeds 7548 to 7550: 288 s
+18:45:20 seeds 7551 to 7553: 259 s
+18:49:37 seeds 7554 to 7556: 257 s
+18:53:46 seeds 7557 to 7559: 249 s
+18:58:20 seeds 7560 to 7562: 274 s
+19:02:42 seeds 7563 to 7565: 261 s
+19:06:50 seeds 7566 to 7568: 249 s
+19:11:00 seeds 7569 to 7571: 250 s
+19:16:06 seeds 7572 to 7574: 306 s
+19:21:10 seeds 7575 to 7577: 304 s
+19:27:03 seeds 7578 to 7580: 353 s
+19:32:38 seeds 7581 to 7583: 334 s
+19:37:33 seeds 7584 to 7586: 296 s
+19:42:31 seeds 7587 to 7589: 298 s
+19:46:42 seeds 7590 to 7592: 251 s
+20:17:55 seeds 7593 to 7595: 1873 s
+20:23:04 seeds 7596 to 7598: 309 s
+20:26:53 seeds 7599 to 7600: 229 s
+20:26:53 s2: done
+20:29:22 mean A-: A_L=1 1.646, A_L=1.18 1.640; marginalised A- medians 4.43, 4.34; per seed change -0.08 +- 0.12; the real sky 10.88: reached by 0.005 and 0.005
+20:29:22 written: /home/michael/Documents/dev/cmb-collisions/docs/data/fresh-skies/s2.json
+20:29:22 S2 done
