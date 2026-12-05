@@ -2897,3 +2897,7 @@ the sky as the real map's does; S1 tests, registered, that its skies are like Pl
 stage 0's likeness check, the Hawking statistic's null, the noise); S2, optional, looks at whether more lensing gives
 the Hawking excess; then a plan of its own for Penrose's low-variance rings. All on this machine; about 100 spent
 Planck realizations fetched again for S1.
+
+**The owner's answer, 2026-12-05:** "Agree, look at s2". So the plan is agreed with S2 in: S0 is built first; S1's
+preregistration comes to him for its go; S2, a look, can run once S0 stands, since it compares the generator's skies
+with more lensing and without, from the same seeds, against the real sky's number already read.
