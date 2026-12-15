@@ -1,0 +1,215 @@
+{
+ "what": "S1 (docs/prereg/s1.md): the generator's skies against Planck's",
+ "registered": true,
+ "seeds": [
+  86001,
+  86200
+ ],
+ "realizations": [
+  0,
+  199
+ ],
+ "bars": {
+  "P1 tolerance": 0.02,
+  "P2 spread tolerance": 0.02,
+  "standard errors": 3.3,
+  "P3 mean A": [
+   1.6,
+   1.69
+  ],
+  "P3 share above H's 95%": [
+   0.01,
+   0.1
+  ],
+  "P4 correlation": 0.9,
+  "P4 ratio": [
+   0.9,
+   1.1
+  ]
+ },
+ "P1": {
+  "bands": [
+   {
+    "band": [
+     30,
+     99
+    ],
+    "ratio": 0.997035707574446,
+    "combined standard error": 0.0017944028667610727,
+    "allowed": 0.02,
+    "holds": true
+   },
+   {
+    "band": [
+     100,
+     299
+    ],
+    "ratio": 0.9992683956257628,
+    "combined standard error": 0.0006265660860863599,
+    "allowed": 0.02,
+    "holds": true
+   },
+   {
+    "band": [
+     300,
+     599
+    ],
+    "ratio": 0.9996651106692616,
+    "combined standard error": 0.00038163542477192685,
+    "allowed": 0.02,
+    "holds": true
+   },
+   {
+    "band": [
+     600,
+     999
+    ],
+    "ratio": 0.9995220991810321,
+    "combined standard error": 0.0002487020943420206,
+    "allowed": 0.02,
+    "holds": true
+   },
+   {
+    "band": [
+     1000,
+     1499
+    ],
+    "ratio": 1.000979347192201,
+    "combined standard error": 0.00030903258624780393,
+    "allowed": 0.02,
+    "holds": true
+   },
+   {
+    "band": [
+     1500,
+     1999
+    ],
+    "ratio": 0.9998118392419638,
+    "combined standard error": 0.00045986092963272917,
+    "allowed": 0.02,
+    "holds": true
+   }
+  ],
+  "holds": true,
+  "G-e against P, reported": [
+   0.9970388181476136,
+   0.9992686956656186,
+   0.9996633742970362,
+   0.9995218212716521,
+   1.000976052256897,
+   0.9998262903078267
+  ]
+ },
+ "P2": {
+  "blurs": [
+   {
+    "blur, arcmin": null,
+    "G-u: spread, skewness, kurtosis": [
+     109.99964109254576,
+     -0.0011101908799440146,
+     -0.0034306412195281855
+    ],
+    "P": [
+     109.87674671059685,
+     0.0022602198763314383,
+     -0.002040118738783201
+    ],
+    "combined standard errors": [
+     0.161301825990106,
+     0.0014792255878615776,
+     0.0014843385003138964
+    ],
+    "holds": true
+   },
+   {
+    "blur, arcmin": 30.0,
+    "G-u: spread, skewness, kurtosis": [
+     85.63761120547998,
+     -0.0010993003381690898,
+     0.011132561544688249
+    ],
+    "P": [
+     85.45857412291987,
+     0.004757881205771105,
+     0.01382336329618098
+    ],
+    "combined standard errors": [
+     0.20202877715778825,
+     0.0029212209775085025,
+     0.0031770762463086298
+    ],
+    "holds": true
+   },
+   {
+    "blur, arcmin": 60.0,
+    "G-u: spread, skewness, kurtosis": [
+     69.356968342338,
+     -0.002465518582945225,
+     0.007940113859881606
+    ],
+    "P": [
+     69.12322420034056,
+     0.008008718131005536,
+     0.01398086784122209
+    ],
+    "combined standard errors": [
+     0.24502568881640213,
+     0.005217713677765063,
+     0.006196380503821011
+    ],
+    "holds": true
+   }
+  ],
+  "holds": true
+ },
+ "P3": {
+  "H's 95% point": 7.133718902150054,
+  "sets": {
+   "G-e": {
+    "mean A+": 1.6385424929147032,
+    "mean A-": 1.6092634804230004,
+    "share above H's 95% point": 0.065,
+    "marginalised A-: quantiles 0.5, 0.95, 0.99": [
+     4.316525377580153,
+     7.449167069617567,
+     8.898548634139726
+    ]
+   },
+   "G-u": {
+    "mean A+": 1.6382053541069521,
+    "mean A-": 1.6092153747904554,
+    "share above H's 95% point": 0.065,
+    "marginalised A-: quantiles 0.5, 0.95, 0.99": [
+     4.311171451046408,
+     7.435857438769545,
+     8.993876717139885
+    ]
+   },
+   "P": {
+    "mean A+": 1.6443006313877484,
+    "mean A-": 1.644228724367643,
+    "share above H's 95% point": 0.07,
+    "marginalised A-: quantiles 0.5, 0.95, 0.99": [
+     4.426597561509735,
+     7.525101843756198,
+     9.99775843111917
+    ]
+   }
+  },
+  "holds": true
+ },
+ "P4": {
+  "correlation": 0.9815269989477403,
+  "ratio G-u over P, 10% and 90%": [
+   0.9715798158857634,
+   1.032766233585276
+  ],
+  "holds": true
+ },
+ "all hold": true,
+ "state": {
+  "commit": "21415f7b9ddf4d6c439f190fd3f5328a220968a5",
+  "dirty": false
+ },
+ "seconds": 552.9
+}
