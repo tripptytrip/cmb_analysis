@@ -2972,6 +2972,9 @@ Hawking excess (D32) could be the lensing anomaly seen another way.
 If the skies with A_L = 1.18 reach the real sky's value about as often as the real sky's p suggests is rare (D32: 3 of
 699), more lensing is no answer; if they reach it often, it may be.
 
+*Added 2026-12-15:* what S2 found is recorded below D42, under "What S2 found (added 2026-12-05)": it was appended at
+the end of this file, which was then the end of D42, and is left where it is.
+
 ## D42 — S1: the preregistration, drafted for the owner's go
 
 **Date:** 2026-12-05  
@@ -3004,3 +3007,60 @@ reached by 1 of the 200 skies at A_L = 1 and 1 of the 200 at A_L = 1.18 (p about
 A+, 6.46, is reached by 10.5% and 9.0%: ordinary. This is a fourth kind of null for the real sky's excess, beside
 Planck's skies (D32, D33), this project's Gaussian skies (D33) and Planck's realizations 0 to 99 (D33): lensed skies
 from this project's own seeds, in its own cosmology. The excess holds against it at about the same strength.
+
+*A note on placement (added 2026-12-15):* "What S2 found" above belongs to D41, not D42; it was appended at the end of
+the file on 2026-12-05. D41 now points to it.
+
+### What S1 found (added 2026-12-15)
+
+**The run.** Registered, from a clean tree at 21415f7 (the state in `docs/data/fresh-skies/s1/result.json`,
+`make-state.json` and `planck-state.json`; the log `s1.log`; all committed as they came out). ESA's archive answered no
+request for a file from the afternoon of 2026-12-05 until 13:28 on 2026-12-14 (503, and from 12-09 an internal error
+for every file). While the chain waited, the machine froze twice (12-05 23:51 and 12-06 09:01) and the waiting chain
+was relaunched each time, and the external drive dropped off its USB port once (12-07 10:25) and was mounted again by
+the owner; all of this before any of the run began. All 400 files were fetched in one pass, 13:28 to 15:47 on 12-14;
+their SHA-256 (`fetched-sha256.tsv`) match, every one, the hashes recorded when the same files were fetched for H1b and
+H2. The small test ran at 13:34; the registered run made the 200 skies from 13:35 to 22:47 (166 s each), measured
+Planck's 200 from 22:47 to 04:05 (95 s each) and judged by 04:14 on 12-15. Nothing was relaunched during the run.
+
+**The small test's "P3 does not hold".** The small test judges 2 skies at every 97th direction (227 of 22,002); it shows
+that the code runs and its verdicts decide nothing. Its P3 numbers (G-e mean A+ 0.29, A− 2.99) were checked on 12-14,
+before the registered judging and without looking at any of the run's data, from the H2 null alone: at those 227
+directions a pair of the null's own skies has a mean A+ between 0.04 and 6.0 (5% to 95%); 24% of null pairs have A+ at
+or below 0.29, and 15% A− at or above 2.99. It was noise.
+
+**All four predictions hold.**
+
+| | what | bar | found |
+|---|---|---|---|
+| P1 | G-u over P, mean band power, bands 30–99, 100–299, 300–599, 600–999, 1,000–1,499, 1,500–1,999 | within 2% (the wider bar in every band) | 0.9970, 0.9993, 0.9997, 0.9995, 1.0010, 0.9998 |
+| P2 | spread, G-u less P, at no blur, 30′, 1° | 2% | +0.11%, +0.21%, +0.34% (0.8, 0.9, 1.0 standard errors) |
+| | skewness | 3.3 standard errors | −0.0034, −0.0059, −0.0105 (−2.3, −2.0, −2.0) |
+| | excess kurtosis | 3.3 standard errors | −0.0014, −0.0027, −0.0060 (−0.9, −0.8, −1.0) |
+| P3 | G-e by H's F: mean A+, mean A− | 1.60 to 1.69 | 1.639, 1.609 |
+| | G-e's share above H's 95% point (7.13) | 1% to 10% | 6.5% (13 of 200) |
+| P4 | noise strength maps, G-u and P: correlation | 0.9 or more | 0.982 |
+| | their ratio at its 10% and 90% points | 0.9 to 1.1 | 0.972, 1.033 |
+
+Every band of P1 is within 3.3 combined standard errors as well as within 2% (the largest, 3.2, at 1,000 to 1,499,
+where the generator's skies are 0.10% above Planck's).
+
+**Reported, deciding nothing.** G-e's band ratios are G-u's to four places. By H's F, Planck's skies have mean A+ and
+A− 1.644 and 1.644 and 7.0% above H's 95% point; G-u has 1.638, 1.609 and 6.5%, as G-e (the uneven noise changes
+nothing here). The marginalised A− at its 50%, 95% and 99% points: G-e 4.32, 7.45, 8.90; G-u 4.31, 7.44, 8.99; P 4.43,
+7.53, 10.00. Two small leanings, inside the bars, are worth knowing before these skies are used:
+
+- *Skewness.* At every blur the generator's skies are a little less skewed towards hot than Planck's, by 2.0 to 2.3
+  standard errors. The three blurs are measured on the same skies, so this is one leaning, not three. The two sets
+  differ in their noise as well as in how the sky was made, so where it comes from is not known.
+- *Mean A−.* By H's F the generator's skies have mean A− 1.609 against Planck's 1.644, while their mean A+ is alike
+  (1.639 and 1.644). A− is the side of the Hawking excess: a null made of the generator's skies would sit a little
+  lighter on that side than one made of Planck's, and a sky judged against it would look a little more unusual there.
+  Whether 0.035 is more than chance is not measured here (the result keeps each set's mean, not each sky's); the
+  kept slopes would settle it in a look.
+
+**So:** by the rule set before the run (prereg §6), the generator's skies may stand in for Planck's in this project's
+registered tests, with fresh seeds for each test, lensed and with uneven noise. Next in the plan (D39) is R, the plan
+for the rings search, which comes to the owner first. Planck's 400 files (240 GB) are still on the external drive: the
+preregistration says they are deleted after, and they wait for the owner's word, since the look above would use them
+no further (it needs only the kept slopes) but nothing else is lost by keeping them a while.
