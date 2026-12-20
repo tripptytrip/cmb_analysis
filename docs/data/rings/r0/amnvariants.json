@@ -1,0 +1,23 @@
+{
+ "what": "R0 (D45): An et al.'s centre rule on the 2\u00b0- and 5\u00b0-apodized 2015 Galactic-plane masks, the apodized edge cut at three levels, with the 70 GHz point sources; theirs gave 14,924",
+ "theirs": 14924,
+ "centres": {
+  "apo2 GAL060 weight > 0.5": 9129,
+  "apo2 GAL060 weight > 0.999": 5404,
+  "apo2 GAL060 weight > 0": 11452,
+  "apo2 GAL070 weight > 0.5": 13135,
+  "apo2 GAL070 weight > 0.999": 8882,
+  "apo2 GAL070 weight > 0": 15719,
+  "apo5 GAL060 weight > 0.5": 6444,
+  "apo5 GAL060 weight > 0.999": 522,
+  "apo5 GAL060 weight > 0": 11452,
+  "apo5 GAL070 weight > 0.5": 10114,
+  "apo5 GAL070 weight > 0.999": 2096,
+  "apo5 GAL070 weight > 0": 15719
+ },
+ "state": {
+  "commit": "d37efb564b3f7f0f3340e506019ec8ee185ef5ba",
+  "dirty": true
+ },
+ "seconds": 43.0
+}

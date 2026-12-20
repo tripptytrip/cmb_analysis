@@ -3212,3 +3212,44 @@ chunks.
 
 The masks are fetched from ESA's archive and checked against IRSA's sizes. Seeds come from the building range (1 to
 9,999).
+
+### What R0 found (added 2026-12-20)
+
+Built at e101617: 130 tests pass, 8 of them new. Checked from that tree, and the mask variants from d37efb5 (one
+command added). The results are in `docs/data/rings/r0/` with their log, committed as they came out; they took 21
+minutes on one core, under the governor.
+
+**A fault in the record.** The results after the first say the tree was "dirty". The only files then not committed
+were R0's own earlier results in `docs/data/rings/r0/`, and no tracked file changed while the checks ran: they ran
+from 14:38 to 14:59, and the next commit came at 15:00. The fault is mine: the check script asked for the tree's state
+when each result was written, not when its run began. R1's script asks at the start, and sets the stage's own results
+apart.
+
+1. **The exact sums** match brute force. The circles' logic, the claim's annuli and the twist (its direction, its
+   size, and its inverse) pass their tests.
+2. **Theory.**
+   - A full ring's mean variance on Gaussian skies (20′, Nside 512; ten skies, about 400 centres) is 0.997 to 1.012 of
+     Moss et al.'s formula across the 28 rings. On average it is 0.5% above, 1.1 standard errors; the rings share
+     their skies, so they move together.
+   - The variance of I (5′, ℓ ≤ 1,500; eight skies, about 300 centres) is 0.97 to 1.04 of its formula. Every γ is
+     within one standard error.
+3. **DeAbreu et al.'s simulated count.** Over 100 Gaussian skies made their way, the special directions (at least
+   three low rings) number 109 to 325, median 200.5. Their figure 2 shows about 105 to 385 over 1,000 skies, peaking
+   near 200. With at least four low rings: 3 to 43, median 13.
+4. **An et al.'s centres.** No 2015 mask gives their 14,924 with this measure of the overlap:
+
+   | mask, with the 70 GHz point sources | centres |
+   |---|---|
+   | GAL070, unapodized | 15,897 (6.5% more) |
+   | GAL060, unapodized | 11,711 |
+   | GAL070, apodized by 2°, its edge cut at weight 0.999, 0.5 or 0 | 8,882 to 15,719 |
+   | GAL070, apodized by 5°, its edge cut at those weights | 2,096 to 15,719 |
+
+   Their count lies between these, and the paper does not say enough to recover it. R1 and R2 take GAL070
+   unapodized with the 70 GHz point sources, the nearest of the stated kind. The reproduction in R2 states the
+   difference.
+5. **The spread of I.** On 20 skies made An et al.'s way (13′, ℓ ≤ 1,500, Nside 2048 brought to 1024, no noise;
+   15,897 centres), I at (0.14, 0.08) runs from −84.7 to +81.4 µK, its middle 99.8% from −55.7 to +58.1. Their figure 3
+   shows about −85 to +58. A sky's σ_γ there is 18.5 µK, falling from 21.5 at γ = 0.10 to 12.2 at 0.34.
+
+So both statistics, as built, behave as the papers' own simulated skies did. R1 comes next.
