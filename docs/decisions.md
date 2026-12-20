@@ -3156,3 +3156,59 @@ were set aside on WMAP; on Planck the common mask did the same (`docs/rings-read
 
 **Awaiting the owner's go:** R0 and R1, on this machine. Nothing of the real sky is read before R2's preregistration
 is agreed.
+
+**The owner's answer, 2026-12-20:** "Great, continue the research now", after the report that asked for his go on R0
+and R1 with both claims. So R0 and R1 go ahead, on this machine, with both claims as the plan recommends. Merging
+`fresh-skies` and `rings`, and deleting Planck's 400 simulated skies, still wait for his word.
+
+## D45 — R0: the two ring statistics built
+
+**Date:** 2026-12-20  
+**Why:** the owner's go for R0 and R1 (D44).
+
+**Written before it is built. It claims nothing and reads nothing of the real sky, only masks.**
+`cmb_analysis/rings.py` holds both statistics. Both rest on one routine: exact sums over the pixels whose centres lie
+in rings about a set of centres. The sums run over many skies at once, built as the Hawking statistic's are, in sparse
+chunks.
+
+- **The circles.** This follows Gurzadyan & Penrose 2013, as DeAbreu, Contreras & Scott 2015 rebuilt it.
+  - **Centres.** The 8,064 pixel centres of the Nside 32 grid with |b| ≥ 20° (Galactic).
+  - **Rings.** 28 rings [R, R + 0.5°), for R = 2.5° to 16° in steps of 0.5°, read at Nside 512.
+  - **Spread.** In each ring, σ = √(mean T² − (mean T)²) over the kept pixels (the 1/n of their appendix B).
+  - **Low.** A ring is low if its σ is at least 15 µK below the mean of the centre's σ over its 28 rings, the ring
+    itself included.
+  - **Counting.** A run of adjacent low rings counts once. A centre counts if it has at least three separate low
+    rings, and, separately, at least four.
+  - **Left to R1, each by a stated rule.** The smoothing (DeAbreu et al.: 20′); the mask (|b| < 20° alone, or with
+    the common mask); whether a ring must keep a least share of its pixels.
+- **The ring-type structures.** This follows An, Meissner & Nurowski 2018.
+  - **Centres.** Their rule: the Nside 64 points whose 0.42 rad disc overlaps the masks by less than 1%. The masked
+    share is measured on a grid of Nside 256, as for the Hawking directions.
+  - **I.** For γ = 0.10 to 0.34 rad in steps of 0.04, and ε = 0.08: I is the mean temperature over the kept pixels of
+    the inner annulus [γ − ε, γ), less that of the outer [γ, γ + ε). It is read at Nside 1024 on the map with its
+    multipoles above 1,500 cut. Every edge lies on a grid of 0.04 rad from 0.02 to 0.42, so ten bands give every
+    annulus.
+  - **Normalised.** Î = I/σ_γ, with σ_γ the spread of the map's I over its centres.
+  - **A±.** F_γ comes from the reference skies' Î, pooled; that equals their distributions averaged, since every sky
+    has the same centres. A± follow with a = 10,000, by the tail code the Hawking stages use.
+- **The twist.** This follows Gurzadyan & Penrose 2013, as its table fixes it. Each ring of constant Galactic
+  colatitude Θ (in degrees) is turned by SΘ/90 degrees in longitude. It is done on each HEALPix ring by the Fourier
+  shift, which smooths nothing and is the same for every map.
+
+**Checks.** None of them reads the real sky.
+1. **Ring sums** against brute force, on a small map with holes. The circles' logic (low rings, runs, counts)
+   against hand-made profiles. A twist and its inverse give back a band-limited map.
+2. **Theory for Gaussian skies,** without a mask:
+   - the mean of a ring's variance against Moss, Scott & Zibin's eq. 2, from the spectrum;
+   - the variance of I against its formula from the spectrum, Σ (2ℓ + 1)/(4π) C_ℓ (w_ℓ,in − w_ℓ,out)², where w is a
+     Legendre polynomial averaged over each annulus.
+3. **Published numbers for simulated skies:**
+   - DeAbreu et al.'s count of special directions, over Gaussian skies made their way (Planck's best-fit spectrum,
+     20′, Nside 512, no noise, |b| < 20°): about 105 to 385, peaking near 200, read off their figure 2.
+   - An et al.'s rule on Planck 2015's 70 GHz point-source mask and the 2015 Galactic-plane masks. Which Galactic mask
+     they used is not stated; the one that gives their 14,924 centres is named.
+   - The spread of I on skies made their way (13′, ℓ ≤ 1500, Nside 2048 brought to 1024, no noise), against their
+     figure 3: about −85 to +58 µK at (0.14, 0.08), read off.
+
+The masks are fetched from ESA's archive and checked against IRSA's sizes. Seeds come from the building range (1 to
+9,999).
