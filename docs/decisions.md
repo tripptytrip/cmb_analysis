@@ -3121,3 +3121,38 @@ the standard error is about 0.034 and the band spans ±1.3: a set made exactly l
 other about one time in three. P3 held, so no verdict changes, and a narrow bar passed is not weaker evidence; but a
 miss would have stopped the stage about one time in three for nothing. A lesson for later preregistrations: **a bar
 taken from another stage is sized again for the new number of skies.**
+
+## D44 — R: the rings plan, drafted for the owner's go
+
+**Date:** 2026-12-20  
+**Why:** the fresh-skies plan's stage R comes after S1 (D39), which held (D42, D43). The owner's word on 2026-12-20:
+"Can you pick this research back up".
+
+`docs/plan-rings.md`, a draft, and the reading behind it, `docs/rings-reading.md`: eighteen papers, read from their
+texts, with the quotes it leans on checked. It covers two claims, both cited by their claimants today.
+
+- **The circles.** Gurzadyan and Penrose's concentric low-variance circles (2010 to 2013): 352 centres with three or
+  more low rings on WMAP. Every reply reproduced them and found them ordinary; on Planck that was twice, with simpler
+  skies than this project's.
+- **The ring-type structures.** An, Meissner and Nurowski's (2012 to 2018). On Planck 2015, their A− at 8° ranks
+  above 99.7% of Gaussian skies made without noise. No one has rebuilt them.
+
+**The stages.**
+- R0 builds both, checked against theory and against the published numbers for simulated skies.
+- R1 is a look on the generator's skies, with the open choices fixed by stated rules.
+- R2 is the preregistration. Then the claims' published numbers are reproduced on their own maps, and Planck 2018
+  SMICA is read, registered, against fresh skies.
+- R3 is checks; R4 is the account.
+
+What is known in advance: the real sky's weak largest scales (D3, D21) and the Cold Spot (D19, D21).
+
+**What it changes in D39's plan.** D39 named R as Penrose's low-variance rings only. The reading found a second ring
+claim cited beside it: never rebuilt, and read with the same tail statistic as the Hawking points. The plan takes
+both. If the owner wants the circles alone, R narrows to them.
+
+**A line of the fresh-skies plan made exact.** Its R paragraph says "a 2024 re-analysis of Planck found none once a few
+bright spots were set aside". That paper is Bodnia et al., first posted in 2022 and revised in January 2024. The spots
+were set aside on WMAP; on Planck the common mask did the same (`docs/rings-reading.md` §5). A note is added there.
+
+**Awaiting the owner's go:** R0 and R1, on this machine. Nothing of the real sky is read before R2's preregistration
+is agreed.

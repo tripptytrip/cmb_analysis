@@ -77,6 +77,10 @@ none once a few bright spots were set aside. This project can add what it added 
 exactly, then a frozen, preregistered test on fresh realistic skies with realistic noise, read once. Its plan is
 written after S1, beginning by reading the claims and the replies exactly, as D27 did.
 
+*Made exact 2026-12-20 (D44):* the "2024 re-analysis" above is Bodnia et al., first posted in 2022 and revised in
+January 2024. The few bright or dark spots were set aside on WMAP; on Planck the common mask did the same. The rings
+plan, with the reading behind it, is `docs/plan-rings.md`.
+
 ## Data and cost
 
 All on this machine: S0's tests and S1's skies (a few hundred), and about 100 of Planck's spent realizations fetched
