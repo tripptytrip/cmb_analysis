@@ -3296,3 +3296,47 @@ So both statistics, as built, behave as the papers' own simulated skies did. R1 
 4. **The key number:** how often An et al.'s own procedure (F from their kind of sky, A− at γ = 0.14) would put a
    realistic sky above 99.7% of theirs. If far more often than 0.3%, their null, not the sky, made the excess.
 5. **The time per sky,** to size R2's null.
+
+### What R1 found (added 2026-12-20)
+
+Run from a clean tree at f84e789, from 15:07 to 20:23; every command recorded the tree clean. The results are
+`docs/data/rings/r1/look.json`, with the circles' counts, the ring-type summary, the make step's times and the log,
+committed as they came out. The 100 generator skies took 3 hours 9 minutes (about 108 s each under the governor), the
+circles 45 minutes, and the ring-type sums 81 minutes.
+
+1. **The circles' count.** These use the claim's settings: the |b| < 20° cut, 8,064 centres, no twist.
+   - The generator's skies give 186 special directions at the median, 129 to 270 at 5% and 95%.
+   - DeAbreu et al.'s kind gives 202, 148 to 290, so the generator's skies give about 7% fewer.
+   - DeAbreu et al.'s count on Planck's real Commander map, 166, lies inside the generator's spread.
+   - Under the common mask the median is 219 (144 to 307) with every ring read, and 164 (105 to 240) when a ring must
+     keep at least half its pixels. Rings that are mostly masked add spurious lows.
+   - Setting the masked sky to zero before smoothing changes nothing on these skies (162 against 164).
+2. **The twist.** Here the twist is done exactly: the map is turned along each ring by the Fourier shift, and nothing
+   is smoothed.
+   - Ordinary skies' counts do not fall. Pooled over the skies, N3(S)/N3(0) is 0.99 to 1.02 at every S from ±2° to
+     ±20°, for the generator's skies and DeAbreu et al.'s kind alike. Single skies run from 0.86 to 1.22.
+   - N4 behaves the same within its noise: 0.93 to 1.09, pooled.
+   - The 2013 paper's real WMAP sky fell to 0.30 to 0.33 of its count at ±2°, and to 0.09 to 0.10 at ±20°, for three
+     rings or more.
+   - So an ordinary sky twisted exactly keeps its count. The 2013 fall comes either from circular structure in the
+     real sky or from the paper's way of twisting, whose resampling is not described. R2 can tell the two apart on the
+     real sky.
+3. **The ring-type structures.**
+   - I spreads alike on the generator's skies and on An et al.'s kind: 21.4 down to 12.1 µK from γ = 0.10 to 0.34,
+     against 21.5 down to 12.1.
+   - Judged by its own F (each sky leaving itself out), each kind's mean A± is 1.71 to 1.90. A sky's mean over the 14
+     cells (seven γ, both tails) averages 1.77 ± 0.14 against π²/6 = 1.645, 0.9 standard errors. One sky's mean
+     spreads by 1.43: A is heavy-tailed. Its largest over the 14 cells, T, has median 9.4, 95% point 40 and 99% point
+     60.
+   - Across kinds the means move further: An et al.'s kind judged by the generator's F gives 1.0 to 4.2. But 100 skies
+     of a statistic this heavy-tailed cannot say in which cells that is more than chance.
+4. **The key number.** Rank the generator's skies as An et al. ranked the real sky: A− at γ = 0.14 among skies of
+   their kind, judged by their kind's F.
+   - The ranks spread evenly: 0.02, 0.21, 0.53, 0.73 and 0.91 at the 5, 25, 50, 75 and 95% points.
+   - One sky in 100 ranks at or above 99%, and none above all 100: as many as chance gives.
+   - So skies made their way, Gaussian and without noise, are not too light for this statistic. Their 99.7% was not
+     made by their null; only the real sky can say what made it.
+5. **For R2's size.**
+   - An et al.'s 1% rule leaves 6,998 centres under the common mask, and 15,897 under GAL070 with the 70 GHz point
+     sources.
+   - A sky takes about 2.5 minutes in all, so 1,000 take about 40 core-hours.
