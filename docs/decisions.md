@@ -3253,3 +3253,46 @@ apart.
    shows about −85 to +58. A sky's σ_γ there is 18.5 µK, falling from 21.5 at γ = 0.10 to 12.2 at 0.34.
 
 So both statistics, as built, behave as the papers' own simulated skies did. R1 comes next.
+
+## D46 — R1: a look at the ring statistics on the generator's skies
+
+**Date:** 2026-12-20  
+**Why:** the owner's go for R0 and R1 (D44); R0 built both statistics and checked them (D45).
+
+**Written before it is run. A look on building seeds: it claims nothing and reads nothing of the real sky.**
+`experiments/rings1.py`.
+
+**The skies.**
+- **G:** 100 of the generator's skies (seeds 8,001 to 8,100): lensed, this project's cosmology, uneven noise, SMICA's
+  blur, Nside 2048. Each has the monopole and dipole of the common mask's kept sky taken away everywhere.
+- **The circles' own kind:** DeAbreu et al.'s Gaussian skies, R0's seeds 7,821 to 7,870.
+- **The ring-type structures' own kind:** 100 Gaussian skies made An et al.'s way for SMICA (seeds 8,101 to 8,200):
+  the theory spectrum, a 5′ blur, ℓ ≤ 1,500, Nside 2048 brought to 1024, no noise.
+
+**What is computed.**
+- **The circles, as the claim's settings have them.**
+  - The map is smoothed by 20′ more (with Nside 512's pixel window, as R0) and read at Nside 512.
+  - Only pixels at |b| < 20° are cut.
+  - The sky is twisted by S = 0, ±2°, ±5°, ±10° and ±20°, the twist the 2013 paper made. The counts of centres with
+    at least three and at least four low rings are taken at each S, for G and for DeAbreu et al.'s kind.
+- **The circles under the common mask** (a pixel at Nside 512 kept only if all of it is kept, and |b| ≥ 20°).
+  - The rings are read keeping any share, and keeping at least half.
+  - They are read from the whole map, and from the map with the masked sky set to zero before smoothing (the choice
+    R2 must fix for data and null alike).
+- **The ring-type structures, as R0 fixed them** (GAL070 with the 70 GHz point sources, 15,897 centres): I at the
+  seven γ for G and for An et al.'s kind. Then A± in four combinations:
+  - G judged by F from G, each sky leaving itself out;
+  - An et al.'s kind judged by F from G;
+  - An et al.'s kind judged by F from its own kind, each leaving itself out;
+  - G judged by F from An et al.'s kind.
+  - Also: how many centres the 1% rule leaves under the common mask.
+
+**What it is for** (deciding nothing; it informs R2's preregistration, which comes to the owner):
+1. **The circles' count on realistic skies,** against DeAbreu et al.'s kind, and how the mask and the zeroing move it.
+2. **The twist:** do ordinary skies' counts fall as the claim's did? The 2013 paper's real-sky counts at S = 0, ±2,
+   ±5, ±10, ±20 were 352, 107/116, 82/90, 62/70, 30/35 for three or more rings. If ordinary skies fall the same way,
+   the twist argument says nothing about circles.
+3. **The ring-type A± on realistic skies,** and whether skies made the claim's way sit differently under realistic F.
+4. **The key number:** how often An et al.'s own procedure (F from their kind of sky, A− at γ = 0.14) would put a
+   realistic sky above 99.7% of theirs. If far more often than 0.3%, their null, not the sky, made the excess.
+5. **The time per sky,** to size R2's null.
