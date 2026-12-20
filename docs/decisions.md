@@ -3340,3 +3340,28 @@ circles 45 minutes, and the ring-type sums 81 minutes.
    - An et al.'s 1% rule leaves 6,998 centres under the common mask, and 15,897 under GAL070 with the 70 GHz point
      sources.
    - A sky takes about 2.5 minutes in all, so 1,000 take about 40 core-hours.
+
+## D47 — R2: the preregistration, drafted for the owner's go
+
+**Date:** 2026-12-20  
+**Why:** the rings plan (D44): R2's preregistration comes to the owner after R0 (D45) and R1 (D46).
+
+`docs/prereg/r2.md`, a draft. Nothing of the real sky is read and no registered sky is made until he agrees it. It has
+the shape H2 had: R2a makes the null and checks it, then the code is frozen; R2b, on his go, reads the real sky once.
+- **The null.** 1,000 fresh skies from the generator, seeds 87,001 to 88,000, claimed in the ledger by the draft.
+  About 40 core-hours: two days here under the governor, or a pod at a few dollars, its cost agreed first.
+- **The check of the null (N1).** The mean ring-type A± within 3.3 standard errors of π²/6, sized for 1,000 skies (D43's
+  lesson; R1 makes the band about 1.50 to 1.79).
+- **First, the claims' own numbers reproduced on their own maps.** WMAP's W band and Planck 2015 for the circles;
+  Planck 2015's 70 GHz and SMICA maps for the ring-type structures. These are reported and decide nothing.
+- **Then the registered reading** of Planck 2018 SMICA, with three primary tests, each at 0.05 (the owner's threshold
+  for Hawking points):
+  - the circles' count, N3;
+  - their circularity, R: how the count falls under an exact twist, against how it falls for ordinary skies (R1: they
+    stay near one, where the 2013 paper's real sky fell to a third);
+  - the ring-type structures marginalised over their seven radii and both tails, T.
+  The claims' own readings (N4; A− at γ = 0.14) are judged by the same threshold beside the primary tests. Reported,
+  deciding nothing: the Cold Spot set aside, the largest scales taken away, the centres that carry any signal read in
+  the other maps, and An et al.'s twist.
+
+**Awaiting the owner's go** on the draft, and on where the null is made: here, or on a pod.
