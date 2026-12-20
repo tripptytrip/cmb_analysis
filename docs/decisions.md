@@ -3064,3 +3064,31 @@ registered tests, with fresh seeds for each test, lensed and with uneven noise. 
 for the rings search, which comes to the owner first. Planck's 400 files (240 GB) are still on the external drive: the
 preregistration says they are deleted after, and they wait for the owner's word, since the look above would use them
 no further (it needs only the kept slopes) but nothing else is lost by keeping them a while.
+
+## D43 — A look after S1: is the generator's lighter A− real?
+
+**Date:** 2026-12-20  
+**Why:** S1 held with a leaning reported (D42): by H's F the generator's skies have mean A− 1.609, Planck's 1.644. I
+recommended settling it before the generator's skies serve as a null; the owner's word on 2026-12-20: "Can you pick
+this research back up".
+
+**Written before it is run. A look at the slopes S1 kept: it makes no sky, reads nothing of the real sky, and claims
+nothing.** `experiments/s1_looks.py aminus`: every sky's A+ and A− at each of the 52 annuli by F from the H2 null, as
+S1 judged them, H's own skies each by F from the other 698; then each sky's mean over the 52 annuli. Four sets: H (699:
+FFP10's textures 300 to 999 but 970, with this project's even noise), G-e (200: the generator's skies, with the same
+even noise), G-u (the same skies with uneven noise) and P (Planck's realizations 0 to 199, with Planck's noise).
+
+- **The comparison that answers it: G-e against H.** They share this project's noise and differ only in how the sky
+  was made. The difference of the two sets' mean A−, in combined standard errors (each set's from its skies' spread),
+  with a rank test (Mann–Whitney) as a check that does not lean on the mean.
+- **How it is read.** Within 2 standard errors: no evidence; S1's 1.609 was chance. Beyond 3: the generator's skies are
+  lighter on the hot-centred side than FFP10's, a property of the generator, recorded; a registered Hawking-type test on
+  them would have to allow for it (none is planned: the Hawking points are closed, D38), and the rings (R) do not read
+  this statistic. Between 2 and 3: a leaning that 200 skies do not settle; more of the generator's skies would, about
+  two minutes each, made only if a use for them arises.
+- **Also reported.** P against H (does Planck's noise in place of this project's move A±?); G-u against G-e, sky by
+  sky (does uneven noise?); the same for A+; the difference annulus by annulus (where it lies: the smallest annuli are
+  the finest scales, near the beam); the marginalised A− of each set against H's own (quantiles, the share above H's
+  95% point, a Kolmogorov–Smirnov test); and whether H's A± recomputed here equal the H2 null's stored ones.
+- **Expected.** H's own mean near π²/6 (1.645) by construction; G-e at 1.609 and P at 1.644 again (S1's numbers, now
+  sky by sky). How many standard errors G-e's 0.035 is, I do not know before the look; my guess is 2 to 3.
