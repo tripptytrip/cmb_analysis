@@ -41,7 +41,7 @@ seeds nobody has seen. This table is the record.
 | 83,001 – 84,000 | stage 6a: set C, planting and false alarms, made the long way | spent 2026-11-30 |
 | 84,001 – 84,002 | stage 6a: the places of the planted patterns, and which pairs are checked by planting for real | spent 2026-11-30 |
 | 85,001 – 85,700 | Hawking points H2: the noise added to Planck's texture realizations 300 to 999, realization r with seed 84,701 + r (`docs/prereg/hawking-h2.md` §4); claimed by the draft 2026-12-02; 85,671 (realization 970, which the archive refuses) not used, amendment 1 | in use |
-| 86,001 – 86,200 | S1: the generator's skies, each with uneven and with even noise (`docs/prereg/s1.md` §2); claimed by the draft 2026-12-05, agreed the same day | claimed, unused |
+| 86,001 – 86,200 | S1: the generator's skies, each with uneven and with even noise (`docs/prereg/s1.md` §2); claimed by the draft 2026-12-05, agreed the same day | spent 2026-12-14 (D42) |
 
 Registered ranges are added above as each preregistration claims them.
 
@@ -70,3 +70,5 @@ may use spent realizations.
 
 *Added 2026-12-05:* realizations 0 to 199, all spent, are claimed again by S1's draft (`docs/prereg/s1.md`), a check
 of the generator against Planck's skies, which a check may use them for.
+
+*Added 2026-12-20:* S1 used them on 2026-12-14 (D42), and its registered run spent seeds 86,001 to 86,200.
