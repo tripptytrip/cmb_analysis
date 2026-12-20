@@ -3092,3 +3092,32 @@ even noise), G-u (the same skies with uneven noise) and P (Planck's realizations
   95% point, a Kolmogorov–Smirnov test); and whether H's A± recomputed here equal the H2 null's stored ones.
 - **Expected.** H's own mean near π²/6 (1.645) by construction; G-e at 1.609 and P at 1.644 again (S1's numbers, now
   sky by sky). How many standard errors G-e's 0.035 is, I do not know before the look; my guess is 2 to 3.
+
+### What the look found (added 2026-12-20)
+
+Run from a clean tree at d1a9219 (`docs/data/fresh-skies/s1/look-aminus.json` and its log, committed as they came out;
+33 minutes, the governor holding it to about two-thirds of a core). H's A± recomputed here equal the H2 null's stored
+ones exactly.
+
+**The generator's lighter A− was chance.** Each sky's mean A− over the 52 annuli: G-e 1.609 ± 0.033 (the standard error
+of the set's mean), H's own 1.645 ± 0.019. The difference, −0.036, is 0.94 combined standard errors; the rank test gives
+p = 0.38. Mean A+: −0.16 standard errors. The marginalised A−: 6.5% of G-e above H's 95% point, against 5%;
+Kolmogorov–Smirnov p = 0.30. Annulus by annulus, G-e's mean A− lies a little below H's at most of the 52 (by 0.4
+standard errors on average) and beyond 3 at one ((0, 0.05), −3.06), as a set of 52 correlated annuli may. My guess of 2
+to 3 standard errors was wrong: one sky's mean A− spreads by about 0.5, so a set of 200 has a standard error of 0.033,
+larger than I had assumed.
+
+**Also.** Planck's skies sit on H (mean A− −0.02 standard errors, A+ −0.02; Kolmogorov–Smirnov p = 0.81): Planck's
+own noise in place of this project's moves nothing here. The uneven noise moves nothing either: G-u less G-e, sky by
+sky, is −0.00005 ± 0.0003 in mean A− and −0.0003 ± 0.0002 in mean A+.
+
+**So** D42's leaning in A− is withdrawn as a leaning: by the Hawking statistic the generator's skies are like FFP10's,
+as far as 200 skies tell. The leaning in skewness (2.0 to 2.3 standard errors, D42) stands as reported; this look did
+not address it.
+
+**What it shows about S1's P3 bar.** P3 required G-e's mean A+ and A− each between 1.60 and 1.69, "H2's N1 bar". N1 set
+that band for 700 skies, whose mean has a standard error of 0.019, so it spans ±2.3 standard errors. For S1's 200 skies
+the standard error is about 0.034 and the band spans ±1.3: a set made exactly like H would miss it on one side or the
+other about one time in three. P3 held, so no verdict changes, and a narrow bar passed is not weaker evidence; but a
+miss would have stopped the stage about one time in three for nothing. A lesson for later preregistrations: **a bar
+taken from another stage is sized again for the new number of skies.**

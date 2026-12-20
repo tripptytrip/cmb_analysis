@@ -1,0 +1,11 @@
+12:02:01 loaded 200 of the generator's skies and 200 of Planck's at 22002 directions
+12:02:14 the H2 null: 699 skies; judging
+12:34:29 H: mean A+ 1.6450 +- 0.0194, mean A- 1.6451 +- 0.0192, above H's 95% point 0.050
+12:34:29 G-e: mean A+ 1.6385 +- 0.0341, mean A- 1.6093 +- 0.0330, above H's 95% point 0.065
+12:34:29 G-u: mean A+ 1.6382 +- 0.0341, mean A- 1.6092 +- 0.0330, above H's 95% point 0.065
+12:34:29 P: mean A+ 1.6443 +- 0.0390, mean A- 1.6442 +- 0.0361, above H's 95% point 0.070
+12:34:29 G-e less H, mean A-: -0.0359 +- 0.0382 (-0.94 standard errors; Mann-Whitney p 0.377); mean A+ -0.16 standard errors
+12:34:29 G-u less H, mean A-: -0.0359 +- 0.0382 (-0.94 standard errors; Mann-Whitney p 0.382); mean A+ -0.17 standard errors
+12:34:29 P less H, mean A-: -0.0009 +- 0.0409 (-0.02 standard errors; Mann-Whitney p 0.86); mean A+ -0.02 standard errors
+12:34:29 annuli where G-e's mean A- is more than 3 standard errors from H's: [([0.0, 0.05], -3.06)]
+12:34:29 written: /home/michael/Documents/dev/cmb-collisions/docs/data/fresh-skies/s1/look-aminus.json
