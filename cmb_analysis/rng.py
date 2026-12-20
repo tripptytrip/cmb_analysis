@@ -17,6 +17,7 @@ STREAMS = {
     "sky by multipole": "the background's waves in a finer empty sky, drawn multipole by multipole",
     "noise by multipole": "the instrument noise in a finer empty sky, drawn multipole by multipole",
     "lensed sky": "the unlensed sky (T and E) and the lensing potential of a lensed sky, drawn together (D40)",
+    "gaussian check sky": "a Gaussian sky made as a published paper made its simulated skies, to check a statistic against the paper (D45)",
 }
 
 
