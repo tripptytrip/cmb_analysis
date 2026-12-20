@@ -6,6 +6,7 @@
                                                                         Gaussian skies made their way
     python -W error::RuntimeWarning -m experiments.rings0 amncentres   An et al.'s centre rule on the 2015 70 GHz masks
     python -W error::RuntimeWarning -m experiments.rings0 amnspread    the spread of I on skies made An et al.'s way
+    python -W error::RuntimeWarning -m experiments.rings0 amnvariants  the centre rule on the apodized Galactic masks
 
 Building seeds (1 to 9,999): theory 7,801 to 7,818, dcs 7,821 to 7,920, amnspread 7,921 to 7,940. Each result is
 written to docs/data/rings/r0/.
@@ -28,6 +29,7 @@ OUT = ROOT / "docs" / "data" / "rings" / "r0"
 DERIVED = ROOT / "data" / "derived" / "rings"
 PS_MASK = "LFI_Mask_PointSrc_2048_R2.00.fits"            # hdu 3: LFI_070_PsMask
 GAL_MASK = "HFI_Mask_GalPlane-apo0_2048_R2.00.fits"      # fields GAL020 ... GAL099
+GAL_MASK_APO = "HFI_Mask_GalPlane-{apo}_2048_R2.00.fits"   # the same, apodized by 2 or 5 degrees
 GAL_FIELDS = ("GAL020", "GAL040", "GAL060", "GAL070", "GAL080", "GAL090", "GAL097", "GAL099")
 AMN_COUNT = 14_924                                       # An et al. 2018, p. 2
 
@@ -179,5 +181,22 @@ def cmd_amnspread():
                         "sigma_gamma, mean over skies, every gamma (µK)": i.std(axis=0).mean(axis=1).round(2).tolist()}, started)
 
 
+def cmd_amnvariants():
+    """No unapodized mask gave 14,924 (amncentres): the apodized ones, with the edge cut at three levels."""
+    started = time.time()
+    ps = point_sources() > 0.5
+    counts = {}
+    for apo in ("apo2", "apo5"):
+        for name in ("GAL060", "GAL070"):
+            g = hp.read_map(RAW / GAL_MASK_APO.format(apo=apo), field=GAL_FIELDS.index(name), dtype=np.float64)
+            for rule, kept in (("weight > 0.5", g > 0.5), ("weight > 0.999", g > 0.999), ("weight > 0", g > 0.0)):
+                counts[f"{apo} {name} {rule}"] = int(rings.amn_centres(kept & ps).size)
+                say(apo, name, rule, counts[f"{apo} {name} {rule}"])
+    write("amnvariants", {"what": "R0 (D45): An et al.'s centre rule on the 2°- and 5°-apodized 2015 Galactic-plane masks, the apodized edge cut "
+                                  "at three levels, with the 70 GHz point sources; theirs gave 14,924",
+                          "theirs": AMN_COUNT, "centres": counts}, started)
+
+
 if __name__ == "__main__":
-    {"theory": cmd_theory, "dcs": cmd_dcs, "amncentres": cmd_amncentres, "amnspread": cmd_amnspread}[sys.argv[1]]()
+    {"theory": cmd_theory, "dcs": cmd_dcs, "amncentres": cmd_amncentres, "amnspread": cmd_amnspread,
+     "amnvariants": cmd_amnvariants}[sys.argv[1]]()
