@@ -1,0 +1,22 @@
+{
+ "what": "R0 (D45): An et al.'s centre rule (Nside 64 points whose 0.42 rad disc is masked by less than 1%) on Planck 2015's 70 GHz point-source mask with each 2015 Galactic-plane mask; theirs gave 14,924",
+ "theirs": 14924,
+ "centres by Galactic mask": {
+  "GAL020": 807,
+  "GAL040": 5908,
+  "GAL060": 11711,
+  "GAL070": 15897,
+  "GAL080": 20523,
+  "GAL090": 25074,
+  "GAL097": 34004,
+  "GAL099": 36553,
+  "point sources alone": 38495
+ },
+ "nearest": "GAL070",
+ "nearest less theirs": 973,
+ "state": {
+  "commit": "e101617f8494ca2a6857cf2efa29bdcad69b4721",
+  "dirty": true
+ },
+ "seconds": 33.5
+}

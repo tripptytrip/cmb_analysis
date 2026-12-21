@@ -3121,3 +3121,252 @@ the standard error is about 0.034 and the band spans ±1.3: a set made exactly l
 other about one time in three. P3 held, so no verdict changes, and a narrow bar passed is not weaker evidence; but a
 miss would have stopped the stage about one time in three for nothing. A lesson for later preregistrations: **a bar
 taken from another stage is sized again for the new number of skies.**
+
+## D44 — R: the rings plan, drafted for the owner's go
+
+**Date:** 2026-12-20  
+**Why:** the fresh-skies plan's stage R comes after S1 (D39), which held (D42, D43). The owner's word on 2026-12-20:
+"Can you pick this research back up".
+
+`docs/plan-rings.md`, a draft, and the reading behind it, `docs/rings-reading.md`: eighteen papers, read from their
+texts, with the quotes it leans on checked. It covers two claims, both cited by their claimants today.
+
+- **The circles.** Gurzadyan and Penrose's concentric low-variance circles (2010 to 2013): 352 centres with three or
+  more low rings on WMAP. Every reply reproduced them and found them ordinary; on Planck that was twice, with simpler
+  skies than this project's.
+- **The ring-type structures.** An, Meissner and Nurowski's (2012 to 2018). On Planck 2015, their A− at 8° ranks
+  above 99.7% of Gaussian skies made without noise. No one has rebuilt them.
+
+**The stages.**
+- R0 builds both, checked against theory and against the published numbers for simulated skies.
+- R1 is a look on the generator's skies, with the open choices fixed by stated rules.
+- R2 is the preregistration. Then the claims' published numbers are reproduced on their own maps, and Planck 2018
+  SMICA is read, registered, against fresh skies.
+- R3 is checks; R4 is the account.
+
+What is known in advance: the real sky's weak largest scales (D3, D21) and the Cold Spot (D19, D21).
+
+**What it changes in D39's plan.** D39 named R as Penrose's low-variance rings only. The reading found a second ring
+claim cited beside it: never rebuilt, and read with the same tail statistic as the Hawking points. The plan takes
+both. If the owner wants the circles alone, R narrows to them.
+
+**A line of the fresh-skies plan made exact.** Its R paragraph says "a 2024 re-analysis of Planck found none once a few
+bright spots were set aside". That paper is Bodnia et al., first posted in 2022 and revised in January 2024. The spots
+were set aside on WMAP; on Planck the common mask did the same (`docs/rings-reading.md` §5). A note is added there.
+
+**Awaiting the owner's go:** R0 and R1, on this machine. Nothing of the real sky is read before R2's preregistration
+is agreed.
+
+**The owner's answer, 2026-12-20:** "Great, continue the research now", after the report that asked for his go on R0
+and R1 with both claims. So R0 and R1 go ahead, on this machine, with both claims as the plan recommends. Merging
+`fresh-skies` and `rings`, and deleting Planck's 400 simulated skies, still wait for his word.
+
+## D45 — R0: the two ring statistics built
+
+**Date:** 2026-12-20  
+**Why:** the owner's go for R0 and R1 (D44).
+
+**Written before it is built. It claims nothing and reads nothing of the real sky, only masks.**
+`cmb_analysis/rings.py` holds both statistics. Both rest on one routine: exact sums over the pixels whose centres lie
+in rings about a set of centres. The sums run over many skies at once, built as the Hawking statistic's are, in sparse
+chunks.
+
+- **The circles.** This follows Gurzadyan & Penrose 2013, as DeAbreu, Contreras & Scott 2015 rebuilt it.
+  - **Centres.** The 8,064 pixel centres of the Nside 32 grid with |b| ≥ 20° (Galactic).
+  - **Rings.** 28 rings [R, R + 0.5°), for R = 2.5° to 16° in steps of 0.5°, read at Nside 512.
+  - **Spread.** In each ring, σ = √(mean T² − (mean T)²) over the kept pixels (the 1/n of their appendix B).
+  - **Low.** A ring is low if its σ is at least 15 µK below the mean of the centre's σ over its 28 rings, the ring
+    itself included.
+  - **Counting.** A run of adjacent low rings counts once. A centre counts if it has at least three separate low
+    rings, and, separately, at least four.
+  - **Left to R1, each by a stated rule.** The smoothing (DeAbreu et al.: 20′); the mask (|b| < 20° alone, or with
+    the common mask); whether a ring must keep a least share of its pixels.
+- **The ring-type structures.** This follows An, Meissner & Nurowski 2018.
+  - **Centres.** Their rule: the Nside 64 points whose 0.42 rad disc overlaps the masks by less than 1%. The masked
+    share is measured on a grid of Nside 256, as for the Hawking directions.
+  - **I.** For γ = 0.10 to 0.34 rad in steps of 0.04, and ε = 0.08: I is the mean temperature over the kept pixels of
+    the inner annulus [γ − ε, γ), less that of the outer [γ, γ + ε). It is read at Nside 1024 on the map with its
+    multipoles above 1,500 cut. Every edge lies on a grid of 0.04 rad from 0.02 to 0.42, so ten bands give every
+    annulus.
+  - **Normalised.** Î = I/σ_γ, with σ_γ the spread of the map's I over its centres.
+  - **A±.** F_γ comes from the reference skies' Î, pooled; that equals their distributions averaged, since every sky
+    has the same centres. A± follow with a = 10,000, by the tail code the Hawking stages use.
+- **The twist.** This follows Gurzadyan & Penrose 2013, as its table fixes it. Each ring of constant Galactic
+  colatitude Θ (in degrees) is turned by SΘ/90 degrees in longitude. It is done on each HEALPix ring by the Fourier
+  shift, which smooths nothing and is the same for every map.
+
+**Checks.** None of them reads the real sky.
+1. **Ring sums** against brute force, on a small map with holes. The circles' logic (low rings, runs, counts)
+   against hand-made profiles. A twist and its inverse give back a band-limited map.
+2. **Theory for Gaussian skies,** without a mask:
+   - the mean of a ring's variance against Moss, Scott & Zibin's eq. 2, from the spectrum;
+   - the variance of I against its formula from the spectrum, Σ (2ℓ + 1)/(4π) C_ℓ (w_ℓ,in − w_ℓ,out)², where w is a
+     Legendre polynomial averaged over each annulus.
+3. **Published numbers for simulated skies:**
+   - DeAbreu et al.'s count of special directions, over Gaussian skies made their way (Planck's best-fit spectrum,
+     20′, Nside 512, no noise, |b| < 20°): about 105 to 385, peaking near 200, read off their figure 2.
+   - An et al.'s rule on Planck 2015's 70 GHz point-source mask and the 2015 Galactic-plane masks. Which Galactic mask
+     they used is not stated; the one that gives their 14,924 centres is named.
+   - The spread of I on skies made their way (13′, ℓ ≤ 1500, Nside 2048 brought to 1024, no noise), against their
+     figure 3: about −85 to +58 µK at (0.14, 0.08), read off.
+
+The masks are fetched from ESA's archive and checked against IRSA's sizes. Seeds come from the building range (1 to
+9,999).
+
+### What R0 found (added 2026-12-20)
+
+Built at e101617: 130 tests pass, 8 of them new. Checked from that tree, and the mask variants from d37efb5 (one
+command added). The results are in `docs/data/rings/r0/` with their log, committed as they came out; they took 21
+minutes on one core, under the governor.
+
+**A fault in the record.** The results after the first say the tree was "dirty". The only files then not committed
+were R0's own earlier results in `docs/data/rings/r0/`, and no tracked file changed while the checks ran: they ran
+from 14:38 to 14:59, and the next commit came at 15:00. The fault is mine: the check script asked for the tree's state
+when each result was written, not when its run began. R1's script asks at the start, and sets the stage's own results
+apart.
+
+1. **The exact sums** match brute force. The circles' logic, the claim's annuli and the twist (its direction, its
+   size, and its inverse) pass their tests.
+2. **Theory.**
+   - A full ring's mean variance on Gaussian skies (20′, Nside 512; ten skies, about 400 centres) is 0.997 to 1.012 of
+     Moss et al.'s formula across the 28 rings. On average it is 0.5% above, 1.1 standard errors; the rings share
+     their skies, so they move together.
+   - The variance of I (5′, ℓ ≤ 1,500; eight skies, about 300 centres) is 0.97 to 1.04 of its formula. Every γ is
+     within one standard error.
+3. **DeAbreu et al.'s simulated count.** Over 100 Gaussian skies made their way, the special directions (at least
+   three low rings) number 109 to 325, median 200.5. Their figure 2 shows about 105 to 385 over 1,000 skies, peaking
+   near 200. With at least four low rings: 3 to 43, median 13.
+4. **An et al.'s centres.** No 2015 mask gives their 14,924 with this measure of the overlap:
+
+   | mask, with the 70 GHz point sources | centres |
+   |---|---|
+   | GAL070, unapodized | 15,897 (6.5% more) |
+   | GAL060, unapodized | 11,711 |
+   | GAL070, apodized by 2°, its edge cut at weight 0.999, 0.5 or 0 | 8,882 to 15,719 |
+   | GAL070, apodized by 5°, its edge cut at those weights | 2,096 to 15,719 |
+
+   Their count lies between these, and the paper does not say enough to recover it. R1 and R2 take GAL070
+   unapodized with the 70 GHz point sources, the nearest of the stated kind. The reproduction in R2 states the
+   difference.
+5. **The spread of I.** On 20 skies made An et al.'s way (13′, ℓ ≤ 1,500, Nside 2048 brought to 1024, no noise;
+   15,897 centres), I at (0.14, 0.08) runs from −84.7 to +81.4 µK, its middle 99.8% from −55.7 to +58.1. Their figure 3
+   shows about −85 to +58. A sky's σ_γ there is 18.5 µK, falling from 21.5 at γ = 0.10 to 12.2 at 0.34.
+
+So both statistics, as built, behave as the papers' own simulated skies did. R1 comes next.
+
+## D46 — R1: a look at the ring statistics on the generator's skies
+
+**Date:** 2026-12-20  
+**Why:** the owner's go for R0 and R1 (D44); R0 built both statistics and checked them (D45).
+
+**Written before it is run. A look on building seeds: it claims nothing and reads nothing of the real sky.**
+`experiments/rings1.py`.
+
+**The skies.**
+- **G:** 100 of the generator's skies (seeds 8,001 to 8,100): lensed, this project's cosmology, uneven noise, SMICA's
+  blur, Nside 2048. Each has the monopole and dipole of the common mask's kept sky taken away everywhere.
+- **The circles' own kind:** DeAbreu et al.'s Gaussian skies, R0's seeds 7,821 to 7,870.
+- **The ring-type structures' own kind:** 100 Gaussian skies made An et al.'s way for SMICA (seeds 8,101 to 8,200):
+  the theory spectrum, a 5′ blur, ℓ ≤ 1,500, Nside 2048 brought to 1024, no noise.
+
+**What is computed.**
+- **The circles, as the claim's settings have them.**
+  - The map is smoothed by 20′ more (with Nside 512's pixel window, as R0) and read at Nside 512.
+  - Only pixels at |b| < 20° are cut.
+  - The sky is twisted by S = 0, ±2°, ±5°, ±10° and ±20°, the twist the 2013 paper made. The counts of centres with
+    at least three and at least four low rings are taken at each S, for G and for DeAbreu et al.'s kind.
+- **The circles under the common mask** (a pixel at Nside 512 kept only if all of it is kept, and |b| ≥ 20°).
+  - The rings are read keeping any share, and keeping at least half.
+  - They are read from the whole map, and from the map with the masked sky set to zero before smoothing (the choice
+    R2 must fix for data and null alike).
+- **The ring-type structures, as R0 fixed them** (GAL070 with the 70 GHz point sources, 15,897 centres): I at the
+  seven γ for G and for An et al.'s kind. Then A± in four combinations:
+  - G judged by F from G, each sky leaving itself out;
+  - An et al.'s kind judged by F from G;
+  - An et al.'s kind judged by F from its own kind, each leaving itself out;
+  - G judged by F from An et al.'s kind.
+  - Also: how many centres the 1% rule leaves under the common mask.
+
+**What it is for** (deciding nothing; it informs R2's preregistration, which comes to the owner):
+1. **The circles' count on realistic skies,** against DeAbreu et al.'s kind, and how the mask and the zeroing move it.
+2. **The twist:** do ordinary skies' counts fall as the claim's did? The 2013 paper's real-sky counts at S = 0, ±2,
+   ±5, ±10, ±20 were 352, 107/116, 82/90, 62/70, 30/35 for three or more rings. If ordinary skies fall the same way,
+   the twist argument says nothing about circles.
+3. **The ring-type A± on realistic skies,** and whether skies made the claim's way sit differently under realistic F.
+4. **The key number:** how often An et al.'s own procedure (F from their kind of sky, A− at γ = 0.14) would put a
+   realistic sky above 99.7% of theirs. If far more often than 0.3%, their null, not the sky, made the excess.
+5. **The time per sky,** to size R2's null.
+
+### What R1 found (added 2026-12-20)
+
+Run from a clean tree at f84e789, from 15:07 to 20:23; every command recorded the tree clean. The results are
+`docs/data/rings/r1/look.json`, with the circles' counts, the ring-type summary, the make step's times and the log,
+committed as they came out. The 100 generator skies took 3 hours 9 minutes (about 108 s each under the governor), the
+circles 45 minutes, and the ring-type sums 81 minutes.
+
+1. **The circles' count.** These use the claim's settings: the |b| < 20° cut, 8,064 centres, no twist.
+   - The generator's skies give 186 special directions at the median, 129 to 270 at 5% and 95%.
+   - DeAbreu et al.'s kind gives 202, 148 to 290, so the generator's skies give about 7% fewer.
+   - DeAbreu et al.'s count on Planck's real Commander map, 166, lies inside the generator's spread.
+   - Under the common mask the median is 219 (144 to 307) with every ring read, and 164 (105 to 240) when a ring must
+     keep at least half its pixels. Rings that are mostly masked add spurious lows.
+   - Setting the masked sky to zero before smoothing changes nothing on these skies (162 against 164).
+2. **The twist.** Here the twist is done exactly: the map is turned along each ring by the Fourier shift, and nothing
+   is smoothed.
+   - Ordinary skies' counts do not fall. Pooled over the skies, N3(S)/N3(0) is 0.99 to 1.02 at every S from ±2° to
+     ±20°, for the generator's skies and DeAbreu et al.'s kind alike. Single skies run from 0.86 to 1.22.
+   - N4 behaves the same within its noise: 0.93 to 1.09, pooled.
+   - The 2013 paper's real WMAP sky fell to 0.30 to 0.33 of its count at ±2°, and to 0.09 to 0.10 at ±20°, for three
+     rings or more.
+   - So an ordinary sky twisted exactly keeps its count. The 2013 fall comes either from circular structure in the
+     real sky or from the paper's way of twisting, whose resampling is not described. R2 can tell the two apart on the
+     real sky.
+3. **The ring-type structures.**
+   - I spreads alike on the generator's skies and on An et al.'s kind: 21.4 down to 12.1 µK from γ = 0.10 to 0.34,
+     against 21.5 down to 12.1.
+   - Judged by its own F (each sky leaving itself out), each kind's mean A± is 1.71 to 1.90. A sky's mean over the 14
+     cells (seven γ, both tails) averages 1.77 ± 0.14 against π²/6 = 1.645, 0.9 standard errors. One sky's mean
+     spreads by 1.43: A is heavy-tailed. Its largest over the 14 cells, T, has median 9.4, 95% point 40 and 99% point
+     60.
+   - Across kinds the means move further: An et al.'s kind judged by the generator's F gives 1.0 to 4.2. But 100 skies
+     of a statistic this heavy-tailed cannot say in which cells that is more than chance.
+4. **The key number.** Rank the generator's skies as An et al. ranked the real sky: A− at γ = 0.14 among skies of
+   their kind, judged by their kind's F.
+   - The ranks spread evenly: 0.02, 0.21, 0.53, 0.73 and 0.91 at the 5, 25, 50, 75 and 95% points.
+   - One sky in 100 ranks at or above 99%, and none above all 100: as many as chance gives.
+   - So skies made their way, Gaussian and without noise, are not too light for this statistic. Their 99.7% was not
+     made by their null; only the real sky can say what made it.
+5. **For R2's size.**
+   - An et al.'s 1% rule leaves 6,998 centres under the common mask, and 15,897 under GAL070 with the 70 GHz point
+     sources.
+   - A sky takes about 2.5 minutes in all, so 1,000 take about 40 core-hours.
+
+## D47 — R2: the preregistration, drafted for the owner's go
+
+**Date:** 2026-12-20  
+**Why:** the rings plan (D44): R2's preregistration comes to the owner after R0 (D45) and R1 (D46).
+
+`docs/prereg/r2.md`, a draft. Nothing of the real sky is read and no registered sky is made until he agrees it. It has
+the shape H2 had: R2a makes the null and checks it, then the code is frozen; R2b, on his go, reads the real sky once.
+- **The null.** 1,000 fresh skies from the generator, seeds 87,001 to 88,000, claimed in the ledger by the draft.
+  About 40 core-hours: two days here under the governor, or a pod at a few dollars, its cost agreed first.
+- **The check of the null (N1).** The mean ring-type A± within 3.3 standard errors of π²/6, sized for 1,000 skies (D43's
+  lesson; R1 makes the band about 1.50 to 1.79).
+- **First, the claims' own numbers reproduced on their own maps.** WMAP's W band and Planck 2015 for the circles;
+  Planck 2015's 70 GHz and SMICA maps for the ring-type structures. These are reported and decide nothing.
+- **Then the registered reading** of Planck 2018 SMICA, with three primary tests, each at 0.05 (the owner's threshold
+  for Hawking points):
+  - the circles' count, N3;
+  - their circularity, R: how the count falls under an exact twist, against how it falls for ordinary skies (R1: they
+    stay near one, where the 2013 paper's real sky fell to a third);
+  - the ring-type structures marginalised over their seven radii and both tails, T.
+  The claims' own readings (N4; A− at γ = 0.14) are judged by the same threshold beside the primary tests. Reported,
+  deciding nothing: the Cold Spot set aside, the largest scales taken away, the centres that carry any signal read in
+  the other maps, and An et al.'s twist.
+
+**Awaiting the owner's go** on the draft, and on where the null is made: here, or on a pod.
+
+**The owner's answer, 2026-12-21:** "Go ahead for all, compute on pod". So R2 is agreed as drafted, its null made on a
+pod at a price he confirms before the launch; `fresh-skies` and `rings` are merged into `main`; and Planck's 400
+simulated skies (realizations 0 to 199, texture and noise, fetched for S1) are deleted from the external drive, their
+SHA-256 kept (`docs/data/fresh-skies/s1/fetched-sha256.tsv`), as S1's preregistration said (§9).
