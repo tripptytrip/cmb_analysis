@@ -1,0 +1,20 @@
+14:23:58 second try, after the memory changes (the first was killed by systemd-oomd at 14:20 at 13.5 GB)
+14:29:43 the map's statistics: made
+14:29:46 ring-type, I: read
+14:29:48 ring-type, I7: read
+14:29:56 ring-type, Itw2: read
+14:30:02 ring-type, Itw5: read
+14:30:07 ring-type, Itw10: read
+14:30:10 ring-type, I cold spot set aside: read
+14:34:54 stopped by hand: the geometry's file cache (10.5 GB beside 3.9 GB of its own) kept the memory pressure high; restarting with the R2b commands dropping each geometry file from the cache after reading it
+14:35:17 third try
+14:52:10 the map's statistics: made
+14:52:16 ring-type, I: read
+14:52:21 ring-type, I7: read
+14:52:27 ring-type, Itw2: read
+14:52:33 ring-type, Itw5: read
+14:52:39 ring-type, Itw10: read
+14:52:44 ring-type, I cold spot set aside: read
+15:02:33 the centres that carry it, in fresh noise: read
+15:02:33 stand-in decision: {"the circles (N3)": {"p": 0.23976023976023977, "finds an excess": false}, "their circularity (R)": {"p": 0.11288711288711288, "finds the circles fall with twisting more than ordinary skies'": false}, "the ring-type structures (T)": {"p": 0.35664335664335667, "finds an excess": false}, "the claims' own readings": {"N4": 0.4875124875124875, "A- at 0.14": 0.8311688311688312}, "three tests at 0.05: chance of at least one below 0.05 if the sky is ordinary": 0.1426250000000001}
+15:02:33 written: /home/michael/Documents/dev/cmb-collisions/data/derived/rings/r2/standin-8000.json

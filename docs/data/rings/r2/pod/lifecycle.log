@@ -1,0 +1,2 @@
+2026-12-21T09:38:20+00:00 job start: env WORKERS=24 bash cloud/r2_null_job.sh
+2026-12-21T12:03:35+00:00 job exit 0; waiting up to 3600s for PULLED

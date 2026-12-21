@@ -1,0 +1,5 @@
+COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits: 201335040 bytes, 23f49a3479073408b83a7f1bb2cca490d9be7f934b2e0e891524b6a1d06a5fc4
+the small test passed: 09:40:39 done: 2 of 2 skies
+geometry: 35G
+12:03:35 done: 1000 of 1000 skies
+the null is made: {"skies": 1000, "of": 1000, "missing": [], "state": {"commit": "2eb0dc12520cae17c70d093945cdeef38c1ffb72", "dirty": fals

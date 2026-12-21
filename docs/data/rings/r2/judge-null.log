@@ -1,0 +1,8 @@
+13:25:29 null A± for I: done
+13:27:31 null A± for I7: done
+13:29:06 null A± for Itw2: done
+13:30:39 null A± for Itw5: done
+13:32:42 null A± for Itw10: done
+13:34:27 null A± for I cold spot set aside: done
+13:34:30 N1: mean 1.6617 +- 0.0495 against 1.6449: holds; digest 5b261fce62be6985bcd53ab506b97b2283a0eb99f64f3088a2f1d511ee395db5
+13:34:30 written: /home/michael/Documents/dev/cmb-collisions/docs/data/rings/r2/null.json

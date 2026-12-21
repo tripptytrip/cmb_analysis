@@ -1,0 +1,53 @@
+# the two launches (journal of cmb-launch-r2-null.service and cmb-launch-r2-null-2.service), 2026-12-21, times local (GMT)
+2026-12-21T09:21:32+00:00 Started cmb-launch-r2-null.service - /usr/bin/bash cloud/launch_run.sh cmb-r2null 5 2.10 -- env WORKERS=24 bash cloud/r2_null_job.sh.
+2026-12-21T09:21:32+00:00 2026-12-21T09:21:32+00:00 launch cmb-r2null for r2-null: env WORKERS=24 bash cloud/r2_null_job.sh; 5 h cap, at most $2.10/h, cpu5m with 32 vCPU and 80 GB
+2026-12-21T09:21:34+00:00 plan: cpu5m (Memory-Optimized), 32 vCPU, SECURE, planned at $2.080/h (listed 0.13 per two vCPUs an hour), 5.0 h cap -> worst case $10.40; ceiling $2.10/h; balance $23.44
+2026-12-21T09:21:34+00:00       name taz-cmb-r2null-dl1797862893  deadline 14:21:33 GMT  image runpod/base:1.4.1-ubuntu2404  disk 80 GB
+2026-12-21T09:21:34+00:00 launched 2keppakyi7yjhh taz-cmb-r2null-dl1797862893 at $2.080/h (vCPU 32, RAM 256 GB); worst case $10.40 by the deadline
+2026-12-21T09:21:46+00:00 ssh ready (the command, with its host and port, not kept)
+2026-12-21T09:21:53+00:00 2026-12-21T09:21:53+00:00 the host's speed gate: 0.242 s (this box about 0.24; at most 0.6)
+2026-12-21T09:24:47+00:00 code:  142805a 0 dirty
+2026-12-21T09:24:47+00:00 stack: 3.12.3 numpy 2.5.5 healpy 1.20.1 scipy 1.18.1 ducc0 0.42.0 camb 1.6.1
+2026-12-21T09:24:47+00:00 cpu:   AMD EPYC 9575F 64-Core Processor  quota 'max 100000'  avx512f 1  memory 528 GB
+2026-12-21T09:24:47+00:00 tests: 1 failed, 128 passed, 1 deselected in 93.11s (0:01:33)
+2026-12-21T09:24:47+00:00 bits:  1 passed in 0.40s
+2026-12-21T09:24:47+00:00 staged 142805a on 2keppakyi7yjhh
+2026-12-21T09:24:47+00:00 2026-12-21T09:24:47+00:00 FAILED: the pod's tests failed; terminating 2keppakyi7yjhh
+2026-12-21T09:24:49+00:00 terminated 2keppakyi7yjhh
+2026-12-21T09:24:49+00:00 cmb-launch-r2-null.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-21T09:24:49+00:00 cmb-launch-r2-null.service: Failed with result 'exit-code'.
+2026-12-21T09:24:49+00:00 cmb-launch-r2-null.service: Consumed 2.893s CPU time.
+2026-12-21T09:28:06+00:00 Started cmb-launch-r2-null-2.service - /usr/bin/bash cloud/launch_run.sh cmb-r2null 5 2.10 -- env WORKERS=24 bash cloud/r2_null_job.sh.
+2026-12-21T09:28:06+00:00 2026-12-21T09:28:06+00:00 launch cmb-r2null for r2-null: env WORKERS=24 bash cloud/r2_null_job.sh; 5 h cap, at most $2.10/h, cpu5m with 32 vCPU and 80 GB
+2026-12-21T09:28:09+00:00 plan: cpu5m (Memory-Optimized), 32 vCPU, SECURE, planned at $2.080/h (listed 0.13 per two vCPUs an hour), 5.0 h cap -> worst case $10.40; ceiling $2.10/h; balance $23.32
+2026-12-21T09:28:09+00:00       name taz-cmb-r2null-dl1797863287  deadline 14:28:07 GMT  image runpod/base:1.4.1-ubuntu2404  disk 80 GB
+2026-12-21T09:28:09+00:00 launched qwe0tyeeqt0tht taz-cmb-r2null-dl1797863287 at $2.080/h (vCPU 32, RAM 256 GB); worst case $10.40 by the deadline
+2026-12-21T09:28:52+00:00 ssh ready (the command, with its host and port, not kept)
+2026-12-21T09:28:58+00:00 2026-12-21T09:28:58+00:00 the host's speed gate: 0.187 s (this box about 0.24; at most 0.6)
+2026-12-21T09:30:48+00:00 code:  0ed31be 0 dirty
+2026-12-21T09:30:48+00:00 stack: 3.12.3 numpy 2.5.5 healpy 1.20.1 scipy 1.18.1 ducc0 0.42.0 camb 1.6.1
+2026-12-21T09:30:48+00:00 cpu:   AMD EPYC 9575F 64-Core Processor  quota 'max 100000'  avx512f 1  memory 528 GB
+2026-12-21T09:30:48+00:00 tests: 129 passed, 1 deselected in 79.89s (0:01:19)
+2026-12-21T09:30:48+00:00 2026-12-21T09:30:48+00:00 retry 1: stage
+2026-12-21T09:33:24+00:00 code:  0ed31be 0 dirty
+2026-12-21T09:33:24+00:00 stack: 3.12.3 numpy 2.5.5 healpy 1.20.1 scipy 1.18.1 ducc0 0.42.0 camb 1.6.1
+2026-12-21T09:33:24+00:00 cpu:   AMD EPYC 9575F 64-Core Processor  quota 'max 100000'  avx512f 1  memory 528 GB
+2026-12-21T09:33:24+00:00 tests: 129 passed, 1 deselected in 77.35s (0:01:17)
+2026-12-21T09:33:24+00:00 2026-12-21T09:33:24+00:00 retry 2: stage
+2026-12-21T09:35:54+00:00 code:  0ed31be 0 dirty
+2026-12-21T09:35:54+00:00 stack: 3.12.3 numpy 2.5.5 healpy 1.20.1 scipy 1.18.1 ducc0 0.42.0 camb 1.6.1
+2026-12-21T09:35:54+00:00 cpu:   AMD EPYC 9575F 64-Core Processor  quota 'max 100000'  avx512f 1  memory 528 GB
+2026-12-21T09:35:54+00:00 tests: 129 passed, 1 deselected in 77.45s (0:01:17)
+2026-12-21T09:35:54+00:00 2026-12-21T09:35:54+00:00 retry 3: stage
+2026-12-21T09:38:12+00:00 code:  2eb0dc1 0 dirty
+2026-12-21T09:38:12+00:00 stack: 3.12.3 numpy 2.5.5 healpy 1.20.1 scipy 1.18.1 ducc0 0.42.0 camb 1.6.1
+2026-12-21T09:38:12+00:00 cpu:   AMD EPYC 9575F 64-Core Processor  quota 'max 100000'  avx512f 1  memory 528 GB
+2026-12-21T09:38:12+00:00 tests: 129 passed, 1 deselected in 77.20s (0:01:17)
+2026-12-21T09:38:12+00:00 bits:  1 passed in 0.29s
+2026-12-21T09:38:12+00:00 staged 2eb0dc1 on qwe0tyeeqt0tht
+2026-12-21T09:38:16+00:00 2026-12-21T09:38:16+00:00 pushed data/derived/rings/keep_ringtype_1024.npy
+2026-12-21T09:38:19+00:00 2026-12-21T09:38:19+00:00 pushed data/derived/rings/amn_centres_GAL070.npy
+2026-12-21T09:39:15+00:00 2026-12-21T09:39:15+00:00 job started on qwe0tyeeqt0tht
+2026-12-21T09:39:15+00:00 Running as unit: cmb-pull-r2-null-qwe0tyeeqt0tht.service; invocation ID: 77de1cdc9ae24ee48b6266a45029adda
+2026-12-21T09:39:15+00:00 2026-12-21T09:39:15+00:00 puller started for qwe0tyeeqt0tht (log ~/cmb-runs/pull-r2-null-qwe0tyeeqt0tht.log)
+2026-12-21T09:39:15+00:00 cmb-launch-r2-null-2.service: Consumed 10.001s CPU time.

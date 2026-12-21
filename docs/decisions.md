@@ -3370,3 +3370,73 @@ the shape H2 had: R2a makes the null and checks it, then the code is frozen; R2b
 pod at a price he confirms before the launch; `fresh-skies` and `rings` are merged into `main`; and Planck's 400
 simulated skies (realizations 0 to 199, texture and noise, fetched for S1) are deleted from the external drive, their
 SHA-256 kept (`docs/data/fresh-skies/s1/fetched-sha256.tsv`), as S1's preregistration said (§9).
+
+## D48 — R2a: the null made, N1 holds, and the code frozen for the owner's go
+
+**Date:** 2026-12-21  
+**Why:** the owner's go on R2 (D47, his answer). The null was made on a pod at the price he confirmed before the
+launch: cpu5m with 32 vCPU at $2.08 an hour, with a 5-hour cap.
+
+**The pods** (`docs/data/rings/r2/pod/`: the launches, the pull, the workers' logs, memory and the pod's `done.json`; the
+SSH commands, with their hosts, are left out).
+
+- **The first launch** (2keppakyi7yjhh, 09:21) stopped at the pod's own tests.
+  - One of 129 failed. It was unnamed, since the setup then reported only the count, and the launcher terminated the
+    pod after 3 minutes, at about $0.11.
+  - A clean clone here passes every test, and on the second pod the same tests passed four times, so the failure looks
+    intermittent. Its cause is unknown.
+  - The setup now names a failed test (0ed31be), and finding none is no longer an error under `set -e` (2eb0dc1; the
+    launcher's retries took it up).
+- **The second launch** (qwe0tyeeqt0tht, 09:28) staged 2eb0dc1 and passed its small test (two skies, building seeds 1
+  and 2).
+  - It made the 1,000 skies with 24 workers from 09:41 to 12:03.
+  - Each worker used about 9.7 GB, together close to the pod's 256 GB, and none was killed (`memory.log`).
+  - The puller brought everything home (2.1 GB), and the pod deleted itself at 12:06.
+  - The cost: about 2.6 hours at $2.08, about $5.48; with the first launch, about $5.59.
+
+**Checked here.**
+- **The same numbers on this machine.** Seed 87,001, made again here at be8a51f, gave statistics identical to the
+  pod's: N3 and N4 (206, 13); with the low multipoles taken away (76, 0); the twist's eighteen counts; and every I, to
+  0 µK.
+- **The code that makes a null sky** is the same at be8a51f as at 2eb0dc1: be8a51f changed `experiments/rings2.py` only
+  after `cmd_done`.
+- **The ring geometry** the sums use was built again here from the code (35 GB), rather than pulled.
+
+**N1 holds.** `judge-null` ran here from 13:24 to 13:34, under the governor.
+- The mean A± over the 1,000 skies and 14 cells, each sky judged by F from the other 999, is 1.6617 ± 0.0495.
+- That is 0.34 standard errors from π²/6; the bar is 3.3.
+- The null's digest: `5b261fce62be6985bcd53ab506b97b2283a0eb99f64f3088a2f1d511ee395db5`.
+
+**What the null shows** (reported; nothing of the real sky read):
+- **N3:** median 173, from 77 to 352; p ≤ 0.05 would need 253 or more.
+- **R:** median 0.998, spread 0.067, lowest of the 1,000 0.783; p ≤ 0.05 would need 0.8957 or less.
+  - An exact twist leaves ordinary skies' counts where they were, as R1 found on 100 skies (D46).
+  - The 2013 paper's real sky fell to 0.30 to 0.33 at ±2°.
+- **T:** median 7.92; p ≤ 0.05 would need more than 34.52. **A− at 0.14:** median 0.12; p ≤ 0.05 would need more than
+  7.82.
+
+**After the null, before the freeze** (at 65e6b99):
+- **`null-table`** writes the null's record to `docs/data/rings/r2/`, as the preregistration's §10 asks: each sky's
+  counts and R (`null-skies.tsv`), and every sky's A± (`null-statistics.npz`).
+- **The reading refuses** a copy of the null's A± other than that one.
+- **Memory.** The first stand-in was killed by systemd-oomd at 14:20, at 13.5 GB.
+  - Most of that was the page cache of the ring-type geometry. The geometry is 35 GB and is read again on every pass,
+    on a machine of about 30 GB, with other sessions' jobs beside it.
+  - So the reading now takes the null one variant at a time, and the other maps one at a time.
+  - R2b's commands drop each geometry file from the cache once it is read. That is two lines in `cached_sums`, off for
+    the null's commands; nothing computed changes.
+  - The reproductions put each of An et al.'s skies straight into the array the sums read.
+- **The code ran on stand-ins** at the frozen commit, with every centre:
+  - the reading on seed 8,000 against this null, in 27 minutes paced by the governor, at a peak of 5.5 GB:
+    ordinary on every test (N3's p 0.24, R's 0.11, T's 0.36);
+  - the reproductions on seed 5, with four skies of An et al.'s kind for each blur, in ten minutes at a peak of
+    4.6 GB: they ran through.
+- **SMICA's half-mission maps** hold a value at every pixel. Their missing pixels are read as they are, since §8 asks
+  for the same code for every map; this is said in the freeze.
+
+**The freeze:** `docs/freeze-rings.md`, at 65e6b99, with the null's digest.
+
+**Awaiting the owner's go** on the freeze and on R2b, in this order:
+1. **The reproductions** (`reproduce`): four maps fetched, and 400 skies of An et al.'s kind made here under the
+   governor. The result is committed before anything else.
+2. **The reading** (`read`), once.
