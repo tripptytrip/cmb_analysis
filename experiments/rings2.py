@@ -348,11 +348,29 @@ def cmd_done(smoke):
     return 0 if len(have) == len(want) else 1
 
 
+KEYS = ("count", "count7", "twist", "I", "I7", "Itw")
+VARIANTS = ("I", "I7", "Itw2", "Itw5", "Itw10", "I cold spot set aside")
+RESULT = ROOT / "docs" / "data" / "rings" / "r2" / "result.json"
+FREEZE = ROOT / "docs" / "freeze-rings.md"
+
+
 def load_null(cfg):
     out = cfg["out"] / "null"
     seeds = list(range(cfg["seeds"][0], cfg["seeds"][1] + 1))
     z = [np.load(out / f"{s}.npz") for s in seeds]
-    return seeds, {k: np.stack([x[k] for x in z]) for k in ("count", "count7", "twist", "I", "I7", "Itw")}
+    return seeds, {k: np.stack([x[k] for x in z]) for k in KEYS}
+
+
+def null_digest(cfg):
+    """SHA-256 of the null skies' statistics, the arrays' bytes in seed order (not the files', which carry dates)."""
+    import hashlib
+    h = hashlib.sha256()
+    out = cfg["out"] / "null"
+    for s in range(cfg["seeds"][0], cfg["seeds"][1] + 1):
+        with np.load(out / f"{s}.npz") as z:
+            for k in KEYS:
+                h.update(np.ascontiguousarray(z[k]).tobytes())
+    return h.hexdigest()
 
 
 def twist_ratio(twist):
@@ -361,18 +379,50 @@ def twist_ratio(twist):
     return (n3[..., 1:] / np.maximum(n3[..., :1], 1.0)).mean(axis=-1)
 
 
+def cold_spot_far(pix):
+    """True for the ring-type centres more than 15° from the Cold Spot (§8)."""
+    v = rings.centre_vectors(rings.AMN_CENTRE_NSIDE, pix)
+    c = hp.ang2vec(COLD_SPOT[0], COLD_SPOT[1], lonlat=True)
+    return np.degrees(np.arccos(np.clip(c @ v, -1.0, 1.0))) > COLD_SPOT_RADIUS
+
+
+def ring_type_variants(d, pix):
+    """Each variant's I as (skies, centres, 7): as read; with the low multipoles taken away; at An et al.'s three
+    twists; and with the centres within 15° of the Cold Spot set aside."""
+    out = {"I": d["I"], "I7": d["I7"]}
+    for t, s in enumerate(AMN_TWISTS):
+        out[f"Itw{int(s)}"] = d["Itw"][:, t]
+    out["I cold spot set aside"] = d["I"][:, cold_spot_far(pix)]
+    return out
+
+
+def hats(i):
+    """(skies, centres, 7) -> Î as (centres, 7, skies), each sky by its own spread at each γ."""
+    return rings.normalised(np.moveaxis(np.asarray(i, dtype=np.float64), 0, 2))
+
+
+def largest(plus, minus):
+    """T: the largest of A+ and A- over the seven γ, for each sky."""
+    return np.maximum(plus.max(axis=1), minus.max(axis=1))
+
+
 def cmd_judge_null(smoke):
     cfg = settings(smoke)
     state = stage_state()
     seeds, d = load_null(cfg)
-    ihat = rings.normalised(np.moveaxis(d["I"].astype(np.float64), 0, 2))        # (C, 7, K)
-    plus, minus = rings.ring_type_statistics(ihat, ihat, leave_out=True)            # (K, 7)
+    pix = np.load(CENTRES_RT)[:: cfg["every"]]
+    stats = {}
+    for name, arr in ring_type_variants(d, pix).items():
+        h = hats(arr)
+        stats[name] = rings.ring_type_statistics(h, h, leave_out=True)              # (K, 7) each, each sky by the others
+        say(f"null A± for {name}: done")
+    plus, minus = stats["I"]
     per_sky = np.concatenate([plus, minus], axis=1).mean(axis=1)
     mean, se = float(per_sky.mean()), float(per_sky.std(ddof=1) / np.sqrt(per_sky.size))
     pi2_6 = np.pi ** 2 / 6
     n1 = abs(mean - pi2_6) <= 3.3 * se
-    t = np.maximum(plus.max(axis=1), minus.max(axis=1))
     q = (0.5, 0.95, 0.99)
+    digest = null_digest(cfg)
     res = {"what": "R2a's null (docs/prereg/r2.md): the generator's skies, their statistics, and the check N1 (§6)",
            "skies": len(seeds), "seeds": [seeds[0], seeds[-1]],
            "N1": {"mean of A+ and A- over skies and the 14 cells": mean, "standard error": se, "pi^2/6": pi2_6,
@@ -380,15 +430,339 @@ def cmd_judge_null(smoke):
            "N3: quantiles 50, 95, 99%": np.quantile(d["count"][:, 0], q).tolist(),
            "N4: quantiles 50, 95, 99%": np.quantile(d["count"][:, 1], q).tolist(),
            "R: quantiles 1, 5, 50%": np.quantile(twist_ratio(d["twist"]), (0.01, 0.05, 0.5)).tolist(),
+           "N3(S)/N3(0) pooled, by S": {str(s): float(d["twist"][:, t, 0].sum() / d["twist"][:, 0, 0].sum()) for t, s in enumerate(TWISTS)},
            "A- at 0.14: quantiles 50, 95, 99%": np.quantile(minus[:, rings.GAMMAS.index(0.14)], q).tolist(),
-           "T: quantiles 50, 95, 99%": np.quantile(t, q).tolist(),
-           "state": state}
+           "T: quantiles 50, 95, 99%": np.quantile(largest(plus, minus), q).tolist(),
+           "the null's statistics, SHA-256": digest, "state": state}
     out = (cfg["out"] if smoke else ROOT / "docs" / "data" / "rings" / "r2")
     out.mkdir(parents=True, exist_ok=True)
-    np.savez(cfg["out"] / "null-statistics.npz", plus=plus, minus=minus, seeds=np.array(seeds))
+    np.savez(cfg["out"] / "null-statistics.npz", seeds=np.array(seeds),
+             **{f"plus {k}": v[0] for k, v in stats.items()}, **{f"minus {k}": v[1] for k, v in stats.items()})
     (out / "null.json").write_text(json.dumps(res, indent=1) + "\n")
-    say(f"N1: mean {mean:.4f} +- {se:.4f} against {pi2_6:.4f}: {'holds' if n1 else 'DOES NOT HOLD'}")
+    say(f"N1: mean {mean:.4f} +- {se:.4f} against {pi2_6:.4f}: {'holds' if n1 else 'DOES NOT HOLD'}; digest {digest}")
     say("written:", out / "null.json")
+
+
+# --- R2b: the reading -----------------------------------------------------------------------------------------------
+
+def p_up(null, x):
+    return float((1 + np.sum(np.asarray(null) >= x)) / (len(null) + 1))
+
+
+def p_down(null, x):
+    return float((1 + np.sum(np.asarray(null) <= x)) / (len(null) + 1))
+
+
+def centre_detail(cfg, mk, m):
+    """For one map: each circles centre's number of separate low rings (the count's settings), and each ring-type
+    centre's Î at γ = 0.14 (the map's own spread)."""
+    circles, ringtype = prepared(m, mk)
+    mb = mk["keep_b"].astype(np.float64)
+    st, stt, call = cached_sums(cfg, "circles", np.stack([circles[0] * mb, mb], axis=1), mk["circ_vec"].shape[1], squares=True)
+    b = rings.Bands(call, st[:, :, 1].round().astype(np.int64), st[:, :, :1], stt[:, :, :1])
+    _, runs = rings.special_counts(rings.ring_spreads(b, 0.5))
+    krt = mk["keep_rt"].astype(np.float64)
+    st, _, _ = cached_sums(cfg, "ringtype", np.stack([ringtype[0] * krt, krt], axis=1), mk["rt_vec"].shape[1])
+    i = differences(st[:, :, 0], st[:, :, 1])
+    g = rings.GAMMAS.index(0.14)
+    return runs[:, 0], i[:, g] / i[:, g].std()
+
+
+def reading(cfg, mk, m, others=None):
+    """Everything R2b reads from one map against the null (docs/prereg/r2.md §5, §7, §8). `others`: {name: map} for
+    the checks on the centres that carry it."""
+    stats = statistics_of_batch(cfg, mk, [prepared(m, mk)])[0]
+    seeds, d = load_null(cfg)
+    z = np.load(cfg["out"] / "null-statistics.npz")
+    pix = mk["rt_pix"]
+    real = ring_type_variants({"I": stats["I"][None], "I7": stats["I, low multipoles taken away"][None],
+                               "Itw": stats["I, twisted"][None]}, pix)
+    null = ring_type_variants(d, pix)
+    g = rings.GAMMAS.index(0.14)
+    res = {"seeds of the null": [seeds[0], seeds[-1]], "null skies": len(seeds)}
+    # the circles and their twist
+    n3, n4 = stats["count"]
+    r_real, r_null = float(twist_ratio(np.array(stats["twist"]))), twist_ratio(d["twist"])
+    res["circles"] = {"N3": n3, "p of N3 (upward)": p_up(d["count"][:, 0], n3),
+                      "N4": n4, "p of N4 (upward)": p_up(d["count"][:, 1], n4),
+                      "R": r_real, "p of R (downward)": p_down(r_null, r_real),
+                      "N3 and N4 at each S, the twist's setting": {str(s): list(stats["twist"][t]) for t, s in enumerate(TWISTS)},
+                      "the null's N3(S)/N3(0), quantiles 1, 50, 99%, by S": {
+                          str(s): np.quantile(d["twist"][:, t, 0] / np.maximum(d["twist"][:, 0, 0], 1), (0.01, 0.5, 0.99)).tolist()
+                          for t, s in enumerate(TWISTS) if s != 0},
+                      "N3 and N4 with the low multipoles taken away": list(stats["count, low multipoles taken away"]),
+                      "their p (upward)": [p_up(d["count7"][:, 0], stats["count, low multipoles taken away"][0]),
+                                           p_up(d["count7"][:, 1], stats["count, low multipoles taken away"][1])]}
+    # the ring-type structures, every variant: A± by F from all the null, against the null's own (each by the others)
+    rt = {}
+    for name in VARIANTS:
+        hn, hr = hats(null[name]), hats(real[name])
+        plus, minus = rings.ring_type_statistics(hr, hn)
+        nplus, nminus = z[f"plus {name}"], z[f"minus {name}"]
+        t_real, t_null = float(largest(plus, minus)[0]), largest(nplus, nminus)
+        rt[name] = {"A+ by gamma": plus[0].tolist(), "A- by gamma": minus[0].tolist(),
+                    "p of A+ by gamma (upward)": [p_up(nplus[:, k], plus[0, k]) for k in range(len(rings.GAMMAS))],
+                    "p of A- by gamma (upward)": [p_up(nminus[:, k], minus[0, k]) for k in range(len(rings.GAMMAS))],
+                    "A- at 0.14": float(minus[0, g]), "p of A- at 0.14 (upward)": p_up(nminus[:, g], minus[0, g]),
+                    "T": t_real, "p of T (upward)": p_up(t_null, t_real)}
+    res["ring-type"] = rt
+    # the decision (§7)
+    pc, pr, pt = res["circles"]["p of N3 (upward)"], res["circles"]["p of R (downward)"], rt["I"]["p of T (upward)"]
+    res["decision"] = {
+        "the circles (N3)": {"p": pc, "finds an excess": pc <= 0.05},
+        "their circularity (R)": {"p": pr, "finds the circles fall with twisting more than ordinary skies'": pr <= 0.05},
+        "the ring-type structures (T)": {"p": pt, "finds an excess": pt <= 0.05},
+        "the claims' own readings": {"N4": res["circles"]["p of N4 (upward)"], "A- at 0.14": rt["I"]["p of A- at 0.14 (upward)"]},
+        "three tests at 0.05: chance of at least one below 0.05 if the sky is ordinary": 1 - 0.95 ** 3}
+    # the centres that carry it (§8)
+    runs, ihat = centre_detail(cfg, mk, m)
+    top_c = np.argsort(-runs, kind="stable")[:5]
+    top_r = np.argsort(ihat, kind="stable")[:5]
+
+    def lonlat(nside, p):
+        lon, lat = hp.pix2ang(nside, int(p), lonlat=True)
+        return [round(float(lon), 2), round(float(lat), 2)]
+    detail = {"circles: the centres with the most low rings": [{"(l, b)": lonlat(rings.CIRCLE_CENTRE_NSIDE, mk["circ_pix"][k]), "low rings": int(runs[k])} for k in top_c],
+              "ring-type: the centres with the most negative Î at 0.14": [{"(l, b)": lonlat(rings.AMN_CENTRE_NSIDE, pix[k]), "Î": float(ihat[k])} for k in top_r]}
+    for name, om in (others or {}).items():
+        oruns, oihat = centre_detail(cfg, mk, om)
+        for row, k in zip(detail["circles: the centres with the most low rings"], top_c):
+            row[f"low rings in {name}"] = int(oruns[k])
+        for row, k in zip(detail["ring-type: the centres with the most negative Î at 0.14"], top_r):
+            row[f"Î in {name}"] = float(oihat[k])
+    res["the centres that carry it"] = detail
+    return res
+
+
+def frozen():
+    import re
+    text = FREEZE.read_text()
+    commit = re.search(r"\*\*Frozen at commit\*\* `([0-9a-f]{7,40})`", text)
+    digest = re.search(r"\*\*The null's statistics, SHA-256\*\* `([0-9a-f]{64})`", text)
+    if not commit or not digest:
+        sys.exit("docs/freeze-rings.md names no frozen commit or no digest of the null")
+    return commit.group(1), digest.group(1)
+
+
+def checked(name):
+    """A raw file, its SHA-256 checked against data/SOURCES.tsv."""
+    import hashlib
+    path = ROOT / "data" / "raw" / name
+    want = next((ln.split("\t")[2] for ln in (ROOT / "data" / "SOURCES.tsv").read_text().splitlines() if ln.split("\t")[0] == name), None)
+    got = hashlib.sha256(path.read_bytes()).hexdigest()
+    if want is None or got != want:
+        sys.exit(f"{name} is not the file recorded in data/SOURCES.tsv")
+    return path
+
+
+def read_map(name):
+    from experiments import stage0
+    return stage0.column(checked(name), "I_STOKES") * 1e6
+
+
+OTHERS = {"NILC": "COM_CMB_IQU-nilc_2048_R3.00_full.fits", "SEVEM": "COM_CMB_IQU-sevem_2048_R3.01_full.fits",
+          "Commander": "COM_CMB_IQU-commander_2048_R3.00_full.fits", "SMICA half 1": "COM_CMB_IQU-smica_2048_R3.00_hm1.fits",
+          "SMICA half 2": "COM_CMB_IQU-smica_2048_R3.00_hm2.fits"}
+
+
+def cmd_read():
+    """R2b step 2: the real sky, read once by the frozen code."""
+    cfg = settings(False)
+    commit, digest = frozen()
+    if subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", commit, "--", "cmb_analysis", "experiments"]).returncode != 0:
+        sys.exit("the code has changed since the freeze: refusing")
+    state = stage_state()
+    if state["dirty"]:
+        sys.exit("the tree is not clean: refusing")
+    if RESULT.exists():
+        sys.exit("the real sky has been read already: refusing")
+    if not REPRO.exists():
+        sys.exit("the reproductions (step 1) come first: refusing")
+    if null_digest(cfg) != digest:
+        sys.exit("the null is not the frozen one: refusing")
+    checked("COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits")
+    check_inputs()
+    started = time.time()
+    mk = masks(False)
+    res = reading(cfg, mk, read_map("COM_CMB_IQU-smica_2048_R3.00_full.fits"), {k: read_map(v) for k, v in OTHERS.items()})
+    res.update({"what": "R2b: Planck 2018 SMICA, read once by the frozen code (docs/prereg/r2.md, docs/freeze-rings.md)",
+                "frozen commit": commit, "the null's statistics, SHA-256": digest, "state": state,
+                "seconds": round(time.time() - started, 1)})
+    RESULT.parent.mkdir(parents=True, exist_ok=True)
+    RESULT.write_text(json.dumps(res, indent=1) + "\n")
+    say("written:", RESULT)
+    say("decision:", json.dumps(res["decision"]))
+
+
+def cmd_standin(seed, smoke=False):
+    """The reading's code path on a stand-in: a generator sky on a building seed in place of the real one, its
+    'others' the same sky with fresh noise. Reads nothing of the real sky; writes to data/derived, not docs."""
+    cfg = settings(smoke)
+    mk = masks(smoke)
+    m = lensed.lensed_sky(seed, "project", 1.0, noise="uneven")
+    other = lensed.lensed_sky(seed, "project", 1.0, noise=None) + lensed.noise_map(seed + 1, "uneven")
+    res = reading(cfg, mk, m, {"fresh noise": other})
+    out = cfg["out"] / f"standin-{seed}.json"
+    out.write_text(json.dumps(res, indent=1) + "\n")
+    say("stand-in decision:", json.dumps(res["decision"]))
+    say("written:", out)
+
+
+# --- R2b step 1: the claims' own numbers on their own maps (reported, deciding nothing) -----------------------------
+
+REPRO = ROOT / "docs" / "data" / "rings" / "r2" / "reproduce.json"
+PLA = "https://pla.esac.esa.int/pla/aio/product-action?MAP.MAP_ID="
+IRSA2 = "https://irsa.ipac.caltech.edu/data/Planck/release_2/"
+REPRO_FILES = {   # name: (file, where it is fetched from, where its size is read)
+    "WMAP W, 7-year": ("wmap_band_imap_r9_7yr_W_v4.fits", "https://lambda.gsfc.nasa.gov/data/map/dr4/skymaps/7yr/raw/wmap_band_imap_r9_7yr_W_v4.fits", None),
+    "Commander 2015": ("COM_CMB_IQU-commander-field-Int_2048_R2.01_full.fits", PLA, IRSA2 + "all-sky-maps/maps/component-maps/cmb/"),
+    "SMICA 2015": ("COM_CMB_IQU-smica-field-Int_2048_R2.01_full.fits", PLA, IRSA2 + "all-sky-maps/maps/component-maps/cmb/"),
+    "70 GHz 2015": ("LFI_SkyMap_070_1024_R2.01_full.fits", PLA, IRSA2 + "all-sky-maps/maps/"),
+}
+DCS_THEIRS = {"WMAP W, 7-year": 228, "Commander 2015": 166}        # DeAbreu et al. 2015, p. 3 (their WMAP map: 7-year W)
+AMN_THEIRS = {   # An et al. 2018, table 2 (the theoretical spectrum): A+ and A- percentages at γ = 0.10 ... 0.34
+    "70 GHz 2015": ([46.4, 2.6, 31.7, 33.4, 74.8, 45.1, 44.1], [57.7, 99.2, 73.3, 19.8, 50.6, 43.0, 94.9]),
+    "SMICA 2015": ([45.4, 3.2, 33.2, 42.5, 86.5, 49.2, 54.9], [54.7, 99.1, 72.6, 13.5, 41.4, 48.4, 94.1])}
+AMN_KIND = {"70 GHz 2015": (13.0, (8_201, 8_400)), "SMICA 2015": (5.0, (8_401, 8_600))}   # their beams; building seeds
+
+
+def fetch(name):
+    """A file for the reproductions, fetched once to data/raw and kept only at the size its server or IRSA reports."""
+    f, src, sizes = REPRO_FILES[name]
+    path = ROOT / "data" / "raw" / f
+    url = src if src.endswith(".fits") else src + f
+    head = subprocess.run(["curl", "-sI", "-L", "-m", "60", (sizes + f) if sizes else url], capture_output=True, text=True).stdout
+    want = [ln.split(":")[1].strip() for ln in head.splitlines() if ln.lower().startswith("content-length")]
+    want = int(want[-1]) if want else None
+    if not (path.exists() and want and path.stat().st_size == want):
+        subprocess.run(["curl", "-sS", "-L", "--fail", "--retry", "3", "-m", "3600", "-o", str(path) + ".part", url], check=True)
+        if want is None or (path.parent / (f + ".part")).stat().st_size != want:
+            raise SystemExit(f"{f}: not the size reported ({want})")
+        (path.parent / (f + ".part")).rename(path)
+    import hashlib
+    return path, hashlib.sha256(path.read_bytes()).hexdigest(), want
+
+
+def map_in_uk(path):
+    from astropy.io import fits
+    with fits.open(path) as h:
+        unit = (h[1].header.get("TUNIT1") or "").strip().lower()
+    m = hp.read_map(path, field=0, dtype=np.float64)
+    scale = {"mk": 1e3, "k": 1e6, "k_cmb": 1e6, "kcmb": 1e6}.get(unit.replace(" ", ""), None)
+    if scale is None:
+        raise SystemExit(f"{path.name}: unit {unit!r} not known")
+    return m * scale
+
+
+def dcs_count(cfg, mk, m):
+    """DeAbreu et al.'s count on a map as they read it: monopole and dipole of |b| >= 20° taken away, 20′ more (and
+    Nside 512's pixel window if the map is finer), Nside 512, only |b| < 20° cut, every ring read."""
+    nside = hp.npix2nside(m.size)
+    m = minus_dipole_everywhere(m, np.abs(rings.latitude(nside)) >= rings.CIRCLE_LEAST_B)
+    w = hp.gauss_beam(np.radians(20 / 60), lmax=LMAX_W)
+    if nside > rings.CIRCLE_NSIDE:
+        w = w * hp.pixwin(rings.CIRCLE_NSIDE)[: LMAX_W + 1]
+    c = hp.alm2map(hp.almxfl(hp.map2alm(m, lmax=LMAX_W, iter=1), w), rings.CIRCLE_NSIDE, lmax=LMAX_W)
+    ma = mk["keep_a"].astype(np.float64)
+    st, stt, call = cached_sums(cfg, "circles", np.stack([c * ma, ma], axis=1), mk["circ_vec"].shape[1], squares=True)
+    return circle_counts(st[:, :, 0], stt[:, :, 0], st[:, :, 1].round().astype(np.int64), call, 0.0)
+
+
+def amn_map(m, keep2048):
+    """An et al.'s map: monopole and dipole of the common mask's kept sky taken away, multipoles above 1,500 cut,
+    Nside 1024 (from 2048 by averaging, as theirs; a map already at 1024 is made there)."""
+    nside = hp.npix2nside(m.size)
+    keep = keep2048 if nside == 2048 else hp.ud_grade(keep2048.astype(np.float64), nside) > 0.9999
+    alm = hp.map2alm(minus_dipole_everywhere(m, keep), lmax=rings.AMN_LMAX, iter=1)
+    return to_1024_from(alm, nside)
+
+
+def to_1024_from(alm, nside):
+    if nside == 2048:
+        return hp.ud_grade(hp.alm2map(alm, 2048, lmax=rings.AMN_LMAX), rings.AMN_NSIDE)
+    return hp.alm2map(alm, rings.AMN_NSIDE, lmax=rings.AMN_LMAX)
+
+
+def ring_type_I(cfg, mk, maps):
+    krt = mk["keep_rt"].astype(np.float64)
+    st, _, _ = cached_sums(cfg, "ringtype", np.stack([x * krt for x in maps] + [krt], axis=1), mk["rt_vec"].shape[1])
+    return np.stack([differences(st[:, :, k], st[:, :, -1]) for k in range(len(maps))])      # (K, C, 7)
+
+
+def amn_kind_I(cfg, mk, beam_arcmin, seeds, per=25):
+    """I of skies made An et al.'s way: the theoretical spectrum, their beam, ℓ <= 1,500, Nside 2048 brought to 1024."""
+    from cmb_analysis import inputs
+    from experiments import rings0
+    cl = inputs.model_strength(rings.AMN_LMAX) * hp.gauss_beam(np.radians(beam_arcmin / 60), lmax=rings.AMN_LMAX) ** 2
+    out = []
+    for i in range(0, len(seeds), per):
+        maps = [to_1024_from(rings0.gaussian_alm(s, cl, rings.AMN_LMAX), 2048) for s in seeds[i:i + per]]
+        out.append(ring_type_I(cfg, mk, maps))
+        say(f"An et al.'s kind at {beam_arcmin}′: skies {seeds[i]} to {seeds[min(i + per, len(seeds)) - 1]}")
+    return np.concatenate(out)
+
+
+def amn_ranks(i_real, i_kind):
+    """An et al.'s percentages: the share of their kind of sky with A below the real map's, A+ and A- at each γ,
+    every sky judged by F from their kind (their own each by the others)."""
+    hk, hr = hats(i_kind), hats(i_real[None])
+    plus, minus = rings.ring_type_statistics(hr, hk)
+    kp, km = rings.ring_type_statistics(hk, hk, leave_out=True)
+    return ([float(100 * np.mean(kp[:, g] < plus[0, g])) for g in range(len(rings.GAMMAS))],
+            [float(100 * np.mean(km[:, g] < minus[0, g])) for g in range(len(rings.GAMMAS))])
+
+
+def reproductions(cfg, mk, maps, kind_seeds):
+    """`maps`: {name: map in µK} for the four maps; `kind_seeds`: {name: seeds} for An et al.'s kind."""
+    res = {"DeAbreu et al.'s count (at least three low rings, and four)": {}, "An et al.'s percentages": {}}
+    for name in DCS_THEIRS:
+        n3, n4 = dcs_count(cfg, mk, maps[name])
+        res["DeAbreu et al.'s count (at least three low rings, and four)"][name] = {"here": [n3, n4], "theirs (three)": DCS_THEIRS[name]}
+    for name, (beam, _) in AMN_KIND.items():
+        i_real = ring_type_I(cfg, mk, [amn_map(maps[name], mk["keep"])])[0]
+        plus, minus = amn_ranks(i_real, amn_kind_I(cfg, mk, beam, kind_seeds[name]))
+        res["An et al.'s percentages"][name] = {"gamma": list(rings.GAMMAS), "A+ here": plus, "A- here": minus,
+                                               "A+ theirs": AMN_THEIRS[name][0], "A- theirs": AMN_THEIRS[name][1],
+                                               "their kind's skies": len(kind_seeds[name]), "beam, arcmin": beam}
+    return res
+
+
+def cmd_reproduce():
+    """R2b step 1: after the freeze and the owner's go, before the registered reading."""
+    cfg = settings(False)
+    commit, digest = frozen()
+    if subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", commit, "--", "cmb_analysis", "experiments"]).returncode != 0:
+        sys.exit("the code has changed since the freeze: refusing")
+    state = stage_state()
+    if state["dirty"]:
+        sys.exit("the tree is not clean: refusing")
+    if REPRO.exists():
+        sys.exit("the reproductions have been made already: refusing")
+    check_inputs()
+    started = time.time()
+    files = {name: fetch(name) for name in REPRO_FILES}
+    mk = masks(False)
+    maps = {name: map_in_uk(path) for name, (path, _, _) in files.items()}
+    res = reproductions(cfg, mk, maps, {name: list(range(a, b + 1)) for name, (_, (a, b)) in AMN_KIND.items()})
+    res.update({"what": "R2b step 1 (docs/prereg/r2.md §2): the claims' own numbers on their own maps, reported and deciding nothing",
+                "files": {name: {"file": REPRO_FILES[name][0], "bytes": b, "sha256": sha} for name, (_, sha, b) in files.items()},
+                "frozen commit": commit, "state": state, "seconds": round(time.time() - started, 1)})
+    REPRO.parent.mkdir(parents=True, exist_ok=True)
+    REPRO.write_text(json.dumps(res, indent=1) + "\n")
+    say("written:", REPRO)
+
+
+def cmd_reproduce_standin(smoke):
+    """The reproductions' code path on stand-ins: generator skies in place of the four maps (WMAP's at Nside 512),
+    four of An et al.'s kind for each blur. Reads nothing of the real sky."""
+    cfg = settings(smoke)
+    mk = masks(smoke)
+    sky = lensed.lensed_sky(5, "project", 1.0, noise="uneven")
+    maps = {"WMAP W, 7-year": hp.ud_grade(sky, 512), "Commander 2015": sky, "SMICA 2015": sky, "70 GHz 2015": hp.ud_grade(sky, 1024)}
+    res = reproductions(cfg, mk, maps, {"70 GHz 2015": list(range(9_001, 9_005)), "SMICA 2015": list(range(9_005, 9_009))})
+    out = cfg["out"] / "reproduce-standin.json"
+    out.write_text(json.dumps(res, indent=1) + "\n")
+    say("written:", out)
 
 
 if __name__ == "__main__":
@@ -403,5 +777,13 @@ if __name__ == "__main__":
         sys.exit(cmd_done(smoke))
     elif cmd == "judge-null":
         cmd_judge_null(smoke)
+    elif cmd == "read":
+        cmd_read()
+    elif cmd == "standin":
+        cmd_standin(int(sys.argv[2]), smoke)
+    elif cmd == "reproduce":
+        cmd_reproduce()
+    elif cmd == "reproduce-standin":
+        cmd_reproduce_standin(smoke)
     else:
         sys.exit(f"unknown command {cmd}")
