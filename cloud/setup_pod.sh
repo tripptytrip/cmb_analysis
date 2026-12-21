@@ -31,5 +31,8 @@ quota=$(cat /sys/fs/cgroup/cpu.max 2> /dev/null || echo "$(cat /sys/fs/cgroup/cp
 echo "code:  $(git rev-parse --short HEAD) $(git status --porcelain --untracked-files=no | wc -l) dirty"
 echo "stack: $(python3 -c 'import cmb_analysis, sys, numpy, healpy, scipy, ducc0, camb; print(sys.version.split()[0], "numpy", numpy.__version__, "healpy", healpy.__version__, "scipy", scipy.__version__, "ducc0", ducc0.__version__, "camb", camb.__version__)')"
 echo "cpu:   $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)  quota '$quota'  avx512f $(grep -m1 -c -w avx512f /proc/cpuinfo)  memory $(awk '/MemTotal/ {printf "%.0f GB", $2 / 1e6}' /proc/meminfo)"
-echo "tests: $(python3 -W error::RuntimeWarning -m pytest -q --deselect "$BITS" 2>&1 | tail -1)"
+tests=$(python3 -W error::RuntimeWarning -m pytest -q -rfE --deselect "$BITS" 2>&1)
+echo "tests: $(echo "$tests" | tail -1)"
+# Any test that failed, by name and message, so that a pod given back for its tests says why (R2a's first launch).
+echo "$tests" | grep -E '^(FAILED|ERROR) ' | cut -c1-300 | sed 's/^/tests: /' | head -5
 echo "bits:  $(python3 -W error::RuntimeWarning -m pytest -q -rs "$BITS" 2>&1 | tail -1)"
