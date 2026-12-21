@@ -34,5 +34,5 @@ echo "cpu:   $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)  quota
 tests=$(python3 -W error::RuntimeWarning -m pytest -q -rfE --deselect "$BITS" 2>&1)
 echo "tests: $(echo "$tests" | tail -1)"
 # Any test that failed, by name and message, so that a pod given back for its tests says why (R2a's first launch).
-echo "$tests" | grep -E '^(FAILED|ERROR) ' | cut -c1-300 | sed 's/^/tests: /' | head -5
+echo "$tests" | grep -E '^(FAILED|ERROR) ' | cut -c1-300 | sed 's/^/tests: /' | head -5 || true   # none failed: grep finds nothing
 echo "bits:  $(python3 -W error::RuntimeWarning -m pytest -q -rs "$BITS" 2>&1 | tail -1)"
