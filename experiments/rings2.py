@@ -6,14 +6,17 @@ R2a, the null (on a pod; seeds 87,001 to 88,000):
     python3 -W error::RuntimeWarning -W ignore::SyntaxWarning -m experiments.rings2 null --part I/N [--smoke]
     python3 -W error::RuntimeWarning -W ignore::SyntaxWarning -m experiments.rings2 done [--smoke]
     python3 -W error::RuntimeWarning -W ignore::SyntaxWarning -m experiments.rings2 judge-null [--smoke]
+    python3 -W error::RuntimeWarning -W ignore::SyntaxWarning -m experiments.rings2 null-table
 
 `geometry` writes, once, which pixels fall in which ring about every centre, with no mask (each mask enters later as
 a weight on the map, so every variant of a statistic shares one pass and the sums over kept pixels stay exact).
 `null` makes each of its share of the skies and writes its statistics, one file per sky, so a run that stops goes on
 where it stopped. `done` lists the skies made. `judge-null` (here, after the null is pulled) computes the null's A±,
-each sky by F from the others, and checks N1 (§6).
+each sky by F from the others, and checks N1 (§6). `null-table` writes the null's record to docs/data/rings/r2/ (§10):
+each sky's counts and R as a table, and every sky's A± beside it.
 
-Every sky's statistics come from `sky_statistics`, which the reading of the real sky (R2b) calls the same way:
+Every sky's statistics come from `prepared` and `statistics_of_batch`, which the reading of the real sky (R2b) calls
+the same way:
 - the monopole and dipole fitted on the common mask's kept pixels, taken away everywhere;
 - the circles' count (N3, N4): the map zeroed outside the common mask, 20′ more and Nside 512's pixel window, read at
   Nside 512 under the common mask kept whole and |b| >= 20°, a ring read only if it keeps at least half its pixels;
@@ -138,6 +141,19 @@ def build_geometry(cfg, name, centres, part):
         tmp.rename(path)
 
 
+FORGET_GEOMETRY = False      # R2b's commands set it: on this machine (about 30 GB) the ring-type geometry (35 GB) cannot
+                             # stay cached, and reading it again through a full cache stalls the machine
+
+
+def forget(path):
+    """Drop a file's pages from the page cache (when FORGET_GEOMETRY is set). Changes nothing the sums compute."""
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+    finally:
+        os.close(fd)
+
+
 def cached_sums(cfg, name, maps, centres, squares=False):
     """Sums over each band's pixels about every centre for each map (columns of `maps`), from the cached geometry:
     (C, B, K), and of the squares if asked, and the band's pixel count (C, B). Refuses a cache that does not hold
@@ -152,6 +168,8 @@ def cached_sums(cfg, name, maps, centres, squares=False):
     for f in files:
         with np.load(f) as z:
             cols, indptr, count_all = z["cols"], z["indptr"], z["count_all"]
+        if FORGET_GEOMETRY:
+            forget(f)
         n = indptr.size - 1
         m = sparse.csr_matrix((np.ones(cols.size), cols, indptr), shape=(n, npix))
         parts.append((m @ maps).reshape(n // nb, nb, k))
@@ -443,6 +461,26 @@ def cmd_judge_null(smoke):
     say("written:", out / "null.json")
 
 
+def cmd_null_table():
+    """The null's record for docs/data/rings/r2/ (docs/prereg/r2.md §10): each sky's N3 and N4 (as counted; with the
+    low multipoles taken away; at each S in the twist's setting) and R, as a table; beside it every sky's A+ and A- at
+    every γ for every variant, `judge-null`'s file as it is."""
+    import shutil
+    cfg = settings(False)
+    out = ROOT / "docs" / "data" / "rings" / "r2"
+    head = (["seed", "N3", "N4", "N3, low multipoles taken away", "N4, low multipoles taken away"]
+            + [f"N3 at S = {s:g}" for s in TWISTS] + [f"N4 at S = {s:g}" for s in TWISTS] + ["R"])
+    lines = ["\t".join(head)]
+    for s in range(cfg["seeds"][0], cfg["seeds"][1] + 1):
+        with np.load(cfg["out"] / "null" / f"{s}.npz") as z:
+            c, c7, tw = z["count"], z["count7"], z["twist"]
+        ints = [s, *c, *c7, *tw[:, 0], *tw[:, 1]]
+        lines.append("\t".join(str(int(x)) for x in ints) + f"\t{float(twist_ratio(tw)):.6f}")
+    (out / "null-skies.tsv").write_text("\n".join(lines) + "\n")
+    shutil.copyfile(cfg["out"] / "null-statistics.npz", out / "null-statistics.npz")
+    say("written:", out / "null-skies.tsv", "and null-statistics.npz beside it")
+
+
 # --- R2b: the reading -----------------------------------------------------------------------------------------------
 
 def p_up(null, x):
@@ -468,16 +506,42 @@ def centre_detail(cfg, mk, m):
     return runs[:, 0], i[:, g] / i[:, g].std()
 
 
+def null_counts(cfg):
+    """The null skies' circle counts alone (`load_null`'s count, count7 and twist), without their ring-type arrays."""
+    seeds = list(range(cfg["seeds"][0], cfg["seeds"][1] + 1))
+    d = {k: [] for k in ("count", "count7", "twist")}
+    for s in seeds:
+        with np.load(cfg["out"] / "null" / f"{s}.npz") as z:
+            for k in d:
+                d[k].append(z[k])
+    return seeds, {k: np.stack(v) for k, v in d.items()}
+
+
+def null_variant(cfg, name, pix):
+    """One variant's I for the null skies, (skies, centres, 7), as `ring_type_variants` gives it, read one variant at
+    a time, so that the reading never holds them all (this machine has about 30 GB)."""
+    if name.startswith("Itw"):
+        key, t = "Itw", AMN_TWISTS.index(float(name[3:]))
+    else:
+        key, t = ("I7" if name == "I7" else "I"), None
+    rows = []
+    for s in range(cfg["seeds"][0], cfg["seeds"][1] + 1):
+        with np.load(cfg["out"] / "null" / f"{s}.npz") as z:
+            rows.append(z[key] if t is None else z[key][t])
+    arr = np.stack(rows)
+    return arr[:, cold_spot_far(pix)] if name == "I cold spot set aside" else arr
+
+
 def reading(cfg, mk, m, others=None):
-    """Everything R2b reads from one map against the null (docs/prereg/r2.md §5, §7, §8). `others`: {name: map} for
-    the checks on the centres that carry it."""
+    """Everything R2b reads from one map against the null (docs/prereg/r2.md §5, §7, §8). `others`: {name: map, or a
+    function that loads it} for the checks on the centres that carry it, loaded one at a time."""
     stats = statistics_of_batch(cfg, mk, [prepared(m, mk)])[0]
-    seeds, d = load_null(cfg)
+    say("the map's statistics: made")
+    seeds, d = null_counts(cfg)
     z = np.load(cfg["out"] / "null-statistics.npz")
     pix = mk["rt_pix"]
     real = ring_type_variants({"I": stats["I"][None], "I7": stats["I, low multipoles taken away"][None],
                                "Itw": stats["I, twisted"][None]}, pix)
-    null = ring_type_variants(d, pix)
     g = rings.GAMMAS.index(0.14)
     res = {"seeds of the null": [seeds[0], seeds[-1]], "null skies": len(seeds)}
     # the circles and their twist
@@ -496,8 +560,9 @@ def reading(cfg, mk, m, others=None):
     # the ring-type structures, every variant: A± by F from all the null, against the null's own (each by the others)
     rt = {}
     for name in VARIANTS:
-        hn, hr = hats(null[name]), hats(real[name])
+        hn, hr = hats(null_variant(cfg, name, pix)), hats(real[name])
         plus, minus = rings.ring_type_statistics(hr, hn)
+        del hn
         nplus, nminus = z[f"plus {name}"], z[f"minus {name}"]
         t_real, t_null = float(largest(plus, minus)[0]), largest(nplus, nminus)
         rt[name] = {"A+ by gamma": plus[0].tolist(), "A- by gamma": minus[0].tolist(),
@@ -505,6 +570,7 @@ def reading(cfg, mk, m, others=None):
                     "p of A- by gamma (upward)": [p_up(nminus[:, k], minus[0, k]) for k in range(len(rings.GAMMAS))],
                     "A- at 0.14": float(minus[0, g]), "p of A- at 0.14 (upward)": p_up(nminus[:, g], minus[0, g]),
                     "T": t_real, "p of T (upward)": p_up(t_null, t_real)}
+        say(f"ring-type, {name}: read")
     res["ring-type"] = rt
     # the decision (§7)
     pc, pr, pt = res["circles"]["p of N3 (upward)"], res["circles"]["p of R (downward)"], rt["I"]["p of T (upward)"]
@@ -525,7 +591,8 @@ def reading(cfg, mk, m, others=None):
     detail = {"circles: the centres with the most low rings": [{"(l, b)": lonlat(rings.CIRCLE_CENTRE_NSIDE, mk["circ_pix"][k]), "low rings": int(runs[k])} for k in top_c],
               "ring-type: the centres with the most negative Î at 0.14": [{"(l, b)": lonlat(rings.AMN_CENTRE_NSIDE, pix[k]), "Î": float(ihat[k])} for k in top_r]}
     for name, om in (others or {}).items():
-        oruns, oihat = centre_detail(cfg, mk, om)
+        oruns, oihat = centre_detail(cfg, mk, om() if callable(om) else om)
+        say(f"the centres that carry it, in {name}: read")
         for row, k in zip(detail["circles: the centres with the most low rings"], top_c):
             row[f"low rings in {name}"] = int(oruns[k])
         for row, k in zip(detail["ring-type: the centres with the most negative Î at 0.14"], top_r):
@@ -580,11 +647,14 @@ def cmd_read():
         sys.exit("the reproductions (step 1) come first: refusing")
     if null_digest(cfg) != digest:
         sys.exit("the null is not the frozen one: refusing")
+    if (cfg["out"] / "null-statistics.npz").read_bytes() != (RESULT.parent / "null-statistics.npz").read_bytes():
+        sys.exit("the null's A± are not the ones recorded in docs/data/rings/r2/null-statistics.npz: refusing")
     checked("COM_Mask_CMB-common-Mask-Int_2048_R3.00.fits")
     check_inputs()
     started = time.time()
     mk = masks(False)
-    res = reading(cfg, mk, read_map("COM_CMB_IQU-smica_2048_R3.00_full.fits"), {k: read_map(v) for k, v in OTHERS.items()})
+    res = reading(cfg, mk, read_map("COM_CMB_IQU-smica_2048_R3.00_full.fits"),
+                  {k: (lambda v=v: read_map(v)) for k, v in OTHERS.items()})
     res.update({"what": "R2b: Planck 2018 SMICA, read once by the frozen code (docs/prereg/r2.md, docs/freeze-rings.md)",
                 "frozen commit": commit, "the null's statistics, SHA-256": digest, "state": state,
                 "seconds": round(time.time() - started, 1)})
@@ -600,8 +670,8 @@ def cmd_standin(seed, smoke=False):
     cfg = settings(smoke)
     mk = masks(smoke)
     m = lensed.lensed_sky(seed, "project", 1.0, noise="uneven")
-    other = lensed.lensed_sky(seed, "project", 1.0, noise=None) + lensed.noise_map(seed + 1, "uneven")
-    res = reading(cfg, mk, m, {"fresh noise": other})
+    res = reading(cfg, mk, m, {"fresh noise": lambda: lensed.lensed_sky(seed, "project", 1.0, noise=None)
+                                               + lensed.noise_map(seed + 1, "uneven")})
     out = cfg["out"] / f"standin-{seed}.json"
     out.write_text(json.dumps(res, indent=1) + "\n")
     say("stand-in decision:", json.dumps(res["decision"]))
@@ -683,10 +753,20 @@ def to_1024_from(alm, nside):
     return hp.alm2map(alm, rings.AMN_NSIDE, lmax=rings.AMN_LMAX)
 
 
-def ring_type_I(cfg, mk, maps):
+def ring_type_I(cfg, mk, maps, n=None):
+    """I (K, C, 7) of the maps under the ring-type mask. `maps` may yield them one at a time (`n` of them): each goes
+    straight into the one array the sums read, so that no second copy of them is held."""
     krt = mk["keep_rt"].astype(np.float64)
-    st, _, _ = cached_sums(cfg, "ringtype", np.stack([x * krt for x in maps] + [krt], axis=1), mk["rt_vec"].shape[1])
-    return np.stack([differences(st[:, :, k], st[:, :, -1]) for k in range(len(maps))])      # (K, C, 7)
+    n = len(maps) if n is None else n
+    cols = np.empty((krt.size, n + 1))
+    k = -1
+    for k, x in enumerate(maps):
+        np.multiply(x, krt, out=cols[:, k])
+    if k != n - 1:
+        raise RuntimeError(f"{k + 1} maps given, not {n}")
+    cols[:, -1] = krt
+    st, _, _ = cached_sums(cfg, "ringtype", cols, mk["rt_vec"].shape[1])
+    return np.stack([differences(st[:, :, k], st[:, :, -1]) for k in range(n)])      # (K, C, 7)
 
 
 def amn_kind_I(cfg, mk, beam_arcmin, seeds, per=25):
@@ -696,8 +776,9 @@ def amn_kind_I(cfg, mk, beam_arcmin, seeds, per=25):
     cl = inputs.model_strength(rings.AMN_LMAX) * hp.gauss_beam(np.radians(beam_arcmin / 60), lmax=rings.AMN_LMAX) ** 2
     out = []
     for i in range(0, len(seeds), per):
-        maps = [to_1024_from(rings0.gaussian_alm(s, cl, rings.AMN_LMAX), 2048) for s in seeds[i:i + per]]
-        out.append(ring_type_I(cfg, mk, maps))
+        batch = seeds[i:i + per]
+        out.append(ring_type_I(cfg, mk, (to_1024_from(rings0.gaussian_alm(s, cl, rings.AMN_LMAX), 2048) for s in batch),
+                               len(batch)))
         say(f"An et al.'s kind at {beam_arcmin}′: skies {seeds[i]} to {seeds[min(i + per, len(seeds)) - 1]}")
     return np.concatenate(out)
 
@@ -769,6 +850,7 @@ if __name__ == "__main__":
     smoke = "--smoke" in sys.argv
     part = next((a.split("=", 1)[1] if "=" in a else sys.argv[sys.argv.index(a) + 1] for a in sys.argv if a.startswith("--part")), "0/1")
     cmd = sys.argv[1]
+    FORGET_GEOMETRY = cmd in ("read", "standin", "reproduce", "reproduce-standin")
     if cmd == "geometry":
         cmd_geometry(smoke, part)
     elif cmd == "null":
@@ -777,6 +859,8 @@ if __name__ == "__main__":
         sys.exit(cmd_done(smoke))
     elif cmd == "judge-null":
         cmd_judge_null(smoke)
+    elif cmd == "null-table":
+        cmd_null_table()
     elif cmd == "read":
         cmd_read()
     elif cmd == "standin":
