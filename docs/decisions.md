@@ -3365,3 +3365,8 @@ the shape H2 had: R2a makes the null and checks it, then the code is frozen; R2b
   the other maps, and An et al.'s twist.
 
 **Awaiting the owner's go** on the draft, and on where the null is made: here, or on a pod.
+
+**The owner's answer, 2026-12-21:** "Go ahead for all, compute on pod". So R2 is agreed as drafted, its null made on a
+pod at a price he confirms before the launch; `fresh-skies` and `rings` are merged into `main`; and Planck's 400
+simulated skies (realizations 0 to 199, texture and noise, fetched for S1) are deleted from the external drive, their
+SHA-256 kept (`docs/data/fresh-skies/s1/fetched-sha256.tsv`), as S1's preregistration said (§9).
