@@ -2883,3 +2883,241 @@ from it and its listings could not be checked.
 this project's own seeds (an unlensed sky lensed by a simulated lensing potential, as FFP10's were made), with SMICA's
 blur and the measured noise, checked against FFP10's spent realizations before any registered use. That is the next
 step to put to the owner.
+
+## D39 — Fresh realistic skies, then Penrose's low-variance rings: the plan, drafted for the owner's go
+
+**Date:** 2026-12-05  
+**Why:** the owner's answer after D38: "yes, draft the plan".
+
+`docs/plan-fresh-skies.md`, a draft; nothing is built until he agrees it. Planck's simulated skies are all spent here
+and its fourth release reuses them (D38), and this project's Gaussian skies are not realistic enough for statistics that
+read the shape of small spots (D30, D33). So: S0 builds a generator of lensed skies (an unlensed sky lensed by a
+simulated lensing potential, with lenspyx, from this project's seeds; temperature and E) with noise that varies over
+the sky as the real map's does; S1 tests, registered, that its skies are like Planck's (spectrum, one-point statistics,
+stage 0's likeness check, the Hawking statistic's null, the noise); S2, optional, looks at whether more lensing gives
+the Hawking excess; then a plan of its own for Penrose's low-variance rings. All on this machine; about 100 spent
+Planck realizations fetched again for S1.
+
+**The owner's answer, 2026-12-05:** "Agree, look at s2". So the plan is agreed with S2 in: S0 is built first; S1's
+preregistration comes to him for its go; S2, a look, can run once S0 stands, since it compares the generator's skies
+with more lensing and without, from the same seeds, against the real sky's number already read.
+
+## D40 — S0: the generator of lensed skies, written before it is built
+
+**Date:** 2026-12-05  
+**Why:** the plan agreed (D39).
+
+**Written before it is built; it claims nothing.** `cmb_analysis/lensed.py`, with lenspyx 2.0.52 and ducc0 0.42.0
+(a new optional group, `skies`, with CAMB 1.6.1), always on one thread so that a seed gives the same bits.
+
+- **Spectra** from CAMB for two cosmologies: FFP10's (the NPIPE paper's table 6: h = 0.6701904, ω_b = 0.02216571,
+  ω_c = 0.1202944, τ = 0.06018107, A_s = 2.119631 × 10⁻⁹, n_s = 0.9636852; scalar only) and this project's model
+  (Planck 2018's best fit, as `experiments/polar0.py` already sets it). Unlensed TT, EE, TE, the lensing potential and
+  its correlation with T and E, to multipole 5,120.
+- **The sky.** T, E and the potential drawn together, correlated, from a new named stream ("lensed sky"); the
+  potential's deflection made and the sky lensed onto a Gauss–Legendre grid, where its waves to multipole 4,096 are
+  read exactly; then SMICA's blur and the full grid's pixels applied, and the map made at Nside 2048, as this project's
+  other full-resolution skies are. A lensing amplitude can scale the potential (for S2: the potential times √A_L).
+- **The noise,** in two kinds: even, as before (the measured spectrum, stream "noise by multipole"); and uneven, the
+  same field multiplied by a map of how the real noise's strength varies over the sky, measured from SMICA's
+  half-mission difference (its square, smoothed with a 2° beam, kept at Nside 256), normalised so the noise's average
+  strength is unchanged. Polarisation noise is not built in S0.
+- **Tests.** The same seed gives the same bits; at a small size, the mean spectrum of many skies comes back to CAMB's
+  lensed spectrum, and differs from the unlensed one where lensing should move it (peaks lowered, troughs raised);
+  scaling the potential by zero gives the unlensed sky; the uneven noise's strength map comes back. And one
+  full-size sky is timed.
+
+### What S0 built (added 2026-12-05)
+
+`cmb_analysis/lensed.py`, `experiments/fresh_skies.py`, `tests/test_lensed.py` (5 tests; the whole suite, 122, passes),
+and the noise's unevenness map, `cmb_analysis/inputs/noise_unevenness_256.npy`.
+
+- **The tests hold.** A seed gives the same bits; a vanishing potential gives back the unlensed sky to 1 part in 10⁶;
+  the drawn T, E and potential have CAMB's spectra (each multipole by its number of modes, within 3%) and TE's
+  correlation; over 24 skies at a small size, lensed minus unlensed from the same seeds agrees with CAMB's in sign and
+  to within 35% in every band from multipole 250 to 600 where lensing moves the spectrum by 0.3% or more, and the
+  lensed spectrum with CAMB's to within 2%; uneven noise is the even noise times the unevenness. (A first form of the
+  correlation test summed each spectrum unweighted, so the few lowest multipoles ruled it, and failed one sky by 5% at
+  the potential; it was the test, not the draw, and it now weighs each multipole by its modes.)
+- **The noise's unevenness.** Over the kept sky its strength runs from 0.30 to 2.07 of the average (1% to 99%: 0.42 to
+  1.36), deepest at the ecliptic poles (0.34 and 0.36), where Planck looked most often. A first map read too low (under
+  0.2) in the half-missions' holes, where the difference holds nothing; there the strength is now taken from a 6°
+  smoothing instead.
+- **Speed.** One full-size sky (lensed to multipole 5,120, blurred, with uneven noise) takes about 30 s on one core and
+  4.4 GB at most. Three hundred skies are about two and a half hours.
+
+## D41 — S2: does more lensing make the small hot spots stronger? (a look)
+
+**Date:** 2026-12-05  
+**Why:** the owner's answer to D39: "look at s2".
+
+**Written before it is made. A look; it claims nothing, and D32 stands whatever it shows.** It reads nothing new of the
+real sky: it compares with the real sky's slopes already made (D33's looks).
+
+Planck's 2018 analysis found the real sky's spectra smoother than its model's lensing predicts, a lensing amplitude
+A_L = 1.180 ± 0.065 (TT, TE, EE + low-ℓ E; 2.8σ from one); the fourth release's reanalysis (Tristram et al. 2024) found
+1.036 ± 0.051. Planck's FFP10 skies, the H2 null, have A_L = 1. If more lensing makes small hot spots stronger, the
+Hawking excess (D32) could be the lensing anomaly seen another way.
+
+- **The skies:** 200 of the generator's (S0), building seeds 7,401 to 7,600, this project's cosmology, even noise; each
+  seed's unlensed sky, potential and noise drawn once and lensed twice, with A_L = 1 and with A_L = 1.18 (the
+  potential times √1.18), so that the two differ by lensing alone.
+- **The statistic as H2 made it:** the common mask, the 22,002 directions, annuli at least 90% kept, the monopole and
+  dipole taken away.
+- **Judged** by F made from the A_L = 1 skies (each of those by F from the other 199); the A_L = 1.18 skies and the real
+  sky by F from all 200.
+- **Reported:** the mean A± of each set; the marginalised A− of each, its quantiles, and per seed the change from
+  A_L = 1 to 1.18; the share of each set at least the real sky's marginalised A− under this F; the same for A+.
+
+If the skies with A_L = 1.18 reach the real sky's value about as often as the real sky's p suggests is rare (D32: 3 of
+699), more lensing is no answer; if they reach it often, it may be.
+
+*Added 2026-12-15:* what S2 found is recorded below D42, under "What S2 found (added 2026-12-05)": it was appended at
+the end of this file, which was then the end of D42, and is left where it is.
+
+## D42 — S1: the preregistration, drafted for the owner's go
+
+**Date:** 2026-12-05  
+**Why:** the plan (D39): S1's preregistration comes to the owner for its go after S0 (D40).
+
+`docs/prereg/s1.md`, a draft; nothing is fetched or run until he agrees it. 200 of the generator's skies (FFP10's
+cosmology; seeds 86,001 to 86,200, each with uneven and with even noise) against 200 of Planck's (realizations 0 to 199,
+spent, fetched again) and the H2 null's slopes. Four predictions: the spectrum in six bands (within 3.3 combined
+standard errors or 2%); the spread, skewness and kurtosis at three blurs; the Hawking statistic by H's F (mean A± in
+1.60 to 1.69, which this project's Gaussian skies fail, and the share above H's 95% point in 1% to 10%); and the noise's
+strength over the sky (correlated by 0.9, the ratio's 10% and 90% points within 0.9 to 1.1). If all hold, the generator's
+skies stand in for Planck's in registered tests. The seeds are entered in the ledger as claimed by the draft.
+
+**The owner's answer, 2026-12-05:** "agree S1, go ahead". So S1 is agreed as drafted. Planck's realizations 0 to 199
+are fetched again now; S1's skies are made once S2 has finished, so that the two do not share the machine.
+
+### What S2 found (added 2026-12-05)
+
+Made from a clean tree at 272c038 (`docs/data/fresh-skies/s2.json`, `s2.log`, committed as they came out). 200 of the
+generator's skies, each lensed twice from the same draw; a look, it claims nothing.
+
+**More lensing does not make the small hot spots stronger; it makes them a little weaker.** Judged by F from the
+A_L = 1 skies, the mean A+ and A− are 1.646 and 1.646 at A_L = 1 and 1.637 and 1.640 at A_L = 1.18. The marginalised A−
+falls from A_L = 1 to 1.18 in 173 of the 200 seeds, by 0.08 on average (spread 0.12); its median goes from 4.43 to 4.34
+and its 95% point from 7.10 to 7.04. No annulus's mean A− rises by more than 0.003. So the lensing anomaly is no
+explanation of the Hawking excess: more lensing smooths the small hot spots rather than sharpening them.
+
+**And the real sky stays unusual against these skies too.** Under the same F, the real sky's marginalised A− is 10.88,
+reached by 1 of the 200 skies at A_L = 1 and 1 of the 200 at A_L = 1.18 (p about 0.01 either way, with 200 skies). Its
+A+, 6.46, is reached by 10.5% and 9.0%: ordinary. This is a fourth kind of null for the real sky's excess, beside
+Planck's skies (D32, D33), this project's Gaussian skies (D33) and Planck's realizations 0 to 99 (D33): lensed skies
+from this project's own seeds, in its own cosmology. The excess holds against it at about the same strength.
+
+*A note on placement (added 2026-12-15):* "What S2 found" above belongs to D41, not D42; it was appended at the end of
+the file on 2026-12-05. D41 now points to it.
+
+### What S1 found (added 2026-12-15)
+
+**The run.** Registered, from a clean tree at 21415f7 (the state in `docs/data/fresh-skies/s1/result.json`,
+`make-state.json` and `planck-state.json`; the log `s1.log`; all committed as they came out). ESA's archive answered no
+request for a file from the afternoon of 2026-12-05 until 13:28 on 2026-12-14 (503, and from 12-09 an internal error
+for every file). While the chain waited, the machine froze twice (12-05 23:51 and 12-06 09:01) and the waiting chain
+was relaunched each time, and the external drive dropped off its USB port once (12-07 10:25) and was mounted again by
+the owner; all of this before any of the run began. All 400 files were fetched in one pass, 13:28 to 15:47 on 12-14;
+their SHA-256 (`fetched-sha256.tsv`) match, every one, the hashes recorded when the same files were fetched for H1b and
+H2. The small test ran at 13:34; the registered run made the 200 skies from 13:35 to 22:47 (166 s each), measured
+Planck's 200 from 22:47 to 04:05 (95 s each) and judged by 04:14 on 12-15. Nothing was relaunched during the run.
+
+**The small test's "P3 does not hold".** The small test judges 2 skies at every 97th direction (227 of 22,002); it shows
+that the code runs and its verdicts decide nothing. Its P3 numbers (G-e mean A+ 0.29, A− 2.99) were checked on 12-14,
+before the registered judging and without looking at any of the run's data, from the H2 null alone: at those 227
+directions a pair of the null's own skies has a mean A+ between 0.04 and 6.0 (5% to 95%); 24% of null pairs have A+ at
+or below 0.29, and 15% A− at or above 2.99. It was noise.
+
+**All four predictions hold.**
+
+| | what | bar | found |
+|---|---|---|---|
+| P1 | G-u over P, mean band power, bands 30–99, 100–299, 300–599, 600–999, 1,000–1,499, 1,500–1,999 | within 2% (the wider bar in every band) | 0.9970, 0.9993, 0.9997, 0.9995, 1.0010, 0.9998 |
+| P2 | spread, G-u less P, at no blur, 30′, 1° | 2% | +0.11%, +0.21%, +0.34% (0.8, 0.9, 1.0 standard errors) |
+| | skewness | 3.3 standard errors | −0.0034, −0.0059, −0.0105 (−2.3, −2.0, −2.0) |
+| | excess kurtosis | 3.3 standard errors | −0.0014, −0.0027, −0.0060 (−0.9, −0.8, −1.0) |
+| P3 | G-e by H's F: mean A+, mean A− | 1.60 to 1.69 | 1.639, 1.609 |
+| | G-e's share above H's 95% point (7.13) | 1% to 10% | 6.5% (13 of 200) |
+| P4 | noise strength maps, G-u and P: correlation | 0.9 or more | 0.982 |
+| | their ratio at its 10% and 90% points | 0.9 to 1.1 | 0.972, 1.033 |
+
+Every band of P1 is within 3.3 combined standard errors as well as within 2% (the largest, 3.2, at 1,000 to 1,499,
+where the generator's skies are 0.10% above Planck's).
+
+**Reported, deciding nothing.** G-e's band ratios are G-u's to four places. By H's F, Planck's skies have mean A+ and
+A− 1.644 and 1.644 and 7.0% above H's 95% point; G-u has 1.638, 1.609 and 6.5%, as G-e (the uneven noise changes
+nothing here). The marginalised A− at its 50%, 95% and 99% points: G-e 4.32, 7.45, 8.90; G-u 4.31, 7.44, 8.99; P 4.43,
+7.53, 10.00. Two small leanings, inside the bars, are worth knowing before these skies are used:
+
+- *Skewness.* At every blur the generator's skies are a little less skewed towards hot than Planck's, by 2.0 to 2.3
+  standard errors. The three blurs are measured on the same skies, so this is one leaning, not three. The two sets
+  differ in their noise as well as in how the sky was made, so where it comes from is not known.
+- *Mean A−.* By H's F the generator's skies have mean A− 1.609 against Planck's 1.644, while their mean A+ is alike
+  (1.639 and 1.644). A− is the side of the Hawking excess: a null made of the generator's skies would sit a little
+  lighter on that side than one made of Planck's, and a sky judged against it would look a little more unusual there.
+  Whether 0.035 is more than chance is not measured here (the result keeps each set's mean, not each sky's); the
+  kept slopes would settle it in a look.
+
+**So:** by the rule set before the run (prereg §6), the generator's skies may stand in for Planck's in this project's
+registered tests, with fresh seeds for each test, lensed and with uneven noise. Next in the plan (D39) is R, the plan
+for the rings search, which comes to the owner first. Planck's 400 files (240 GB) are still on the external drive: the
+preregistration says they are deleted after, and they wait for the owner's word, since the look above would use them
+no further (it needs only the kept slopes) but nothing else is lost by keeping them a while.
+
+## D43 — A look after S1: is the generator's lighter A− real?
+
+**Date:** 2026-12-20  
+**Why:** S1 held with a leaning reported (D42): by H's F the generator's skies have mean A− 1.609, Planck's 1.644. I
+recommended settling it before the generator's skies serve as a null; the owner's word on 2026-12-20: "Can you pick
+this research back up".
+
+**Written before it is run. A look at the slopes S1 kept: it makes no sky, reads nothing of the real sky, and claims
+nothing.** `experiments/s1_looks.py aminus`: every sky's A+ and A− at each of the 52 annuli by F from the H2 null, as
+S1 judged them, H's own skies each by F from the other 698; then each sky's mean over the 52 annuli. Four sets: H (699:
+FFP10's textures 300 to 999 but 970, with this project's even noise), G-e (200: the generator's skies, with the same
+even noise), G-u (the same skies with uneven noise) and P (Planck's realizations 0 to 199, with Planck's noise).
+
+- **The comparison that answers it: G-e against H.** They share this project's noise and differ only in how the sky
+  was made. The difference of the two sets' mean A−, in combined standard errors (each set's from its skies' spread),
+  with a rank test (Mann–Whitney) as a check that does not lean on the mean.
+- **How it is read.** Within 2 standard errors: no evidence; S1's 1.609 was chance. Beyond 3: the generator's skies are
+  lighter on the hot-centred side than FFP10's, a property of the generator, recorded; a registered Hawking-type test on
+  them would have to allow for it (none is planned: the Hawking points are closed, D38), and the rings (R) do not read
+  this statistic. Between 2 and 3: a leaning that 200 skies do not settle; more of the generator's skies would, about
+  two minutes each, made only if a use for them arises.
+- **Also reported.** P against H (does Planck's noise in place of this project's move A±?); G-u against G-e, sky by
+  sky (does uneven noise?); the same for A+; the difference annulus by annulus (where it lies: the smallest annuli are
+  the finest scales, near the beam); the marginalised A− of each set against H's own (quantiles, the share above H's
+  95% point, a Kolmogorov–Smirnov test); and whether H's A± recomputed here equal the H2 null's stored ones.
+- **Expected.** H's own mean near π²/6 (1.645) by construction; G-e at 1.609 and P at 1.644 again (S1's numbers, now
+  sky by sky). How many standard errors G-e's 0.035 is, I do not know before the look; my guess is 2 to 3.
+
+### What the look found (added 2026-12-20)
+
+Run from a clean tree at d1a9219 (`docs/data/fresh-skies/s1/look-aminus.json` and its log, committed as they came out;
+33 minutes, the governor holding it to about two-thirds of a core). H's A± recomputed here equal the H2 null's stored
+ones exactly.
+
+**The generator's lighter A− was chance.** Each sky's mean A− over the 52 annuli: G-e 1.609 ± 0.033 (the standard error
+of the set's mean), H's own 1.645 ± 0.019. The difference, −0.036, is 0.94 combined standard errors; the rank test gives
+p = 0.38. Mean A+: −0.16 standard errors. The marginalised A−: 6.5% of G-e above H's 95% point, against 5%;
+Kolmogorov–Smirnov p = 0.30. Annulus by annulus, G-e's mean A− lies a little below H's at most of the 52 (by 0.4
+standard errors on average) and beyond 3 at one ((0, 0.05), −3.06), as a set of 52 correlated annuli may. My guess of 2
+to 3 standard errors was wrong: one sky's mean A− spreads by about 0.5, so a set of 200 has a standard error of 0.033,
+larger than I had assumed.
+
+**Also.** Planck's skies sit on H (mean A− −0.02 standard errors, A+ −0.02; Kolmogorov–Smirnov p = 0.81): Planck's
+own noise in place of this project's moves nothing here. The uneven noise moves nothing either: G-u less G-e, sky by
+sky, is −0.00005 ± 0.0003 in mean A− and −0.0003 ± 0.0002 in mean A+.
+
+**So** D42's leaning in A− is withdrawn as a leaning: by the Hawking statistic the generator's skies are like FFP10's,
+as far as 200 skies tell. The leaning in skewness (2.0 to 2.3 standard errors, D42) stands as reported; this look did
+not address it.
+
+**What it shows about S1's P3 bar.** P3 required G-e's mean A+ and A− each between 1.60 and 1.69, "H2's N1 bar". N1 set
+that band for 700 skies, whose mean has a standard error of 0.019, so it spans ±2.3 standard errors. For S1's 200 skies
+the standard error is about 0.034 and the band spans ±1.3: a set made exactly like H would miss it on one side or the
+other about one time in three. P3 held, so no verdict changes, and a narrow bar passed is not weaker evidence; but a
+miss would have stopped the stage about one time in three for nothing. A lesson for later preregistrations: **a bar
+taken from another stage is sized again for the new number of skies.**
