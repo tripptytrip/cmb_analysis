@@ -24,10 +24,12 @@ fi
 command -v rsync > /dev/null || { DEBIAN_FRONTEND=noninteractive apt-get -qq update; DEBIAN_FRONTEND=noninteractive apt-get -qq install -y rsync > /dev/null; }
 # The versions this box runs. Ubuntu 24.04 marks its Python as externally managed.
 python3 -m pip install -q --break-system-packages "numpy==2.5.5" "healpy==1.20.1" "astropy==8.0.3" "scipy==1.18.1" "pytest==8.4.2"
+# The fresh skies' generator (D40): lenspyx lenses them, CAMB gives their spectra; the versions this box runs.
+python3 -m pip install -q --break-system-packages "lenspyx==2.0.52" "ducc0==0.42.0" "camb==1.6.1"
 python3 -m pip install -q --break-system-packages --no-deps -e .
 quota=$(cat /sys/fs/cgroup/cpu.max 2> /dev/null || echo "$(cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us) $(cat /sys/fs/cgroup/cpu/cpu.cfs_period_us)")
 echo "code:  $(git rev-parse --short HEAD) $(git status --porcelain --untracked-files=no | wc -l) dirty"
-echo "stack: $(python3 -c 'import cmb_analysis, sys, numpy, healpy, scipy; print(sys.version.split()[0], "numpy", numpy.__version__, "healpy", healpy.__version__, "scipy", scipy.__version__)')"
+echo "stack: $(python3 -c 'import cmb_analysis, sys, numpy, healpy, scipy, ducc0, camb; print(sys.version.split()[0], "numpy", numpy.__version__, "healpy", healpy.__version__, "scipy", scipy.__version__, "ducc0", ducc0.__version__, "camb", camb.__version__)')"
 echo "cpu:   $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)  quota '$quota'  avx512f $(grep -m1 -c -w avx512f /proc/cpuinfo)  memory $(awk '/MemTotal/ {printf "%.0f GB", $2 / 1e6}' /proc/meminfo)"
 echo "tests: $(python3 -W error::RuntimeWarning -m pytest -q --deselect "$BITS" 2>&1 | tail -1)"
 echo "bits:  $(python3 -W error::RuntimeWarning -m pytest -q -rs "$BITS" 2>&1 | tail -1)"

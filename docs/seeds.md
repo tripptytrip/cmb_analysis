@@ -73,3 +73,6 @@ may use spent realizations.
 of the generator against Planck's skies, which a check may use them for.
 
 *Added 2026-12-20:* S1 used them on 2026-12-14 (D42), and its registered run spent seeds 86,001 to 86,200.
+
+*Added 2026-12-21:* the files of realizations 0 to 199 fetched for S1 are deleted again from the external drive, on the
+owner's word (D47); their SHA-256 are in `docs/data/fresh-skies/s1/fetched-sha256.tsv`.
