@@ -40,6 +40,8 @@ uv pip install --python .venv/bin/python pillow
 OMP_NUM_THREADS=1 .venv/bin/python -m scripts.readme_figures
 ```
 
+The published PNGs use Pillow 10.2.0 and FreeType 2.13.2. Other versions can draw the lettering slightly differently.
+
 The [figure script](scripts/readme_figures.py) uses [demonstration seed 42](docs/seeds.md) and the project’s base mask. It adds the rounded ramp directly to the displayed patch to illustrate the shape. The measurement chart uses the saved detection limits. The histogram takes the maximum of each row of the archived [H2 comparison scores](docs/data/hawking/h2/null-statistics.npz). No raw sky map is required.
 
 [Decision D32](docs/decisions.md) explains why the run log and the saved scores matter here. Two tests shared a field name in the JSON output. The surviving *p* value there belongs to the two-ring comparison. The histogram and rank above use all 52 ring sizes.
@@ -109,8 +111,11 @@ owner accepted the account, and the search is closed as planned.
 
 ## Setting up
 
-```
-uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e ".[dev]"
+The test suite generates its own lensed skies. The `skies` extra installs CAMB, lenspyx and ducc0 for those tests. You can run the tests and recreate the figures without downloading the Planck maps.
+
+```sh
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -e ".[dev,skies]"
 .venv/bin/python -m pytest -q
 ```
 

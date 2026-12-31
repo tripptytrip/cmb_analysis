@@ -7,6 +7,7 @@ import json
 from math import cos, pi, sin, radians
 from pathlib import Path
 
+import cmb_analysis  # Set numerical thread counts before importing healpy and numpy.
 import healpy as hp
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
