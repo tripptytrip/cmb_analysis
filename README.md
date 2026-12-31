@@ -1,11 +1,54 @@
-# cmb_analysis
+# Searching the cosmic microwave background
 
-Finding out which methods can see a round imprint in the microwave background.
+**Could we tell a faint circular imprint from the patterns that appear by chance in the oldest light we can see?**
 
-Some theories of the early universe say ours could have collided with another. A collision would leave a faint round
-mark on the microwave background: a disk, anywhere on the sky, of any size. This project builds simulated skies where
-the truth is known, runs many detection methods on them at many sizes to learn what works, freezes the best
-combination, and only then runs it once on the real sky, the Planck satellite's 2018 maps.
+A collision between two expanding bubbles in the early universe could have left a warmer or cooler disk on the sky. To find out what we could see, we first hid disks in simulated skies. We fixed the search rules before applying them to the Planck 2018 map. **No disk crossed the detection threshold.**
+
+![A simulated microwave sky with the masked regions dark. The two enlargements show the same patch before and after adding a warm, gradually fading imprint with a radius of 15 degrees.](docs/figures/simulated-sky.png)
+
+Look at the patch on the right. Its small hot and cold flecks are the same in both views. In the lower view we added a smooth rise in temperature towards the centre. The patch spans 50° and the added signal has a strength of 207 microkelvin (µK). Both views use the same colour scale. The dark gaps mark parts of the sky excluded from this illustration.
+
+[Read the disk search](docs/account.md) · [Explore the hot-spot test](#how-unusual-are-the-hot-spots) · [See the plan for rings](docs/plan-rings.md) · [Run the code](#setting-up)
+
+## What could have escaped the search?
+
+A sharp edge is easier to spot than a gradual rise. At a radius of 20°, our search found a sharp disk 95 times in 100 at **41 µK**. A rounded ramp, the shape predicted by the collision model, needed **204 µK** for the same chance of detection.
+
+![Simulated strengths for 95% detection at eleven radii from 2 to 90 degrees. The sharp disk falls from 123 to 24 microkelvin. The rounded ramp falls from 428 to 204 at 20 degrees, then rises to 332.](docs/figures/detection-limits.png)
+
+These are estimates for a single imprint, averaged over the positions the mask leaves visible. The dots mark the eleven radii tested. The lines guide the eye. A weaker signal could escape detection, and the model does not specify how strong a collision would be.
+
+[All eight shapes and 88 measurements](docs/account.md#the-result) · [Frozen search rules](docs/freeze.md) · [Recorded results](docs/data/stage7/run1/result.json)
+
+## How unusual are the hot spots?
+
+A separate study asked whether temperatures drop unusually steeply around small hot spots. For each sky we took the highest score across **52 ring sizes**. The Planck sky scored 11.34. Only **3 of 699** comparison skies from Planck simulations scored as high.
+
+![A histogram of the highest hot-spot score on each simulated sky. Most scores cluster near 4. The real sky is at 11.34, with three simulations further to the right.](docs/figures/hot-spots.png)
+
+Each bar counts simulated skies. Including the observed sky gives a rank of 4 in 700, or *p* ≈ 0.0057. This excess does **not** establish that Hawking points exist. The original statistic was devised after its authors had seen this sky. Chance and differences between simulated and real skies remain possible explanations.
+
+[What the test means](docs/account-hawking.md#what-it-means) · [Registered test](docs/freeze-hawking.md) · [Original run log](docs/data/hawking/h2/read.log)
+
+<details>
+<summary>How to reproduce the three figures</summary>
+
+After [setting up the project](#setting-up), install the Lato font family and run the following from the repository root.
+
+```sh
+uv pip install --python .venv/bin/python pillow
+OMP_NUM_THREADS=1 .venv/bin/python -m scripts.readme_figures
+```
+
+The [figure script](scripts/readme_figures.py) uses [demonstration seed 42](docs/seeds.md) and the project’s base mask. It adds the rounded ramp directly to the displayed patch to illustrate the shape. The measurement chart uses the saved detection limits. The histogram takes the maximum of each row of the archived [H2 comparison scores](docs/data/hawking/h2/null-statistics.npz). No raw sky map is required.
+
+[Decision D32](docs/decisions.md) explains why the run log and the saved scores matter here. Two tests shared a field name in the JSON output. The surviving *p* value there belongs to the two-ring comparison. The histogram and rank above use all 52 ring sizes.
+
+</details>
+
+## Research record
+
+The [ring study](docs/plan-rings.md) asks a third question about patterns around common centres. Its [R2 protocol](docs/prereg/r2.md) sets out the comparison before the real sky is read.
 
 - `docs/plan.md`: the plan and its stages
 - `docs/decisions.md`: the decisions log (D1, D2, ...)
@@ -20,7 +63,10 @@ combination, and only then runs it once on the real sky, the Planck satellite's 
 - `scripts/`: fetching the Planck files, reducing them, and building the explorer page
 - `explorer/`: the source of the page for looking at the data
 
-**Status (2026-12-01):** the plan is agreed (D1). Stage 0 has passed (D2, D3): simulated empty skies agree with
+<details>
+<summary>How the original disk search progressed, through 1 December 2026</summary>
+
+The plan is agreed (D1). Stage 0 has passed (D2, D3): simulated empty skies agree with
 the real sky on 28 statistics, as far as the check can see, which is about 5% in strength. The first run missed one
 of the check's own tests by one sky; the miss was diagnosed, the preregistration amended and the run repeated once
 on fresh seeds, and both runs are on record. The owner accepted it and gave the go for stage 1 (the harness, the
@@ -58,6 +104,8 @@ these shapes and sizes, of either sign, at a place not hidden, is as strong as t
 24 to 123 µK. The owner accepted it. A look afterwards (D19) found the real sky came no closer to a threshold
 than an ordinary empty sky. Stage 8 is the account of the whole search (`docs/account.md`, D20); a second look corrected the first (D21). The
 owner accepted the account, and the search is closed as planned.
+
+</details>
 
 ## Setting up
 
